@@ -12,32 +12,8 @@ G. Pareschi).
    H⁰(A) ⊗ H⁰(K_C ⊗ A^∨) → H⁰(K_C) is injective for every A with
    h⁰(A) = r + 1 and deg A = d (Prop. 3.2).
 
-In Lean ([`AbelianPetri/Statement.lean`](AbelianPetri/Statement.lean),
-[`AbelianPetri/Petri/MainProof.lean`](AbelianPetri/Petri/MainProof.lean)):
-
-```lean
-def MainTheorem : Prop :=
-  ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
-    topologicalKrullDim X.left = 2 →
-  ∀ (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L],
-    Scheme.Modules.IsAmple X.left L →
-  ∀ n : ℕ, 2 ≤ n → Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n →
-    (∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
-      c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
-        (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
-        Faltings.picZero ℂ X) →
-    -- 1. every smooth curve of `|L|`
-    (∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) →
-      IsSmoothCurveOfGenus X L t (n + 1) ∧
-      ∀ r d : ℕ, 1 ≤ r → rho (n + 1) r d < -(r * (r + 2)) →
-        NoLineBundle' (curveOf X L t) r d) ∧
-    -- 2. the generic curve of `|L|`
-    Generically X L n (fun t =>
-      IsSmoothCurveOfGenus X L t (n + 1) ∧
-      ∀ r d : ℕ, 1 ≤ r → d ≠ n → PetriCondition' (curveOf X L t) r d)
-
-theorem mainTheorem : MainTheorem
-```
+In Lean: the statement is `MainTheorem` in [`AbelianPetri/Statement.lean`](AbelianPetri/Statement.lean),
+the proof `mainTheorem : MainTheorem` in [`AbelianPetri/Petri/MainProof.lean`](AbelianPetri/Petri/MainProof.lean).
 
 How the Lean statement reads:
 
