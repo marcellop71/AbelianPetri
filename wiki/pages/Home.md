@@ -44,7 +44,7 @@ The typeset statement is our reading of that Lean text; the Lean text is what is
 ## Pages
 
 - [The argument, from the theorem down](The-argument)
-- [Chapter 1 and the linear system](Named-statements)
+- [The linear system and the infinitesimal criterion](Named-statements)
 - [Results, by part of the thesis](Results)
 - [Catalogue: classical algebraic geometry proved along the way](Catalogue): surfaces, abelian
   varieties, curves, families, each result with its Lean name, hypotheses and gaps

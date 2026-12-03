@@ -17,8 +17,8 @@ the stability needs its own argument. It is now [proved](Results#ext) without 2.
 
 The thesis proves $\hom(E, i_*(A^\vee \otimes K_C)) = 1$ through Mukai's description of
 homogeneous kernels and Prop. 3.14, then a tower of extensions $E^{(k)}$. Two steps there need
-more than is written: that $E^{(k)}$ has no trivial summand, and $\operatorname{rk} E^{(1)}$,
-which is $\operatorname{rk} E + h^0(A) - 1$. The formalization [avoids both and Mukai
+more than is written: that $E^{(k)}$ has no trivial summand, and $\mathrm{rk}\,E^{(1)}$,
+which is $\mathrm{rk}\,E + h^0(A) - 1$. The formalization [avoids both and Mukai
 altogether](Results#p315).
 
 ## The zero section

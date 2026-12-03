@@ -85,7 +85,7 @@ A subsheaf of $\mathcal{O}_X^m$ has $c_1 \cdot H \le 0$.
 
 ::: Theorem | flat | Flat subsheaves of trivial sheaves | FlatInTrivial flatInTrivial hartogsUnit
 A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
-$\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
+$\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \mathrm{rk}\,G$.
 
 By induction on $m$ along the first coordinate: the kernel and the image of the projection both
 have degree $0$, since $\mathcal{O}_X^m$ is semistable. The base case is a Hartogs statement: an
@@ -137,7 +137,7 @@ $E_{C,A}$ is $\mu_H$-stable.
 
 $E^\vee_{C,A}$ is stable: a subsheaf $G$ with $c_1(G) \cdot H \ge 0$ would be flat (degrees are [divisible](#div)) and, by the
 result [above](#flat), give global sections of $E^\vee$, which has none. The dual of a stable vector
-bundle $F$ is stable: for $G \subseteq F^\vee$ of rank $0 < r < \operatorname{rk} F$ the map
+bundle $F$ is stable: for $G \subseteq F^\vee$ of rank $0 < r < \mathrm{rk}\,F$ the map
 $F \to G^\vee$ has image $Q$ of rank $r$ and kernel $K$, and
 $c_1(G) \cdot H \le -c_1(Q) \cdot H = c_1(K) \cdot H - c_1(F) \cdot H$ with $\mu(K) < \mu(F)$.
 :::
@@ -150,15 +150,15 @@ At a point of $C$ with local equation $f$, $E^\vee$ is the kernel of a surjectio
 $R^h \to R/(f)$, which is free of rank $h$ after a change of coordinates; off $C$ it is $R^h$.
 Dualising a vector bundle keeps rank and $\chi$ (Serre duality, $K_X \cong \mathcal{O}_X$) and
 negates $c_1 \cdot H$: tensoring the sequences of $C$ with $W$ gives
-$\chi(W \otimes L) + \chi(W \otimes L^{-1}) - 2\chi(W) = 2\operatorname{rk}(W)\chi(L)$.
+$\chi(W \otimes L) + \chi(W \otimes L^{-1}) - 2\chi(W) = 2\mathrm{rk}(W)\chi(L)$.
 :::
 
 ::: Theorem | chiend | Riemann–Roch for $\mathrm{End}\,F$ | ChiEndFormula chiEndFormula detCore
 For a $\mu_H$-stable vector bundle $F$ of rank $r$:
 $\chi(F^\vee \otimes F) = 2r\chi(F) - (c_1(F) \cdot H)^2 / H^2$.
 
-Without $\mathrm{ch}_2$: the defect $T(E, G) = \chi(E \otimes G) - \operatorname{rk} E\,\chi(G) -
-\operatorname{rk} G\,\chi(E)$ satisfies $T(F, G) = T(\det F, G)$ for every coherent $G$, by
+Without $\mathrm{ch}_2$: the defect $T(E, G) = \chi(E \otimes G) - \mathrm{rk}\,E\,\chi(G) -
+\mathrm{rk}\,G\,\chi(E)$ satisfies $T(F, G) = T(\det F, G)$ for every coherent $G$, by
 dévissage of $G$ down to curves and points, where it is Riemann–Roch on a curve. Hence
 $T(F^\vee, F) = T(\det F, \det F^\vee) = -(c_1(F) \cdot H)^2 / H^2$ since $\mathrm{NS}(X) = \mathbb{Z}H$.
 :::
@@ -168,7 +168,7 @@ By [Riemann–Roch for $\mathrm{End}\,F$](#chiend), $\lambda(F) \ge 0$ for every
 $\mu_H$-semistable $F$.
 
 A semistable sheaf has a filtration by saturated subsheaves with stable quotients of the same
-slope, and $\lambda / \operatorname{rk}$ adds up along it; for a stable $F$, $F^{\vee\vee}$ is a stable
+slope, and $\lambda / \mathrm{rk}$ adds up along it; for a stable $F$, $F^{\vee\vee}$ is a stable
 vector bundle with $F^{\vee\vee}/F$ of finite support, so $\lambda(F^{\vee\vee}) \le \lambda(F)$. For a
 stable vector bundle $h^0(\mathrm{End}\,F) = 1$ ($F$ is simple), $h^2(\mathrm{End}\,F) = 1$ (Serre
 duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace splits

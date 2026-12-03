@@ -1,4 +1,4 @@
-# Chapter 1 and the linear system
+# The linear system and the infinitesimal criterion
 
 The statements of chapter 1 and of the first page of the thesis, all proved: the base locus of
 $|L|$ and the group $K(L)$, the Brill–Noether strata over $|L|$, first-order deformations, and
@@ -14,7 +14,7 @@ given in Lean for $(X, L, n)$; closed over the setting of the theorem it is a si
 The canonical sequence $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ of
 chapter 3 is [proved](Results#cs).
 
-## Chapter 1
+## The infinitesimal criterion
 
 The infinitesimal criterion is proved from the statements below, each proved ([how](Results#l110)). The
 family argument of Cor. 1.9 runs over $|L|$ alone: deformations of $C$ that translate it are
@@ -43,7 +43,7 @@ each stalk has length one:
 The reducedness of $K(L)$ (the maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of
 $R^2 \mathrm{pr}_{1*} M$ at each $x \in K(L)$) is [proved](Results#kl). If a stalk is not killed,
 the Artinian stalk maps onto $\mathbb{C}[\varepsilon]$ killing the annihilator (Nakayama), which
-gives a non-constant $b : \operatorname{Spec} \mathbb{C}[\varepsilon] \to X$ through $x$ along which
+gives a non-constant $b : \mathrm{Spec}\,\mathbb{C}[\varepsilon] \to X$ through $x$ along which
 $R^2$ has length 2. Along such a point the Mumford bundle is trivial (top-degree Serre duality on
 $X[\varepsilon]$ with $\omega_X \cong \mathcal{O}_X$), so $d\varphi_L$ kills the tangent vector of $b$,
 and $T_0 K(L) = 0$ (Cartier) makes $b$ constant.
@@ -78,7 +78,7 @@ Grauert over $\mathbb{C}[\varepsilon]$ (constant $h^0$ on the fibres of a proper
 reduced base gives $h^0 \ge 2m$ at every $\mathbb{C}[\varepsilon]$-point) is
 [proved](Results#l110).
 
-Every section of $L$ over $X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ is
+Every section of $L$ over $X \times \mathrm{Spec}\mathbb{C}[\varepsilon]$ is
 $a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformation of $C_t$ inside $|L|$ is
 of the form $V(t + \varepsilon u)$ ([proved](Results#l110): zero schemes commute with restriction to the closed
 fibre, and two sections with the same zero scheme differ by a unit).

@@ -177,7 +177,7 @@ for page, txt in PAGES.items():
     (OUT / f"{page}.md").write_text(gh_math(txt).rstrip() + FOOT)
 (OUT / "_Sidebar.md").write_text(
     "**[Home](Home)**\n\n"
-    "- [The argument](The-argument)\n- [Chapter 1 and the linear system](Named-statements)\n"
+    "- [The argument](The-argument)\n- [The linear system and the infinitesimal criterion](Named-statements)\n"
     "- [Results](Results)\n- [Catalogue of classical results](Catalogue)\n"
     "- [Notes on the thesis](Notes-on-the-thesis)\n"
     "- [Content addresses](Content-addresses)\n")

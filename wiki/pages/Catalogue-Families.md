@@ -11,7 +11,7 @@ the [index](Catalogue) for conventions. The seesaw is on
 ## $H^0$ of a proper flat family is the kernel of a matrix
 
 Let $q : P \to S$ be proper and flat over a locally noetherian $S$, and $F$ invertible on
-$P$. Near every point of $S$ there are an affine open $\operatorname{Spec}A \subseteq S$
+$P$. Near every point of $S$ there are an affine open $\mathrm{Spec}A \subseteq S$
 and a matrix $d : A^a \to A^b$ such that, for every ring map $A \to B$,
 
 $$
@@ -31,7 +31,7 @@ $$
 
 **A variant over a reduced base, with a $\mathbb C[\varepsilon]$-point.** For $W$ reduced
 and locally of finite type over $\mathbb C$, $q : P \to W$ proper flat, $\mathcal A$
-invertible, and $\xi' : \operatorname{Spec}\mathbb C[\varepsilon] \to W$: there is an affine
+invertible, and $\xi' : \mathrm{Spec}\mathbb C[\varepsilon] \to W$: there is an affine
 reduced chart of finite type and a matrix $d$ whose kernel computes $h^0$ at every
 $\mathbb C$-point of the chart and at $\xi'$.
 - **Lean:** statement `AbelianPetri.Sard.H0TwoTermComplex` (`AbelianPetri/SardGrauert.lean`),
@@ -52,7 +52,7 @@ has $\mathbb C$-dimension $2m$. Constant rank over a reduced base is constant to
 - **Proof idea (docstring):**
   - The $(a-m+1)$-minors vanish at every $\mathbb C$-point, hence in $A$, by the
     Nullstellensatz ($A$ reduced).
-  - Writing $d = D_0 + \varepsilon D_1$, this gives $D_1(\ker D_0) \subseteq \operatorname{im}D_0$.
+  - Writing $d = D_0 + \varepsilon D_1$, this gives $D_1(\ker D_0) \subseteq \mathrm{im}D_0$.
 - **Classical reading:** combined with the previous entry, $h^0$ constant on the
   $\mathbb C$-fibres of a proper flat family over a reduced base gives $h^0 = 2m$ over every
   $\mathbb C[\varepsilon]$-point. This is Grauert's theorem, to first order.
@@ -60,7 +60,7 @@ has $\mathbb C$-dimension $2m$. Constant rank over a reduced base is constant to
 ## Flat base change for $H^0$ along $\mathbb C \to \mathbb C[\varepsilon]$
 
 For $C$ quasi-compact and quasi-separated over $\mathbb C$, $F$ quasi-coherent, and
-$C[\varepsilon] = C\times\operatorname{Spec}\mathbb C[\varepsilon]$ (any pullback square),
+$C[\varepsilon] = C\times\mathrm{Spec}\mathbb C[\varepsilon]$ (any pullback square),
 
 $$
 \mathbb C[\varepsilon]\otimes_{\mathbb C} H^0(C, F) \;\xrightarrow{\ \sim\ }\; H^0(C[\varepsilon], F_{C[\varepsilon]}),
@@ -97,7 +97,7 @@ $V \to \mathbb A^m$ is smooth.
 
 If $q : V \to Y$ is locally of finite presentation and the $\mathbb C$-point $v$ lies in
 the smooth locus of $q$, every first-order deformation
-$\operatorname{Spec}\mathbb C[\varepsilon] \to Y$ of $q(v)$ lifts to one of $v$.
+$\mathrm{Spec}\mathbb C[\varepsilon] \to Y$ of $q(v)$ lifts to one of $v$.
 
 - **Lean:** statement `AbelianPetri.Sard.LiftAtSmoothPoint`, proved by
   `AbelianPetri.Sard.liftAtSmoothPoint`, both in `AbelianPetri/SardDecomposition.lean`. Status:
@@ -153,7 +153,7 @@ type over $\mathbb C$ with these properties:
   line bundle of degree $d$ on a smooth curve of genus $n+1$;
 - every pair (smooth $C_t$, line bundle of degree $d$ on it) occurs.
 
-That is, an atlas of the relative $\operatorname{Pic}^d$ with a Poincaré family.
+That is, an atlas of the relative $\mathrm{Pic}^d$ with a Poincaré family.
 
 - **Lean:** statement `AbelianPetri.OpenPicardAtlas` (setting form of `Sard.ExistsPicardAtlas`,
   structure `Sard.PicardAtlas`), proved by `AbelianPetri.openPicardAtlas`,
@@ -161,7 +161,7 @@ That is, an atlas of the relative $\operatorname{Pic}^d$ with a Poincaré family
 - **Hypotheses in Lean:** setting form.
 - **Gap:** this is an atlas *with its universal property on $\mathbb C$-points*. It does not
   prove representability of the relative Picard functor. The docstring notes that Stacks has
-  $\operatorname{Pic}$ of a curve over a field and the Picard functor of a morphism as an fppf
+  $\mathrm{Pic}$ of a curve over a field and the Picard functor of a morphism as an fppf
   sheaf, but not its representability over a base, nor a Poincaré family étale-locally.
 
 ---
@@ -169,7 +169,7 @@ That is, an atlas of the relative $\operatorname{Pic}^d$ with a Poincaré family
 ## First-order deformations of a curve in a surface
 
 Let $X$ be a scheme over $\mathbb C$ with $L$ invertible, $C = Z(t)$, and
-$X[\varepsilon] = X\times\operatorname{Spec}\mathbb C[\varepsilon]$. An embedded first-order
+$X[\varepsilon] = X\times\mathrm{Spec}\mathbb C[\varepsilon]$. An embedded first-order
 deformation (`EmbeddedFirstOrder X L t`) is a closed $Z \subseteq X[\varepsilon]$, flat over
 $\mathbb C[\varepsilon]$, with closed fibre $C$.
 
@@ -183,14 +183,14 @@ $\mathbb C[\varepsilon]$, with closed fibre $C$.
 | the universal curve over $\mathbb A^n$ pulled back along $c+\varepsilon u$ is $V(t+\varepsilon u)$ | statement `AbelianPetri.OpenUniversalCurveBaseChange`, proved by `AbelianPetri.openUniversalCurveBaseChange`, `OpenPoints.lean` | proved (setting form) |
 
 - **Gap in the fifth row:** the classical statement is
-  $H^0(N_C) = T_{[C]}\operatorname{Hilb}(X)$. Lean proves only the uniqueness used for
+  $H^0(N_C) = T_{[C]}\mathrm{Hilb}(X)$. Lean proves only the uniqueness used for
   translates of $C$.
 
 ---
 
 ## Leray, $\mathbb C$-linearly
 
-Let $f : Y \to Z$ and $g : Z \to \operatorname{Spec}\mathbb C$. If
+Let $f : Y \to Z$ and $g : Z \to \mathrm{Spec}\mathbb C$. If
 $H^p(Z, R^qf_*F) = 0$ for all $p > 0$, then $h^n(Y, F) = h^0(Z, R^nf_*F)$ as
 $\mathbb C$-dimensions.
 
@@ -215,7 +215,7 @@ by $0$ on the stalks of $Q$, then $Q \cong i_*N$ for some $N$.
 Over a local ring $R$, let $0 \to K \to P \to R/(f) \to 0$ be exact, with $P$ projective
 and $f$ a nonzerodivisor. Then the transpose $P^\vee \to K^\vee$ has cokernel $R/(f)$:
 there is a surjection $K^\vee \to R/(f)$ whose kernel is the image of $P^\vee$. This is
-$\operatorname{Ext}^1(R/(f), R) \cong R/(f)$ read on a presentation.
+$\mathrm{Ext}^1(R/(f), R) \cong R/(f)$ read on a presentation.
 
 - **Lean:** `AbelianPetri.CanSeq.exists_cokernel_transpose`, `AbelianPetri/CokernelInvertible.lean`.
   Status: proved.

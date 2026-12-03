@@ -16,7 +16,7 @@ left out as well.
 - [Abelian varieties](Catalogue-Abelian-varieties): the abelian surface. This covers
   $\chi(\mathcal O_X) = 0$, Kodaira vanishing, Serre duality
   for vector bundles, the theorem of the square, the seesaw, $K(L)$ finite with $T_0K(L) = 0$, line bundles on $X[\varepsilon]$,
-  Künneth for $\chi$, Riemann–Roch for $\operatorname{End} F$, Bogomolov, and the curves of
+  Künneth for $\chi$, Riemann–Roch for $\mathrm{End}\,F$, Bogomolov, and the curves of
   $|L|$.
 - [Curves](Catalogue-Curves): smooth projective curves over $\mathbb C$, including the
   canonical divisor, Riemann–Roch with Serre duality, $L(D)$ finite-dimensional, Riemann's
@@ -38,10 +38,10 @@ The pages refer to these conventions. Read them once.
 | $L$ ample | `Scheme.Modules.IsAmple X.left L` |
 | $h^i(X, F)$ | `hi X F i = finrank ℂ (cohomologyOverField ℂ X.hom F i)` (sheaf cohomology as a $\mathbb C$-vector space) |
 | $\chi(F)$ | `chi X F = ∑ᶠ i, (-1)^i hi X F i` (finite sum) |
-| $\operatorname{rk} F$ | `rk X F`: the dimension of the stalk at the generic point (Stacks 0HAF) |
-| $c_1(F)\cdot H$ | `degH X L F := χ(F ⊗ L) − χ(F) − rk F · χ(L)`. This is **a definition**, read off Riemann–Roch on an abelian surface. On a general surface it equals $c_1(F)\cdot H - \operatorname{rk}(F)\,\chi(\mathcal O_X)$, so it is $c_1(F)\cdot H$ exactly when $\operatorname{rk} F = 0$ or $\chi(\mathcal O_X)=0$ |
+| $\mathrm{rk}\,F$ | `rk X F`: the dimension of the stalk at the generic point (Stacks 0HAF) |
+| $c_1(F)\cdot H$ | `degH X L F := χ(F ⊗ L) − χ(F) − rk F · χ(L)`. This is **a definition**, read off Riemann–Roch on an abelian surface. On a general surface it equals $c_1(F)\cdot H - \mathrm{rk}(F)\,\chi(\mathcal O_X)$, so it is $c_1(F)\cdot H$ exactly when $\mathrm{rk}\,F = 0$ or $\chi(\mathcal O_X)=0$ |
 | $\mu_H$-(semi)stable | `IsMuStable X L F` / `IsMuSemistable X L F`: coherent, torsion free, positive rank, slope inequality for every proper subsheaf of smaller positive rank |
-| Mukai's $\lambda(F) = \tfrac12 c_1(F)^2 - \operatorname{rk}(F)\chi(F)$ | `lam X L F := (c₁·H)²/(4χ(L)) − rk F · χ(F)`. This equals Mukai's $\lambda$ only when $\mathrm{NS}(X) = \mathbb Z\,c_1(H)$ |
+| Mukai's $\lambda(F) = \tfrac12 c_1(F)^2 - \mathrm{rk}(F)\chi(F)$ | `lam X L F := (c₁·H)²/(4χ(L)) − rk F · χ(F)`. This equals Mukai's $\lambda$ only when $\mathrm{NS}(X) = \mathbb Z\,c_1(H)$ |
 | a curve $C_t \in \lvert L\rvert$ | the zero scheme `Z(t)` of a section `t : Γ(L, ⊤)`, with `curveOf X L t : Z(t) ⟶ Spec ℂ` |
 | a smooth projective curve | `f : C ⟶ Spec ℂ` with `[IsProper f] [Smooth f] [IsCurve ℂ f] [IsLocallyNoetherian C]` |
 | a divisor on a curve, $L(D)$, $h^0(D)$ | `D : ClosedPoint C →₀ ℤ`; `rrSpace f D ⊆ ℂ(C)`; `h0 f D = dim L(D)` |
@@ -51,7 +51,7 @@ The pages refer to these conventions. Read them once.
 **The setting.** Several results are stated in setting form, as `OnEverySetting P` (file
 `AbelianPetri/OpenPoints.lean`). This means $P(X, L, n)$ holds for every complex abelian
 surface $X$ and every ample $L$ with $h^0(L) = n \ge 2$ and
-$\operatorname{Pic} X = \mathbb Z[L] + \operatorname{Pic}^0 X$, that is, with
+$\mathrm{Pic}\,X = \mathbb Z[L] + \mathrm{Pic}^0 X$, that is, with
 $\mathrm{NS}(X) = \mathbb Z\,c_1(L)$ in the form the proofs use. These are the hypotheses of the
 thesis. For a result that holds without the Néron–Severi hypothesis, the entry says so and names
 the general statement when one is published.

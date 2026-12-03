@@ -3,8 +3,8 @@
 Almost everything here is about a complex abelian **surface**. In Lean that is `X` with
 `[GrpObj X] [IsAbelianVariety ℂ X]` and `topologicalKrullDim X.left = 2`. A few results hold on
 an abelian variety of any dimension, and the entry says so. *Setting form* means the hypotheses of
-the thesis: $L$ ample, $h^0(L) = n \ge 2$, $\operatorname{Pic} X = \mathbb Z[L] + \operatorname{Pic}^0 X$
-(see the [index](Catalogue)). $\operatorname{Pic}^0 X$ is `Faltings.picZero ℂ X`.
+the thesis: $L$ ample, $h^0(L) = n \ge 2$, $\mathrm{Pic}\,X = \mathbb Z[L] + \mathrm{Pic}^0 X$
+(see the [index](Catalogue)). $\mathrm{Pic}^0 X$ is `Faltings.picZero ℂ X`.
 
 ---
 
@@ -68,7 +68,7 @@ $$
 ## The theorem of the square
 
 For $\mathbb C$-points $a, b$ of an abelian variety $X$ and $L$ invertible, with
-$\varphi_L(a) = [t_a^*L] - [L] \in \operatorname{Pic} X$,
+$\varphi_L(a) = [t_a^*L] - [L] \in \mathrm{Pic}\,X$,
 
 $$
 \varphi_L(a + b) = \varphi_L(a) + \varphi_L(b).
@@ -121,7 +121,7 @@ $X$.
 
 ## Line bundles on $X[\varepsilon]$ with $R^2$ of length 2
 
-For a complex abelian surface $X$ and an invertible $P$ on $X \times \operatorname{Spec}\mathbb C[\varepsilon]$
+For a complex abelian surface $X$ and an invertible $P$ on $X \times \mathrm{Spec}\mathbb C[\varepsilon]$
 whose $R^2q_*P$ has length 2 over $\mathbb C[\varepsilon]$, $P$ is trivial.
 
 - **Lean:** `AbelianPetri.KL.dualTopTrivial` (the statement `KL.DualTopTrivial X`),
@@ -130,9 +130,9 @@ whose $R^2q_*P$ has length 2 over $\mathbb C[\varepsilon]$, $P$ is trivial.
 - **Gap:** the statement needs $X$ connected: on $A \times (\mathbb Z/2)$ a bundle trivial on the
   closed fibre with nonzero deformation class on both components has $R^2$ of length $1 + 1$.
 - **Proof idea:** length over $\mathbb C[\varepsilon]$ is dimension over $\mathbb C$; Leray over
-  $\operatorname{Spec}\mathbb C[\varepsilon]$ gives $h^2(X, p_*P) = 2$; top-degree Serre duality with
-  $\omega_X \cong \mathcal O_X$ gives $\dim \operatorname{Hom}(p_*P, \mathcal O_X) = 2$; with
-  $\dim\operatorname{End}\mathcal O_X \le 1$ and $0 \to P_0 \to P \to P_0 \to 0$ there is a section
+  $\mathrm{Spec}\mathbb C[\varepsilon]$ gives $h^2(X, p_*P) = 2$; top-degree Serre duality with
+  $\omega_X \cong \mathcal O_X$ gives $\dim \mathrm{Hom}(p_*P, \mathcal O_X) = 2$; with
+  $\dim\mathrm{End}\mathcal O_X \le 1$ and $0 \to P_0 \to P \to P_0 \to 0$ there is a section
   restricting to an isomorphism on the closed fibre, and the five lemma concludes.
 
 ---
@@ -140,12 +140,12 @@ whose $R^2q_*P$ has length 2 over $\mathbb C[\varepsilon]$, $P$ is trivial.
 ## $T_0K(L) = 0$ ($K(L)$ is reduced at the origin)
 
 A tangent vector $\xi$ at the origin of $X$ with
-$\operatorname{shear}_\xi^*\,p^*L \cong p^*L$ on $X[\varepsilon]$ is zero.
+$\mathrm{shear}_\xi^*\,p^*L \cong p^*L$ on $X[\varepsilon]$ is zero.
 
 - **Lean:** `AbelianPetri.openTangentKernelZeroPic : OnEverySetting (… InfBN.TangentKernelZeroPic L)`,
   `AbelianPetri/KLOrigin.lean`. Status: proved.
 - **Hypotheses in Lean:** setting form. The statement is `dPhiPic L ξ = 0 → ξ = 0`, where
-  `dPhiPic` is $\varphi_L$ over $\mathbb C[\varepsilon]$ with values in $\operatorname{Pic}(X[\varepsilon])$.
+  `dPhiPic` is $\varphi_L$ over $\mathbb C[\varepsilon]$ with values in $\mathrm{Pic}(X[\varepsilon])$.
 - **Rests on:** Cartier's theorem (group schemes in characteristic $0$ are reduced), applied
   to a finite chart model of $K(L)$ at the origin.
 
@@ -178,7 +178,7 @@ $$
 
 ## Mumford's vanishing
 
-1. A nontrivial $P \in \operatorname{Pic}^0(X)$ has $H^i(X, P) = 0$ for all $i$
+1. A nontrivial $P \in \mathrm{Pic}^0(X)$ has $H^i(X, P) = 0$ for all $i$
    (Mumford §8 (vii)).
 2. $H^n(X\times X, \mu^*L\otimes\mathrm{pr}_2^*L^\vee) = 0$ for $n \ne 2$.
 3. In the top degree, cohomology commutes with base change along $\mathrm{pr}_1$:
@@ -193,7 +193,7 @@ $$
 
   Status: all proved.
 - **Hypotheses in Lean:**
-  1. An abelian surface, $L$ ample, and $\operatorname{Pic} X = \mathbb Z[L]+\operatorname{Pic}^0 X$.
+  1. An abelian surface, $L$ ample, and $\mathrm{Pic}\,X = \mathbb Z[L]+\mathrm{Pic}^0 X$.
      **Gap:** Mumford's statement needs no Néron–Severi hypothesis.
   2. Setting form.
   3. An abelian surface and $L$ invertible; no ampleness.
@@ -202,20 +202,20 @@ $$
 
 ---
 
-## Riemann–Roch for $\operatorname{End} F$
+## Riemann–Roch for $\mathrm{End}\,F$
 
 For $F$ a $\mu_H$-stable vector bundle of rank $r$ on a complex abelian surface with
 $\mathrm{NS}(X) = \mathbb Z H$,
 
 $$
-\chi(\operatorname{End} F) = 2r\,\chi(F) - c_1(F)^2 .
+\chi(\mathrm{End}\,F) = 2r\,\chi(F) - c_1(F)^2 .
 $$
 
 - **Lean:** statement `AbelianPetri.Bogo.ChiEndFormula X L`, proved by
   `AbelianPetri.chiEndFormula` (`AbelianPetri/ChiEndProof.lean`). The setting form is
   `AbelianPetri.openChiEndFormula`. Status: proved.
 - **Hypotheses in Lean:** $L$ ample, $h^0(L) = n \ge 2$, and
-  $\operatorname{Pic} X = \mathbb Z[L]+\operatorname{Pic}^0 X$.
+  $\mathrm{Pic}\,X = \mathbb Z[L]+\mathrm{Pic}^0 X$.
 - **Gap:** $c_1(F)^2$ is written as $(c_1(F)\cdot H)^2/(2\chi(L))$, its value when
   $\mathrm{NS} = \mathbb Z H$ (with $H^2 = 2\chi(L)$). No $\mathrm{ch}_2$ is used.
 - **Rests on:** dévissage (Stacks 01YH), the projection formula, and Riemann–Roch on curves
@@ -223,12 +223,12 @@ $$
   every coherent sheaf, is `AbelianPetri.ChiEndCore.detCore` (proved; integral proper surface
   over $\mathbb C$).
 
-## Cohomology of $\operatorname{End} F$
+## Cohomology of $\mathrm{End}\,F$
 
 For $F$ a $\mu_H$-stable vector bundle on a complex abelian surface with $L$ ample,
 
 $$
-h^0(\operatorname{End}F) = h^2(\operatorname{End}F) = 1,\qquad h^1(\operatorname{End}F)\ge 2 .
+h^0(\mathrm{End}F) = h^2(\mathrm{End}F) = 1,\qquad h^1(\mathrm{End}F)\ge 2 .
 $$
 
 - **Lean:** statement `AbelianPetri.EndCoh.EndCohomology' X L`, proved by
@@ -241,7 +241,7 @@ $$
 For $F$ $\mu_H$-semistable on a complex abelian surface with $\mathrm{NS}(X) = \mathbb Z H$,
 
 $$
-\lambda(F) = \tfrac12 c_1(F)^2 - \operatorname{rk}(F)\,\chi(F) \ge 0 ,
+\lambda(F) = \tfrac12 c_1(F)^2 - \mathrm{rk}(F)\,\chi(F) \ge 0 ,
 $$
 
 that is, $\Delta(F) = 2rc_2 - (r-1)c_1^2 \ge 0$, since $\chi(F) = \tfrac12 c_1^2 - c_2$ on an
@@ -259,7 +259,7 @@ abelian surface.
   - $\lambda$ is `lam`, written with $c_1^2 = (c_1\cdot H)^2/H^2$. It is Mukai's $\lambda$
     only under $\mathrm{NS}=\mathbb Z H$, which the setting assumes.
   - The general Bogomolov inequality is not stated.
-  - The proof goes through $\chi(\operatorname{End} F)$ and $h^1(\operatorname{End}F) \ge 2$
+  - The proof goes through $\chi(\mathrm{End}\,F)$ and $h^1(\mathrm{End}F) \ge 2$
     (the two previous entries) and the reduction to bundles on [Surfaces](Catalogue-Surfaces).
 
 ## The dual of a stable bundle is stable
@@ -273,14 +273,14 @@ If $F$ is a $\mu_H$-stable vector bundle on a complex abelian surface, so is $F^
 
 ## Degrees are multiples of $H^2$ when $\mathrm{NS} = \mathbb Z H$
 
-If $\operatorname{Pic} X = \mathbb Z[L] + \operatorname{Pic}^0 X$, then $2\chi(L) = H^2$
+If $\mathrm{Pic}\,X = \mathbb Z[L] + \mathrm{Pic}^0 X$, then $2\chi(L) = H^2$
 divides $c_1(G)\cdot H$ for every coherent $G$.
 
 - **Lean:** statement `AbelianPetri.DegreeDivisible X L` (`AbelianPetri/Stability.lean`), proved
   by `AbelianPetri.degreeDivisible`, `AbelianPetri/DegreeDivisibleProof.lean`. Status: proved.
 - **Hypotheses in Lean:** $L$ ample, $h^0(L) = n \ge 2$, and the Pic hypothesis.
-- **Rests on:** the intersection form on $\operatorname{Pic}$ (Stacks `picardIntersection`)
-  vanishing on $\operatorname{Pic}^0$ by the theorem of the cube, Stacks 0BEN, and dévissage
+- **Rests on:** the intersection form on $\mathrm{Pic}$ (Stacks `picardIntersection`)
+  vanishing on $\mathrm{Pic}^0$ by the theorem of the cube, Stacks 0BEN, and dévissage
   (Stacks 01YG).
 
 ---
@@ -308,7 +308,7 @@ $n + 1$.
   $\Omega^2_X\cong\mathcal O_X$, and Stacks' $\Omega^1_C \cong \omega_C$ on a smooth curve.
 
 **The canonical class of $C$ is $L|_C$.** For $K$ a canonical divisor on a smooth $C_t$,
-$\mathcal O_C(K) \cong L|_C$ in $\operatorname{Pic} C$.
+$\mathcal O_C(K) \cong L|_C$ in $\mathrm{Pic}\,C$.
 - **Lean:** `AbelianPetri.divisorClass_canonical_eq_restriction`,
   `AbelianPetri/CanonicalMapProof.lean`. Status: proved.
 - **Gap:** *canonical divisor* is numeric in Lean (`IsCanonicalDivisor`:
