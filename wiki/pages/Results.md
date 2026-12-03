@@ -196,7 +196,8 @@ since $T$ is simple. If not, it contains a minimal extension $T'$ of $T$ by
 $\mathcal{O}_X^{m'}$, $m' \ge 1$, which is stable ([above](#ext)) with
 $\lambda(T') = \lambda(T) - m'\chi(T)$; apply the same to the two maps $T' \to T$. Bogomolov's
 $\lambda \ge 0$ ends the descent. The thesis's route through Mukai's homogeneous kernels and
-Prop. 3.14 is not needed.
+Prop. 3.14 is not needed. With simple closed base points the universal member is still regular there (some
+$s_i \notin \mathfrak{m}^2$), and the same argument goes through.
 :::
 
 ::: Theorem | bog | Bogomolov's inequality | BogomolovSemistable bogomolovSemistable_of_chiEndFormula endCohomology
@@ -249,7 +250,7 @@ dévissage of $G$ down to curves and points, where it is Riemann–Roch on a cur
 $T(F^\vee, F) = T(\det F, \det F^\vee) = -(c_1(F) \cdot H)^2 / H^2$ since $\mathrm{NS}(X) = \mathbb{Z}H$.
 :::
 
-::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates
+::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates forGeneral_smooth_of_simpleBasePoints
 If $|L|$ has no base points, the generic $C \in |L|$ is a smooth curve of genus $n + 1$.
 
 The universal member $\sum x_i s_i = 0$ over the parameter space is smooth over $X$ where the

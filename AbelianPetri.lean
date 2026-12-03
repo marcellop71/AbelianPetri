@@ -60,3 +60,4 @@ import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
 import AbelianPetri.SardDecomposition
 import AbelianPetri.CokernelInvertible
+import AbelianPetri.SimpleBasePoints

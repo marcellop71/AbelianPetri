@@ -63,6 +63,8 @@ attribute [open_point "|L| is base-point-free for n ≥ 3, and its generic membe
   OpenBertiniInput
 attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C,A}) has [N] + [A] = [L|_C]"]
   OpenCokernelClassInv
+attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
+  OpenBaseLocus
 attribute [open_point "a finite-type Brill–Noether family over |L| covering the Petri failure locus, realising the Sard conclusion at points where all directions lift"]
   OpenExistsBNFamily
 attribute [open_point "generic smoothness in characteristic 0, pointwise: a finite-type scheme over 𝔸^m with dense ℂ-points has a ℂ-point of a piece smooth over 𝔸^m"]
@@ -234,6 +236,13 @@ attribute [publish "the sheaf N on C with i_*N ≅ coker(𝒪^h → E_{C,A}) is 
 attribute [publish "the thesis theorem from 6 named statements, N known invertible"] mainTheorem_of_57
 attribute [publish "the thesis theorem conditional on CokernelClass (superseded)"]
   mainTheorem_of_openPoints_class
+attribute [publish "Bertini in characteristic 0 for a linear system with simple closed base points"]
+  SimpleBertini.forGeneral_smooth_of_simpleBasePoints
+attribute [publish "BertiniInput from the base locus of |L|"] bertiniInput_of
+attribute [publish "the thesis theorem from 6 named statements, Bertini with simple base points"]
+  mainTheorem_of_58
+attribute [publish "the thesis theorem conditional on BertiniInput (superseded)"]
+  mainTheorem_of_openPoints_bertini
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

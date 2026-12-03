@@ -23,11 +23,13 @@ The infinitesimal criterion is proved from the statements below ([how](Results#l
 family argument of Cor. 1.9 runs over $|L|$ alone: deformations of $C$ that translate it are
 abstractly trivial, so $A$ extends along them for free.
 
-::: Named statement | bert | The linear system | BertiniInput
-For $n \ge 3$, $|L|$ has no base points; for $n = 2$, the generic $C \in |L|$ is smooth (there
-$|L|$ has 4 base points, at which the members meet transversally). Bertini in characteristic 0
-for a base-point-free system is [proved](Results#bert), so for $n \ge 3$ the generic
-$C \in |L|$ is smooth of genus $n + 1$.
+::: Named statement | bert | The base locus | BaseLocus
+For $n \ge 3$, $|L|$ has no base points; for $n = 2$, its base points are closed and simple
+(some member is smooth at each). Bertini in characteristic 0 is [proved](Results#bert) for such
+systems, so the generic $C \in |L|$ is smooth of genus $n + 1$. Classically: a $(1, n)$
+polarisation with $n \ge 3$ has base points only along an elliptic curve $E$ with $E \cdot L = 1$,
+excluded when $\mathrm{NS}(X) = \mathbb{Z}L$; for $n = 2$ the 4 base points are permuted freely by
+$K(L) \cong (\mathbb{Z}/2)^2$ and $L^2 = 4$, so the members meet transversally there.
 :::
 
 ::: Named statement | sard | A Brill–Noether family over $L$ | ExistsBNFamily

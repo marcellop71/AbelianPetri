@@ -24,6 +24,7 @@ import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
 import AbelianPetri.SardDecomposition
 import AbelianPetri.CokernelInvertible
+import AbelianPetri.SimpleBasePoints
 
 /-!
 # The named statements as closed propositions
@@ -95,6 +96,8 @@ closed over the setting. -/
 def OpenBertiniInput : Prop := OnEverySetting fun X _ _ L _ n => BertiniInput X L n
 /-- The class of the invertible `N` with `i_*N ≅ coker ι`, closed over the setting. -/
 def OpenCokernelClassInv : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelClassInv X L
+/-- The base locus of `|L|` (none for `n ≥ 3`, simple for `n = 2`), closed over the setting. -/
+def OpenBaseLocus : Prop := OnEverySetting fun X _ _ L _ n => BaseLocus X L n
 /-- A Brill–Noether family over `|L|`, closed over the setting. -/
 def OpenExistsBNFamily : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNFamily X L n
 /-- Abstractly trivial first-order deformations extend every line bundle with its sections,
@@ -346,11 +349,26 @@ theorem openCokernelClass_of_inv (h : OpenCokernelClassInv) : OpenCokernelClass 
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     CanSeq.cokernelClass_of_inv X hdim L (h X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 6 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelClassInv) (hb : OpenBertiniInput)
+/-- The theorem conditional on `BertiniInput`. -/
+theorem mainTheorem_of_openPoints_bertini (hc : OpenCokernelClassInv) (hb : OpenBertiniInput)
     (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_57 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
+      hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenBertiniInput` from `OpenBaseLocus`** (Bertini with simple base points). -/
+theorem openBertiniInput_of_baseLocus (h : OpenBaseLocus) : OpenBertiniInput :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    bertiniInput_of X hdim L hamp n hh0 (h X hdim L hamp n hn hh0 hNS).1
+      (h X hdim L hamp n hn hh0 hNS).2
+
+/-- **The thesis's theorem, conditional on the 6 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelClassInv) (hb : OpenBaseLocus)
+    (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_58 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
       hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩

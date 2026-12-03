@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 6 named statements: `OpenCokernelClassInv`, `OpenBertiniInput`, `OpenExistsBNFamily`, `Sard.ExistsSmoothPiece`, `OpenTrivialExtends`, `OpenPareschi18NormalSpan` (`OpenPoints.lean`); `OpenCokernelClass`, `OpenCokernelOnCurve`, `OpenSmoothGenerically`, `OpenCanonicalSequence`, `OpenSardStep`, `OpenPareschi18`, `OpenPareschi18Normal` and `OpenInfinitesimalCriterion` stay published as earlier reductions; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
+| open | 6 named statements: `OpenCokernelClassInv`, `OpenBaseLocus`, `OpenExistsBNFamily`, `Sard.ExistsSmoothPiece`, `OpenTrivialExtends`, `OpenPareschi18NormalSpan` (`OpenPoints.lean`); `OpenBertiniInput`, `OpenCokernelClass`, `OpenCokernelOnCurve`, `OpenSmoothGenerically`, `OpenCanonicalSequence`, `OpenSardStep`, `OpenPareschi18`, `OpenPareschi18Normal` and `OpenInfinitesimalCriterion` stay published as earlier reductions; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 6 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
