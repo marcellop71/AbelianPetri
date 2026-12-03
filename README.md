@@ -93,3 +93,7 @@ Pinned in `lakefile.toml`; all public.
 
 Stacks, MMP and Mordell require the same Mathlib and Stacks commits, so Lake
 resolves a single copy of each.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Copyright (c) 2026 Marcello Paris.
