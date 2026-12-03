@@ -98,3 +98,4 @@ import AbelianPetri.KLFinite
 import AbelianPetri.KLSeesaw
 import AbelianPetri.CanonicalExists
 import AbelianPetri.BNStrata
+import AbelianPetri.TranslationNormal

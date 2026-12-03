@@ -166,6 +166,11 @@ attribute [publish "the full statement, conditional on the 3 open points left"]
   mainTheoremFull_of_openPoints
 attribute [publish "a canonical divisor exists on a smooth projective curve over ℂ"]
   exists_isCanonicalDivisor
+attribute [publish "two first-order deformations of C in X with the same normal section are equal"]
+  InfBN.ENU.embeddedNormalUnique
+attribute [publish "translation normal sections scale linearly"] InfBN.nTransSMul
+attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]
+  openPareschi18Split_of_decomp
 attribute [publish "the relative Picard atlas over the smooth members of |L|, with a Poincaré family"]
   openPicardAtlas
 attribute [publish "the smooth members of |L| form an open set over which the universal curve is smooth"]
