@@ -65,12 +65,15 @@ The theorem is **proved**, with no hypothesis left.
 | cited results | proved here as well, none assumed: Pareschi's Prop 1.8, Bogomolov's inequality, Bertini, the facts on K(L), the Brill–Noether strata in the relative Picard scheme |
 | content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *proved* |
 
+[Catalogue](../../wiki/Catalogue): classical algebraic geometry proved along the way (surfaces, abelian
+varieties, curves, families), each result with its Lean name, hypotheses and gaps.
+
 ## Documentation
 
 | document | content |
 |---|---|
 | [wiki](../../wiki) | the argument from the theorem down, each statement typeset beside its Lean text |
-| [wiki: Catalogue](../../wiki/Catalogue) | the classical algebraic geometry proved along the way |
+| [wiki: Catalogue](../../wiki/Catalogue) | classical algebraic geometry proved along the way: surfaces, abelian varieties, curves, families, each result with its Lean name, hypotheses and gaps |
 | [docs/building.md](docs/building.md) | requirements, build, checking the axioms, the registry |
 | [docs/ca.md](docs/ca.md) | the CA registry: content addresses and statuses |
 | [docs/formalized.md](docs/formalized.md) | what the formalization found in the thesis (gaps, steps settled differently, slips), and what is formalized, by part of the thesis |
