@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_35` proves it from 16 named statements about the
-surface, collected in `SurfaceBackground35`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_36` proves it from 15 named statements about the
+surface, collected in `SurfaceBackground36`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -24,7 +24,6 @@ The named statements:
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `Adjunction` | a smooth C ∈ \|H\| is a curve of genus n + 1 | Notazione 1.1 | standard |
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
@@ -144,6 +143,9 @@ Chapter 3:
   every twist is zero (`isZero_of_chi_twist_eq_zero`: the d-th mixed difference
   of the Euler polynomial, d = dim Supp Q, is Σ m_Z (L^d·Z) > 0 by Stacks 0BEN
   and 0BEV); the cokernel of an injective endomorphism is such a Q.
+- `CurveGenus.lean`: `Adjunction` proved from `ChiStructureZero`. A smooth
+  C = Z(t), t ≠ 0, is connected (Stacks 0FD9, depth ≥ 2 on the smooth surface),
+  hence integral, of dimension 1, and χ(𝒪_C) = χ(𝒪_X) − χ(L⁻¹) = −n = 1 − g.
 - `ZeroSection.lean`: why part 1 and `Adjunction` say `t ≠ 0`. The zero section
   cuts out all of X, smooth but not a curve; without `t ≠ 0` both statements are
   false on every abelian surface (`not_isSmoothCurveOfGenus_zero`).
@@ -157,7 +159,7 @@ Chapter 3:
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`, `_of_35`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`, `_of_35`, `_of_36`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
