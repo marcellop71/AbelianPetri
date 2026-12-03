@@ -1,12 +1,14 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_58` proves it from 6 named statements: `Sard.ExistsSmoothPiece`
-(about schemes over ℂ) and `SurfaceBackground58` (`SimpleBasePoints.lean`). Of the original 14
-every one is proved or no longer needed except `CanonicalMap` (now `CokernelClassInv`: the cokernel
-is proved to be `i_*N` with `N` invertible, what is left is the class of `N`) and `InfinitesimalCriterion`
-(chapter 1: Lemma 1.10, Bertini in characteristic 0 and `N_C ≅ ω_C` are proved; what is left is
-`BaseLocus`, the Sard step decomposed over `|L|` alone, and Pareschi's computation). A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_60` proves it from 7 named statements: `Sard.DegreeBound` and
+`Sard.TrivialH0` (about curves in general) and `SurfaceBackground60` (`CokernelPairing.lean`). Of
+the original 14 every one is proved or no longer needed except `CanonicalMap` (now
+`CokernelPairing`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
+what is left is a nonzero map `N ⊗ A → i^*L`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
+Bertini in characteristic 0, generic smoothness and `N_C ≅ ω_C` are proved; what is left is
+`BaseLocus`, the Brill–Noether pieces, three facts about `h⁰` on curves, and Pareschi's
+computation). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -15,11 +17,12 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CokernelClassInv` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h is a monomorphism (`mono_lmIota`), its cokernel is i_*N (`cokernel_lmIota_mem_essImage`) and N is invertible (`isInvertible_of_pushforward_iso_cokernel`); left: [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C); degrees alone give only [N] = [L\|_C] − [P], P effective of degree d) | p. 8, §3 | a nonzero map N ⊗ A → i^*L |
+| `CokernelPairing` | the map ι : 𝒪^h → E_{C,A} is a monomorphism, its cokernel is i_*N with N invertible of degree deg K − deg D (all proved); left: a nonzero map N ⊗ A → i^*L (then equal degrees make it an isomorphism, Stacks 0B40, and [N] + [A] = [L\|_C]); classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | the relation Σ v_k φ_k = 0, stalkwise or through a natural evaluation pairing |
 | `BaseLocus` | \|L\| is base-point-free for n ≥ 3 (a (1, n) polarisation with NS = ℤL: Birkenhake–Lange §10.1, no elliptic curve since NS has no class of square 0), and for n = 2 its base points are closed and simple (some member smooth there: 4 points permuted freely by K(L) ≅ (ℤ/2)², L² = 4); gives `BertiniInput` through Bertini in characteristic 0 with simple base points (`SimpleBertini.forGeneral_smooth_of_simpleBasePoints`, proved) | p. 1 | K(L), local intersection multiplicities |
-| `Sard.ExistsBNFamily` | a finite-type scheme W → 𝔸ⁿ (the relative W^r_d over \|L\|, finitely many (r, d)) whose ℂ-points cover the Petri failure locus, such that at a ℂ-point where every tangent direction of 𝔸ⁿ lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
-| `Sard.ExistsSmoothPiece` | a finite-type ℂ-scheme over 𝔸^m whose ℂ-points are Zariski dense has a ℂ-point of a piece smooth over 𝔸^m (generic smoothness, characteristic 0) | Cor 1.9 | generic smoothness (MMP has it for smooth sources) |
-| `Sard.TrivialExtends` | along an abstractly trivial deformation C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | flat base change for H⁰ |
+| `Sard.ExistsBNPieces` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that at a point where every tangent direction lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
+| `Sard.DegreeBound` | on a smooth projective curve, h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 | | Riemann–Roch spaces |
+| `Sard.LineBundleH0` | h⁰(C_t, lineBundle D) = h⁰(D) | | the bridge H⁰(𝒪(D)) ≅ L(D) (proved by the infalg agent, not yet integrated) |
+| `Sard.TrivialH0` | on C × Spec ℂ[ε], C proper, h⁰ of a pulled-back line bundle is 2 h⁰(C, F); gives `TrivialExtends` (`trivialExtends_of`) | Cor 1.9 | flat base change for H⁰ |
 | `Sard.Pareschi18NormalSpan` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations, spanning by its linear (V(t + εs)) and abstractly trivial values, with, for those u: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved) | Prop 1.8 [Pareschi] | first-order deformations, a Čech computation; spanning from dφ_L |
 
 ### No longer needed
@@ -45,6 +48,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiEndFormula` | χ(End F) = 2rχ(F) − (c₁·H)²/H² for F μ_H-stable locally free | | `chiEndFormula` (`ChiEndProof.lean`: c₁(F) = c₁(det F) tested on every coherent sheaf by dévissage, Riemann–Roch on curves, NS = ℤH; no ch₂), 2026-12-03 |
 | Lemma 1.10 | dim ker δ(C, A) + 1 = hom | Lemma 1.10 | `Costruzione.finrank_ker_delta_add` (`Lemma110.lean`); `InfinitesimalCriterion` from `SmoothGenerically`, `SardStep`, `Pareschi18` (`InfinitesimalProof.lean`), 2026-12-03 |
 | `NormalIsCanonical` | N_C = i^*L ≅ ω_C on every smooth C ∈ \|L\| | Prop 1.8 | `InfBN.normalIsCanonical` (`CanonicalNormal.lean`: adjunction, K_X ≅ 𝒪_X, Ω_C ≅ ω_C), 2026-12-03 |
+| `Sard.ExistsSmoothPiece` | generic smoothness in characteristic 0, at a ℂ-point | Cor 1.9 | `Sard.existsSmoothPiece` (`SardStrata.lean`: on rings, minimal primes, formal smoothness of the fraction field, Nullstellensatz), 2026-12-03 |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | `bogomolovSemistable_of_chiEndFormula` with `chiEndFormula` (`BogomolovProof.lean`: Jordan–Hölder by saturation, `F^∨∨` of a stable F is a stable vector bundle with λ no larger, h⁰(End F) = h²(End F) = 1 by simplicity and Serre duality, h¹(End F) ≥ h¹(𝒪) = 2 by the trace splitting 𝒪 → End F → 𝒪, so λ = (h¹(End F) − 2)/2 ≥ 0), 2026-12-03 |
 | `Prop315` | every φ : E → i_*(A^∨ ⊗ K_C) is a multiple of the canonical map, hence hom = 1 | Prop 3.15, Cor 3.16 | `P315.prop315_of_canonicalSequence`, `P315.homIsOne_of_canonicalSequence` from `CanonicalSequence` and `BogomolovSemistable` (`Prop315Proof.lean`: pull the canonical map back along φ; a split extension makes φ a scalar multiple, a non-split one contains a stable minimal extension with λ lower by mχ(E), and Bogomolov ends the descent; see [thesis-notes.md](thesis-notes.md)), 2026-12-03 |
 | `LMStableE`, invariants | rk E = h⁰(A), c₁(E)·H = 2χ(L), χ(E) = n − deg A | Prop 2.1 | `lmStableE_of` from `LMStability` (`LMDualFree.lean`: E^∨ is a vector bundle; `BundleDuality.lean`, `DegDual.lean`: dualising keeps rk and χ and negates c₁·H), 2026-12-03 |

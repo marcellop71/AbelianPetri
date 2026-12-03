@@ -22,15 +22,15 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 6 named statements: `OpenCokernelClassInv`, `OpenBaseLocus`, `OpenExistsBNFamily`, `Sard.ExistsSmoothPiece`, `OpenTrivialExtends`, `OpenPareschi18NormalSpan` (`OpenPoints.lean`); `OpenBertiniInput`, `OpenCokernelClass`, `OpenCokernelOnCurve`, `OpenSmoothGenerically`, `OpenCanonicalSequence`, `OpenSardStep`, `OpenPareschi18`, `OpenPareschi18Normal` and `OpenInfinitesimalCriterion` stay published as earlier reductions; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
-| conditional | `mainTheorem_of_openPoints`: the theorem, with the 6 open points as `status_deps` |
+| open | 7 named statements: `OpenCokernelPairing`, `OpenBaseLocus`, `OpenExistsBNPieces`, `Sard.DegreeBound`, `OpenLineBundleH0`, `Sard.TrivialH0`, `OpenPareschi18NormalSpan` (`OpenPoints.lean`); earlier reductions (`OpenCokernelClassInv`, `OpenCokernelClass`, `OpenBertiniInput`, `OpenExistsBNFamily`, `OpenTrivialExtends`, …) stay published; `Sard.ExistsSmoothPiece`, `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
+| conditional | `mainTheorem_of_openPoints`: the theorem, with the 7 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 
 ## Why it matters here
 
 - **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 6 statement ids (`OpenLMGeneration`,
+  main theorem as conditional on exactly 7 statement ids (`OpenLMGeneration`,
   `OpenChiStructureZero`, `OpenH1StructureTwo`, `OpenImageOnCurve` and `OpenHomCount` are now
   *proved*). When one of them is
   proved, here or in another project, the status follows from the ids alone.

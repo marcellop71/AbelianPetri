@@ -65,6 +65,13 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
   OpenCokernelClassInv
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
+attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "a nonzero map N ⊗ A → i^*L for the invertible N with i_*N ≅ coker(𝒪^h → E_{C,A})"]
+  OpenCokernelPairing
+attribute [open_point "on a smooth projective curve, h⁰(D) ≥ 1 implies h⁰(D) ≤ deg D + 1"]
+  Sard.DegreeBound
+attribute [open_point "h⁰ of the line bundle of D on C_t is h⁰(D)"] OpenLineBundleH0
+attribute [open_point "on C × Spec ℂ[ε], h⁰ of a pulled-back line bundle is 2 h⁰"] Sard.TrivialH0
 attribute [open_point "a finite-type Brill–Noether family over |L| covering the Petri failure locus, realising the Sard conclusion at points where all directions lift"]
   OpenExistsBNFamily
 attribute [open_point "generic smoothness in characteristic 0, pointwise: a finite-type scheme over 𝔸^m with dense ℂ-points has a ℂ-point of a piece smooth over 𝔸^m"]
@@ -243,6 +250,19 @@ attribute [publish "the thesis theorem from 6 named statements, Bertini with sim
   mainTheorem_of_58
 attribute [publish "the thesis theorem conditional on BertiniInput (superseded)"]
   mainTheorem_of_openPoints_bertini
+attribute [publish "generic smoothness in characteristic 0, pointwise"] existsSmoothPiece_proved
+attribute [publish "TrivialExtends from h⁰ of line bundles and flat base change for H⁰"]
+  Sard.trivialExtends_of
+attribute [publish "the thesis theorem from 7 named statements, the Sard step by strata"]
+  mainTheorem_of_59
+attribute [publish "the thesis theorem conditional on the Brill–Noether family (superseded)"]
+  mainTheorem_of_openPoints_family
+attribute [publish "the class of N from a nonzero pairing N ⊗ A → i^*L (equal degrees)"]
+  CanSeq.cokernelClassInv_of_pairing
+attribute [publish "the thesis theorem from 7 named statements, the class of N from a pairing"]
+  mainTheorem_of_60
+attribute [publish "the thesis theorem conditional on CokernelClassInv (superseded)"]
+  mainTheorem_of_openPoints_classInv
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

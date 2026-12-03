@@ -25,6 +25,8 @@ import AbelianPetri.CharZeroBertini
 import AbelianPetri.SardDecomposition
 import AbelianPetri.CokernelInvertible
 import AbelianPetri.SimpleBasePoints
+import AbelianPetri.SardStrata
+import AbelianPetri.CokernelPairing
 
 /-!
 # The named statements as closed propositions
@@ -98,6 +100,12 @@ def OpenBertiniInput : Prop := OnEverySetting fun X _ _ L _ n => BertiniInput X 
 def OpenCokernelClassInv : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelClassInv X L
 /-- The base locus of `|L|` (none for `n ≥ 3`, simple for `n = 2`), closed over the setting. -/
 def OpenBaseLocus : Prop := OnEverySetting fun X _ _ L _ n => BaseLocus X L n
+/-- A nonzero pairing `N ⊗ A → i^*L` for the `N` of the cokernel, closed over the setting. -/
+def OpenCokernelPairing : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelPairing X L
+/-- One Brill–Noether piece over `|L|` per stratum `(r, d)`, closed over the setting. -/
+def OpenExistsBNPieces : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNPieces X L n
+/-- `h⁰(C, lineBundle D) = h⁰(D)` on the curves of `|L|`, closed over the setting. -/
+def OpenLineBundleH0 : Prop := OnEverySetting fun X _ _ L _ _ => Sard.LineBundleH0 X L
 /-- A Brill–Noether family over `|L|`, closed over the setting. -/
 def OpenExistsBNFamily : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNFamily X L n
 /-- Abstractly trivial first-order deformations extend every line bundle with its sections,
@@ -364,13 +372,39 @@ theorem openBertiniInput_of_baseLocus (h : OpenBaseLocus) : OpenBertiniInput :=
     bertiniInput_of X hdim L hamp n hh0 (h X hdim L hamp n hn hh0 hNS).1
       (h X hdim L hamp n hn hh0 hNS).2
 
-/-- **The thesis's theorem, conditional on the 6 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelClassInv) (hb : OpenBaseLocus)
+/-- The theorem conditional on `ExistsBNFamily`, `ExistsSmoothPiece`, `TrivialExtends`. -/
+theorem mainTheorem_of_openPoints_family (hc : OpenCokernelClassInv) (hb : OpenBaseLocus)
     (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_58 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
       hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`Sard.ExistsSmoothPiece` is proved** (`Sard.existsSmoothPiece`). -/
+theorem existsSmoothPiece_proved : Sard.ExistsSmoothPiece := Sard.existsSmoothPiece
+
+/-- The theorem conditional on `CokernelClassInv`. -/
+theorem mainTheorem_of_openPoints_classInv (hc : OpenCokernelClassInv) (hb : OpenBaseLocus)
+    (hP : OpenExistsBNPieces) (hdeg : Sard.DegreeBound) (hL : OpenLineBundleH0)
+    (hT : Sard.TrivialH0) (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_59 hdeg hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
+      hP X hdim L hamp n hn hh0 hNS, hL X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenCokernelClassInv` from `OpenCokernelPairing`** (equal degrees, Stacks 0B40). -/
+theorem openCokernelClassInv_of_pairing (h : OpenCokernelPairing) : OpenCokernelClassInv :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    CanSeq.cokernelClassInv_of_pairing X hdim L hamp n hh0 (h X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 7 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelPairing) (hb : OpenBaseLocus)
+    (hP : OpenExistsBNPieces) (hdeg : Sard.DegreeBound) (hL : OpenLineBundleH0)
+    (hT : Sard.TrivialH0) (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_60 hdeg hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
+      hP X hdim L hamp n hn hh0 hNS, hL X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

@@ -1,6 +1,6 @@
 # The named statements
 
-These six propositions are what the theorem still rests on. Everything else is proved:
+These seven propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -9,12 +9,14 @@ published as a CA open point (`OpenPoints.lean`).
 
 ## A construction on the curve
 
-::: Named statement | cs | The canonical sequence | CokernelClassInv
+::: Named statement | cs | The canonical sequence | CokernelPairing
 For $K$ canonical, the map $\iota \colon H^0(A)^\vee \otimes \mathcal{O}_X \to E_{C,A}$ dual to
-$E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective and its cokernel is $i_*N$ for a sheaf
-$N$ on $C$, a line bundle (all [proved](Results#cs)). The statement: $N \otimes A \cong L|_C$; classically $\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong
-i_*(A^\vee \otimes K_C)$ (p. 8, §3). Then
-$0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
+$E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective, its cokernel is $i_*N$ for a line
+bundle $N$ on $C$ of degree $\deg K_C - \deg A$ (all [proved](Results#cs)). The statement: there
+is a nonzero map $N \otimes A \to L|_C$. Equal degrees then make it an isomorphism, so
+$N \cong A^\vee \otimes K_C$ and $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C)
+\to 0$ is exact (classically, $\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$,
+p. 8, §3).
 :::
 
 ## Chapter 1
@@ -32,22 +34,26 @@ excluded when $\mathrm{NS}(X) = \mathbb{Z}L$; for $n = 2$ the 4 base points are 
 $K(L) \cong (\mathbb{Z}/2)^2$ and $L^2 = 4$, so the members meet transversally there.
 :::
 
-::: Named statement | sard | A Brill–Noether family over $L$ | ExistsBNFamily
-In coordinates on $H^0(L)$ there is a scheme $W$ of finite type over $\mathbb{A}^n$ (the relative
-$W^r_d$ over the curves of the linear system) whose points cover the curves on which the Petri
-map fails, such that at a point of $W$ where every tangent direction of $\mathbb{A}^n$ lifts, the
-curve fails with a line bundle $A$ that extends with all its sections along every deformation
-$V(t + \varepsilon u)$.
+::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsBNPieces
+In coordinates on $H^0(L)$, for each $(r, d)$ there is a scheme $W$ of finite type over
+$\mathbb{A}^n$ (the relative $W^r_d$ over the curves of the linear system) whose points cover the
+curves on which the Petri map fails with $h^0(A) = r + 1$, $\deg A = d$, such that at a point of
+$W$ where every tangent direction of $\mathbb{A}^n$ lifts, the curve fails with a line bundle $A$
+that extends with all its sections along every deformation $V(t + \varepsilon u)$.
 :::
 
-::: Named statement | smooth | Generic smoothness at a point | ExistsSmoothPiece
-A scheme of finite type over $\mathbb{C}$ mapping to $\mathbb{A}^m$, whose complex points have
-Zariski-dense image, has a complex point of a piece smooth over $\mathbb{A}^m$.
+::: Named statement | deg | A degree bound | DegreeBound
+On a smooth projective curve, $h^0(D) \ge 1$ implies $h^0(D) \le \deg D + 1$.
 :::
 
-::: Named statement | triv | Trivial deformations | TrivialExtends
-On $C \times \operatorname{Spec} \mathbb{C}[\varepsilon]$ every line bundle extends with all its
-sections.
+::: Named statement | lb | Sections of $\mathcal{O}(D)$ | LineBundleH0
+On $C \in |L|$ smooth, $h^0$ of the line bundle of a divisor $D$ is $\dim L(D)$.
+:::
+
+::: Named statement | triv | Flat base change for $H^0$ | TrivialH0
+On $C \times \operatorname{Spec} \mathbb{C}[\varepsilon]$, $C$ proper, $h^0$ of a line bundle pulled
+back from $C$ is $2\,h^0$; so along a trivial deformation every line bundle extends with all
+its sections.
 :::
 
 ::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18NormalSpan

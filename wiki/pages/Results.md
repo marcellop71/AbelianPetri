@@ -212,7 +212,7 @@ duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace 
 $\mathcal{O}_X \to \mathrm{End}\,F \to \mathcal{O}_X$. Hence $\lambda = (h^1(\mathrm{End}\,F) - 2)/2 \ge 0$.
 :::
 
-::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage isInvertible_of_pushforward_iso_cokernel
+::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage isInvertible_of_pushforward_iso_cokernel cokernelClassInv_of_pairing
 Given the [cokernel on the curve](Named-statements#cs), the canonical map is onto with kernel
 $H^0(A)^\vee \otimes \mathcal{O}_X$.
 
@@ -226,7 +226,7 @@ $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the c
 that of $L|_C$, [above](#can)).
 :::
 
-::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_decomposed nu_separates normalIsCanonical liftAtSmoothPoint
+::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_round2 nu_separates normalIsCanonical liftAtSmoothPoint existsSmoothPiece
 $\dim \ker \delta(C, A) + 1 = \hom(E_{C,A}, i_*(A^\vee \otimes K_C))$, so $\delta(C, A)$ is injective
 exactly when the hom is one-dimensional. Given [the three statements of chapter
 1](Named-statements#bert), Petri holds on the generic curve when the hom is $1$ on every curve.
