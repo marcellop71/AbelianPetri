@@ -177,6 +177,13 @@ attribute [publish "translation normal sections are additive"] InfBN.TPD.nTransA
 attribute [publish "T₀K(L) = 0: the tangent space of the kernel of φ_L at the origin vanishes"]
   openTangentKernelZeroPic
 attribute [publish "Pareschi18Split from its vanishing clauses"] openPareschi18Split_of_vanishing
+attribute [publish "base-point freeness is open on each Brill–Noether stratum"] openBPFOpenOnStratum
+attribute [publish "in a proper flat family, every fibre point carrying a non-vanishing section is open on h⁰ = r + 1"]
+  Sard.CutG.fibreNV_locally_open
+attribute [publish "BNStratumPoincare from Petri failure being a minor condition"]
+  openBNStratumPoincare_of_petri
+attribute [publish "the thesis theorem conditional on BNStratumPoincare (superseded)"]
+  mainTheorem_of_openPoints_strata
 attribute [publish "the thesis theorem conditional on Pareschi18Split (superseded)"]
   mainTheorem_of_openPoints_split
 attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]

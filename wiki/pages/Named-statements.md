@@ -48,7 +48,7 @@ defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and 
 first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
 Two statements give the Brill–Noether pieces:
 
-::: Named statement | sard | Brill–Noether strata over $L$ | ExistsBNStratumPoincare
+::: Named statement | sard | Brill–Noether strata over $L$ (reduced) | ExistsBNStratumPoincare
 For each $(r, d)$ the reduced stratum of $W^r_d$ where the Petri map fails, inside the relative
 Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poincaré family whose
 restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
@@ -57,9 +57,15 @@ restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
 The relative Picard atlas is [proved](Results#sard) (the Hilbert scheme of divisors of degree
 $d + 2n$ of the universal curve over the smooth locus, twisted by $L^{-1}$: on a curve of genus
 $n + 1$ every class of degree $\ge g$ is effective), as are the $h^0$ of the family on each fibre
-and the invariance under $\mathcal{O}(D) \cong \mathcal{O}(D')$. Two statements are left inside it:
-base-point freeness is open on each stratum, and the failure of the Petri map is cut out by minors
-there.
+and the invariance under $\mathcal{O}(D) \cong \mathcal{O}(D')$. Base-point freeness is open on each stratum
+([proved](Results#sard): the frames of the free sections span every fibre, and the common zeros of
+the frames have closed image under the proper map). What is left:
+
+::: Named statement | petri | Petri failure on the strata | PetriClosedOnStratum
+On each stratum $h^0(A) = r + 1$, the points where the Petri map
+$\mu_0 : H^0(A) \otimes H^0(K_C - A) \to H^0(K_C)$ fails to be injective are cut out by minors
+on every affine chart.
+:::
 
 Grauert over $\mathbb{C}[\varepsilon]$ (constant $h^0$ on the fibres of a proper flat family over a
 reduced base gives $h^0 \ge 2m$ at every $\mathbb{C}[\varepsilon]$-point) is
