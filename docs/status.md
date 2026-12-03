@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 7 named statements: two general ones
-(`CanSeq.TwistFam.StalkTwistRelation`, `Sard.EpsSequence`) and 5 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 6 named statements: one general one
+(`Sard.EpsSequence`) and 5 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -18,7 +18,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CanSeq.TwistFam.StalkTwistRelation` | for a closed immersion i, N invertible on C and maps φ_k : N → M: if Σ_k g_k·(π ≫ i_*φ_k) vanishes on every stalk, then g ≫ twistFamilyMap i φ = 0. General sheaf bookkeeping (stalks of i_*, of M ⊗ N⁻¹, of twistSection). With it `TwistFamily` is proved (`twistFamily_of_stalkTwistRelation`: σ = evaluation against t, μ_k = kernel.lift, φ̃_k = μ_k^∨ ≫ π with coker σ^∨ ≅ i_*i^*L by 0C6K; some φ_k ≠ 0 stalkwise; the relation on stalks), hence the class of N and the canonical sequence | p. 8, §3 | stalks along a closed immersion |
 | `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) on X × X | p. 1 | Künneth (no library has it) |
 | `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | higher direct images (Mumford §13, §16) |
 | `OpenUniversalCurveBaseChange` | the universal curve V(Σ xᵢbᵢ) ⊂ X × 𝔸ⁿ, base-changed along dualPt c u : Spec ℂ[ε] → 𝔸ⁿ, is V(t + εu) over X[ε] (zero schemes and pullback) | Cor 1.9 | `zeroScheme_pullback` |
@@ -55,6 +54,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Sard.ZeroSchemeClosedFibre` | V(a + εw) a deformation of C_t ⇒ V(a) = C_t | Cor 1.9 | `Sard.zeroSchemeClosedFibre` (`SardUniversal.lean`), 2026-12-03 |
 | `Sard.SameZeroSchemeUnit` | sections with the same zero scheme differ by a unit (integral scheme) | Cor 1.9 | `Sard.sameZeroSchemeUnit` (glued from trivializing affines), 2026-12-03 |
 | `Koszul.CurveCut` | on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}); hence the Koszul identity and `BaseLengthBound` | p. 1 | `openCurveCut` (`CurveCut.lean`: s₂\|_{C₁} regular, as the stalks of X are UFDs (Stacks 0AG0) of dimension 2; Z(s₂\|_{C₁}) = C₁ ∩ C₂; 0BEU on C₁), 2026-12-03 |
+| `CanonicalMap` (`TwistFamily`, `StalkTwistRelation`) | the canonical sequence 0 → 𝒪_X^h → E_{C,A} → i_*(A^∨ ⊗ K_C) → 0 | p. 8, §3 | `openTwistFamily` (`StalkTwist.lean`: stalks of M ⊗ N⁻¹ and of i_*, a morphism zero on stalks is zero; `TwistFamilyProof.lean`, `CokernelTwist.lean`), 2026-12-03 |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | `Sard.trivialH0` (`SardBaseChange.lean`: Γ(Z, p^*F) = ℂ[ε] ⊗ Γ(C, F), Stacks 02KH), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |

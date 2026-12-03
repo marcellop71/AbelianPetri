@@ -41,6 +41,7 @@ import AbelianPetri.Koszul
 import AbelianPetri.TwistFamilyProof
 import AbelianPetri.SardUniversal
 import AbelianPetri.CurveCut
+import AbelianPetri.StalkTwist
 
 /-!
 # The named statements as closed propositions
@@ -710,11 +711,20 @@ theorem mainTheorem_of_openPoints_curveCut (hst : CanSeq.TwistFam.StalkTwistRela
 theorem openCurveCut : OpenCurveCut := fun X _ _ hdim L _ _ _ _ _ _ hd =>
   CurveCutProof.curveCut_of (by exact_mod_cast hdim) L hd
 
-/-- **The thesis's theorem, conditional on the 7 open points left.** -/
-theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+/-- The theorem conditional on 7 open points, `StalkTwistRelation` among them. -/
+theorem mainTheorem_of_openPoints_stalk (hst : CanSeq.TwistFam.StalkTwistRelation)
     (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
     (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_curveCut hst openCurveCut hkun hler hE hU hP hp
+
+/-- **`OpenTwistFamily` is proved**: the canonical sequence holds on every abelian surface. -/
+theorem openTwistFamily : OpenTwistFamily := openTwistFamily_of CanSeq.TwistFam.stalkTwistRelation
+
+/-- **The thesis's theorem, conditional on the 6 open points left.** -/
+theorem mainTheorem_of_openPoints (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
+    (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_stalk CanSeq.TwistFam.stalkTwistRelation hkun hler hE hU hP hp
 
 end AbelianPetri

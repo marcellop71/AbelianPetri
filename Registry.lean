@@ -370,6 +370,9 @@ attribute [publish "the thesis theorem conditional on the zero-scheme facts (sup
 attribute [publish "(L · C₁) = χ(𝒪_{C₁ ∩ C₂}): the Koszul identity on the curve"] openCurveCut
 attribute [publish "the thesis theorem conditional on CurveCut (superseded)"]
   mainTheorem_of_openPoints_curveCut
+attribute [publish "the canonical sequence: TwistFamily on every abelian surface"] openTwistFamily
+attribute [publish "the thesis theorem conditional on StalkTwistRelation (superseded)"]
+  mainTheorem_of_openPoints_stalk
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

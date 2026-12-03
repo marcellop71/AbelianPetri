@@ -1,6 +1,6 @@
 # The named statements
 
-These seven propositions are what the theorem still rests on. Everything else is proved:
+These six propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -9,16 +9,8 @@ published as a CA open point (`OpenPoints.lean`).
 
 ## A construction on the curve
 
-::: Named statement | cs | The canonical sequence | StalkTwistRelation
-For $K$ canonical, the map $\iota \colon H^0(A)^\vee \otimes \mathcal{O}_X \to E_{C,A}$ is
-injective with cokernel $i_*N$, $N$ a line bundle on $C$ of degree $\deg K_C - \deg A$, and maps
-$\varphi_k \colon N \to L|_C$, one for each section of $A$, not all zero, satisfy the relation of
-$E^\vee$ on every stalk (all [proved](Results#cs)). The statement is general: for a closed
-immersion $i$, $N$ invertible and maps $\varphi_k \colon N \to M$, a relation
-$\sum_k v_k \varphi_k = 0$ that holds on stalks holds for the map
-$\mathcal{O}^h \to i_*(M \otimes N^{-1})$. Then $A \cong L|_C \otimes N^{-1}$, so $N \cong
-A^\vee \otimes K_C$ and $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
-:::
+The canonical sequence $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ of
+chapter 3 is [proved](Results#cs).
 
 ## Chapter 1
 

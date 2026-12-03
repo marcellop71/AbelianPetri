@@ -2098,8 +2098,9 @@
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
   "stmt": "9gyBrf7XaJt1bmrZTjFtcSkRxLihEgWzTu9DMvkULWZi",
-  "status": "open",
+  "status": "proved",
   "ref": "GWjWWmcjGUoNezzmdHMyqUGvbwuSuJgcXqrBE7zcNKxF",
+  "proved_by": ["AbelianPetri.openTwistFamily"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 => AbelianPetri.CanSeq.TwistFamily X L",
   "name": "AbelianPetri.OpenTwistFamily",
@@ -9904,29 +9905,27 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "55d6228cd47a44e2f7e0ecaf6c5ce220bc29ff7690f98a1979a187d1bc81cbd5",
+  "2dee11109d8796fea1d0fcc0bd839d0112bae3fb2da6ffd8022b210498761d6a",
   "type_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.MainTheorem",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenKLChiProduct",
-   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "stmt": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenKLChiProduct",
-   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "ref": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
   "pp_type":
-  "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenKLChiProduct →\n    AbelianPetri.OpenKLChiKernelLe →\n      AbelianPetri.Sard.EpsSequence →\n        AbelianPetri.OpenUniversalCurveBaseChange →\n          AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenKLChiProduct →\n  AbelianPetri.OpenKLChiKernelLe →\n    AbelianPetri.Sard.EpsSequence →\n      AbelianPetri.OpenUniversalCurveBaseChange →\n        AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
@@ -10537,6 +10536,35 @@
   "description":
   "the thesis theorem conditional on SmoothGenerically (superseded)"},
  {"type_hash":
+  "55d6228cd47a44e2f7e0ecaf6c5ce220bc29ff7690f98a1979a187d1bc81cbd5",
+  "type_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "status_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "status": "conditional",
+  "ref": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "pp_type":
+  "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenKLChiProduct →\n    AbelianPetri.OpenKLChiKernelLe →\n      AbelianPetri.Sard.EpsSequence →\n        AbelianPetri.OpenUniversalCurveBaseChange →\n          AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_stalk",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the thesis theorem conditional on StalkTwistRelation (superseded)"},
+ {"type_hash":
   "3bfea70c1b8d812b47cbc0cc681b62291be8a8d3c9d8a5cb26dd7098ffcbf9c9",
   "type_deps":
   ["AbelianPetri.OpenInfinitesimalCriterion",
@@ -11085,6 +11113,19 @@
   "kind": "theorem",
   "description":
   "OpenProp315 from OpenBogomolovSemistable and OpenCanonicalSequence"},
+ {"type_hash":
+  "8fe12d546a11a90fec20f41a34ade2d7c192af6def6c58048c80839f363ae9a0",
+  "type_deps": ["AbelianPetri.OpenTwistFamily"],
+  "stmt": "CNiRg6rYWoDFuxL7yprxi6TZUSKba2hieUtyuBVxX6Bw",
+  "status": "proved",
+  "ref": "CNiRg6rYWoDFuxL7yprxi6TZUSKba2hieUtyuBVxX6Bw",
+  "proves": ["AbelianPetri.OpenTwistFamily"],
+  "pp_type": "AbelianPetri.OpenTwistFamily",
+  "name": "AbelianPetri.openTwistFamily",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the canonical sequence: TwistFamily on every abelian surface"},
  {"type_hash":
   "f42fcdce2dae0f48cc4c6e862fa1aa2365be71082ea39f89447b28d13f6dca0b",
   "type_deps": ["AbelianPetri.OpenZeroDimLength"],

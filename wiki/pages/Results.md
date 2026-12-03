@@ -212,7 +212,7 @@ duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace 
 $\mathcal{O}_X \to \mathrm{End}\,F \to \mathcal{O}_X$. Hence $\lambda = (h^1(\mathrm{End}\,F) - 2)/2 \ge 0$.
 :::
 
-::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage isInvertible_of_pushforward_iso_cokernel cokernelClassInv_of_pairing cokernelClassInv_of_twistMap twistFamily_of_stalkTwistRelation
+::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage isInvertible_of_pushforward_iso_cokernel cokernelClassInv_of_pairing cokernelClassInv_of_twistMap twistFamily_of_stalkTwistRelation stalkTwistRelation twistFamily
 Given the [cokernel on the curve](Named-statements#cs), the canonical map is onto with kernel
 $H^0(A)^\vee \otimes \mathcal{O}_X$.
 
