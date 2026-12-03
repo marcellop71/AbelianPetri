@@ -14,7 +14,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard; open in the libraries: MMP gives h¹(𝒪) ≤ h⁰(Ω¹) = 2 and h²(𝒪) = 1 by duality, so χ(𝒪) = 2 − h¹(𝒪) ≥ 0; equality needs h¹(𝒪) = 2 (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
-| `LMGeneration` | a base-point-free A on C: h⁰(A) > 0, a basis of H⁰ makes 𝒪_X^h → i_*A onto, iso on H⁰ | Costruzione p. 8 | standard |
+| `LMGeneration` | a base-point-free A on C: h⁰(A) > 0, a basis of H⁰ makes 𝒪_X^h → i_*A onto, iso on H⁰ | Costruzione p. 8 | standard; h⁰ > 0 and surjectivity proved (`EvalEpi.lean`), H⁰(E^∨) = 0 left |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |

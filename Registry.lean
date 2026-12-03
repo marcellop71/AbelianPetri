@@ -93,6 +93,7 @@ attribute [publish] CurveQuotientZeroDim
 attribute [publish] TrivialSemistable
 attribute [publish] trivialSemistable_of
 attribute [publish] exists_section_span_germ_eq_top
+attribute [publish] exists_epi_evalMap
 attribute [publish] petri_of_base_case
 attribute [publish] part1_of
 attribute [publish] LazarsfeldMukaiStable
