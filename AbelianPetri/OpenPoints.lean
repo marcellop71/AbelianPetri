@@ -40,6 +40,7 @@ import AbelianPetri.ZeroDim
 import AbelianPetri.Koszul
 import AbelianPetri.TwistFamilyProof
 import AbelianPetri.SardUniversal
+import AbelianPetri.CurveCut
 
 /-!
 # The named statements as closed propositions
@@ -697,12 +698,23 @@ theorem openPiecesWithTangentBounds_of (hU : OpenUniversalCurveBaseChange)
     Sard.existsPiecesWithTangentBounds_of_universal (hU X hdim L hamp n hn hh0 hNS)
       (hP X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+/-- The theorem conditional on 8 open points, `CurveCut` among them. -/
+theorem mainTheorem_of_openPoints_curveCut (hst : CanSeq.TwistFam.StalkTwistRelation)
     (hcut : OpenCurveCut) (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
     (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_zeroScheme hst hcut hkun hler Sard.zeroSchemeClosedFibre
     Sard.sameZeroSchemeUnit (Sard.h0EpsUpperBound_of hE) (openPiecesWithTangentBounds_of hU hP) hp
+
+/-- **`OpenCurveCut` is proved.** -/
+theorem openCurveCut : OpenCurveCut := fun X _ _ hdim L _ _ _ _ _ _ hd =>
+  CurveCutProof.curveCut_of (by exact_mod_cast hdim) L hd
+
+/-- **The thesis's theorem, conditional on the 7 open points left.** -/
+theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+    (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
+    (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_curveCut hst openCurveCut hkun hler hE hU hP hp
 
 end AbelianPetri

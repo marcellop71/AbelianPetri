@@ -889,8 +889,9 @@
    "AlgebraicGeometry.Scheme.toLocallyRingedSpace",
    "Complex.instField"],
   "stmt": "AahA5nruk6DUd5sU1sBEVT4AJwjV65rap8cEuVjtCj4k",
-  "status": "open",
+  "status": "proved",
   "ref": "9mRtxJu7SjQCVn5fk3yH4Hk9xewV9JTvE6h7mpUUctp8",
+  "proved_by": ["AbelianPetri.openCurveCut"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 =>\n  ∀ (hd : topologicalKrullDim ↥X.left ≤ ↑2), AbelianPetri.Koszul.CurveCut L hd",
   "name": "AbelianPetri.OpenCurveCut",
@@ -9903,10 +9904,9 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "49bdbc99f033a2e703a2b5e6d6793a9d4049341a515c60eee5d69feac8287693",
+  "55d6228cd47a44e2f7e0ecaf6c5ce220bc29ff7690f98a1979a187d1bc81cbd5",
   "type_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
-   "AbelianPetri.OpenCurveCut",
    "AbelianPetri.MainTheorem",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenKLChiProduct",
@@ -9914,10 +9914,9 @@
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "stmt": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
-   "AbelianPetri.OpenCurveCut",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenKLChiProduct",
    "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
@@ -9925,9 +9924,9 @@
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "ref": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
   "pp_type":
-  "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenCurveCut →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.Sard.EpsSequence →\n          AbelianPetri.OpenUniversalCurveBaseChange →\n            AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenKLChiProduct →\n    AbelianPetri.OpenKLChiKernelLe →\n      AbelianPetri.Sard.EpsSequence →\n        AbelianPetri.OpenUniversalCurveBaseChange →\n          AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
@@ -10116,6 +10115,36 @@
   "kind": "theorem",
   "description":
   "the thesis theorem conditional on CokernelOnCurve (superseded)"},
+ {"type_hash":
+  "49bdbc99f033a2e703a2b5e6d6793a9d4049341a515c60eee5d69feac8287693",
+  "type_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.OpenCurveCut",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "status_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.OpenCurveCut",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "status": "conditional",
+  "ref": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "pp_type":
+  "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenCurveCut →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.Sard.EpsSequence →\n          AbelianPetri.OpenUniversalCurveBaseChange →\n            AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_curveCut",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "the thesis theorem conditional on CurveCut (superseded)"},
  {"type_hash":
   "f3a1b01dabacef5d89318f103d84b63ab26b9d0e40a73ba87ee89753fd9cdfce",
   "type_deps":
@@ -10840,6 +10869,18 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "OpenChiStructureZero from OpenH1StructureTwo"},
+ {"type_hash":
+  "3c8b6f6fefe9f090e2bca86b60458561b243520df3ea99f44c53a57cc0214f55",
+  "type_deps": ["AbelianPetri.OpenCurveCut"],
+  "stmt": "H15twD4wCHhB7V518pz2uYpiztq1BNWwVVTFpofnodvG",
+  "status": "proved",
+  "ref": "H15twD4wCHhB7V518pz2uYpiztq1BNWwVVTFpofnodvG",
+  "proves": ["AbelianPetri.OpenCurveCut"],
+  "pp_type": "AbelianPetri.OpenCurveCut",
+  "name": "AbelianPetri.openCurveCut",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "(L · C₁) = χ(𝒪_{C₁ ∩ C₂}): the Koszul identity on the curve"},
  {"type_hash":
   "d5fca2dff64d1944f07c9b4e09ae82bec9cd3b219970e098b176c1fb98c012b5",
   "type_deps": ["AbelianPetri.OpenDegreeDivisible"],

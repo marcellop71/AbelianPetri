@@ -367,6 +367,9 @@ attribute [publish "two sections with the same zero scheme differ by a unit (int
 attribute [publish "V(a + εw) a deformation of C_t ⇒ V(a) = C_t"] Sard.zeroSchemeClosedFibre
 attribute [publish "the thesis theorem conditional on the zero-scheme facts (superseded)"]
   mainTheorem_of_openPoints_zeroScheme
+attribute [publish "(L · C₁) = χ(𝒪_{C₁ ∩ C₂}): the Koszul identity on the curve"] openCurveCut
+attribute [publish "the thesis theorem conditional on CurveCut (superseded)"]
+  mainTheorem_of_openPoints_curveCut
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

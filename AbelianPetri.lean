@@ -81,3 +81,4 @@ import AbelianPetri.ZeroDim
 import AbelianPetri.Koszul
 import AbelianPetri.TwistFamilyProof
 import AbelianPetri.SardUniversal
+import AbelianPetri.CurveCut

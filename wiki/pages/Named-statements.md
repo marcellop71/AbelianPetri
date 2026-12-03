@@ -1,6 +1,6 @@
 # The named statements
 
-These eight propositions are what the theorem still rests on. Everything else is proved:
+These seven propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -34,12 +34,8 @@ since $L \cdot W > 0$ is divisible by $L^2 = 2n$ for every curve $W$). Two facts
 Two members $C_1$, $C_2$ with no common curve component exist ([proved](Results#bert)); with
 $Z = C_1 \cap C_2$ and $\mu(x)$ the length of $\mathcal{O}_{Z,x}$, the lengths are at least 1 and sum
 to at most $\chi(\mathcal{O}_Z)$, and length one makes $x$ a simple base point (both
-[proved](Results#bert)). Also $L \cdot L = L \cdot C_1$ (proved). What is left:
-
-::: Named statement | len | The cut on a curve | CurveCut
-On $C_1$: $L \cdot C_1 = \chi(\mathcal{O}_{C_1 \cap C_2})$, i.e. $s_2|_{C_1}$ cuts out $C_1 \cap C_2$ as an
-effective Cartier divisor on $C_1$.
-:::
+[proved](Results#bert)). By the Koszul identity $\chi(\mathcal{O}_Z) = L \cdot L = 2n$, also
+[proved](Results#bert), the multiplicities sum to at most $2n$.
 
 $K(L) = \{a : t_a^* L \cong L\}$ is the kernel of the additive map $\varphi_L(a) = [t_a^*L] - [L]$,
 and translations by it preserve the base locus and act freely on its points ([proved](Results#bert)).

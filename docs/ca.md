@@ -22,15 +22,15 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 8 named statements: `CanSeq.TwistFam.StalkTwistRelation`, `OpenCurveCut`, `OpenKLChiProduct`, `OpenKLChiKernelLe`, `Sard.EpsSequence`, `OpenUniversalCurveBaseChange`, `OpenPiecesUniversal`, `OpenPareschi18Split` (`OpenPoints.lean`); earlier reductions (`OpenPiecesWithTangentBounds`, `Sard.H0EpsUpperBound`, `OpenTwistFamily`, `OpenKoszulIdentity`, `OpenBaseLengthBound`, `OpenLinearIsDirection`, `OpenExistsPiecesWithTangents`, `OpenPareschi18Explicit`, `OpenKLOrderChiLower`, `OpenPareschi18NormalSpan`, `OpenKLTranslations`, `OpenCokernelPairing`, `OpenExistsBNPieces`, `OpenBaseLocus`, `OpenCokernelClassInv`, …) stay published; `Sard.DegreeBound`, `OpenLineBundleH0`, `Sard.ExistsSmoothPiece`, `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` ; `OpenBasePointsClosed`, `Sard.TrivialH0`, `OpenZeroDimLength`, `OpenLocalLengthOne`, `Sard.ZeroSchemeClosedFibre`, `Sard.SameZeroSchemeUnit` are proved |
-| conditional | `mainTheorem_of_openPoints`: the theorem, with the 8 open points as `status_deps` |
+| open | 7 named statements: `CanSeq.TwistFam.StalkTwistRelation`, `OpenKLChiProduct`, `OpenKLChiKernelLe`, `Sard.EpsSequence`, `OpenUniversalCurveBaseChange`, `OpenPiecesUniversal`, `OpenPareschi18Split` (`OpenPoints.lean`); earlier reductions (`OpenPiecesWithTangentBounds`, `Sard.H0EpsUpperBound`, `OpenTwistFamily`, `OpenKoszulIdentity`, `OpenBaseLengthBound`, `OpenLinearIsDirection`, `OpenExistsPiecesWithTangents`, `OpenPareschi18Explicit`, `OpenKLOrderChiLower`, `OpenPareschi18NormalSpan`, `OpenKLTranslations`, `OpenCokernelPairing`, `OpenExistsBNPieces`, `OpenBaseLocus`, `OpenCokernelClassInv`, …) stay published; `Sard.DegreeBound`, `OpenLineBundleH0`, `Sard.ExistsSmoothPiece`, `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` ; `OpenBasePointsClosed`, `Sard.TrivialH0`, `OpenZeroDimLength`, `OpenLocalLengthOne`, `Sard.ZeroSchemeClosedFibre`, `Sard.SameZeroSchemeUnit`, `OpenCurveCut` (hence `OpenBaseLengthBound`) are proved |
+| conditional | `mainTheorem_of_openPoints`: the theorem, with the 7 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 
 ## Why it matters here
 
 - **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 8 statement ids (`OpenLMGeneration`,
+  main theorem as conditional on exactly 7 statement ids (`OpenLMGeneration`,
   `OpenChiStructureZero`, `OpenH1StructureTwo`, `OpenImageOnCurve` and `OpenHomCount` are now
   *proved*). When one of them is
   proved, here or in another project, the status follows from the ids alone.
