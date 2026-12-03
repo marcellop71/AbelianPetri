@@ -1,6 +1,6 @@
 # The named statements
 
-These six propositions are what the theorem still rests on. Everything else is proved:
+These five propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -33,11 +33,8 @@ $K(L) = \{a : t_a^* L \cong L\}$ is the kernel of the additive map $\varphi_L(a)
 and translations by it preserve the base locus and act freely on its points ([proved](Results#bert)).
 Its order is at least $\chi(L)^2 = n^2$ by Mumford's argument on $X \times X$ with
 $M = \mu^* L \otimes \mathrm{pr}_2^* L^\vee$: the shear $(x, y) \mapsto (x + y, y)$ carries
-$\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and two facts are used:
-
-::: Named statement | kun | Künneth for χ | ChiProduct
-$\chi(\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee) = \chi(L)\,\chi(L^\vee)$ on $X \times X$.
-:::
+$\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and Künneth $\chi(\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee) = \chi(L)\chi(L^\vee)$ is
+[proved](Results#bert) (Leray along the second factor). What is left:
 
 ::: Named statement | kl | Leray along the first factor | ChiKernelLe
 $\chi(M) \le |K(L)|$: the higher direct images $R^i \mathrm{pr}_{1*} M$ live on $K(L)$, only for

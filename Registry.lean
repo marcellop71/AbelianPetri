@@ -373,6 +373,11 @@ attribute [publish "the thesis theorem conditional on CurveCut (superseded)"]
 attribute [publish "the canonical sequence: TwistFamily on every abelian surface"] openTwistFamily
 attribute [publish "the thesis theorem conditional on StalkTwistRelation (superseded)"]
   mainTheorem_of_openPoints_stalk
+attribute [publish "Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] openKLChiProduct
+attribute [publish "|K(L)| ≥ χ(L)² from ℂ-linear Leray and Mumford's three facts"]
+  openKLOrderChiLower_of_edge'
+attribute [publish "the thesis theorem conditional on ChiProduct (superseded)"]
+  mainTheorem_of_openPoints_chiProduct
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

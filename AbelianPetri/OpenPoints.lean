@@ -42,6 +42,7 @@ import AbelianPetri.TwistFamilyProof
 import AbelianPetri.SardUniversal
 import AbelianPetri.CurveCut
 import AbelianPetri.StalkTwist
+import AbelianPetri.KLLeray
 
 /-!
 # The named statements as closed propositions
@@ -721,10 +722,88 @@ theorem mainTheorem_of_openPoints_stalk (hst : CanSeq.TwistFam.StalkTwistRelatio
 /-- **`OpenTwistFamily` is proved**: the canonical sequence holds on every abelian surface. -/
 theorem openTwistFamily : OpenTwistFamily := openTwistFamily_of CanSeq.TwistFam.stalkTwistRelation
 
-/-- **The thesis's theorem, conditional on the 6 open points left.** -/
-theorem mainTheorem_of_openPoints (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
+/-- The theorem conditional on 6 open points, `ChiProduct` among them. -/
+theorem mainTheorem_of_openPoints_chiProduct (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
     (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_stalk CanSeq.TwistFam.stalkTwistRelation hkun hler hE hU hP hp
+
+/-- The Leray pieces, closed over the setting. -/
+def OpenKLProductVanish : Prop := OnEverySetting fun X _ _ L _ _ => KL.ProductVanish X L
+def OpenKLProductRTwo : Prop := OnEverySetting fun X _ _ L _ _ => KL.ProductRTwo X L
+def OpenKLMumfordVanish : Prop := OnEverySetting fun X _ _ L _ _ => KL.MumfordVanish X L
+def OpenKLMumfordRTwoCoherent : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KL.MumfordRTwoCoherent X L
+def OpenKLMumfordRTwoSuppDim : Prop := OnEverySetting fun X _ _ L _ _ => KL.MumfordRTwoSuppDim X L
+def OpenKLMumfordRTwoH0Le : Prop := OnEverySetting fun X _ _ L _ _ => KL.MumfordRTwoH0Le X L
+
+theorem openKLChiProduct_of_leray (hL : KL.LerayOneRow) (hv : OpenKLProductVanish)
+    (hr : OpenKLProductRTwo) : OpenKLChiProduct := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  KL.chiProduct_of_leray X L hdim hamp hL (hv X hdim L hamp n hn hh0 hNS)
+    (hr X hdim L hamp n hn hh0 hNS)
+
+theorem openKLChiKernelLe_of_leray (hL : KL.LerayOneRow) (hv : OpenKLMumfordVanish)
+    (hc : OpenKLMumfordRTwoCoherent) (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) :
+    OpenKLChiKernelLe := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  KL.chiKernelLe_of_leray X L hL (hv X hdim L hamp n hn hh0 hNS) (hc X hdim L hamp n hn hh0 hNS)
+    (hs X hdim L hamp n hn hh0 hNS) (h0 X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenKLOrderChiLower` from Leray along `pr₁`.** -/
+theorem openKLOrderChiLower_of_leray (hL : KL.LerayOneRow) (hpv : OpenKLProductVanish)
+    (hpr : OpenKLProductRTwo) (hv : OpenKLMumfordVanish) (hc : OpenKLMumfordRTwoCoherent)
+    (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_kunneth_le (openKLChiProduct_of_leray hL hpv hpr)
+    (openKLChiKernelLe_of_leray hL hv hc hs h0)
+
+/-- `MumfordRTwoCoherent` is proved in every setting (Stacks 02O5). -/
+theorem openKLMumfordRTwoCoherent : OpenKLMumfordRTwoCoherent :=
+  fun X _ _ _ L _ _ _ _ _ _ => KL.mumfordRTwoCoherent X L
+
+def OpenKLProductSndVanish : Prop := OnEverySetting fun X _ _ L _ _ => KL.ProductSndVanish X L
+def OpenKLProductSndPush : Prop := OnEverySetting fun X _ _ L _ _ => KL.ProductSndPush X L
+
+theorem openKLChiProduct_of_snd (hv : OpenKLProductSndVanish) (hp : OpenKLProductSndPush) :
+    OpenKLChiProduct := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  KL.chiProduct_of_snd X L hdim hamp (hv X hdim L hamp n hn hh0 hNS)
+    (hp X hdim L hamp n hn hh0 hNS)
+
+theorem openKLChiKernelLe_of_edge (he : KL.LerayEdgeLinear) (hv : OpenKLMumfordVanish)
+    (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) :
+    OpenKLChiKernelLe := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  KL.chiKernelLe_of_edge X L he (hv X hdim L hamp n hn hh0 hNS)
+    (hs X hdim L hamp n hn hh0 hNS) (h0 X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenKLOrderChiLower` from five pieces**: Leray along `pr₂` (proved) for `ChiProduct`,
+the `ℂ`-linear edge map along `pr₁` for `ChiKernelLe`, coherence of `R² pr₁_* M` proved. -/
+theorem openKLOrderChiLower_of_edge (he : KL.LerayEdgeLinear) (hpv : OpenKLProductSndVanish)
+    (hpp : OpenKLProductSndPush) (hv : OpenKLMumfordVanish) (hs : OpenKLMumfordRTwoSuppDim)
+    (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_kunneth_le (openKLChiProduct_of_snd hpv hpp)
+    (openKLChiKernelLe_of_edge he hv hs h0)
+
+/-- **`OpenKLChiProduct` is proved.** -/
+theorem openKLChiProduct : OpenKLChiProduct := fun X _ _ hdim L _ hamp _ _ _ _ =>
+  KL.chiProduct_holds X L hdim hamp
+
+/-- **`OpenKLOrderChiLower` from `ChiKernelLe` alone.** -/
+theorem openKLOrderChiLower_of_chiKernelLe (h : OpenKLChiKernelLe) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_kunneth_le openKLChiProduct h
+
+/-- **`OpenKLOrderChiLower` from the four `pr₁` pieces.** -/
+theorem openKLOrderChiLower_of_edge' (he : KL.LerayEdgeLinear) (hv : OpenKLMumfordVanish)
+    (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_chiKernelLe (openKLChiKernelLe_of_edge he hv hs h0)
+
+/-- The round-4 route with coherence discharged. -/
+theorem openKLOrderChiLower_of_leray' (hL : KL.LerayOneRow) (hpv : OpenKLProductVanish)
+    (hpr : OpenKLProductRTwo) (hv : OpenKLMumfordVanish) (hs : OpenKLMumfordRTwoSuppDim)
+    (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_leray hL hpv hpr hv openKLMumfordRTwoCoherent hs h0
+
+/-- **The thesis's theorem, conditional on the 5 open points left.** -/
+theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe)
+    (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_chiProduct openKLChiProduct hler hE hU hP hp
 
 end AbelianPetri

@@ -1294,8 +1294,9 @@
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
   "stmt": "G4f6EEMCcao5JZxKPpWN2VpQ5gJvLkAP2o7EACyPrsfH",
-  "status": "open",
+  "status": "proved",
   "ref": "4MBW7QxbVXdQ7w9V4YKLgZkMbj2D4swRGD4AvJcB3ZYm",
+  "proved_by": ["AbelianPetri.openKLChiProduct"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 => AbelianPetri.KL.ChiProduct X L",
   "name": "AbelianPetri.OpenKLChiProduct",
@@ -9905,27 +9906,25 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "2dee11109d8796fea1d0fcc0bd839d0112bae3fb2da6ffd8022b210498761d6a",
+  "2b44116158caaa99bc772698a342168da293aed780e16b29cd50d539aa3bc087",
   "type_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.MainTheorem",
    "AbelianPetri.OpenKLChiKernelLe",
-   "AbelianPetri.OpenKLChiProduct",
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "stmt": "8AEYvMw33DbFeHfXN7TEQKcZWKMQJQ3jAtFThjZhPBKN",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenKLChiKernelLe",
-   "AbelianPetri.OpenKLChiProduct",
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "ref": "8AEYvMw33DbFeHfXN7TEQKcZWKMQJQ3jAtFThjZhPBKN",
   "pp_type":
-  "AbelianPetri.OpenKLChiProduct →\n  AbelianPetri.OpenKLChiKernelLe →\n    AbelianPetri.Sard.EpsSequence →\n      AbelianPetri.OpenUniversalCurveBaseChange →\n        AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.Sard.EpsSequence →\n    AbelianPetri.OpenUniversalCurveBaseChange →\n      AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
@@ -10004,6 +10003,32 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "the thesis theorem conditional on Bogomolov (superseded)"},
+ {"type_hash":
+  "2dee11109d8796fea1d0fcc0bd839d0112bae3fb2da6ffd8022b210498761d6a",
+  "type_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "status_deps":
+  ["AbelianPetri.OpenUniversalCurveBaseChange",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLChiProduct",
+   "AbelianPetri.OpenPiecesUniversal",
+   "AbelianPetri.Sard.EpsSequence",
+   "AbelianPetri.OpenPareschi18Split"],
+  "status": "conditional",
+  "ref": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "pp_type":
+  "AbelianPetri.OpenKLChiProduct →\n  AbelianPetri.OpenKLChiKernelLe →\n    AbelianPetri.Sard.EpsSequence →\n      AbelianPetri.OpenUniversalCurveBaseChange →\n        AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_chiProduct",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "the thesis theorem conditional on ChiProduct (superseded)"},
  {"type_hash":
   "71b8b45b480e43a679a519cc0cefd18bccfe92e74499d16524b8cd22a9b23121",
   "type_deps":
@@ -10981,6 +11006,36 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "OpenImageOnCurve, proved"},
+ {"type_hash":
+  "f3825532cf15a9f8de1b19905756ece3b87adb63ed6f4145c214285aec615f76",
+  "type_deps": ["AbelianPetri.OpenKLChiProduct"],
+  "stmt": "7b6HzFV7vmMkq24DbvfEGD1LPPJBEeRXh1JntxUyv5aU",
+  "status": "proved",
+  "ref": "7b6HzFV7vmMkq24DbvfEGD1LPPJBEeRXh1JntxUyv5aU",
+  "proves": ["AbelianPetri.OpenKLChiProduct"],
+  "pp_type": "AbelianPetri.OpenKLChiProduct",
+  "name": "AbelianPetri.openKLChiProduct",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"},
+ {"type_hash":
+  "43c649c1f818beaae53c5e70d4fd0cc2c4d18d382b45409d5ed24a0c0b4fe971",
+  "type_deps":
+  ["AbelianPetri.OpenKLMumfordRTwoSuppDim",
+   "AbelianPetri.OpenKLMumfordRTwoH0Le",
+   "AbelianPetri.KL.LerayEdgeLinear",
+   "AbelianPetri.OpenKLOrderChiLower",
+   "AbelianPetri.OpenKLMumfordVanish"],
+  "stmt": "2iQdxz5f1rpxTniuk7pbffZQ1ruU5zCjhomCkDxNVR2z",
+  "status": "proved",
+  "ref": "2iQdxz5f1rpxTniuk7pbffZQ1ruU5zCjhomCkDxNVR2z",
+  "pp_type":
+  "AbelianPetri.KL.LerayEdgeLinear →\n  AbelianPetri.OpenKLMumfordVanish →\n    AbelianPetri.OpenKLMumfordRTwoSuppDim → AbelianPetri.OpenKLMumfordRTwoH0Le → AbelianPetri.OpenKLOrderChiLower",
+  "name": "AbelianPetri.openKLOrderChiLower_of_edge'",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "|K(L)| ≥ χ(L)² from ℂ-linear Leray and Mumford's three facts"},
  {"type_hash":
   "672fee2732bc9bce8a89142dfbce3fe42b9f72e2d4c269b7d317bd3bbf384e89",
   "type_deps":

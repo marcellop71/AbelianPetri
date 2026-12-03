@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 6 named statements: one general one
-(`Sard.EpsSequence`) and 5 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 5 named statements: one general one
+(`Sard.EpsSequence`) and 4 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -18,8 +18,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) on X × X | p. 1 | Künneth (no library has it) |
-| `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | higher direct images (Mumford §13, §16) |
+| `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | Leray along pr₁ with ℂ-linear edge map (`LerayEdgeLinear`), Rᵠpr₁_*M = 0 for q ≠ 2 (`MumfordVanish`), its support K(L) (`MumfordRTwoSuppDim`), length ≤ 1 (`MumfordRTwoH0Le`); coherence is proved (Stacks 02O5), `openKLOrderChiLower_of_edge'` |
 | `OpenUniversalCurveBaseChange` | the universal curve V(Σ xᵢbᵢ) ⊂ X × 𝔸ⁿ, base-changed along dualPt c u : Spec ℂ[ε] → 𝔸ⁿ, is V(t + εu) over X[ε] (zero schemes and pullback) | Cor 1.9 | `zeroScheme_pullback` |
 | `OpenPiecesUniversal` | for each stratum (r, d), a finite-type W → 𝔸ⁿ covering the failing curves, with an extension of A over the base-changed universal curve with h⁰ ≥ 2h⁰(A) along lifted directions (Grauert on the reduced stratum); with the base change it gives the pieces with tangent bounds (`openPiecesWithTangentBounds_of`) | Cor 1.9 | relative Brill–Noether loci, Grauert |
 | `Sard.EpsSequence` | on a first-order deformation Z of C, a line bundle A_ε fits in 0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 (Z flat over ℂ[ε], (ε) ≅ ℂ); gives h⁰(A_ε) ≤ 2h⁰(A) (`h0EpsUpperBound_of`) | Cor 1.9 | flatness |
@@ -55,6 +54,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Sard.SameZeroSchemeUnit` | sections with the same zero scheme differ by a unit (integral scheme) | Cor 1.9 | `Sard.sameZeroSchemeUnit` (glued from trivializing affines), 2026-12-03 |
 | `Koszul.CurveCut` | on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}); hence the Koszul identity and `BaseLengthBound` | p. 1 | `openCurveCut` (`CurveCut.lean`: s₂\|_{C₁} regular, as the stalks of X are UFDs (Stacks 0AG0) of dimension 2; Z(s₂\|_{C₁}) = C₁ ∩ C₂; 0BEU on C₁), 2026-12-03 |
 | `CanonicalMap` (`TwistFamily`, `StalkTwistRelation`) | the canonical sequence 0 → 𝒪_X^h → E_{C,A} → i_*(A^∨ ⊗ K_C) → 0 | p. 8, §3 | `openTwistFamily` (`StalkTwist.lean`: stalks of M ⊗ N⁻¹ and of i_*, a morphism zero on stalks is zero; `TwistFamilyProof.lean`, `CokernelTwist.lean`), 2026-12-03 |
+| `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) | p. 1 | `openKLChiProduct` (`KLLeray.lean`: Leray along pr₂ with the row at q = 0, flat base change, the projection formula, ample vanishing), 2026-12-03 |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | `Sard.trivialH0` (`SardBaseChange.lean`: Γ(Z, p^*F) = ℂ[ε] ⊗ Γ(C, F), Stacks 02KH), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |
