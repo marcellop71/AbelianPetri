@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_26` proves it from 21 named statements about the
-surface, collected in `SurfaceBackground26`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_27` proves it from 21 named statements about the
+surface, collected in `SurfaceBackground27`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -30,7 +30,7 @@ The named statements:
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `TorsionDegreeNonneg` | a coherent sheaf of rank 0 has c₁·H ≥ 0 | | standard |
 | `PushedDegree` | c₁(i_*A)·H = C·H = 2χ(H) | | standard |
-| `CurveQuotientDegree` | i_*A / Q has c₁·H = 0 for Q ≠ 0 | | standard |
+| `CurveQuotientZeroDim` | i_*A / Q has zero-dimensional support for Q ≠ 0 | | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `LMConstruction` | E^∨_{C,A}: evaluation onto, invariants | Costruzione p. 8–9 | construction |
 | `ElementaryKernel` | rank, c₁, χ and torsion-freeness of ker φ | §3 | construction |
@@ -99,6 +99,9 @@ Chapter 2:
 - `TrivialSemistable.lean`: **`TrivialSemistable` proved** from
   `TorsionDegreeNonneg` and `ChiStructureZero`. Proved: a rank-0 subsheaf of
   𝒪_X is 0 (`unitTorsionFree`), a subsheaf of 𝒪_X has c₁·H ≤ 0.
+- `CurveQuotient.lean`: `CurveQuotientDegree` from `CurveQuotientZeroDim`.
+  Proved: a coherent sheaf of rank 0 with zero-dimensional support has
+  c₁·H = 0 (`degH_eq_zero_of_supp`, χ(L ⊗ F) = χ(F) by Stacks 0AYT (5)).
 
 Chapter 3:
 
@@ -112,7 +115,7 @@ Chapter 3:
   `ExtensionStable`, `Prop315`, `StableIsSimple` and `HomCount`.
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_26`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_27`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates

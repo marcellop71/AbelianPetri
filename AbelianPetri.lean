@@ -17,3 +17,4 @@ import AbelianPetri.KernelCurve
 import AbelianPetri.Trivial
 import AbelianPetri.CurveSheaf
 import AbelianPetri.TrivialSemistable
+import AbelianPetri.CurveQuotient
