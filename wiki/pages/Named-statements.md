@@ -21,7 +21,7 @@ $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
 
 The infinitesimal criterion is proved from three statements ([below](Results#l110)).
 
-::: Named statement | bert | Bertini for $|L|$ | SmoothGenerically
+::: Named statement | bert | Bertini for the linear system | SmoothGenerically
 The generic $C \in |L|$ is smooth, of genus $n + 1$.
 :::
 
