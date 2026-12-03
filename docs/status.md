@@ -1,13 +1,13 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_61` proves it from 9 named statements: `Sard.DegreeBound` and
-`Sard.TrivialH0` (about curves in general) and `SurfaceBackground61` (`BaseLocusCount.lean`). Of
+`AbelianPetri.mainTheorem_of_62` proves it from 8 named statements: `Sard.TrivialH0` (about
+curves in general) and `SurfaceBackground62` (`SardBN.lean`). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `CokernelPairing`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
 what is left is a nonzero map `N ⊗ A → i^*L`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
 Bertini in characteristic 0, generic smoothness and `N_C ≅ ω_C` are proved; what is left is
-three facts about the base locus of `|L|`, the Brill–Noether pieces, three facts about `h⁰` on curves, and Pareschi's
+three facts about the base locus of `|L|`, the Brill–Noether pieces with their tangent data, linear deformations, flat base change for `H⁰`, and Pareschi's
 computation). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
@@ -21,9 +21,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `BasePointsClosed` | the base points of \|L\| are closed points (\|L\| has no fixed component: a fixed curve has class mL, m ≥ 1, mod Pic⁰, leaving a moving part of class (1 − m)L) | p. 1 | fixed and moving parts |
 | `BaseLengthBound` | multiplicities μ ≥ 1 on Bs\|L\| (μ = i_x(C₁, C₂) for two general members), 1 only at simple base points, summing to at most C₁·C₂ = L² = 2n | p. 1 | local intersection multiplicities |
 | `KLTranslations` | K(L) = {y : t_y^*L ≅ L}, of order χ(L)² = n², acts freely on Bs\|L\| by translations | p. 1 | deg φ_L = χ(L)² (Mumford) |
-| `Sard.ExistsBNPieces` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that at a point where every tangent direction lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
-| `Sard.DegreeBound` | on a smooth projective curve, h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 | | Riemann–Roch spaces |
-| `Sard.LineBundleH0` | h⁰(C_t, lineBundle D) = h⁰(D) | | the bridge H⁰(𝒪(D)) ≅ L(D) (proved by the infalg agent, not yet integrated) |
+| `Sard.ExistsPiecesWithTangents` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that A extends with its sections along V(t + εu) whenever the direction u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
+| `Sard.LinearIsDirection` | every deformation of C_t ⊂ X cut by a section of L[ε] is V(t + εu), u ∈ H⁰(L) | Cor 1.9 | H⁰(X[ε], L[ε]) = H⁰(L) ⊗ ℂ[ε] |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε], C proper, h⁰ of a pulled-back line bundle is 2 h⁰(C, F); gives `TrivialExtends` (`trivialExtends_of`) | Cor 1.9 | flat base change for H⁰ |
 | `Sard.Pareschi18NormalSpan` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations, spanning by its linear (V(t + εs)) and abstractly trivial values, with, for those u: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved) | Prop 1.8 [Pareschi] | first-order deformations, a Čech computation; spanning from dφ_L |
 
@@ -50,6 +49,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiEndFormula` | χ(End F) = 2rχ(F) − (c₁·H)²/H² for F μ_H-stable locally free | | `chiEndFormula` (`ChiEndProof.lean`: c₁(F) = c₁(det F) tested on every coherent sheaf by dévissage, Riemann–Roch on curves, NS = ℤH; no ch₂), 2026-12-03 |
 | Lemma 1.10 | dim ker δ(C, A) + 1 = hom | Lemma 1.10 | `Costruzione.finrank_ker_delta_add` (`Lemma110.lean`); `InfinitesimalCriterion` from `SmoothGenerically`, `SardStep`, `Pareschi18` (`InfinitesimalProof.lean`), 2026-12-03 |
 | `NormalIsCanonical` | N_C = i^*L ≅ ω_C on every smooth C ∈ \|L\| | Prop 1.8 | `InfBN.normalIsCanonical` (`CanonicalNormal.lean`: adjunction, K_X ≅ 𝒪_X, Ω_C ≅ ω_C), 2026-12-03 |
+| `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
+| `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |
 | `Sard.ExistsSmoothPiece` | generic smoothness in characteristic 0, at a ℂ-point | Cor 1.9 | `Sard.existsSmoothPiece` (`SardStrata.lean`: on rings, minimal primes, formal smoothness of the fraction field, Nullstellensatz), 2026-12-03 |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | `bogomolovSemistable_of_chiEndFormula` with `chiEndFormula` (`BogomolovProof.lean`: Jordan–Hölder by saturation, `F^∨∨` of a stable F is a stable vector bundle with λ no larger, h⁰(End F) = h²(End F) = 1 by simplicity and Serre duality, h¹(End F) ≥ h¹(𝒪) = 2 by the trace splitting 𝒪 → End F → 𝒪, so λ = (h¹(End F) − 2)/2 ≥ 0), 2026-12-03 |
 | `Prop315` | every φ : E → i_*(A^∨ ⊗ K_C) is a multiple of the canonical map, hence hom = 1 | Prop 3.15, Cor 3.16 | `P315.prop315_of_canonicalSequence`, `P315.homIsOne_of_canonicalSequence` from `CanonicalSequence` and `BogomolovSemistable` (`Prop315Proof.lean`: pull the canonical map back along φ; a split extension makes φ a scalar multiple, a non-split one contains a stable minimal extension with λ lower by mχ(E), and Bogomolov ends the descent; see [thesis-notes.md](thesis-notes.md)), 2026-12-03 |

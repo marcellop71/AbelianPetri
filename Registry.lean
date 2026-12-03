@@ -66,6 +66,10 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "every linear first-order deformation of C_t ⊂ X is V(t + εu)"]
+  OpenLinearIsDirection
+attribute [open_point "Brill–Noether pieces over |L| per stratum, A extending along each lifted direction"]
+  OpenExistsPiecesWithTangents
 attribute [open_point "the base points of |L| are closed points (no fixed component)"]
   OpenBasePointsClosed
 attribute [open_point "intersection multiplicities on Bs|L| sum to at most L² = 2n, multiplicity 1 only at simple points"]
@@ -273,6 +277,13 @@ attribute [publish "the thesis theorem from 9 named statements, the base locus b
   mainTheorem_of_61
 attribute [publish "the thesis theorem conditional on BaseLocus (superseded)"]
   mainTheorem_of_openPoints_baseLocus
+attribute [publish "h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve"] degreeBound_proved
+attribute [publish "h⁰ of the line bundle of D is h⁰(D) on the curves of |L|"] openLineBundleH0
+attribute [publish "ExistsBNPieces from linear directions and pieces with tangents"]
+  Sard.existsBNPieces_of
+attribute [publish "the thesis theorem from 8 named statements"] mainTheorem_of_62
+attribute [publish "the thesis theorem conditional on 9 open points (superseded)"]
+  mainTheorem_of_openPoints_pieces
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

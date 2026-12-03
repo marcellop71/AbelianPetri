@@ -1,6 +1,6 @@
 # The named statements
 
-These nine propositions are what the theorem still rests on. Everything else is proved:
+These eight propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -46,20 +46,18 @@ $K(L) = \{y : t_y^* L \cong L\}$, a group of order $\chi(L)^2 = n^2$, acts freel
 by translations.
 :::
 
-::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsBNPieces
+::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsPiecesWithTangents
 In coordinates on $H^0(L)$, for each $(r, d)$ there is a scheme $W$ of finite type over
 $\mathbb{A}^n$ (the relative $W^r_d$ over the curves of the linear system) whose points cover the
 curves on which the Petri map fails with $h^0(A) = r + 1$, $\deg A = d$, such that at a point of
-$W$ where every tangent direction of $\mathbb{A}^n$ lifts, the curve fails with a line bundle $A$
-that extends with all its sections along every deformation $V(t + \varepsilon u)$.
+$W$, whenever a tangent direction $u$ of $\mathbb{A}^n$ lifts to $W$, the line bundle $A$ extends
+with all its sections along $V(t + \varepsilon u)$.
 :::
 
-::: Named statement | deg | A degree bound | DegreeBound
-On a smooth projective curve, $h^0(D) \ge 1$ implies $h^0(D) \le \deg D + 1$.
-:::
-
-::: Named statement | lb | Sections of $\mathcal{O}(D)$ | LineBundleH0
-On $C \in |L|$ smooth, $h^0$ of the line bundle of a divisor $D$ is $\dim L(D)$.
+::: Named statement | lin | Deformations inside $L$ | LinearIsDirection
+Every first-order deformation of $C_t \subset X$ cut out by a section of $L$ over
+$X \times \operatorname{Spec} \mathbb{C}[\varepsilon]$ is $V(t + \varepsilon u)$ for some
+$u \in H^0(L)$.
 :::
 
 ::: Named statement | triv | Flat base change for $H^0$ | TrivialH0

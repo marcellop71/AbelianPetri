@@ -64,3 +64,6 @@ import AbelianPetri.SimpleBasePoints
 import AbelianPetri.SardStrata
 import AbelianPetri.CokernelPairing
 import AbelianPetri.BaseLocusCount
+import AbelianPetri.SardLineBundle
+import AbelianPetri.SardDegree
+import AbelianPetri.SardBN

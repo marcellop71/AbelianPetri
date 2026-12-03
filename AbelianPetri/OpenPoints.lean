@@ -28,6 +28,7 @@ import AbelianPetri.SimpleBasePoints
 import AbelianPetri.SardStrata
 import AbelianPetri.CokernelPairing
 import AbelianPetri.BaseLocusCount
+import AbelianPetri.SardBN
 
 /-!
 # The named statements as closed propositions
@@ -109,6 +110,11 @@ def OpenBasePointsClosed : Prop := OnEverySetting fun X _ _ L _ _ => BasePointsC
 def OpenBaseLengthBound : Prop := OnEverySetting fun X _ _ L _ n => BaseLengthBound X L n
 /-- `K(L)`, of order `n²`, acts freely on `Bs|L|`, closed over the setting. -/
 def OpenKLTranslations : Prop := OnEverySetting fun X _ _ L _ n => KLTranslations X L n
+/-- Every linear deformation of `C_t` is `V(t + εu)`, closed over the setting. -/
+def OpenLinearIsDirection : Prop := OnEverySetting fun X _ _ L _ n => Sard.LinearIsDirection X L n
+/-- The Brill–Noether pieces with their tangent data, closed over the setting. -/
+def OpenExistsPiecesWithTangents : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.ExistsPiecesWithTangents X L n
 /-- One Brill–Noether piece over `|L|` per stratum `(r, d)`, closed over the setting. -/
 def OpenExistsBNPieces : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNPieces X L n
 /-- `h⁰(C, lineBundle D) = h⁰(D)` on the curves of `|L|`, closed over the setting. -/
@@ -421,8 +427,8 @@ theorem openBaseLocus_of (hcl : OpenBasePointsClosed) (hlen : OpenBaseLengthBoun
     baseLocus_of X L n (hcl X hdim L hamp n hn hh0 hNS) (hlen X hdim L hamp n hn hh0 hNS)
       (hK X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 9 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelPairing) (hcl : OpenBasePointsClosed)
+/-- The theorem conditional on 9 open points, the Brill–Noether pieces whole. -/
+theorem mainTheorem_of_openPoints_pieces (hc : OpenCokernelPairing) (hcl : OpenBasePointsClosed)
     (hlen : OpenBaseLengthBound) (hK : OpenKLTranslations)
     (hP : OpenExistsBNPieces) (hdeg : Sard.DegreeBound) (hL : OpenLineBundleH0)
     (hT : Sard.TrivialH0) (hp : OpenPareschi18NormalSpan) : MainTheorem :=
@@ -430,6 +436,24 @@ theorem mainTheorem_of_openPoints (hc : OpenCokernelPairing) (hcl : OpenBasePoin
     ⟨hc X hdim L hamp n hn hh0 hNS, hcl X hdim L hamp n hn hh0 hNS,
       hlen X hdim L hamp n hn hh0 hNS, hK X hdim L hamp n hn hh0 hNS,
       hP X hdim L hamp n hn hh0 hNS, hL X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`Sard.DegreeBound` is proved.** -/
+theorem degreeBound_proved : Sard.DegreeBound := Sard.Deg.degreeBound
+
+/-- **`OpenLineBundleH0` is proved.** -/
+theorem openLineBundleH0 : OpenLineBundleH0 :=
+  fun X _ _ _ L _ _ _ _ _ _ => Sard.lineBundleH0 X L
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelPairing) (hcl : OpenBasePointsClosed)
+    (hlen : OpenBaseLengthBound) (hK : OpenKLTranslations) (hA : OpenLinearIsDirection)
+    (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_62 hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hcl X hdim L hamp n hn hh0 hNS,
+      hlen X hdim L hamp n hn hh0 hNS, hK X hdim L hamp n hn hh0 hNS,
+      hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri
