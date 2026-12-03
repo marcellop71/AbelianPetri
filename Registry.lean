@@ -192,6 +192,18 @@ attribute [publish "KLStalkReduced from the first-order points of K(L)"]
   openKLStalkReduced_of_dualPoint
 attribute [open_point "first-order points of K(L) along which R² has length 2"]
   OpenDualPointOfNonReduced
+attribute [publish "the thesis theorem conditional on Pareschi18Vanishing (superseded)"]
+  mainTheorem_of_openPoints_dualPetriVan
+attribute [publish "Prop 1.8 [Pareschi], vanishing clauses"] openPareschi18Vanishing
+attribute [publish "Prop 1.8 [Pareschi]"] openPareschi18Split
+attribute [publish "a non-reduced stalk of R² on K(L) gives a first-order point"] openDualPointOfNonReduced
+attribute [publish "K(L) is reduced (Lemma 1.10)"] openKLStalkReduced
+attribute [publish "the thesis theorem conditional on Petri failure being closed on the strata"]
+  mainTheorem_of_petriClosed
+attribute [publish "the thesis theorem, full statement, conditional on Petri failure on the strata"]
+  mainTheoremFull_of_petriClosed
+attribute [publish "first-order translations of C twist the restriction by ε times the normal section"]
+  TwistProof.translationTwist
 attribute [publish "the thesis theorem conditional on Pareschi18Split (superseded)"]
   mainTheorem_of_openPoints_split
 attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]

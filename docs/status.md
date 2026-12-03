@@ -1,26 +1,25 @@
 # Status
 
-`AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`MainTheoremFull` (`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from
-`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`KLReduced.lean`; `mainTheorem_of_64`
-in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
-the original 14 every one is proved or no longer needed except `CanonicalMap` (now
-`TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
-what is left is a family of maps `N → i^*L` satisfying the relation of `E^∨`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
-Bertini in characteristic 0, generic smoothness and `N_C ≅ ω_C` are proved; what is left is
-three facts about the base locus of `|L|`, the Brill–Noether pieces with their tangent data, linear deformations, flat base change for `H⁰`, and Pareschi's
-computation). A named statement is a `Prop` with a
-thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
-is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`. There is no `sorry`.
+`AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem; `MainTheoremFull`
+(`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from it
+(`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_petriClosed` (`KLFirstOrder.lean`)
+proves the theorem from **one named statement**. A named statement is a `Prop` with a thesis
+reference; it enters as a hypothesis, not an axiom, so the hypothesis list is exactly what the
+theorem still rests on. `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+There is no `sorry`.
 
-## The named statements
+## The named statement
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `OpenDualPointOfNonReduced` | if a stalk of R² of the Mumford bundle at a point a of K(L) is not reduced, there is a non-constant ℂ[ε]-point of X through a along which R² has length 2. With it `OpenKLStalkReduced` (`openKLStalkReduced_of_dualPoint`: such a point has trivial Mumford bundle, `KL.dualTopTrivial`, so it is constant since T₀K(L) = 0) | Lemma 1.10 (K(L) reduced) | the Artinian stalk mapped onto ℂ[ε] (the algebra is proved), then the point of X |
 | `OpenPetriClosedOnStratum` | on each Brill–Noether stratum (h⁰ = r + 1) of the relative Picard atlas over \|L\|, the points where the Petri map fails are a minor condition on every affine chart. With it `OpenBNStratumPoincare` (`openBNStratumPoincare_of_petri`: the relative Picard atlas `openPicardAtlas`, `fibreH0EqH0`, base-point freeness open `openBPFOpenOnStratum` are proved) | Cor 1.9 | the Petri map as a map of vector bundles on the stratum |
-| `OpenPareschi18Vanishing` | Prop 1.8, vanishing clauses, for the normal sections `nTrans` of translations: A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nTrans ξ) kills im δ. The independence half of `OpenPareschi18Split` is proved (`openPareschi18Split_of_vanishing`: nTrans linear, `TPD.twoParamDecomp`; independent modulo H⁰(L)\|_C from T₀K(L) = 0, `openTangentKernelZeroPic`, `KLOrigin.lean`) | Prop 1.8 [Pareschi] | first-order deformations; the linear and translation splittings |
+
+## Proved since the last reduction
+
+| statement | proof |
+|---|---|
+| `OpenKLStalkReduced` (K(L) reduced, Lemma 1.10) | `openKLStalkReduced` (`KLFirstOrder.lean`, `KLReduced.lean`, `KLDualTop.lean`): a non-reduced stalk gives a non-constant ℂ[ε]-point along which R² has length 2; its Mumford bundle is trivial (Serre duality on X[ε]), so dφ_L kills its tangent vector, and T₀K(L) = 0 |
+| `OpenPareschi18Split` (Prop 1.8) | `openPareschi18Split` (`Pareschi/*.lean`): the vanishing clauses along V(t + εs) and along the translations, and the independence of the translations |
 
 ### No longer needed
 

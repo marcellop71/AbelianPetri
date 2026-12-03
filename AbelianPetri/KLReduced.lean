@@ -482,14 +482,14 @@ end AbelianPetri
 
 namespace AbelianPetri
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (h1 : OpenDualPointOfNonReduced) (hP : OpenPetriClosedOnStratum)
+/-- The theorem conditional on 3 open points, `Pareschi18Vanishing` among them. -/
+theorem mainTheorem_of_openPoints_dualPetriVan (h1 : OpenDualPointOfNonReduced) (hP : OpenPetriClosedOnStratum)
     (hV : OpenPareschi18Vanishing) : MainTheorem :=
   mainTheorem_of_openPoints_klStalk (openKLStalkReduced_of_dualPoint h1) hP hV
 
-/-- **The full statement** (both clauses of part 2), on the same 3 open points. -/
-theorem mainTheoremFull_of_openPoints (h1 : OpenDualPointOfNonReduced)
+/-- The full statement on the same 3 open points. -/
+theorem mainTheoremFull_of_openPoints_dualPetriVan (h1 : OpenDualPointOfNonReduced)
     (hP : OpenPetriClosedOnStratum) (hV : OpenPareschi18Vanishing) : MainTheoremFull :=
-  mainTheoremFull_of_mainTheorem (mainTheorem_of_openPoints h1 hP hV)
+  mainTheoremFull_of_mainTheorem (mainTheorem_of_openPoints_dualPetriVan h1 hP hV)
 
 end AbelianPetri

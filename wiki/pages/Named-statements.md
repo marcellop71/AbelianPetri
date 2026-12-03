@@ -39,18 +39,12 @@ $K(L)$, which is closed and finite (all [proved](Results#bert)); $\chi(M) \le |K
 each stalk has length one. What is left:
 
 The reducedness of $K(L)$ (the maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of
-$R^2 \mathrm{pr}_{1*} M$ at each $x \in K(L)$) is [proved](Results#kl) from its first-order points:
-along a non-constant $b : \operatorname{Spec} \mathbb{C}[\varepsilon] \to X$ through $x$ with
-$R^2$ of length 2, the Mumford bundle is trivial (top-degree Serre duality on $X[\varepsilon]$ with
-$\omega_X \cong \mathcal{O}_X$), so $d\varphi_L$ kills the tangent vector of $b$, and
-$T_0 K(L) = 0$ (Cartier) makes $b$ constant. What is left:
-
-::: Named statement | kl | First-order points of $K(L)$ | DualPointOfNonReduced
-If the stalk of $R^2 \mathrm{pr}_{1*} M$ at $x \in K(L)$ is not killed by the maximal ideal, there is
-a non-constant $\mathbb{C}[\varepsilon]$-point of $X$ through $x$ along which $R^2$ has length 2.
-(The algebra, a surjection of the Artinian stalk onto $\mathbb{C}[\varepsilon]$ killing the
-annihilator, is proved; the point of $X$ is what is left.)
-:::
+$R^2 \mathrm{pr}_{1*} M$ at each $x \in K(L)$) is [proved](Results#kl). If a stalk is not killed,
+the Artinian stalk maps onto $\mathbb{C}[\varepsilon]$ killing the annihilator (Nakayama), which
+gives a non-constant $b : \operatorname{Spec} \mathbb{C}[\varepsilon] \to X$ through $x$ along which
+$R^2$ has length 2. Along such a point the Mumford bundle is trivial (top-degree Serre duality on
+$X[\varepsilon]$ with $\omega_X \cong \mathcal{O}_X$), so $d\varphi_L$ kills the tangent vector of $b$,
+and $T_0 K(L) = 0$ (Cartier) makes $b$ constant.
 
 Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is
 defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and a line bundle on a
@@ -85,17 +79,11 @@ $a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformatio
 of the form $V(t + \varepsilon u)$ ([proved](Results#l110): zero schemes commute with restriction to the closed
 fibre, and two sections with the same zero scheme differ by a unit).
 
-The independence of the translations modulo the restrictions is [proved](Results#l110): the normal
-section of a translation is linear in the tangent vector, and $T_0K(L) = 0$ (Cartier, through a
-finite group scheme at the origin). What is left is the vanishing:
+Pareschi's Prop 1.8 is [proved](Results#l110). Along $V(t + \varepsilon s)$ and along the
+translation $c \mapsto c + \varepsilon\xi$, if $A$ extends with all its sections then
+$\nu(u)$ vanishes on the image of $\delta(C, A)$, where $u$ is the normal section and
+$\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality: the restriction
+of $A$ to the first-order curve splits ($\varepsilon$-sequences, the projection formula, the twist of
+a translation by $\varepsilon$ times its normal section). The normal sections of the translations are
+independent modulo $H^0(L)|_C$ ($T_0K(L) = 0$).
 
-::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Vanishing
-Two families of first-order deformations of $C = V(t)$ in $X$ are built: $V(t + \varepsilon s)$
-for $s \in H^0(L)$ (flat over $\mathbb{C}[\varepsilon]$ with closed fibre $C$), with normal
-section $s|_C$, and the translation $c \mapsto c + \varepsilon\xi$ by a tangent vector $\xi$ of
-$X$ at the origin. The restrictions $s|_C$ have codimension at most 2 in $H^0(N_C)$
-([proved](Results#l110)). The statement: there is a normal map $n_T$ of the translations whose
-images span 2 dimensions modulo the restrictions, and if $A$ extends with all its sections along
-the deformation with normal section $u$, then $\nu(u)$ vanishes on the image of $\delta(C, A)$,
-where $\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality.
-:::
