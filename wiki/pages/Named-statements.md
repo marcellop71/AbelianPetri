@@ -1,6 +1,6 @@
 # The named statements
 
-These eleven propositions are what the theorem still rests on. Everything else is proved:
+These nine propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -32,22 +32,13 @@ simple points for $n = 2$; Bertini then gives a smooth generic $C \in |L|$. Its 
 since $L \cdot W > 0$ is divisible by $L^2 = 2n$ for every curve $W$). Two facts are used:
 
 Two members $C_1$, $C_2$ with no common curve component exist ([proved](Results#bert)); with
-$Z = C_1 \cap C_2$ and $\mu(x)$ the length of $\mathcal{O}_{Z,x}$, three facts bound the multiplicities:
+$Z = C_1 \cap C_2$ and $\mu(x)$ the length of $\mathcal{O}_{Z,x}$, the lengths are at least 1 and sum
+to at most $\chi(\mathcal{O}_Z)$, and length one makes $x$ a simple base point (both
+[proved](Results#bert)). Also $L \cdot L = L \cdot C_1$ (proved). What is left:
 
-::: Named statement | len | The Koszul identity | KoszulIdentity
-$\chi(\mathcal{O}_Z) = L \cdot L$, from $0 \to L^{-2} \to L^{-1} \oplus L^{-1} \to \mathcal{O}_X \to
-\mathcal{O}_Z \to 0$.
-:::
-
-::: Named statement | zdl | Lengths | ZeroDimLength
-On a subscheme with finitely many points the lengths are at least 1 on the support and sum to at
-most $\chi(\mathcal{O}_Z)$.
-:::
-
-::: Named statement | llo | Length one | LocalLengthOne
-At a point where $\mathcal{O}_{Z,x}$ has length one, the local equations $f_1, f_2$ of the two
-members generate the maximal ideal. Then some equation is not in $\mathfrak{m}_x^2$ (proved, by
-Nakayama): the point is a simple base point.
+::: Named statement | len | The cut on a curve | CurveCut
+On $C_1$: $L \cdot C_1 = \chi(\mathcal{O}_{C_1 \cap C_2})$, i.e. $s_2|_{C_1}$ cuts out $C_1 \cap C_2$ as an
+effective Cartier divisor on $C_1$.
 :::
 
 $K(L) = \{a : t_a^* L \cong L\}$ is the kernel of the additive map $\varphi_L(a) = [t_a^*L] - [L]$,

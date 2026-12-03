@@ -67,6 +67,7 @@ attribute [open_point "|L| has no base points for n ≥ 3, and simple closed bas
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
 attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
+attribute [open_point "on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) (0BEU on the curve)"] OpenCurveCut
 attribute [open_point "Koszul: χ(𝒪_{C₁ ∩ C₂}) = L·L for two members meeting in points"]
   OpenKoszulIdentity
 attribute [open_point "on a 0-dimensional subscheme the lengths are ≥ 1 and sum to at most χ"]
@@ -342,6 +343,13 @@ attribute [publish "two members of |L| with no common curve component"] LengthBo
 attribute [publish "BaseLengthBound from Koszul, lengths and local length one"] openBaseLengthBound_of
 attribute [publish "the thesis theorem conditional on 8 open points (superseded)"]
   mainTheorem_of_openPoints_length
+attribute [publish "lengths on a 0-dimensional subscheme are ≥ 1 and sum to at most χ"]
+  openZeroDimLength
+attribute [publish "at length one the two local equations generate the maximal ideal"]
+  openLocalLengthOne
+attribute [publish "L·L = (L · C₁) for C₁ = Z(s₁)"] Koszul.selfIntersection_eq_curve
+attribute [publish "the thesis theorem conditional on 11 open points (superseded)"]
+  mainTheorem_of_openPoints_koszul
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 11 named statements: three about schemes
-in general (`Sard.ZeroSchemeClosedFibre`, `Sard.SameZeroSchemeUnit`, `Sard.H0EpsUpperBound`) and 8 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 9 named statements: three about schemes
+in general (`Sard.ZeroSchemeClosedFibre`, `Sard.SameZeroSchemeUnit`, `Sard.H0EpsUpperBound`) and 6 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -19,9 +19,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `TwistFamily` | the cokernel of ι : 𝒪^h → E_{C,A} is i_*N, N invertible of degree deg K − deg D (proved); left: maps φ_k : N → i^*L, not all zero, such that 𝒪_X^h → i_*(i^*L ⊗ N⁻¹), e_k ↦ φ_k, kills E^∨ (then A ≅ i^*L ⊗ N⁻¹ by equal degrees, Stacks 0B40); classically φ_k is the k-th coordinate of 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | dualMap of multiplication by t; the relation Σ v_k φ_k = 0 |
-| `LengthBoundProof.KoszulIdentity` | χ(𝒪_{C₁ ∩ C₂}) = L·L for two members meeting in finitely many points (0 → L⁻² → L⁻¹ ⊕ L⁻¹ → 𝒪 → 𝒪_Z → 0, additivity of χ, `intersectionNumber_two_eq_eulerCharacteristic`) | p. 1 | s₂ a nonzerodivisor on C₁ |
-| `LengthBoundProof.ZeroDimLength` | on a 0-dimensional subscheme the lengths are ≥ 1 on the support and sum to at most χ(𝒪_Z) | p. 1 | χ of a skyscraper |
-| `LengthBoundProof.LocalLengthOne` | at a point of length one, (f₁, f₂) is the maximal ideal of the local ring of the chart (the stalk of C₁ ∩ C₂ is A_P/(f₁, f₂)). With the first two and `twoMembers_of` (proved) it gives `BaseLengthBound` (`openBaseLengthBound_of`; length one ⇒ simple by Nakayama, `lengthOneSimple_of`) | p. 1 | stalk of a sum of ideal sheaves |
+| `Koszul.CurveCut` | on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) for two members meeting in points; with L·L = (L·C₁) (Stacks 0BEU, proved) it gives the Koszul identity χ(𝒪_{C₁∩C₂}) = L·L, and with the lengths (proved) `BaseLengthBound` (`openBaseLengthBound_of`, `openKoszulIdentity_of`) | p. 1 | s₂\|_{C₁} regular (a regular local ring is a UFD); Z(s₂\|_{C₁}) = C₁ ∩ C₂ over X |
 | `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) on X × X | p. 1 | Künneth (no library has it) |
 | `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | higher direct images (Mumford §13, §16) |
 | `Sard.ExistsPiecesWithTangentBounds` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, with an invertible extension of A along V(t + εu) with h⁰ ≥ 2h⁰(A) whenever u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
@@ -54,6 +52,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | Lemma 1.10 | dim ker δ(C, A) + 1 = hom | Lemma 1.10 | `Costruzione.finrank_ker_delta_add` (`Lemma110.lean`); `InfinitesimalCriterion` from `SmoothGenerically`, `SardStep`, `Pareschi18` (`InfinitesimalProof.lean`), 2026-12-03 |
 | `NormalIsCanonical` | N_C = i^*L ≅ ω_C on every smooth C ∈ \|L\| | Prop 1.8 | `InfBN.normalIsCanonical` (`CanonicalNormal.lean`: adjunction, K_X ≅ 𝒪_X, Ω_C ≅ ω_C), 2026-12-03 |
 | `BasePointsClosed` | the base points of \|L\| are closed points | p. 1 | `basePointsClosed_of` (`BasePointsClosed.lean`: each member has one curve component, as L·W > 0 is divisible by 2χ(L) = L²; a member through a closed point off the closure of a non-closed base point), 2026-12-03 |
+| `LengthBoundProof.ZeroDimLength` | on a 0-dimensional subscheme the lengths are ≥ 1 on the support and sum to at most χ(𝒪_Z) | p. 1 | `ZeroDim.zeroDimLength_of` (Stacks' components formula for χ in dimension 0), 2026-12-03 |
+| `LengthBoundProof.LocalLengthOne` | at length one the local equations f₁, f₂ generate the maximal ideal | p. 1 | `LocalLength.localLengthOne_of` (stalk of a sum of ideal sheaves), 2026-12-03 |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | `Sard.trivialH0` (`SardBaseChange.lean`: Γ(Z, p^*F) = ℂ[ε] ⊗ Γ(C, F), Stacks 02KH), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |

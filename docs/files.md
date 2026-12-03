@@ -61,6 +61,9 @@ statements still open are listed in [status.md](status.md).
 | `ImageOnCurveProof.lean` | **`ImageOnCurve` proved** (`imageOnCurve`): the coimage of φ is i_*G (Stacks 08KS), a nonzero coherent subsheaf of a line bundle on a smooth curve is invertible of class D' − P with P ≥ 0, and a mono between isomorphic invertible modules on a proper integral curve is an iso. |
 | `LMStable.lean` | `LMStability` (Prop 2.1, stability only) and `lmStableE_of`: `LMStableE` from it, the invariants being proved. `SurfaceBackground41`, `mainTheorem_of_41`: the theorem from 11 named statements. |
 | `HomCountProof.lean` | **`HomCount` proved** (`homCount`). H⁰(C, B ⊗ (i^*E)^∨) ≃ Hom_X(E, i_*B) for E a vector bundle (`h0TwistLinearEquiv`), i^*(E^∨) ≅ (i^*E)^∨, E^∨ reflexive so E^∨ ≅ (E)^∨; dim Hom(E, i_*B) = 1 (`finrank_hom_eq_one`). `SurfaceBackground42`, `mainTheorem_of_42`: the theorem from 10 named statements. |
+| `Koszul.lean` | `KoszulIdentity` from `CurveCut` (`koszulIdentity_of`); L·L = (L·C₁) (`selfIntersection_eq_curve`). |
+| `ZeroDim.lean` | **Lengths on a 0-dimensional subscheme** (`zeroDimLength_of`). |
+| `LocalLength.lean` | **Length one: the local equations generate the maximal ideal** (`localLengthOne_of`). |
 | `LengthBound.lean` | `BaseLengthBound` from `KoszulIdentity`, `ZeroDimLength`, `LengthOneSimple` (from `LocalLengthOne`, `lengthOneSimple_of`) and `TwoMembers` (proved, `twoMembers_of`). |
 | `PareschiSplit.lean` | **H⁰(L)\|_C has codimension ≤ 2 in H⁰(N_C)** (`InfBN.restrictionCodim`); `Pareschi18Vanishing`, `TranslationsIndependentFor`, `pareschi18Explicit_of_split`. |
 | `SardBaseChange.lean` | **Flat base change of H⁰ along ℂ → ℂ[ε]** (`Sard.sectionsDualBaseChange`), **`Sard.trivialH0`**; `linearIsDirection_of` (`ZeroSchemeClosedFibre`, `SameZeroSchemeUnit`), `existsPiecesWithTangents_of` (`H0EpsUpperBound`, `ExistsPiecesWithTangentBounds`). |

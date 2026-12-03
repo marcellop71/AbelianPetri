@@ -35,6 +35,9 @@ import AbelianPetri.PareschiExplicit
 import AbelianPetri.BasePointsClosed
 import AbelianPetri.KLRiemannRoch
 import AbelianPetri.LengthBound
+import AbelianPetri.LocalLength
+import AbelianPetri.ZeroDim
+import AbelianPetri.Koszul
 
 /-!
 # The named statements as closed propositions
@@ -632,8 +635,8 @@ theorem openPareschi18Explicit_of_split (h : OpenPareschi18Split) : OpenPareschi
   obtain ⟨nT, hv, hi⟩ := h X hdim L hamp n hn hh0 hNS
   exact InfBN.pareschi18Explicit_of_split hdim hamp nT hv hi
 
-/-- **The thesis's theorem, conditional on the 11 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hk : OpenKoszulIdentity)
+/-- The theorem conditional on 11 open points, the three base-locus length statements among them. -/
+theorem mainTheorem_of_openPoints_koszul (hc : OpenTwistFamily) (hk : OpenKoszulIdentity)
     (hz : OpenZeroDimLength) (hl : OpenLocalLengthOne) (hkun : OpenKLChiProduct)
     (hler : OpenKLChiKernelLe) (hF : Sard.ZeroSchemeClosedFibre) (hU : Sard.SameZeroSchemeUnit)
     (hE : Sard.H0EpsUpperBound) (hB : OpenPiecesWithTangentBounds) (hp : OpenPareschi18Split) :
@@ -641,5 +644,28 @@ theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hk : OpenKoszulIdentit
   mainTheorem_of_openPoints_length hc (openBaseLengthBound_of hk hz hl) hkun hler
     (openLinearIsDirection_of hF hU) (openExistsPiecesWithTangents_of hE hB) trivialH0_proved
     (openPareschi18Explicit_of_split hp)
+
+/-- `(L · C₁) = χ(𝒪_{C₁ ∩ C₂})` on the curve `C₁`, closed over the setting. -/
+def OpenCurveCut : Prop := OnEverySetting fun X _ _ L _ _ => ∀ hd, Koszul.CurveCut L hd
+
+/-- **`OpenZeroDimLength` is proved.** -/
+theorem openZeroDimLength : OpenZeroDimLength := fun _ _ _ _ _ _ _ _ _ _ _ => ZeroDim.zeroDimLength_of
+
+/-- **`OpenLocalLengthOne` is proved.** -/
+theorem openLocalLengthOne : OpenLocalLengthOne :=
+  fun _ _ _ _ L _ _ _ _ _ _ => LocalLength.localLengthOne_of L
+
+/-- `OpenKoszulIdentity` from the cut on the curve. -/
+theorem openKoszulIdentity_of (h : OpenCurveCut) : OpenKoszulIdentity :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS hd =>
+    Koszul.koszulIdentity_of L hd (h X hdim L hamp n hn hh0 hNS hd)
+
+/-- **The thesis's theorem, conditional on the 9 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcut : OpenCurveCut)
+    (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe) (hF : Sard.ZeroSchemeClosedFibre)
+    (hU : Sard.SameZeroSchemeUnit) (hE : Sard.H0EpsUpperBound) (hB : OpenPiecesWithTangentBounds)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_koszul hc (openKoszulIdentity_of hcut) openZeroDimLength
+    openLocalLengthOne hkun hler hF hU hE hB hp
 
 end AbelianPetri
