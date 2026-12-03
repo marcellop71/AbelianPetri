@@ -8,8 +8,10 @@ open point (`OpenPoints.lean`).
 
 ## Constructions
 
-::: Named statement | can | The canonical map | CanonicalMap
-There is a nonzero surjection $E_{C,A} \to i_*(A^\vee \otimes K_C)$ (§3).
+::: Named statement | can | The canonical map, on the curve | CanonicalQuotientOnCurve
+The restriction $E_{C,A}|_C$ has a nonzero map to a line bundle $N$ on $C$ with
+$N \otimes A \cong L|_C$. This gives the canonical map $E_{C,A} \to i_*(A^\vee \otimes K_C)$
+([below](Results#can)).
 :::
 
 ## Big theorems

@@ -183,3 +183,13 @@ maps onto $E$ up to rank; then $G \cap \mathcal{O}^m$ lies in a trivial summand
 $\mathcal{O}^k \subseteq \mathcal{O}^m$, the complement maps isomorphically onto $F/G$ (Hartogs), and
 $F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 :::
+
+::: Theorem | can | The canonical map | CanonicalMap canonicalMap_of_quotient divisorClass_canonical_eq_restriction
+Given the [named statement](Named-statements#can) on the curve, there is a surjection
+$E_{C,A} \to i_*(A^\vee \otimes K_C)$.
+
+A divisor $K$ on $C$ of degree $2g - 2$ with $h^0 = g$ has the class of $L|_C$: by adjunction
+$L|_C$ has degree $2g - 2$ and $h^1(L|_C) = h^2(\mathcal{O}_X) = 1$, and two such classes agree by
+Serre duality. So $N \cong A^\vee \otimes K_C$, a nonzero map gives one $E \to i_*N$, and every
+nonzero such map is onto (Prop. 3.1).
+:::
