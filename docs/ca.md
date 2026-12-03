@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 8 named statements: `OpenTwistFamily`, `OpenBasePointsClosed`, `OpenBaseLengthBound`, `OpenKLOrderChiLower`, `OpenLinearIsDirection`, `OpenExistsPiecesWithTangents`, `Sard.TrivialH0`, `OpenPareschi18NormalSpan` (`OpenPoints.lean`); earlier reductions (`OpenKLTranslations`, `OpenCokernelPairing`, `OpenExistsBNPieces`, `OpenBaseLocus`, `OpenCokernelClassInv`, …) stay published; `Sard.DegreeBound`, `OpenLineBundleH0`, `Sard.ExistsSmoothPiece`, `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
+| open | 8 named statements: `OpenTwistFamily`, `OpenBasePointsClosed`, `OpenBaseLengthBound`, `OpenKLOrderChiLower`, `OpenLinearIsDirection`, `OpenExistsPiecesWithTangents`, `Sard.TrivialH0`, `OpenPareschi18Explicit` (`OpenPoints.lean`); earlier reductions (`OpenPareschi18NormalSpan`, `OpenKLTranslations`, `OpenCokernelPairing`, `OpenExistsBNPieces`, `OpenBaseLocus`, `OpenCokernelClassInv`, …) stay published; `Sard.DegreeBound`, `OpenLineBundleH0`, `Sard.ExistsSmoothPiece`, `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 8 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |

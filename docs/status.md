@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_63` proves it from 8 named statements: `Sard.TrivialH0` (about
-curves in general) and `SurfaceBackground63` (`CokernelTwist.lean`). Of
+`AbelianPetri.mainTheorem_of_64` proves it from 8 named statements: `Sard.TrivialH0` (about
+curves in general) and the 7 statements about `(X, L, n)` of `mainTheorem_of_64` (`PareschiExplicit.lean`). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
 what is left is a family of maps `N → i^*L` satisfying the relation of `E^∨`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
@@ -24,7 +24,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Sard.ExistsPiecesWithTangents` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that A extends with its sections along V(t + εu) whenever the direction u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
 | `Sard.LinearIsDirection` | every deformation of C_t ⊂ X cut by a section of L[ε] is V(t + εu), u ∈ H⁰(L) | Cor 1.9 | H⁰(X[ε], L[ε]) = H⁰(L) ⊗ ℂ[ε] |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε], C proper, h⁰ of a pulled-back line bundle is 2 h⁰(C, F); gives `TrivialExtends` (`trivialExtends_of`) | Cor 1.9 | flat base change for H⁰ |
-| `Sard.Pareschi18NormalSpan` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations, spanning by its linear (V(t + εs)) and abstractly trivial values, with, for those u: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved) | Prop 1.8 [Pareschi] | first-order deformations, a Čech computation; spanning from dφ_L |
+| `InfBN.Pareschi18Explicit` | for the Costruzione of p. 11 and ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved), and a normal map nT of the tangent vectors of X: the restrictions s\|_C and the nT ξ span H⁰(N_C); A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ; A extends along the translation of C by ξ ⇒ ν(nT ξ) kills im δ. The two families are built: `linearDeform` (V(t + εs), flat over ℂ[ε] with closed fibre C, Stacks 062Y) and `translationDeform` (c ↦ c + εξ); spanning reduces to `RestrictionCodim` and `TranslationsIndependent` (`normalSpanning_of`) | Prop 1.8 [Pareschi] | a Čech computation; nT = the derivative of t along ξ; coker(H⁰(L) → H⁰(N_C)) = H¹(𝒪_X), dφ_L |
 
 ### No longer needed
 

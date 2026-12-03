@@ -31,6 +31,7 @@ import AbelianPetri.BaseLocusCount
 import AbelianPetri.SardBN
 import AbelianPetri.CokernelTwist
 import AbelianPetri.KLGroup
+import AbelianPetri.PareschiExplicit
 
 /-!
 # The named statements as closed propositions
@@ -119,6 +120,9 @@ def OpenExistsPiecesWithTangents : Prop :=
   OnEverySetting fun X _ _ L _ n => Sard.ExistsPiecesWithTangents X L n
 /-- A family `φ_k : N → i^*L` whose twist kills `E^∨`, closed over the setting. -/
 def OpenTwistFamily : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.TwistFamily X L
+/-- Prop. 1.8 on the linear deformations and the translations, closed over the setting. -/
+def OpenPareschi18Explicit : Prop :=
+  OnEverySetting fun X _ _ L _ n => InfBN.Pareschi18Explicit X L n
 /-- One Brill–Noether piece over `|L|` per stratum `(r, d)`, closed over the setting. -/
 def OpenExistsBNPieces : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNPieces X L n
 /-- `h⁰(C, lineBundle D) = h⁰(D)` on the curves of `|L|`, closed over the setting. -/
@@ -504,11 +508,22 @@ theorem openBaseLocus_of_kl (hcl : OpenBasePointsClosed) (hlen : OpenBaseLengthB
   exact baseLocus_of X L n (hcl X hdim L hamp n hn hh0 hNS) (hlen X hdim L hamp n hn hh0 hNS)
     (openKLTranslations_of hcl hK X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+/-- The theorem conditional on `Pareschi18NormalSpan`. -/
+theorem mainTheorem_of_openPoints_normalSpan (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
     (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
     (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_openPoints_kl hc hcl hlen (openKLTranslations_of hcl hK) hA hP hT hp
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+    (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
+    (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18Explicit) : MainTheorem :=
+  mainTheorem_of_64 hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hcl X hdim L hamp n hn hh0 hNS,
+      hlen X hdim L hamp n hn hh0 hNS, openKLTranslations_of hcl hK X hdim L hamp n hn hh0 hNS,
+      hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

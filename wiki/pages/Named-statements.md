@@ -68,12 +68,14 @@ back from $C$ is $2\,h^0$; so along a trivial deformation every line bundle exte
 its sections.
 :::
 
-::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18NormalSpan
-A normal section $u \in H^0(C, N_C)$, $N_C = L|_C \cong K_C$, gives a first-order deformation
-$V(t + \varepsilon\tilde u)$ of $C$ in $X$. If $A$ extends along it with all its sections, then
-$\nu(u)$ vanishes on the image of $\delta(C, A)$, where
+::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Explicit
+Two families of first-order deformations of $C = V(t)$ in $X$ are built: $V(t + \varepsilon s)$
+for $s \in H^0(L)$ (flat over $\mathbb{C}[\varepsilon]$ with closed fibre $C$, [proved](Results#l110)),
+with normal section $s|_C$, and the translation $c \mapsto c + \varepsilon\xi$ by a tangent
+vector $\xi$ of $X$ at the origin, with normal section $n_T(\xi)$. The statement: the $s|_C$ and
+$n_T(\xi)$ span $H^0(N_C)$, and if $A$ extends with all its sections along the deformation with
+normal section $u$, then $\nu(u)$ vanishes on the image of $\delta(C, A)$, where
 $\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality. Since $\nu$ is
-an isomorphism ([proved](Results#l110)), a $w$ with $\delta(C, A)\,w \ne 0$ gives a deformation
-along which $A$ does not extend. The deformations used are $V(t + \varepsilon s)$, $s \in H^0(L)$,
-and abstractly trivial ones (vector fields of $X$); together they span $H^0(N_C)$.
+an isomorphism, a $w$ with $\delta(C, A)\,w \ne 0$ gives a deformation along which $A$ does not
+extend.
 :::

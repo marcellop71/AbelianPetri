@@ -66,6 +66,8 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "Prop 1.8 on the linear deformations V(t + εs) and the translations of C"]
+  OpenPareschi18Explicit
 attribute [open_point "K(L) = {a : t_a^*L ≅ L} has at least χ(L)² points"] OpenKLOrderChiLower
 attribute [open_point "K(L) = {a : t_a^*L ≅ L} has exactly χ(L)² points (Mumford)"] OpenKLOrderChi
 attribute [open_point "maps φ_k : N → i^*L, not all zero, whose twist 𝒪^h → i_*(i^*L ⊗ N⁻¹) kills E^∨"]
@@ -298,6 +300,13 @@ attribute [publish "translations preserving L preserve the base locus of |L|"] K
 attribute [publish "KLTranslations from closed base points and |K(L)| ≥ χ(L)²"] openKLTranslations_of
 attribute [publish "the thesis theorem conditional on KLTranslations (superseded)"]
   mainTheorem_of_openPoints_kl
+attribute [publish "V(t + εs) is flat over ℂ[ε] with closed fibre C_t"] InfBN.linearZero_flat
+attribute [publish "Prop 1.8 for linear or trivial deformations from the explicit families"]
+  InfBN.pareschi18For_of_explicit
+attribute [publish "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"]
+  mainTheorem_of_64
+attribute [publish "the thesis theorem conditional on Pareschi18NormalSpan (superseded)"]
+  mainTheorem_of_openPoints_normalSpan
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

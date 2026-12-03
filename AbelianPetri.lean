@@ -69,3 +69,4 @@ import AbelianPetri.SardDegree
 import AbelianPetri.SardBN
 import AbelianPetri.CokernelTwist
 import AbelianPetri.KLGroup
+import AbelianPetri.PareschiExplicit
