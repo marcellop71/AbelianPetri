@@ -41,3 +41,4 @@ import AbelianPetri.LMDualFree
 import AbelianPetri.DegDual
 import AbelianPetri.ImageOnCurveProof
 import AbelianPetri.LMStable
+import AbelianPetri.HomCountProof

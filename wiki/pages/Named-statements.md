@@ -1,8 +1,8 @@
 # The named statements
 
-These eleven propositions are what the theorem still rests on (three more are now proved:
-[global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi) and
-[the image on the curve](Results#image); the invariants in Prop. 2.1 are [proved](Results#lminv)). Each is stated in Lean for given
+These ten propositions are what the theorem still rests on (four more are now proved:
+[global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi),
+[the image on the curve](Results#image) and [the hom count](Results#count); the invariants in Prop. 2.1 are [proved](Results#lminv)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
@@ -17,11 +17,6 @@ sheaves.
 ::: Named statement | flat | Flat subsheaves of trivial sheaves | FlatInTrivial
 A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
 $\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
-:::
-
-::: Named statement | count | Counting homomorphisms | HomCount
-If every nonzero $\varphi : E \to i_*(A^\vee \otimes K_C)$ factors through the canonical map and
-every nonzero endomorphism of $E$ is invertible, then $\hom(E, i_*(A^\vee \otimes K_C)) = 1$ (§3).
 :::
 
 ## Constructions

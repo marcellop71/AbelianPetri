@@ -67,7 +67,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 11 open points left"]
+attribute [publish "the thesis theorem, conditional on the 10 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -95,6 +95,12 @@ attribute [publish "OpenImageOnCurve, proved"] openImageOnCurve
 attribute [publish "LMStableE from LMStability: the invariants of E_{C,A} are proved"] lmStableE_of
 attribute [publish "OpenLMStableE from OpenLMStability"] openLMStableE_of
 attribute [publish "the thesis theorem from 11 named statements"] mainTheorem_of_41
+attribute [publish "H⁰(C, B ⊗ (i^*E)^∨) ≃ Hom(E, i_*B) for E a vector bundle"] h0TwistLinearEquiv
+attribute [publish "dim Hom(E, P) = 1 when every nonzero map factors through can and End(E) is a division algebra"]
+  finrank_hom_eq_one
+attribute [publish "HomCount, proved"] homCount
+attribute [publish "OpenHomCount, proved"] openHomCount
+attribute [publish "the thesis theorem from 10 named statements"] mainTheorem_of_42
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

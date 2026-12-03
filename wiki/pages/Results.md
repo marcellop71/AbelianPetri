@@ -85,6 +85,16 @@ $K - D - P$ with $P \ge 0$. If $\deg P = 0$ then $P = 0$, and a mono between iso
 bundles on a proper integral curve is an isomorphism.
 :::
 
+::: Theorem | count | Counting homomorphisms (§3) | HomCount homCount h0TwistLinearEquiv finrank_hom_eq_one
+If every nonzero $\varphi : E \to i_*B$ factors through $\mathrm{can}$ and every nonzero
+endomorphism of $E$ is invertible, then $h^0(C, B \otimes i^*E^\vee) = 1$.
+
+$E$ and $E^\vee$ are vector bundles and $E^\vee$ is the dual of $E$, so
+$H^0(C, B \otimes i^*E^\vee) \cong \mathrm{Hom}_C(i^*E, B) \cong \mathrm{Hom}_X(E, i_*B)$.
+Composition with $\mathrm{can}$ identifies $\mathrm{End}(E)$ with $\mathrm{Hom}(E, i_*B)$, and a
+finite-dimensional $\mathbb{C}$-algebra whose nonzero elements are units is $\mathbb{C}$.
+:::
+
 ::: Lemma | lminv | The invariants of $E$ (Prop. 2.1) | lmStableE_of lmDual_invariants isFiniteLocallyFree_lmDual degH_dual
 $E^\vee_{C,A}$ is a vector bundle, of rank $h^0(A)$, with $c_1 \cdot H = -2n$ and $\chi = n - \deg A$;
 so $E_{C,A}$ has rank $h^0(A)$, $c_1 \cdot H = 2n = 2\chi(L)$ and $\chi = n - \deg A$.
