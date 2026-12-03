@@ -50,6 +50,8 @@ attribute [open_point "Mukai: the kernel of φ is homogeneous (Mukai 4.6, 4.14)"
   OpenMukaiKernelHomogeneous
 attribute [open_point "Prop 2.1 for E = (E^∨)^∨: μ_H-stability and invariants"]
   OpenLMStableE
+attribute [open_point "Prop 2.1: E_{C,A} is μ_H-stable"]
+  OpenLMStability
 attribute [open_point "Prop 3.14: the kernel of φ is unipotent"]
   OpenProp314
 attribute [open_point "Prop 3.15: non-split extensions of E by 𝒪_X are stable"]
@@ -65,7 +67,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 12 open points left"]
+attribute [publish "the thesis theorem, conditional on the 11 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -74,6 +76,10 @@ attribute [publish "h¹(𝒪_X) ≤ 2 on an abelian surface (Hodge symmetry, MMP
 attribute [publish "Serre duality for vector bundles on the abelian surface"] finrank_dual_eq
 attribute [publish "χ(F^∨) = χ(F) for a vector bundle F on the abelian surface"] chi_dual_eq
 attribute [publish "E_{C,A} is a vector bundle"] isFiniteLocallyFree_lmE
+attribute [publish "E^∨_{C,A} is a vector bundle"] isFiniteLocallyFree_lmDual
+attribute [publish "ker(R^h ↠ R/(f)) ≅ R^h over a local ring"] LMDualAlgebra.nonempty_ker_linearEquiv_of_surjective
+attribute [publish "rank, c₁·H and χ of E^∨_{C,A}"] lmDual_invariants
+attribute [publish "χ(E_{C,A}) = n - deg A"] chi_lmE
 attribute [publish "χ(𝒪_X) = 0 ↔ h¹(𝒪_X) ≥ 2"] chiStructureZero_iff
 attribute [publish "Hodge symmetry in degree one, lower half: h⁰(Ω¹) ≤ h¹(𝒪) on a smooth projective surface"]
   finrank_differentials_le_finrank_unit_one_of_surface
@@ -81,6 +87,14 @@ attribute [publish "h¹(𝒪_X) ≥ 2 on an abelian surface"] h1StructureTwo
 attribute [publish "χ(𝒪_X) = 0 on an abelian surface"] chiStructureZero
 attribute [publish "OpenH1StructureTwo, proved"] openH1StructureTwo
 attribute [publish "OpenChiStructureZero, proved"] openChiStructureZero
+attribute [publish "rk F^∨ = rk F for a vector bundle"] rk_dual
+attribute [publish "c₁(F^∨)·H = -c₁(F)·H for a vector bundle on the abelian surface"] degH_dual
+attribute [publish "rank, c₁·H, χ of E_{C,A} from those of E^∨_{C,A}"] lmE_invariants
+attribute [publish "ImageOnCurve (Prop 3.1), proved"] imageOnCurve
+attribute [publish "OpenImageOnCurve, proved"] openImageOnCurve
+attribute [publish "LMStableE from LMStability: the invariants of E_{C,A} are proved"] lmStableE_of
+attribute [publish "OpenLMStableE from OpenLMStability"] openLMStableE_of
+attribute [publish "the thesis theorem from 11 named statements"] mainTheorem_of_41
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

@@ -1,8 +1,8 @@
 # The named statements
 
-These twelve propositions are what the theorem still rests on (two more, global
-generation by a basis and $\chi(\mathcal{O}_X) = 0$, are now [proved](Results#gen),
-[proved](Results#chi)). Each is stated in Lean for given
+These eleven propositions are what the theorem still rests on (three more are now proved:
+[global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi) and
+[the image on the curve](Results#image); the invariants in Prop. 2.1 are [proved](Results#lminv)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
@@ -26,12 +26,6 @@ every nonzero endomorphism of $E$ is invertible, then $\hom(E, i_*(A^\vee \otime
 
 ## Constructions
 
-::: Named statement | image | The image on the curve | ImageOnCurve
-For a nonzero $\varphi : E \to i_*(A^\vee \otimes K_C)$ there are an effective $P$ and a surjection
-$E \to i_*(A^\vee \otimes K_C(-P))$, and $\varphi$ is surjective when $\deg P = 0$ (Prop. 3.1).
-As stated, the surjection is not tied to $\varphi$.
-:::
-
 ::: Named statement | can | The canonical map | CanonicalMap
 There is a nonzero surjection $E_{C,A} \to i_*(A^\vee \otimes K_C)$ (§3).
 :::
@@ -49,12 +43,9 @@ $c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
 
 ## The thesis's own arguments
 
-::: Named statement | lmstable | Prop. 2.1 for $E$ | LMStableE
-$E_{C,A}$ is $\mu_H$-stable, with $c_1 \cdot H = 2\chi(L)$, rank $h^0(A)$ and
-$\chi = n - \deg A$ (Prop. 2.1).
-
-Proved toward it: $E_{C,A}$ is a [vector bundle](Results#r-bundle), and
-$\chi(F^\vee) = \chi(F)$ for vector bundles on $X$.
+::: Named statement | lmstable | Prop. 2.1: stability of $E$ | LMStability
+$E_{C,A}$ is $\mu_H$-stable (Prop. 2.1). Its invariants, $c_1 \cdot H = 2\chi(L)$, rank $h^0(A)$ and
+$\chi = n - \deg A$, are [proved](Results#lminv).
 :::
 
 ::: Named statement | p314 | Prop. 3.14 | Prop314

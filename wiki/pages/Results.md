@@ -73,6 +73,29 @@ $W \cap \overline{W} = 0$ (MMP, degree-one Hodge decomposition), so
 $2h^0(\Omega^1_X) \le b_1 = h^0(\Omega^1_X) + h^1(\mathcal{O}_X)$.
 :::
 
+::: Theorem | image | The image on the curve (Prop. 3.1) | ImageOnCurve imageOnCurve
+For a nonzero $\varphi : E \to i_*B$, $B = \mathcal{O}_C(K - D)$, the image of $\varphi$ is
+$i_*B(-P)$ for an effective $P$, and $\varphi$ is onto when $\deg P = 0$.
+
+The coimage of $\varphi$ is coherent and killed by the ideal of $C$, so it is $i_*G$ with
+$G \subseteq B$ ($i_*$ is fully faithful). A nonzero coherent subsheaf of a line bundle on a smooth
+curve is invertible: its stalks are nonzero submodules of free rank-one modules over discrete
+valuation rings or the function field. Comparing meromorphic sections, its class is that of
+$K - D - P$ with $P \ge 0$. If $\deg P = 0$ then $P = 0$, and a mono between isomorphic line
+bundles on a proper integral curve is an isomorphism.
+:::
+
+::: Lemma | lminv | The invariants of $E$ (Prop. 2.1) | lmStableE_of lmDual_invariants isFiniteLocallyFree_lmDual degH_dual
+$E^\vee_{C,A}$ is a vector bundle, of rank $h^0(A)$, with $c_1 \cdot H = -2n$ and $\chi = n - \deg A$;
+so $E_{C,A}$ has rank $h^0(A)$, $c_1 \cdot H = 2n = 2\chi(L)$ and $\chi = n - \deg A$.
+
+At a point of $C$ with local equation $f$, $E^\vee$ is the kernel of a surjection
+$R^h \to R/(f)$, which is free of rank $h$ after a change of coordinates; off $C$ it is $R^h$.
+Dualising a vector bundle keeps rank and $\chi$ (Serre duality, $K_X \cong \mathcal{O}_X$) and
+negates $c_1 \cdot H$: tensoring the sequences of $C$ with $W$ gives
+$\chi(W \otimes L) + \chi(W \otimes L^{-1}) - 2\chi(W) = 2\operatorname{rk}(W)\chi(L)$.
+:::
+
 ::: Lemma | r-bundle | Serre duality for vector bundles | finrank_dual_eq chi_dual_eq isFiniteLocallyFree_lmE
 For a vector bundle $F$ on $X$: $h^i(F) = h^{2-i}(F^\vee)$, so $\chi(F^\vee) = \chi(F)$. The dual of a
 coherent sheaf on $X$ is a vector bundle; in particular $E_{C,A} = (E^\vee_{C,A})^\vee$ is one.

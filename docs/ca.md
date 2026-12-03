@@ -22,17 +22,16 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 12 named statements, each closed over the setting (`OpenDegreeDivisible`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`) |
-| conditional | `mainTheorem_of_openPoints`: the theorem, with the 12 open points as `status_deps` |
+| open | 11 named statements, each closed over the setting (`OpenDegreeDivisible`, …, `OpenLMStability`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); also `OpenLMStableE`, reduced to `OpenLMStability` (`openLMStableE_of`) |
+| conditional | `mainTheorem_of_openPoints`: the theorem, with the 11 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 
 ## Why it matters here
 
 - **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 12 statement ids (`OpenLMGeneration`,
-  `OpenChiStructureZero` and `OpenH1StructureTwo` are now *proved*, by `openLMGeneration`,
-  `openChiStructureZero`, `openH1StructureTwo`). When one of them is
+  main theorem as conditional on exactly 11 statement ids (`OpenLMGeneration`,
+  `OpenChiStructureZero`, `OpenH1StructureTwo` and `OpenImageOnCurve` are now *proved*). When one of them is
   proved, here or in another project, the status follows from the ids alone.
 - **A proof elsewhere counts.** A theorem in any project whose statement has the
   same address as an open point proves it; its name and file do not matter. The

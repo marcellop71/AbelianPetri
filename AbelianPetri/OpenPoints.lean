@@ -6,6 +6,7 @@ Authors: Marcello Paris
 import AbelianPetri.LMGenerationProof
 import AbelianPetri.StructureChi
 import AbelianPetri.HodgeSymmetry
+import AbelianPetri.LMStable
 
 /-!
 # The named statements as closed propositions
@@ -16,7 +17,8 @@ with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a singl
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
 `openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
-theorem as conditional on exactly the 12 others.
+theorem as conditional on exactly 11: `OpenImageOnCurve` is proved (`openImageOnCurve`) and
+`OpenLMStableE` is reduced to `OpenLMStability` (`openLMStableE_of`).
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -62,6 +64,8 @@ def OpenMukaiKernelHomogeneous : Prop :=
   OnEverySetting fun X _ _ L _ _ => MukaiKernelHomogeneous X L
 /-- `LMStableE`, closed over the setting. -/
 def OpenLMStableE : Prop := OnEverySetting fun X _ _ L _ n => LMStableE X L n
+/-- `LMStability` (Prop 2.1, stability of `E_{C,A}`), closed over the setting. -/
+def OpenLMStability : Prop := OnEverySetting fun X _ _ L _ _ => LMStability X L
 /-- `Prop314`, closed over the setting. -/
 def OpenProp314 : Prop := OnEverySetting fun X _ _ L _ _ => Prop314 X L
 /-- `ExtensionStable`, closed over the setting. -/
@@ -90,20 +94,29 @@ theorem openH1StructureTwo : OpenH1StructureTwo :=
 theorem openChiStructureZero : OpenChiStructureZero :=
   openChiStructureZero_of_h1 openH1StructureTwo
 
-/-- **The thesis's theorem, conditional on the 12 open points left.** -/
-theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible)
-    (hF : OpenFlatInTrivial) (hImg : OpenImageOnCurve)
+/-- `OpenImageOnCurve`, proved (`imageOnCurve`). -/
+theorem openImageOnCurve : OpenImageOnCurve := fun X _ _ _ L _ _ _ _ _ _ => by
+  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
+  exact imageOnCurve X L
+
+/-- **`OpenLMStableE` from `OpenLMStability`**: the invariants of `E_{C,A}` are proved. -/
+theorem openLMStableE_of (h : OpenLMStability) : OpenLMStableE :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    lmStableE_of X hdim L hamp n (by rw [chi_eq_h0 X hdim L hamp, hh0])
+      (h X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 11 open points left.** -/
+theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible) (hF : OpenFlatInTrivial)
     (hcan : OpenCanonicalMap) (hcount : OpenHomCount) (hBog : OpenBogomolovSemistable)
-    (hM : OpenMukaiKernelHomogeneous) (hE : OpenLMStableE) (h314 : OpenProp314)
+    (hM : OpenMukaiKernelHomogeneous) (hS : OpenLMStability) (h314 : OpenProp314)
     (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
-  mainTheorem_of_38 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  mainTheorem_of_41 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
-      openLMGeneration X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
-      openChiStructureZero X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
-      hImg X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
-      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
-      hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,
-      hcount X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
+      hF X hdim L hamp n hn hh0 hNS, hS X hdim L hamp n hn hh0 hNS,
+      hM X hdim L hamp n hn hh0 hNS, hcan X hdim L hamp n hn hh0 hNS,
+      h314 X hdim L hamp n hn hh0 hNS, hext X hdim L hamp n hn hh0 hNS,
+      h315 X hdim L hamp n hn hh0 hNS, hcount X hdim L hamp n hn hh0 hNS,
+      h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

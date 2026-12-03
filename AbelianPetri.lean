@@ -37,3 +37,7 @@ import AbelianPetri.LMGenerationProof
 import AbelianPetri.StructureChi
 import AbelianPetri.BundleDuality
 import AbelianPetri.HodgeSymmetry
+import AbelianPetri.LMDualFree
+import AbelianPetri.DegDual
+import AbelianPetri.ImageOnCurveProof
+import AbelianPetri.LMStable
