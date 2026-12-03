@@ -12,9 +12,6 @@ G. Pareschi).
    H⁰(A) ⊗ H⁰(K_C ⊗ A^∨) → H⁰(K_C) is injective for every A with
    h⁰(A) = r + 1 and deg A = d (Prop. 3.2).
 
-In Lean: the statement is `MainTheorem` in [`AbelianPetri/Statement.lean`](AbelianPetri/Statement.lean),
-the proof `mainTheorem : MainTheorem` in [`AbelianPetri/Petri/MainProof.lean`](AbelianPetri/Petri/MainProof.lean).
-
 How the Lean statement reads:
 
 - "C ∈ |H|" is the zero scheme of a *nonzero* section t of L; "smooth" is
