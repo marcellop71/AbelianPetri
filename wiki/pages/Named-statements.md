@@ -1,11 +1,13 @@
-# The named statements
+# Chapter 1 and the linear system
 
-These three propositions are what the theorem still rests on. Everything else is proved:
-among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
+The statements of chapter 1 and of the first page of the thesis, all proved: the base locus of
+$|L|$ and the group $K(L)$, the Brill–Noether strata over $|L|$, first-order deformations, and
+Pareschi's Proposition 1.8. Other results are on [Results](Results): among them
+[Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
-Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
-Lean for given $(X, L, n)$; closed over the setting of the theorem it is a single proposition,
-published as a CA open point (`OpenPoints.lean`).
+Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each statement is
+given in Lean for $(X, L, n)$; closed over the setting of the theorem it is a single proposition
+(`OpenPoints.lean`).
 
 ## A construction on the curve
 
@@ -14,7 +16,7 @@ chapter 3 is [proved](Results#cs).
 
 ## Chapter 1
 
-The infinitesimal criterion is proved from the statements below ([how](Results#l110)). The
+The infinitesimal criterion is proved from the statements below, each proved ([how](Results#l110)). The
 family argument of Cor. 1.9 runs over $|L|$ alone: deformations of $C$ that translate it are
 abstractly trivial, so $A$ extends along them for free.
 
@@ -36,7 +38,7 @@ $M = \mu^* L \otimes \mathrm{pr}_2^* L^\vee$: the shear $(x, y) \mapsto (x + y, 
 $\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and Künneth $\chi(\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee) = \chi(L)\chi(L^\vee)$ is
 [proved](Results#bert) (Leray along the second factor). $R^i \mathrm{pr}_{1*} M$ vanishes for $i \ne 2$ and $R^2$ lives on
 $K(L)$, which is closed and finite (all [proved](Results#bert)); $\chi(M) \le |K(L)|$ follows once
-each stalk has length one. What is left:
+each stalk has length one:
 
 The reducedness of $K(L)$ (the maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of
 $R^2 \mathrm{pr}_{1*} M$ at each $x \in K(L)$) is [proved](Results#kl). If a stalk is not killed,
@@ -49,9 +51,9 @@ and $T_0 K(L) = 0$ (Cartier) makes $b$ constant.
 Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is
 defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and a line bundle on a
 first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
-Two statements give the Brill–Noether pieces:
+The Brill–Noether strata:
 
-::: Named statement | sard | Brill–Noether strata over $L$ (reduced) | ExistsBNStratumPoincare
+::: Theorem | sard | Brill–Noether strata over $L$ (reduced) | ExistsBNStratumPoincare openBNStratumPoincare
 For each $(r, d)$ the reduced stratum of $W^r_d$ where the Petri map fails, inside the relative
 Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poincaré family whose
 restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.

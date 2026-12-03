@@ -1,8 +1,8 @@
 # Files
 
 All files are in `AbelianPetri/`. "X from Y" means the file proves X with the
-named statements Y as hypotheses; "proved" means no hypothesis is left. The named
-statements still open are listed in [status.md](status.md).
+named statements Y as hypotheses; "proved" means no hypothesis is left. Every statement
+the theorem uses is proved; [status.md](status.md) lists them.
 
 ## Definitions and statement
 

@@ -131,10 +131,11 @@ def status_table():
     rows = ["| kind | statements |", "|---|---|"]
     named = [d for d, w in WHERE.items() if w[3] == "Named statement"]
     rows.append(f"| named statements | {len(named)}: " + ", ".join(link(d) for d in named) + " |")
-    m = REG.get(NS + "mainTheorem_of_openPoints")
+    m = REG.get(NS + "mainTheorem")
     if m:
-        rows.append(f"| CA status of the theorem | {m['status']}, on "
-                    f"{len(m.get('status_deps') or [])} open points |")
+        deps = m.get("status_deps") or []
+        rows.append(f"| CA status of the theorem | {m['status']}"
+                    + (f", on {len(deps)} open points |" if deps else ", no open point |"))
     return "\n".join(rows)
 
 def ca_table():
@@ -176,7 +177,7 @@ for page, txt in PAGES.items():
     (OUT / f"{page}.md").write_text(gh_math(txt).rstrip() + FOOT)
 (OUT / "_Sidebar.md").write_text(
     "**[Home](Home)**\n\n"
-    "- [The argument](The-argument)\n- [Named statements](Named-statements)\n"
+    "- [The argument](The-argument)\n- [Chapter 1 and the linear system](Named-statements)\n"
     "- [Results](Results)\n- [Catalogue of classical results](Catalogue)\n"
     "- [Notes on the thesis](Notes-on-the-thesis)\n"
     "- [Content addresses](Content-addresses)\n")

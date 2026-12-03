@@ -1,7 +1,7 @@
 # The argument, from the theorem down
 
 Part 1 is chapter 2 of the thesis, part 2 chapter 3. Each step names the statements it uses;
-those not proved yet are on [Named statements](Named-statements), the general results on
+chapter 1 and the linear system are on [their own page](Named-statements), the general results on
 [Results](Results).
 
 ## Part 1: no line bundles with negative Brill–Noether number

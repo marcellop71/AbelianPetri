@@ -23,6 +23,11 @@ namespace AbelianPetri
 theorem openPetriClosedOnStratum : OpenPetriClosedOnStratum :=
   openPetriClosedOnStratum_of_kernelMul Sard.KernelMul.kernelMulModelHolds'
 
+/-- **The Brill–Noether strata over `|L|`** in the relative Picard atlas, with a Poincaré family,
+base-point freeness open and Petri failure closed on them, on every setting. -/
+theorem openBNStratumPoincare : OpenBNStratumPoincare :=
+  openBNStratumPoincare_of_petri openPetriClosedOnStratum
+
 /-- **The theorem of the thesis** (Paris 2000), as stated in `MainTheorem`: on a complex abelian
 surface with `NS(X) = ℤ c₁(L)`, `L` ample with `h⁰(L) = n ≥ 2`, no smooth curve of `|L|` carries a
 `g^r_d` with `ρ < -r(r + 2)`, and on the generic curve of `|L|`, which is smooth, the Petri map is

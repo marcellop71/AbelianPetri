@@ -29,13 +29,11 @@ coordinating.
 
 ## Why it matters here
 
-- **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 3 statement ids (`OpenLMGeneration`,
-  `OpenChiStructureZero`, `OpenH1StructureTwo`, `OpenImageOnCurve` and `OpenHomCount` are now
-  *proved*). When one of them is
-  proved, here or in another project, the status follows from the ids alone.
+- **What a theorem rests on is data, not prose.** While the proof was in progress the registry
+  recorded the main theorem as conditional on the statement ids of the named statements left; as
+  each was proved its status followed from the ids alone. It is now recorded as proved.
 - **A proof elsewhere counts.** A theorem in any project whose statement has the
-  same address as an open point proves it; its name and file do not matter. The
+  same address as an open point proves it (this is how a statement open here could be closed elsewhere); its name and file do not matter. The
   address depends on the definitions the statement uses, down to Mathlib and
   Stacks, so the other project must state it over the same definitions.
 - **Citing by content.** A statement id names one proposition exactly; a name

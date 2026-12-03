@@ -37,15 +37,14 @@ These come in four pieces, each proved:
 
 ---
 
-## Kodaira vanishing, in the form $\chi(L) = h^0(L)$
+## Kodaira vanishing
 
-For $L$ ample on a complex abelian surface, $\chi(L) = h^0(L)$.
+For $L$ ample on a complex abelian surface, $H^i(X, L) = 0$ for $i > 0$, hence
+$\chi(L) = h^0(L)$.
 
-- **Lean:** `AbelianPetri.chi_eq_h0`, `AbelianPetri/Kodaira.lean`. Status: proved.
+- **Lean:** `AbelianPetri.finrank_cohomology_eq_zero_of_pos` (the vanishing) and
+  `AbelianPetri.chi_eq_h0`, `AbelianPetri/Kodaira.lean`. Status: proved.
 - **Hypotheses in Lean:** an abelian surface over $\mathbb C$, `L` invertible and ample.
-- **Gap:** the vanishing $H^i(X, L) = 0$ for $i > 0$ is proved in the same file
-  (`finrank_cohomology_eq_zero_of_pos`), but it is not published in the registry. Only
-  `chi_eq_h0` carries a registry status.
 - **Rests on:** Serre duality with $K_X \cong \mathcal O_X$ and Kodaira vanishing for
   $L^\vee$ from MMP
   (`MMP.Mori.subsingleton_derivedCohomologyOverField_dualSheaf_of_isAmple_complex`).

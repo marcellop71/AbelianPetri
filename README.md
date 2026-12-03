@@ -14,27 +14,73 @@ G. Pareschi).
 
 ## Status
 
+The theorem is **proved**, with no hypothesis left.
+
 | | |
 |---|---|
-| statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| status | **proved**: `AbelianPetri.mainTheorem : MainTheorem` and `mainTheoremFull : MainTheoremFull` (with the ρ < 0 clause of part 2), in `AbelianPetri/Petri/MainProof.lean`, with no hypothesis left. `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry`. The cited results are proved as well: Pareschi's Prop 1.8, K(L) reduced of order h⁰(L)², the Brill–Noether strata over \|L\| with base-point freeness open and Petri failure closed on them, Bertini in characteristic 0, generic smoothness, Bogomolov's inequality, Prop 3.15 and the canonical sequence of chapter 3. The [wiki catalogue](../../wiki/Catalogue) lists the classical results proved along the way |
+| statement | `AbelianPetri.MainTheorem` ([`AbelianPetri/Statement.lean`](AbelianPetri/Statement.lean)); `MainTheoremFull` adds the clause "no such A exists when ρ < 0" to part 2 |
+| proof | `AbelianPetri.mainTheorem : MainTheorem`, `mainTheoremFull : MainTheoremFull` ([`AbelianPetri/Petri/MainProof.lean`](AbelianPetri/Petri/MainProof.lean)) |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | none left. Earlier reductions and the statements they went through are kept in the source and the registry (status *open* there means: a `Prop` that was a waypoint and is not proved as stated, not something the theorem rests on) |
+| cited results | proved here as well, none assumed: Pareschi's Prop 1.8, Bogomolov's inequality, Bertini, the facts on K(L), the Brill–Noether strata in the relative Picard scheme |
 | content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *proved* |
 
-A named statement is a `Prop` with a reference to the thesis. It enters as a
-hypothesis, not an axiom, so the hypothesis list is exactly what the theorem
-still rests on.
+## What is formalized
+
+**Part 1 (chapter 2).** For A base point free on a smooth C ∈ |H|, the
+Lazarsfeld–Mukai sheaf E_{C,A} is μ_H-stable (Prop 2.1), and Bogomolov's
+inequality for it gives ρ ≥ −r(r + 2). Bogomolov's inequality is proved for
+μ_H-semistable sheaves on the surface through Riemann–Roch for End F, without
+ch₂.
+
+**Part 2 (chapter 3).** Every degree d ≠ g − 1 reduces to a base-point-free A
+with deg A < g − 1 (remove base points; for d > g − 1 pass to K_C ⊗ A^∨). For
+such A the canonical sequence 0 → 𝒪_X^h → E_{C,A} → i_*(A^∨ ⊗ K_C) → 0 is
+built, and hom(E_{C,A}, i_*(A^∨ ⊗ K_C)) = 1 (Prop 3.15, Cor 3.16): a second
+homomorphism would give a non-split extension, which contains a stable one
+violating Bogomolov. This replaces the thesis's route through Mukai's theorem
+on homogeneous bundles.
+
+**The infinitesimal criterion (chapter 1).** Lemma 1.10 identifies
+dim ker δ(C, A) + 1 with that hom. Corollario 1.9 turns it into injectivity of
+the Petri map on the generic curve. Its inputs are all proved: the Brill–Noether
+strata over |H| in a relative Picard atlas with a Poincaré family, on which
+base-point freeness is open and Petri failure closed; generic smoothness in
+characteristic 0; h⁰ over ℂ[ε] for a family with constant h⁰ (Grauert to first
+order); and Pareschi's Prop 1.8 for the two families of first-order deformations
+of C, the linear ones V(t + εs) and the translations.
+
+**The linear system (p. 1 of the thesis).** The generic C ∈ |H| is smooth:
+K(H) is finite and reduced of order h⁰(H)² (Mumford's argument on X × X), it
+acts freely on the base points, and the base locus has length at most
+H² = 2n, so there are no base points for n ≥ 3 and four simple ones for
+n = 2; Bertini in characteristic 0, also with simple base points, concludes.
+
+**Classical results.** The algebraic geometry proved along the way is listed,
+with Lean names, exact hypotheses and the gaps with the textbook forms, in the
+[wiki catalogue](../../wiki/Catalogue): surfaces, abelian varieties, curves,
+families.
+
+## How the Lean statement reads
+
+- "C ∈ |H|" is the zero scheme of a *nonzero* section t of L; "smooth" is
+  smoothness of that scheme over ℂ.
+- "NS(X) = ℤ·c₁(H)" is stated as Pic X = ℤ[L] + Pic⁰ X.
+- "Generic" means: for some basis of H⁰(L) and a nonzero polynomial Q, the
+  property holds for every section whose coordinates do not annihilate Q.
+- Part 2 is for d ≠ g − 1, as in the thesis.
+- Two points of the thesis's proof are settled differently, and a few slips
+  are noted: [docs/thesis-notes.md](docs/thesis-notes.md).
 
 ## Documentation
 
 | document | content |
 |---|---|
-| [docs/status.md](docs/status.md) | the 14 named statements, what each needs, and the 2026-12-03 correction |
-| [docs/files.md](docs/files.md) | every file: what it proves and from what |
+| [docs/status.md](docs/status.md) | what is proved, statement by statement, with the Lean names |
+| [docs/files.md](docs/files.md) | every file: what it proves |
 | [docs/thesis-notes.md](docs/thesis-notes.md) | points of the thesis the formalization settles or isolates, and slips |
-| [wiki: Catalogue](../../wiki/Catalogue) | the classical algebraic geometry proved along the way (surfaces, abelian varieties, curves, families), with Lean names, hypotheses and gaps |
-| [docs/ca.md](docs/ca.md) | the CA registry: content addresses, open points, statuses |
+| [wiki](../../wiki) | the argument from the theorem down, each statement typeset beside its Lean text |
+| [wiki: Catalogue](../../wiki/Catalogue) | the classical algebraic geometry proved along the way |
+| [docs/ca.md](docs/ca.md) | the CA registry: content addresses and statuses |
 | [docs/building.md](docs/building.md) | requirements, build, checking the axioms, the registry |
 
 ## Dependencies

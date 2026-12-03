@@ -6,7 +6,7 @@ for algebraic geometers who want to know what is available in Lean today, and in
 Every entry has **status proved** in the registry
 (`registry/declarations.json`). That status means no open point is reached from the statement's
 hypotheses, and `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-Results proved *from* a named statement that is still open are not listed. Pure plumbing is
+Reductions of the main theorem and intermediate statements are not listed. Pure plumbing is
 left out as well.
 
 ## Pages
@@ -14,13 +14,13 @@ left out as well.
 - [Surfaces](Catalogue-Surfaces): sheaves on a proper surface, Hodge symmetry in degree one,
   Bertini in characteristic $0$, intersection numbers.
 - [Abelian varieties](Catalogue-Abelian-varieties): the abelian surface. This covers
-  $\chi(\mathcal O_X) = 0$, Kodaira vanishing in the form $\chi(L) = h^0(L)$, Serre duality
+  $\chi(\mathcal O_X) = 0$, Kodaira vanishing, Serre duality
   for vector bundles, the theorem of the square, the seesaw, $K(L)$ finite with $T_0K(L) = 0$, line bundles on $X[\varepsilon]$,
   Künneth for $\chi$, Riemann–Roch for $\operatorname{End} F$, Bogomolov, and the curves of
   $|L|$.
 - [Curves](Catalogue-Curves): smooth projective curves over $\mathbb C$, including the
-  canonical divisor, $L(D)$ finite-dimensional, Riemann's inequality, base points, generation
-  of a base-point-free line bundle, and Petri $\Rightarrow \rho \ge 0$.
+  canonical divisor, Riemann–Roch with Serre duality, $L(D)$ finite-dimensional, Riemann's
+  inequality, base points, base-point free $\Leftrightarrow$ globally generated, and Petri $\Rightarrow \rho \ge 0$.
 - [Families](Catalogue-Families): families, base change and Picard. This covers $H^0$ of a
   proper flat family as the kernel of a matrix, Grauert to first order over a reduced base,
   generic smoothness, base-point freeness open in families, the smooth locus and relative
@@ -63,14 +63,6 @@ proved by a theorem. Each entry gives both names: the `Prop` and the theorem tha
 infinite-dimensional space. Statements about $h^i$ and $\chi$ carry their classical meaning
 when the cohomology is finite, as it is for coherent sheaves on proper schemes, which is where
 they are used.
-
-**Not catalogued.** Some classical facts are proved inside the repository's files but have no
-registry entry, so they have no status to check and are not listed. Examples:
-- Kodaira vanishing $H^i(X, L) = 0$, $i>0$, on the abelian surface
-  (`finrank_cohomology_eq_zero_of_pos`, `Kodaira.lean`);
-- Riemann–Roch with Serre duality on a curve (`h0_sub_h0_canonical`, `CanonicalExists.lean`);
-- base-point freeness $\Leftrightarrow$ every point is in a non-vanishing locus
-  (`isBasePointFree_iff_nonvanishing`, `BPFOpen.lean`).
 
 The projection formula and flat base change come from the Stacks and Mathlib libraries the
 repository depends on; they are not results of this repository.
