@@ -14,3 +14,5 @@ import AbelianPetri.Prop21
 import AbelianPetri.NoFlat
 import AbelianPetri.SameRank
 import AbelianPetri.KernelCurve
+import AbelianPetri.Trivial
+import AbelianPetri.CurveSheaf

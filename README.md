@@ -167,6 +167,18 @@ needed 85 Stacks modules that MMP had not built (`Curves.ZetaFunction` and its
      Proved here: 𝒪^k is coherent of rank k, and i_*A is coherent (Stacks
      02O5). `SurfaceBackground23` and `mainTheorem_of_23`: 21 named
      statements, each narrower than the one it replaces.
+   - `AbelianPetri/Trivial.lean`: `TrivialDegreeZero` derived
+     (`trivialDegreeZero_of`) from `ChiStructureZero` (χ(𝒪_X) = 0). Proved:
+     χ and c₁·H are invariant under isomorphism, c₁(𝒪_X)·H = −χ(𝒪_X)
+     (L ⊗ 𝒪_X ≅ L, rk 𝒪_X = 1), 𝒪^{k+1} ≅ 𝒪 ⊞ 𝒪^k, then induction on k.
+     `SurfaceBackground24` and `mainTheorem_of_24`: 21 named statements.
+   - `AbelianPetri/CurveSheaf.lean`: `CurveSubsheaf` derived
+     (`curveSubsheaf_of`) through 0 → Q → i_*A → i_*A/Q → 0 from
+     `PushedRankZero`, `PushedDegree` (c₁(i_*A)·H = C·H = 2χ(H)) and
+     `CurveQuotientDegree` (i_*A/Q has c₁·H = 0: finite support).
+     `PushedRankZero` is proved on a surface (`pushedRankZero_of`: the generic
+     point is off C because dim C = 1 < 2, and i_*A has no sections off C).
+     `SurfaceBackground25` and `mainTheorem_of_25`: 22 named statements.
    - `Numerics.lean` is a module (`module`, `@[expose] public section`), so
      the build has no warnings from this project.
      `mainTheorem_of_21` is the theorem with this split. That means Prop 3.1 (every
