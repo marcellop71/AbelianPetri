@@ -11062,6 +11062,22 @@
   "kind": "theorem",
   "description": "OpenImageOnCurve, proved"},
  {"type_hash":
+  "92a77b6cfe773d2fd9f9b0607fd0b6737a02714082fb2abc2d7e8aa483802a10",
+  "type_deps":
+  ["AbelianPetri.OpenKLMumfordRTwoSuppDim",
+   "AbelianPetri.OpenKLMumfordRTwoH0Le",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLMumfordVanish"],
+  "stmt": "9YzVVUjgeHjLSTvjjesd8sATEFSbTLHCmidfXPpaDGDz",
+  "status": "proved",
+  "ref": "9YzVVUjgeHjLSTvjjesd8sATEFSbTLHCmidfXPpaDGDz",
+  "pp_type":
+  "AbelianPetri.OpenKLMumfordVanish →\n  AbelianPetri.OpenKLMumfordRTwoSuppDim → AbelianPetri.OpenKLMumfordRTwoH0Le → AbelianPetri.OpenKLChiKernelLe",
+  "name": "AbelianPetri.openKLChiKernelLe_of_mumford",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "ChiKernelLe from Mumford's three facts on R^q pr₁_*M"},
+ {"type_hash":
   "f3825532cf15a9f8de1b19905756ece3b87adb63ed6f4145c214285aec615f76",
   "type_deps": ["AbelianPetri.OpenKLChiProduct"],
   "stmt": "7b6HzFV7vmMkq24DbvfEGD1LPPJBEeRXh1JntxUyv5aU",
@@ -13864,6 +13880,18 @@
   "module": "AbelianPetri.PareschiSplit",
   "kind": "theorem",
   "description": "H⁰(L) restricts to H⁰(N_C) with codimension ≤ 2"},
+ {"type_hash":
+  "979e118d35f6d0ed1f635cc12df0fdb60a804d8851079a25ebe657ed6e15351f",
+  "type_deps": ["AbelianPetri.KL.LerayEdgeLinear"],
+  "stmt": "842jm15DEQdnAdtpTcj9dSAig4Te2R62MgFzyMgGnBQh",
+  "status": "proved",
+  "ref": "842jm15DEQdnAdtpTcj9dSAig4Te2R62MgFzyMgGnBQh",
+  "pp_type": "AbelianPetri.KL.LerayEdgeLinear",
+  "name": "AbelianPetri.KL.lerayEdgeLinear",
+  "module": "AbelianPetri.KLEdge",
+  "kind": "theorem",
+  "description":
+  "the Leray edge isomorphism Hⁿ(Y, F) ≅ Γ(Z, Rⁿf_*F) is ℂ-linear"},
  {"type_hash":
   "454a5cde74af44bc57f0499f8553281d53334b072f113c15b27da4e67b8214c9",
   "type_deps":

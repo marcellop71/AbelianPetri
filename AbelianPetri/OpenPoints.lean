@@ -44,6 +44,7 @@ import AbelianPetri.CurveCut
 import AbelianPetri.StalkTwist
 import AbelianPetri.KLLeray
 import AbelianPetri.SardFamily
+import AbelianPetri.KLEdge
 
 /-!
 # The named statements as closed propositions
@@ -806,6 +807,16 @@ theorem mainTheorem_of_openPoints_univ (hler : OpenKLChiKernelLe)
     (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_chiProduct openKLChiProduct hler hE hU hP hp
+
+/-- **`OpenKLChiKernelLe` from the three Mumford pieces.** -/
+theorem openKLChiKernelLe_of_mumford (hv : OpenKLMumfordVanish)
+    (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) : OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_edge KL.lerayEdgeLinear hv hs h0
+
+/-- **`OpenKLOrderChiLower` from the three Mumford pieces.** -/
+theorem openKLOrderChiLower_of_mumford_pieces (hv : OpenKLMumfordVanish)
+    (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of_edge' KL.lerayEdgeLinear hv hs h0
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=

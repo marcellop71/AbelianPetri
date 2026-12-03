@@ -386,6 +386,8 @@ attribute [publish "0 → A → A_ε → A → 0 on a first-order deformation"] 
 attribute [publish "the universal curve along c + εu is V(t + εu)"] openUniversalCurveBaseChange
 attribute [publish "the thesis theorem conditional on the universal curve's base change (superseded)"]
   mainTheorem_of_openPoints_univ
+attribute [publish "the Leray edge isomorphism Hⁿ(Y, F) ≅ Γ(Z, Rⁿf_*F) is ℂ-linear"] KL.lerayEdgeLinear
+attribute [publish "ChiKernelLe from Mumford's three facts on R^q pr₁_*M"] openKLChiKernelLe_of_mumford
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
