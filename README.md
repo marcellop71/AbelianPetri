@@ -12,6 +12,47 @@ G. Pareschi).
    H⁰(A) ⊗ H⁰(K_C ⊗ A^∨) → H⁰(K_C) is injective for every A with
    h⁰(A) = r + 1 and deg A = d (Prop. 3.2).
 
+In Lean ([`AbelianPetri/Statement.lean`](AbelianPetri/Statement.lean),
+[`AbelianPetri/Petri/MainProof.lean`](AbelianPetri/Petri/MainProof.lean)):
+
+```lean
+def MainTheorem : Prop :=
+  ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
+    topologicalKrullDim X.left = 2 →
+  ∀ (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L],
+    Scheme.Modules.IsAmple X.left L →
+  ∀ n : ℕ, 2 ≤ n → Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n →
+    (∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+      c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+        (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+        Faltings.picZero ℂ X) →
+    -- 1. every smooth curve of `|L|`
+    (∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) →
+      IsSmoothCurveOfGenus X L t (n + 1) ∧
+      ∀ r d : ℕ, 1 ≤ r → rho (n + 1) r d < -(r * (r + 2)) →
+        NoLineBundle' (curveOf X L t) r d) ∧
+    -- 2. the generic curve of `|L|`
+    Generically X L n (fun t =>
+      IsSmoothCurveOfGenus X L t (n + 1) ∧
+      ∀ r d : ℕ, 1 ≤ r → d ≠ n → PetriCondition' (curveOf X L t) r d)
+
+theorem mainTheorem : MainTheorem
+```
+
+How the Lean statement reads:
+
+- "C ∈ |H|" is the zero scheme of a *nonzero* section t of L; "smooth" is
+  smoothness of that scheme over ℂ.
+- "NS(X) = ℤ·c₁(H)" is stated as Pic X = ℤ[L] + Pic⁰ X.
+- "Generic" means: for some basis of H⁰(L) and a nonzero polynomial Q, the
+  property holds for every section whose coordinates do not annihilate Q.
+- Part 2 is for d ≠ g − 1, as in the thesis: `d ≠ n`, since g = n + 1.
+- A line bundle on the curve is given by a divisor D; `NoLineBundle' C r d` says no D has
+  h⁰(D) = r + 1 and deg D = d, and `PetriCondition' C r d` that the Petri map is injective for
+  every such D (and every canonical divisor K). `rho g r d` is ρ(g, r, d) = g − (r + 1)(g − d + r).
+- Two points of the thesis's proof are settled differently, and a few slips
+  are noted: [docs/thesis-notes.md](docs/thesis-notes.md).
+
 ## Status
 
 The theorem is **proved**, with no hypothesis left.
@@ -23,17 +64,6 @@ The theorem is **proved**, with no hypothesis left.
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
 | cited results | proved here as well, none assumed: Pareschi's Prop 1.8, Bogomolov's inequality, Bertini, the facts on K(L), the Brill–Noether strata in the relative Picard scheme |
 | content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *proved* |
-
-## How the Lean statement reads
-
-- "C ∈ |H|" is the zero scheme of a *nonzero* section t of L; "smooth" is
-  smoothness of that scheme over ℂ.
-- "NS(X) = ℤ·c₁(H)" is stated as Pic X = ℤ[L] + Pic⁰ X.
-- "Generic" means: for some basis of H⁰(L) and a nonzero polynomial Q, the
-  property holds for every section whose coordinates do not annihilate Q.
-- Part 2 is for d ≠ g − 1, as in the thesis.
-- Two points of the thesis's proof are settled differently, and a few slips
-  are noted: [docs/thesis-notes.md](docs/thesis-notes.md).
 
 ## Documentation
 
