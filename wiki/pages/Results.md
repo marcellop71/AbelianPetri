@@ -250,7 +250,7 @@ dévissage of $G$ down to curves and points, where it is Riemann–Roch on a cur
 $T(F^\vee, F) = T(\det F, \det F^\vee) = -(c_1(F) \cdot H)^2 / H^2$ since $\mathrm{NS}(X) = \mathbb{Z}H$.
 :::
 
-::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates forGeneral_smooth_of_simpleBasePoints baseLocus_of klTranslations_of chiProduct_holds lerayEdgeLinear mumfordVanish_of_global hi_eq_zero globalVanishM mumfordBaseChange mumfordTopBaseChange openKLCurveIsotropic openKLClosed seesawOpen openKLFinite basePointsClosed_of twoMembers_of lengthOneSimple_of zeroDimLength_of localLengthOne_of curveCut_of phi_mul shearChi
+::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates forGeneral_smooth_of_simpleBasePoints baseLocus_of klTranslations_of chiProduct_holds lerayEdgeLinear mumfordVanish_of_global hi_eq_zero globalVanishM mumfordBaseChange mumfordTopBaseChange openKLCurveIsotropic openKLClosed seesawOpen openKLFinite openTangentKernelZeroPic basePointsClosed_of twoMembers_of lengthOneSimple_of zeroDimLength_of localLengthOne_of curveCut_of phi_mul shearChi
 If $|L|$ has no base points, the generic $C \in |L|$ is a smooth curve of genus $n + 1$.
 
 The universal member $\sum x_i s_i = 0$ over the parameter space is smooth over $X$ where the

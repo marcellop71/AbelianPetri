@@ -64,7 +64,7 @@ and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian s
 with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
-`openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
+`openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` (`MainReduction.lean`) states the
 theorem as conditional on the open points left (`OpenKLStalkReduced`, `OpenBNStratumPoincare`,
 `OpenPareschi18Split`); the earlier forms (`mainTheorem_of_openPoints_*`) stay as records of
 each reduction.
@@ -1116,8 +1116,8 @@ theorem openKLFinite : OpenKLFinite := openKLFinite_of_seesaw seesawOpen
 theorem openKLChiKernelLe_of_stalkReduced (hred : OpenKLStalkReduced) : OpenKLChiKernelLe :=
   openKLChiKernelLe_of_seesaw seesawOpen hred
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (hred : OpenKLStalkReduced) (hS : OpenBNStratumPoincare)
+/-- The theorem conditional on 3 open points, `Pareschi18Split` among them. -/
+theorem mainTheorem_of_openPoints_split (hred : OpenKLStalkReduced) (hS : OpenBNStratumPoincare)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_chiKernel (openKLChiKernelLe_of_stalkReduced hred) hS hp
 

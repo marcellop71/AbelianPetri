@@ -247,8 +247,8 @@ theorem mainTheorem_of_mainTheoremFull (h : MainTheoremFull) : MainTheorem := by
     ⟨(hP c hc).1, fun r d hr hd => ((hP c hc).2 r d hr hd).1⟩⟩
 
 /-- The full theorem from the three open points. -/
-theorem mainTheoremFull_of_openPoints (hred : OpenKLStalkReduced) (hS : OpenBNStratumPoincare)
+theorem mainTheoremFull_of_openPoints_split (hred : OpenKLStalkReduced) (hS : OpenBNStratumPoincare)
     (hp : OpenPareschi18Split) : MainTheoremFull :=
-  mainTheoremFull_of_mainTheorem (mainTheorem_of_openPoints hred hS hp)
+  mainTheoremFull_of_mainTheorem (mainTheorem_of_openPoints_split hred hS hp)
 
 end AbelianPetri

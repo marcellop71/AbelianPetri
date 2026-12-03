@@ -2,7 +2,7 @@
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
 `MainTheoremFull` (`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from
-`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`MainReduction.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -20,7 +20,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 |---|---|---|---|
 | `OpenKLStalkReduced` | the stalks of R²pr₁_*M (M = μ^*L ⊗ pr₂^*L^∨ on X × X) are killed by the maximal ideal: K(L) is reduced. With it \|K(L)\| ≥ χ(L)² (`openKLChiKernelLe_of_stalkReduced`) | p. 1 | Cartier (reducedness in characteristic 0) through the tangent space of K(L) at 0 |
 | `OpenBNStratumPoincare` | for each stratum (r, d), the reduced W^r_d / Petri stratum in the relative Picard scheme of the smooth curves of \|L\|, on an étale cover carrying a Poincaré family 𝒜, every failing pair (c, D) a point with 𝒜\|_{C_c} ≅ 𝒪(D). The covering clause and the lifting of directions are proved (`openBNStratumFamily_of`, `extendsAtLeastAt_of_family`) | Cor 1.9 | relative Picard scheme; Stacks has it for one curve over a field Reduced (`BNStrata.lean`, 2026-12-03): the relative Picard atlas, h⁰ on fibres and divisor invariance proved; left: `BPFOpenOnStratum`, `PetriClosedOnStratum` |
-| `OpenPareschi18Split` | Prop 1.8 on two families: for some map nT from tangent vectors of X to H⁰(N_C), a Costruzione with δ and α : N_C ≅ ω_C such that A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nT ξ) kills im δ (`Pareschi18Vanishing`); and the nT ξ span 2 dimensions modulo H⁰(L)\|_C (`TranslationsIndependentFor`). `restrictionCodim` (proved: the cokernel of H⁰(L) → H⁰(N_C) embeds in H¹(𝒪_X)) then gives spanning (`pareschi18Explicit_of_split`). The two families are built: V(t + εs) flat over ℂ[ε] (Stacks 062Y), c ↦ c + εξ | Prop 1.8 [Pareschi] | a Čech computation; nT = the derivative of t along ξ, dφ_L |
+| `OpenPareschi18Vanishing` | Prop 1.8, vanishing clauses, for the normal sections `nTrans` of translations: A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nTrans ξ) kills im δ. The independence half of `OpenPareschi18Split` is proved (`openPareschi18Split_of_vanishing`: nTrans linear, `TPD.twoParamDecomp`; independent modulo H⁰(L)\|_C from T₀K(L) = 0, `openTangentKernelZeroPic`, `KLOrigin.lean`) | Prop 1.8 [Pareschi] | first-order deformations; the linear and translation splittings |
 
 ### No longer needed
 

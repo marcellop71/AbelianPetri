@@ -70,7 +70,11 @@ $a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformatio
 of the form $V(t + \varepsilon u)$ ([proved](Results#l110): zero schemes commute with restriction to the closed
 fibre, and two sections with the same zero scheme differ by a unit).
 
-::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Split
+The independence of the translations modulo the restrictions is [proved](Results#l110): the normal
+section of a translation is linear in the tangent vector, and $T_0K(L) = 0$ (Cartier, through a
+finite group scheme at the origin). What is left is the vanishing:
+
+::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Vanishing
 Two families of first-order deformations of $C = V(t)$ in $X$ are built: $V(t + \varepsilon s)$
 for $s \in H^0(L)$ (flat over $\mathbb{C}[\varepsilon]$ with closed fibre $C$), with normal
 section $s|_C$, and the translation $c \mapsto c + \varepsilon\xi$ by a tangent vector $\xi$ of

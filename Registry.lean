@@ -100,6 +100,8 @@ attribute [open_point "Brill–Noether pieces over |L| with extensions with h⁰
   OpenPiecesWithTangentBounds
 attribute [open_point "Prop 1.8 split: vanishing on V(t + εs) and translations, translations independent mod H⁰(L)|_C"]
   OpenPareschi18Split
+attribute [open_point "Prop 1.8, vanishing clauses for the normal sections of translations"]
+  OpenPareschi18Vanishing
 attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) ≤ |K(L)|"] OpenKLChiKernelLe
 attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) = |K(L)|"] OpenKLChiKernel
 attribute [open_point "Prop 1.8 on the linear deformations V(t + εs) and the translations of C"]
@@ -172,6 +174,11 @@ attribute [publish "translation normal sections scale linearly"] InfBN.nTransSMu
 attribute [publish "the two-parameter decomposition over ℂ[ε₁, ε₂] (flatness)"]
   InfBN.TPD.twoParamDecomp
 attribute [publish "translation normal sections are additive"] InfBN.TPD.nTransAdd
+attribute [publish "T₀K(L) = 0: the tangent space of the kernel of φ_L at the origin vanishes"]
+  openTangentKernelZeroPic
+attribute [publish "Pareschi18Split from its vanishing clauses"] openPareschi18Split_of_vanishing
+attribute [publish "the thesis theorem conditional on Pareschi18Split (superseded)"]
+  mainTheorem_of_openPoints_split
 attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]
   openPareschi18Split_of_decomp
 attribute [publish "the relative Picard atlas over the smooth members of |L|, with a Poincaré family"]

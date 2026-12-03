@@ -2131,6 +2131,42 @@
   "description":
   "Prop 1.8 split: vanishing on V(t + εs) and translations, translations independent mod H⁰(L)|_C"},
  {"type_hash":
+  "7f7ebe5f583da78830f5616470bd945e1df31887c3bf721accb02806ebba93d2",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "AbelianPetri.BasePointsClosedProof.instInv",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.OpenPareschi18Vanishing._proof_3",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AbelianPetri.OpenPareschi18Vanishing._proof_2",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AbelianPetri.OpenPareschi18Vanishing._proof_1",
+   "AlgebraicGeometry.Scheme.Modules",
+   "AbelianPetri.InfBN.nTrans",
+   "AbelianPetri.InfBN.Pareschi18Vanishing",
+   "Complex.instField"],
+  "stmt": "BTBV5vofPHCeuHsqE82rmWU84YTr7cLvN6FACh2RgBan",
+  "status": "open",
+  "ref": "3FGBiDsGkMLbgMYzNZyUWWstgwtGWupqx4GykD11ANNE",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n =>\n  AbelianPetri.InfBN.Pareschi18Vanishing X L n (AbelianPetri.InfBN.nTrans L)",
+  "name": "AbelianPetri.OpenPareschi18Vanishing",
+  "module": "AbelianPetri.MainReduction",
+  "kind": "definition",
+  "description":
+  "Prop 1.8, vanishing clauses for the normal sections of translations"},
+ {"type_hash":
   "7e2dab5d3de144268b031797b99d5b00d9820c58266443bb3d235737140b7502",
   "type_deps":
   ["CategoryTheory.Over",
@@ -5968,23 +6004,23 @@
   "description":
   "the full statement follows from MainTheorem (Riemann–Roch, a canonical divisor exists)"},
  {"type_hash":
-  "90c96944c79a046fcc23473f7bc768f08f733b8d9917f90be3a72c52f8d12b17",
+  "59f1df9756106d555330a37f86b2177eb77739eb47ac302e3bbee78dc20bf14f",
   "type_deps":
-  ["AbelianPetri.OpenBNStratumPoincare",
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.MainTheoremFull",
-   "AbelianPetri.OpenKLStalkReduced",
-   "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "5tsp1mCqg2WMwoDGJVCM7cxnvZXvJeaBUMseuutMomsW",
+   "AbelianPetri.OpenKLStalkReduced"],
+  "stmt": "9mQs5B4eYLXDNSyKgXaDnaFaaCUBHWNaKXS3g2NJWyUj",
   "status_deps":
-  ["AbelianPetri.OpenBNStratumPoincare",
-   "AbelianPetri.OpenKLStalkReduced",
-   "AbelianPetri.OpenPareschi18Split"],
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLStalkReduced"],
   "status": "conditional",
-  "ref": "5tsp1mCqg2WMwoDGJVCM7cxnvZXvJeaBUMseuutMomsW",
+  "ref": "9mQs5B4eYLXDNSyKgXaDnaFaaCUBHWNaKXS3g2NJWyUj",
   "pp_type":
-  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheoremFull",
+  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheoremFull",
   "name": "AbelianPetri.mainTheoremFull_of_openPoints",
-  "module": "AbelianPetri.CanonicalExists",
+  "module": "AbelianPetri.MainReduction",
   "kind": "theorem",
   "description": "the full statement, conditional on the 3 open points left"},
  {"type_hash":
@@ -10286,23 +10322,23 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "c7972e0b6506877fd3d40273adb41854c11f97432ef0105a2af08d186d818279",
+  "0589409f361d6d9ca36feb9815b0c3b59ec20c441246704be1891e42fb0082b8",
   "type_deps":
-  ["AbelianPetri.OpenBNStratumPoincare",
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenKLStalkReduced",
-   "AbelianPetri.MainTheorem",
-   "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+   "AbelianPetri.MainTheorem"],
+  "stmt": "E5NmzfrEWZWWFaAEkYT9xzphhZfWh4rN4rXrx1Zb3qfo",
   "status_deps":
-  ["AbelianPetri.OpenBNStratumPoincare",
-   "AbelianPetri.OpenKLStalkReduced",
-   "AbelianPetri.OpenPareschi18Split"],
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLStalkReduced"],
   "status": "conditional",
-  "ref": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+  "ref": "E5NmzfrEWZWWFaAEkYT9xzphhZfWh4rN4rXrx1Zb3qfo",
   "pp_type":
-  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
-  "module": "AbelianPetri.OpenPoints",
+  "module": "AbelianPetri.MainReduction",
   "kind": "theorem",
   "description": "the thesis theorem, conditional on the 3 open points left"},
  {"type_hash":
@@ -10979,6 +11015,27 @@
   "kind": "theorem",
   "description":
   "the thesis theorem conditional on SmoothGenerically (superseded)"},
+ {"type_hash":
+  "c7972e0b6506877fd3d40273adb41854c11f97432ef0105a2af08d186d818279",
+  "type_deps":
+  ["AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLStalkReduced",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+  "status_deps":
+  ["AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLStalkReduced",
+   "AbelianPetri.OpenPareschi18Split"],
+  "status": "conditional",
+  "ref": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+  "pp_type":
+  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_split",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the thesis theorem conditional on Pareschi18Split (superseded)"},
  {"type_hash":
   "55d6228cd47a44e2f7e0ecaf6c5ce220bc29ff7690f98a1979a187d1bc81cbd5",
   "type_deps":
@@ -11859,6 +11916,20 @@
   "description":
   "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"},
  {"type_hash":
+  "cb11c7b0dd4ec4442f61c984fcc5f49cd556f25b65aed2d39ef2edf77e50c0cb",
+  "type_deps":
+  ["AbelianPetri.OpenPareschi18Vanishing", "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "By5Nv2RFXXyKiR5f9XS8ajsvafnFm541Ji2zmDD2DJM6",
+  "status_deps": ["AbelianPetri.OpenPareschi18Vanishing"],
+  "status": "conditional",
+  "ref": "By5Nv2RFXXyKiR5f9XS8ajsvafnFm541Ji2zmDD2DJM6",
+  "pp_type":
+  "AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.OpenPareschi18Split",
+  "name": "AbelianPetri.openPareschi18Split_of_vanishing",
+  "module": "AbelianPetri.MainReduction",
+  "kind": "theorem",
+  "description": "Pareschi18Split from its vanishing clauses"},
+ {"type_hash":
   "721a48643573e96dc4457f7ea246b9caa298713bebf98e9a08eec1bcdd9c323d",
   "type_deps": ["AbelianPetri.OpenPicardAtlas"],
   "stmt": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
@@ -11901,6 +11972,41 @@
   "kind": "theorem",
   "description":
   "the smooth members of |L| form an open set over which the universal curve is smooth"},
+ {"type_hash":
+  "076a46f20cec1bc2d7fc9839746795e01737a4fcd46139d6a69acf4e28b40355",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.IsVariety.toLocallyOfFiniteType",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.InfBN.TangentKernelZeroPic",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AlgebraicGeometry.IsProperVariety.toIsVariety",
+   "CategoryTheory.Over.hom",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField",
+   "AlgebraicGeometry.IsAbelianVariety.toIsProperVariety"],
+  "stmt": "49at9FkL4hrStWKP5J9kKfmc8UssNa8BnF6LF6nY2Aj5",
+  "status": "proved",
+  "ref": "49at9FkL4hrStWKP5J9kKfmc8UssNa8BnF6LF6nY2Aj5",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun x x_1 x_2 L x_3 x_4 => AbelianPetri.InfBN.TangentKernelZeroPic L",
+  "name": "AbelianPetri.openTangentKernelZeroPic",
+  "module": "AbelianPetri.KLOrigin",
+  "kind": "theorem",
+  "description":
+  "T₀K(L) = 0: the tangent space of the kernel of φ_L at the origin vanishes"},
  {"type_hash":
   "8fe12d546a11a90fec20f41a34ade2d7c192af6def6c58048c80839f363ae9a0",
   "type_deps": ["AbelianPetri.OpenTwistFamily"],

@@ -100,3 +100,5 @@ import AbelianPetri.CanonicalExists
 import AbelianPetri.BNStrata
 import AbelianPetri.TranslationNormal
 import AbelianPetri.TwoParam
+import AbelianPetri.KLOrigin
+import AbelianPetri.MainReduction
