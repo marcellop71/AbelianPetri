@@ -50,3 +50,4 @@ import AbelianPetri.ExtensionStableProof
 import AbelianPetri.CanonicalMapProof
 import AbelianPetri.Prop315Proof
 import AbelianPetri.BogomolovProof
+import AbelianPetri.CanonicalSequenceProof

@@ -9,11 +9,12 @@ single proposition, published as a CA open point (`OpenPoints.lean`).
 
 ## A construction
 
-::: Named statement | cs | The canonical sequence | CanonicalSequence
-For $K$ canonical there is an exact sequence
-$0 \to \mathcal{O}_X^m \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ with nonzero quotient map: the dual
-of $0 \to E^\vee \to H^0(A) \otimes \mathcal{O}_X \to i_*A \to 0$, since
-$\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$ (p. 8, §3).
+::: Named statement | cs | The canonical sequence | CokernelOnCurve
+For $K$ canonical, the map $\iota \colon H^0(A)^\vee \otimes \mathcal{O}_X \to E_{C,A}$ dual to
+$E^\vee \subset H^0(A) \otimes \mathcal{O}_X$, which is injective ([proved](Results#cs)), has cokernel
+$i_*N$ for a line bundle $N$ on $C$ with $N \otimes A \cong L|_C$; classically
+$\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$ (p. 8, §3). Then
+$0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
 :::
 
 ## A standard result missing from the libraries

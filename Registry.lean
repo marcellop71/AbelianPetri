@@ -48,6 +48,8 @@ attribute [open_point "the canonical sequence 0 → 𝒪^h → E → i_*(A^∨ �
   OpenCanonicalSequence
 attribute [open_point "χ(End F) = 2rχ(F) − c₁(F)² for μ_H-stable vector bundles (Riemann–Roch)"]
   OpenChiEndFormula
+attribute [open_point "the cokernel of 𝒪^h → E_{C,A} is i_*N, N invertible with [N] + [A] = [L|_C]"]
+  OpenCokernelOnCurve
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -152,6 +154,14 @@ attribute [publish "BogomolovSemistable from Riemann–Roch for End F"] bogomolo
 attribute [publish "OpenBogomolovSemistable from OpenChiEndFormula"] openBogomolovSemistable_of
 attribute [publish "the thesis theorem from 3 named statements, Bogomolov reduced to χ(End F)"]
   mainTheorem_of_49
+attribute [publish "the dual of E^∨ ⊂ 𝒪^h is a monomorphism 𝒪^h → E_{C,A}"] CanSeq.mono_lmIota
+attribute [publish "the canonical sequence from its cokernel on the curve"]
+  CanSeq.canonicalSequence_of_cokernelOnCurve
+attribute [publish "χ of the cokernel of 𝒪^h → E_{C,A} is n − deg A"] CanSeq.chi_cokernel_lmIota
+attribute [publish "the thesis theorem from 3 named statements, the canonical sequence on the curve"]
+  mainTheorem_of_50
+attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
+  mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
   mainTheorem_of_openPoints_bogomolov
 attribute [publish "the thesis theorem conditional on 6 open points (superseded)"]

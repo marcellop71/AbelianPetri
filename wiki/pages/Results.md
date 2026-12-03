@@ -185,7 +185,7 @@ $F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 :::
 
 ::: Theorem | p315 | Prop. 3.15: every map is a multiple of the canonical one | Prop315 prop315_of_canonicalSequence homIsOne_of_canonicalSequence
-Given the [canonical sequence](Named-statements#cs) and [Bogomolov's
+Given the [canonical sequence](#cs) and [Bogomolov's
 inequality](#bog), every $\varphi \colon E_{C,A} \to i_*(A^\vee \otimes K_C)$ is a
 multiple of the canonical map, so $\hom(E_{C,A}, i_*(A^\vee \otimes K_C)) = 1$.
 
@@ -209,4 +209,15 @@ vector bundle with $F^{\vee\vee}/F$ of finite support, so $\lambda(F^{\vee\vee})
 stable vector bundle $h^0(\mathrm{End}\,F) = 1$ ($F$ is simple), $h^2(\mathrm{End}\,F) = 1$ (Serre
 duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace splits
 $\mathcal{O}_X \to \mathrm{End}\,F \to \mathcal{O}_X$. Hence $\lambda = (h^1(\mathrm{End}\,F) - 2)/2 \ge 0$.
+:::
+
+::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota
+Given the [cokernel on the curve](Named-statements#cs), the canonical map is onto with kernel
+$H^0(A)^\vee \otimes \mathcal{O}_X$.
+
+The dual $\iota$ of $E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective: multiplication by
+$t$ kills $i_*A$, so every stalk of $\mathcal{O}_X^h$ has a nonzero multiple in $E^\vee$. Its
+cokernel has $\chi = n - \deg A = \chi(A^\vee \otimes K_C)$, and a line bundle $N$ with
+$N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the canonical class is
+that of $L|_C$, [above](#can)).
 :::

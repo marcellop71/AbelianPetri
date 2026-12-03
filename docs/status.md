@@ -1,13 +1,13 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_49` proves it from 3 named statements about the
-surface, collected in `SurfaceBackground49` (`BogomolovProof.lean`). Of the original 14,
+`AbelianPetri.mainTheorem_of_50` proves it from 3 named statements about the
+surface, collected in `SurfaceBackground50` (`CanonicalSequenceProof.lean`). Of the original 14,
 `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`,
 `LMStableE` and `ExtensionStable` are proved; `Prop315` is proved from `CanonicalSequence` and
 `BogomolovSemistable`, by an argument that gives hom = 1 directly, so `MukaiKernelHomogeneous`,
 `Prop314` and `CanonicalMap` are no longer needed; `BogomolovSemistable` is proved from
-`ChiEndFormula`. A named statement is a `Prop` with a
+`ChiEndFormula`, and `CanonicalSequence` from `CokernelOnCurve`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -16,7 +16,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CanonicalSequence` | the canonical map E_{C,A} → i_*(A^∨ ⊗ K_C) is onto with kernel 𝒪^m: the dual of 0 → E^∨ → 𝒪^h → i_*A → 0, 𝓔xt¹(i_*A, 𝒪_X) = i_*(A^∨ ⊗ K_C) | p. 8, §3 | construction |
+| `CokernelOnCurve` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h (a monomorphism, `mono_lmIota`) has cokernel i_*N with N invertible, [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C)); gives `CanonicalSequence` (`canonicalSequence_of_cokernelOnCurve`) | p. 8, §3 | construction |
 | `ChiEndFormula` | χ(F^∨ ⊗ F) = 2 rk F χ(F) − (c₁(F)·H)²/H² for F a μ_H-stable vector bundle (Riemann–Roch on the abelian surface, NS = ℤH); gives Bogomolov | p. 14 | standard (needs ch₂) |
 | `InfinitesimalCriterion` | hom = 1 on every curve ⇒ Petri on the generic one | Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10 | **thesis** (1.8 cited) |
 
