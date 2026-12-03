@@ -186,7 +186,7 @@ $F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 
 ::: Theorem | p315 | Prop. 3.15: every map is a multiple of the canonical one | Prop315 prop315_of_canonicalSequence homIsOne_of_canonicalSequence
 Given the [canonical sequence](Named-statements#cs) and [Bogomolov's
-inequality](Named-statements#bog), every $\varphi \colon E_{C,A} \to i_*(A^\vee \otimes K_C)$ is a
+inequality](#bog), every $\varphi \colon E_{C,A} \to i_*(A^\vee \otimes K_C)$ is a
 multiple of the canonical map, so $\hom(E_{C,A}, i_*(A^\vee \otimes K_C)) = 1$.
 
 Let $T$ be $\mu_H$-stable with $c_1(T) \cdot H = H^2$ and $\chi(T) > 0$, $a \colon T \to S$ onto with
@@ -197,4 +197,16 @@ $\mathcal{O}_X^{m'}$, $m' \ge 1$, which is stable ([above](#ext)) with
 $\lambda(T') = \lambda(T) - m'\chi(T)$; apply the same to the two maps $T' \to T$. Bogomolov's
 $\lambda \ge 0$ ends the descent. The thesis's route through Mukai's homogeneous kernels and
 Prop. 3.14 is not needed.
+:::
+
+::: Theorem | bog | Bogomolov's inequality | BogomolovSemistable bogomolovSemistable_of_chiEndFormula endCohomology
+Given [Riemann–Roch for $\mathrm{End}\,F$](Named-statements#chiend), $\lambda(F) \ge 0$ for every
+$\mu_H$-semistable $F$.
+
+A semistable sheaf has a filtration by saturated subsheaves with stable quotients of the same
+slope, and $\lambda / \operatorname{rk}$ adds up along it; for a stable $F$, $F^{\vee\vee}$ is a stable
+vector bundle with $F^{\vee\vee}/F$ of finite support, so $\lambda(F^{\vee\vee}) \le \lambda(F)$. For a
+stable vector bundle $h^0(\mathrm{End}\,F) = 1$ ($F$ is simple), $h^2(\mathrm{End}\,F) = 1$ (Serre
+duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace splits
+$\mathcal{O}_X \to \mathrm{End}\,F \to \mathcal{O}_X$. Hence $\lambda = (h^1(\mathrm{End}\,F) - 2)/2 \ge 0$.
 :::

@@ -46,6 +46,8 @@ attribute [open_point "a nonzero i^*E_{C,A} → N on the curve with [N] + [A] = 
   OpenCanonicalQuotientOnCurve
 attribute [open_point "the canonical sequence 0 → 𝒪^h → E → i_*(A^∨ ⊗ K_C) → 0 (p. 8, §3)"]
   OpenCanonicalSequence
+attribute [open_point "χ(End F) = 2rχ(F) − c₁(F)² for μ_H-stable vector bundles (Riemann–Roch)"]
+  OpenChiEndFormula
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -140,6 +142,18 @@ attribute [publish "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from Bogomolov and the canoni
   P315.homIsOne_of_canonicalSequence
 attribute [publish "OpenProp315 from OpenBogomolovSemistable and OpenCanonicalSequence"] openProp315_of
 attribute [publish "the thesis theorem from 3 named statements"] mainTheorem_of_48
+attribute [publish "h⁰(End F) = h²(End F) = 1, h¹(End F) ≥ 2 for F stable locally free"]
+  EndCoh.endCohomology
+attribute [publish "BogomolovSemistable from Bogomolov for stable sheaves (Jordan–Hölder)"]
+  Bogo.bogomolovSemistable_of_bogomolov
+attribute [publish "F^∨∨ of a stable F is locally free, stable, with λ no larger"]
+  Bogo.stableReflexiveReduction
+attribute [publish "BogomolovSemistable from Riemann–Roch for End F"] bogomolovSemistable_of_chiEndFormula
+attribute [publish "OpenBogomolovSemistable from OpenChiEndFormula"] openBogomolovSemistable_of
+attribute [publish "the thesis theorem from 3 named statements, Bogomolov reduced to χ(End F)"]
+  mainTheorem_of_49
+attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
+  mainTheorem_of_openPoints_bogomolov
 attribute [publish "the thesis theorem conditional on 6 open points (superseded)"]
   mainTheorem_of_openPoints_six
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40

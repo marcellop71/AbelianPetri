@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 3 named statements, each closed over the setting: `OpenBogomolovSemistable`, `OpenCanonicalSequence`, `OpenInfinitesimalCriterion` (`OpenPoints.lean`); `OpenProp315`, `OpenCanonicalMap` follow from them (`openProp315_of`, `openCanonicalMap_of_sequence`); `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published but nothing current depends on them; `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
+| open | 3 named statements, each closed over the setting: `OpenChiEndFormula`, `OpenCanonicalSequence`, `OpenInfinitesimalCriterion` (`OpenPoints.lean`); `OpenBogomolovSemistable` follows from `OpenChiEndFormula` (`openBogomolovSemistable_of`); `OpenProp315`, `OpenCanonicalMap` follow from them (`openProp315_of`, `openCanonicalMap_of_sequence`); `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published but nothing current depends on them; `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 3 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |

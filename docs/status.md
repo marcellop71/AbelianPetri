@@ -1,12 +1,13 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_48` proves it from 3 named statements about the
-surface, collected in `SurfaceBackground48` (`Prop315Proof.lean`). Of the original 14,
+`AbelianPetri.mainTheorem_of_49` proves it from 3 named statements about the
+surface, collected in `SurfaceBackground49` (`BogomolovProof.lean`). Of the original 14,
 `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`,
 `LMStableE` and `ExtensionStable` are proved; `Prop315` is proved from `CanonicalSequence` and
 `BogomolovSemistable`, by an argument that gives hom = 1 directly, so `MukaiKernelHomogeneous`,
-`Prop314` and `CanonicalMap` are no longer needed. A named statement is a `Prop` with a
+`Prop314` and `CanonicalMap` are no longer needed; `BogomolovSemistable` is proved from
+`ChiEndFormula`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -16,7 +17,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `CanonicalSequence` | the canonical map E_{C,A} → i_*(A^∨ ⊗ K_C) is onto with kernel 𝒪^m: the dual of 0 → E^∨ → 𝒪^h → i_*A → 0, 𝓔xt¹(i_*A, 𝒪_X) = i_*(A^∨ ⊗ K_C) | p. 8, §3 | construction |
-| `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
+| `ChiEndFormula` | χ(F^∨ ⊗ F) = 2 rk F χ(F) − (c₁(F)·H)²/H² for F a μ_H-stable vector bundle (Riemann–Roch on the abelian surface, NS = ℤH); gives Bogomolov | p. 14 | standard (needs ch₂) |
 | `InfinitesimalCriterion` | hom = 1 on every curve ⇒ Petri on the generic one | Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10 | **thesis** (1.8 cited) |
 
 ### No longer needed
@@ -39,6 +40,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, from Pic = ℤH + Pic⁰ | hypothesis | `degreeDivisible` (`DegreeDivisibleProof.lean`: Pic⁰ is numerically trivial by the theorem of the cube, (H·H) = 2χ(H), integral curves are Cartier, Stacks 0BEN and 01YG), 2026-12-03 |
 | `ExtensionStable` | non-split extensions of E by 𝒪_X are 𝒪^k ⊕ stable | Prop 3.15 | `extensionStable` (`MinimalExtension.lean`, `ExtensionStableProof.lean`: split off the trivial part, a minimal extension is stable; see [thesis-notes.md](thesis-notes.md)), 2026-12-03 |
 | `LMStableE` | E_{C,A} is μ_H-stable | Prop 2.1 | `lmStability_of` (`LMStabilityProof.lean`: E^∨ stable for every LM data by the argument of `lazarsfeldMukaiStable_of`; the dual of a μ_H-stable vector bundle is μ_H-stable, `isMuStable_dualSheaf`), 2026-12-03 |
+| `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | `bogomolovSemistable_of_chiEndFormula` from `ChiEndFormula` (`BogomolovProof.lean`: Jordan–Hölder by saturation, `F^∨∨` of a stable F is a stable vector bundle with λ no larger, h⁰(End F) = h²(End F) = 1 by simplicity and Serre duality, h¹(End F) ≥ h¹(𝒪) = 2 by the trace splitting 𝒪 → End F → 𝒪, so λ = (h¹(End F) − 2)/2 ≥ 0), 2026-12-03 |
 | `Prop315` | every φ : E → i_*(A^∨ ⊗ K_C) is a multiple of the canonical map, hence hom = 1 | Prop 3.15, Cor 3.16 | `P315.prop315_of_canonicalSequence`, `P315.homIsOne_of_canonicalSequence` from `CanonicalSequence` and `BogomolovSemistable` (`Prop315Proof.lean`: pull the canonical map back along φ; a split extension makes φ a scalar multiple, a non-split one contains a stable minimal extension with λ lower by mχ(E), and Bogomolov ends the descent; see [thesis-notes.md](thesis-notes.md)), 2026-12-03 |
 | `LMStableE`, invariants | rk E = h⁰(A), c₁(E)·H = 2χ(L), χ(E) = n − deg A | Prop 2.1 | `lmStableE_of` from `LMStability` (`LMDualFree.lean`: E^∨ is a vector bundle; `BundleDuality.lean`, `DegDual.lean`: dualising keeps rk and χ and negates c₁·H), 2026-12-03 |
 

@@ -14,6 +14,7 @@ import AbelianPetri.DegreeDivisibleProof
 import AbelianPetri.ExtensionStableProof
 import AbelianPetri.CanonicalMapProof
 import AbelianPetri.Prop315Proof
+import AbelianPetri.BogomolovProof
 
 /-!
 # The named statements as closed propositions
@@ -69,6 +70,8 @@ def OpenCanonicalQuotientOnCurve : Prop :=
 /-- `CanonicalSequence` (the canonical map is onto with kernel `𝒪^h`), closed over the setting. -/
 def OpenCanonicalSequence : Prop :=
   OnEverySetting fun X _ _ L _ _ => P315.CanonicalSequence X L
+/-- `ChiEndFormula` (Riemann–Roch for `End F`), closed over the setting. -/
+def OpenChiEndFormula : Prop := OnEverySetting fun X _ _ L _ _ => Bogo.ChiEndFormula X L
 /-- `HomCount`, closed over the setting. -/
 def OpenHomCount : Prop := OnEverySetting fun X _ _ L _ _ => HomCount X L
 /-- `BogomolovSemistable`, closed over the setting. -/
@@ -187,11 +190,26 @@ theorem openCanonicalMap_of_sequence (hcs : OpenCanonicalSequence) : OpenCanonic
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     P315.canonicalMap_of_canonicalSequence X L (hcs X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (hBog : OpenBogomolovSemistable)
+/-- The theorem conditional on Bogomolov, the canonical sequence and chapter 1. -/
+theorem mainTheorem_of_openPoints_bogomolov (hBog : OpenBogomolovSemistable)
     (hcs : OpenCanonicalSequence) (h1 : OpenInfinitesimalCriterion) : MainTheorem :=
   mainTheorem_of_48 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hBog X hdim L hamp n hn hh0 hNS, hcs X hdim L hamp n hn hh0 hNS,
+      h1 X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenBogomolovSemistable` from `OpenChiEndFormula`**
+(`bogomolovSemistable_of_chiEndFormula`). -/
+theorem openBogomolovSemistable_of (hC : OpenChiEndFormula) : OpenBogomolovSemistable :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    bogomolovSemistable_of_chiEndFormula X hdim L hamp
+      (by rw [chi_eq_h0 X hdim L hamp, hh0]; exact_mod_cast (by omega : 0 < n))
+      (hC X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 3 open points left.** -/
+theorem mainTheorem_of_openPoints (hC : OpenChiEndFormula)
+    (hcs : OpenCanonicalSequence) (h1 : OpenInfinitesimalCriterion) : MainTheorem :=
+  mainTheorem_of_49 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hC X hdim L hamp n hn hh0 hNS, hcs X hdim L hamp n hn hh0 hNS,
       h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri
