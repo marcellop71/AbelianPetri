@@ -63,10 +63,3 @@ Pinned in `lakefile.toml`; all public.
 
 Stacks, MMP and Mordell require the same Mathlib and Stacks commits, so Lake
 resolves a single copy of each.
-
-## Building
-
-    lake exe cache get
-    lake build
-
-Details, memory needs and the axiom check: [docs/building.md](docs/building.md).
