@@ -66,6 +66,8 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "K(L) = {a : t_a^*L ≅ L} has at least χ(L)² points"] OpenKLOrderChiLower
+attribute [open_point "K(L) = {a : t_a^*L ≅ L} has exactly χ(L)² points (Mumford)"] OpenKLOrderChi
 attribute [open_point "maps φ_k : N → i^*L, not all zero, whose twist 𝒪^h → i_*(i^*L ⊗ N⁻¹) kills E^∨"]
   OpenTwistFamily
 attribute [open_point "every linear first-order deformation of C_t ⊂ X is V(t + εu)"]
@@ -292,6 +294,10 @@ attribute [publish "the thesis theorem from 8 named statements, the class of N b
   mainTheorem_of_63
 attribute [publish "the thesis theorem conditional on CokernelPairing (superseded)"]
   mainTheorem_of_openPoints_pairing
+attribute [publish "translations preserving L preserve the base locus of |L|"] KL.mapsTo_commonZeroSet
+attribute [publish "KLTranslations from closed base points and |K(L)| ≥ χ(L)²"] openKLTranslations_of
+attribute [publish "the thesis theorem conditional on KLTranslations (superseded)"]
+  mainTheorem_of_openPoints_kl
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

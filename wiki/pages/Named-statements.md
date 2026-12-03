@@ -42,9 +42,10 @@ equal to 1 only where the members are smooth, and these multiplicities sum to at
 $C_1 \cdot C_2 = L^2 = 2n$.
 :::
 
-::: Named statement | kl | Translations | KLTranslations
-$K(L) = \{y : t_y^* L \cong L\}$, a group of order $\chi(L)^2 = n^2$, acts freely on the base locus
-by translations.
+::: Named statement | kl | The order of $K(L)$ | OrderChiLower
+$K(L) = \{a : t_a^* L \cong L\}$ has at least $\chi(L)^2 = n^2$ points (classically exactly:
+$K(L) = \ker \varphi_L$, $\deg \varphi_L = \chi(L)^2$). Translations by $K(L)$ preserve the base
+locus and act freely on its closed points ([proved](Results#bert)).
 :::
 
 ::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsPiecesWithTangents

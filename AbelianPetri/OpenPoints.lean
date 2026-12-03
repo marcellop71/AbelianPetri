@@ -30,6 +30,7 @@ import AbelianPetri.CokernelPairing
 import AbelianPetri.BaseLocusCount
 import AbelianPetri.SardBN
 import AbelianPetri.CokernelTwist
+import AbelianPetri.KLGroup
 
 /-!
 # The named statements as closed propositions
@@ -459,8 +460,8 @@ theorem mainTheorem_of_openPoints_pairing (hc : OpenCokernelPairing) (hcl : Open
       hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+/-- The theorem conditional on `KLTranslations`. -/
+theorem mainTheorem_of_openPoints_kl (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
     (hlen : OpenBaseLengthBound) (hK : OpenKLTranslations) (hA : OpenLinearIsDirection)
     (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
@@ -469,5 +470,45 @@ theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsCl
       hlen X hdim L hamp n hn hh0 hNS, hK X hdim L hamp n hn hh0 hNS,
       hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- `KL.OrderChi` (`|K(L)| = χ(L)²`), closed over the setting. -/
+def OpenKLOrderChi : Prop := OnEverySetting fun X _ _ L _ _ => KL.OrderChi X L
+
+/-- `KL.OrderChiLower` (`|K(L)| ≥ χ(L)²`), closed over the setting. -/
+def OpenKLOrderChiLower : Prop := OnEverySetting fun X _ _ L _ _ => KL.OrderChiLower X L
+
+theorem openKLOrderChiLower_of (hK : OpenKLOrderChi) : OpenKLOrderChiLower := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  have hχ : chi X L = n := by rw [chi_eq_h0 X hdim L hamp, hh0]
+  exact KL.orderChiLower_of_orderChi X L (by rw [hχ]; exact_mod_cast (by omega : n ≠ 0))
+    (hK X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenKLTranslations` from `|K(L)| = χ(L)²` and closed base points.** -/
+theorem openKLTranslations_of (hcl : OpenBasePointsClosed) (hK : OpenKLOrderChiLower) :
+    OpenKLTranslations := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  have hχ : chi X L = n := by rw [chi_eq_h0 X hdim L hamp, hh0]
+  obtain ⟨f, hf, hfK⟩ := KL.exists_injective_of_orderChiLower X L
+    (hK X hdim L hamp n hn hh0 hNS) hχ
+  have hcl' : BasePointsClosed X L := hcl X hdim L hamp n hn hh0 hNS
+  unfold KLTranslations
+  intro hfd
+  exact KL.klTranslations_of X L n hcl' f hf hfK
+
+/-- **`OpenBaseLocus`** through `baseLocus_of`, with `KLTranslations` replaced by
+`|K(L)| ≥ χ(L)²`. -/
+theorem openBaseLocus_of_kl (hcl : OpenBasePointsClosed) (hlen : OpenBaseLengthBound)
+    (hK : OpenKLOrderChiLower) : OpenBaseLocus := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  have : IsIntegral X.left := inferInstance
+  exact baseLocus_of X L n (hcl X hdim L hamp n hn hh0 hNS) (hlen X hdim L hamp n hn hh0 hNS)
+    (openKLTranslations_of hcl hK X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+    (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
+    (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_openPoints_kl hc hcl hlen (openKLTranslations_of hcl hK) hA hP hT hp
 
 end AbelianPetri
