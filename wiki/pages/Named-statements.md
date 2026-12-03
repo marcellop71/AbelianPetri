@@ -46,7 +46,7 @@ defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and 
 first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
 Two statements give the Brill–Noether pieces:
 
-::: Named statement | sard | Brill–Noether strata over $L$ | BNStratumFamily
+::: Named statement | sard | Brill–Noether strata over $L$ | ExistsBNStratumFamily
 For each $(r, d)$ there is a reduced scheme $W$ of finite type over $\mathbb{A}^n$ (the relative
 $W^r_d$) whose points cover the curves on which the Petri map fails with $h^0(A) = r + 1$,
 $\deg A = d$, carrying a line bundle on the universal curve over $W$ whose fibres are the $A$.
