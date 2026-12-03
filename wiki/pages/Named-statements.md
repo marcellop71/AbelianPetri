@@ -33,7 +33,11 @@ its sections. (A smooth point of a component of $W^r_d$ dominating the curves; t
 include the translates of $C$, which $|L|$ alone does not reach.)
 :::
 
-::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18
-If $w \in \ker \mu_0$ has $\delta(C, A)\,w \ne 0$, some first-order deformation of $C$ in $X$
-does not carry $A$ with its sections.
+::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Normal
+A normal section $u \in H^0(C, N_C)$, $N_C = L|_C \cong K_C$, gives a first-order deformation
+$V(t + \varepsilon\tilde u)$ of $C$ in $X$. If $A$ extends along it with all its sections, then
+$\nu(u)$ vanishes on the image of $\delta(C, A)$, where
+$\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality. Since $\nu$ is
+an isomorphism ([proved](Results#l110)), a $w$ with $\delta(C, A)\,w \ne 0$ gives a deformation
+along which $A$ does not extend.
 :::
