@@ -29,6 +29,7 @@ import AbelianPetri.SardStrata
 import AbelianPetri.CokernelPairing
 import AbelianPetri.BaseLocusCount
 import AbelianPetri.SardBN
+import AbelianPetri.CokernelTwist
 
 /-!
 # The named statements as closed propositions
@@ -115,6 +116,8 @@ def OpenLinearIsDirection : Prop := OnEverySetting fun X _ _ L _ n => Sard.Linea
 /-- The Brill–Noether pieces with their tangent data, closed over the setting. -/
 def OpenExistsPiecesWithTangents : Prop :=
   OnEverySetting fun X _ _ L _ n => Sard.ExistsPiecesWithTangents X L n
+/-- A family `φ_k : N → i^*L` whose twist kills `E^∨`, closed over the setting. -/
+def OpenTwistFamily : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.TwistFamily X L
 /-- One Brill–Noether piece over `|L|` per stratum `(r, d)`, closed over the setting. -/
 def OpenExistsBNPieces : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNPieces X L n
 /-- `h⁰(C, lineBundle D) = h⁰(D)` on the curves of `|L|`, closed over the setting. -/
@@ -445,12 +448,23 @@ theorem degreeBound_proved : Sard.DegreeBound := Sard.Deg.degreeBound
 theorem openLineBundleH0 : OpenLineBundleH0 :=
   fun X _ _ _ L _ _ _ _ _ _ => Sard.lineBundleH0 X L
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelPairing) (hcl : OpenBasePointsClosed)
+/-- The theorem conditional on `CokernelPairing`. -/
+theorem mainTheorem_of_openPoints_pairing (hc : OpenCokernelPairing) (hcl : OpenBasePointsClosed)
     (hlen : OpenBaseLengthBound) (hK : OpenKLTranslations) (hA : OpenLinearIsDirection)
     (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_62 hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hcl X hdim L hamp n hn hh0 hNS,
+      hlen X hdim L hamp n hn hh0 hNS, hK X hdim L hamp n hn hh0 hNS,
+      hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+    (hlen : OpenBaseLengthBound) (hK : OpenKLTranslations) (hA : OpenLinearIsDirection)
+    (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_63 hT fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hc X hdim L hamp n hn hh0 hNS, hcl X hdim L hamp n hn hh0 hNS,
       hlen X hdim L hamp n hn hh0 hNS, hK X hdim L hamp n hn hh0 hNS,
       hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,

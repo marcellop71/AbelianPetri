@@ -67,3 +67,4 @@ import AbelianPetri.BaseLocusCount
 import AbelianPetri.SardLineBundle
 import AbelianPetri.SardDegree
 import AbelianPetri.SardBN
+import AbelianPetri.CokernelTwist

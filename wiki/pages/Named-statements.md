@@ -9,14 +9,15 @@ published as a CA open point (`OpenPoints.lean`).
 
 ## A construction on the curve
 
-::: Named statement | cs | The canonical sequence | CokernelPairing
+::: Named statement | cs | The canonical sequence | TwistFamily
 For $K$ canonical, the map $\iota \colon H^0(A)^\vee \otimes \mathcal{O}_X \to E_{C,A}$ dual to
 $E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective, its cokernel is $i_*N$ for a line
 bundle $N$ on $C$ of degree $\deg K_C - \deg A$ (all [proved](Results#cs)). The statement: there
-is a nonzero map $N \otimes A \to L|_C$. Equal degrees then make it an isomorphism, so
-$N \cong A^\vee \otimes K_C$ and $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C)
-\to 0$ is exact (classically, $\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$,
-p. 8, §3).
+are maps $\varphi_k \colon N \to L|_C$, one for each section $s_k$ of $A$, not all zero, such that
+$\sum_k v_k \varphi_k = 0$ for every local section $v$ of $E^\vee$. Then $A \cong L|_C \otimes N^{-1}$
+by equal degrees, so $N \cong A^\vee \otimes K_C$ and $0 \to \mathcal{O}_X^h \to E_{C,A} \to
+i_*(A^\vee \otimes K_C) \to 0$ is exact (classically, $\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong
+i_*(A^\vee \otimes K_C)$, p. 8, §3).
 :::
 
 ## Chapter 1

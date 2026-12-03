@@ -66,6 +66,8 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "maps φ_k : N → i^*L, not all zero, whose twist 𝒪^h → i_*(i^*L ⊗ N⁻¹) kills E^∨"]
+  OpenTwistFamily
 attribute [open_point "every linear first-order deformation of C_t ⊂ X is V(t + εu)"]
   OpenLinearIsDirection
 attribute [open_point "Brill–Noether pieces over |L| per stratum, A extending along each lifted direction"]
@@ -284,6 +286,12 @@ attribute [publish "ExistsBNPieces from linear directions and pieces with tangen
 attribute [publish "the thesis theorem from 8 named statements"] mainTheorem_of_62
 attribute [publish "the thesis theorem conditional on 9 open points (superseded)"]
   mainTheorem_of_openPoints_pieces
+attribute [publish "the class of N from a nonzero map 𝒪^h → i_*(i^*L ⊗ N⁻¹) killing E^∨"]
+  CanSeq.cokernelClassInv_of_twistMap
+attribute [publish "the thesis theorem from 8 named statements, the class of N by twisting"]
+  mainTheorem_of_63
+attribute [publish "the thesis theorem conditional on CokernelPairing (superseded)"]
+  mainTheorem_of_openPoints_pairing
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

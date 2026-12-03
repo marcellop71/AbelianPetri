@@ -1,11 +1,11 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_62` proves it from 8 named statements: `Sard.TrivialH0` (about
-curves in general) and `SurfaceBackground62` (`SardBN.lean`). Of
+`AbelianPetri.mainTheorem_of_63` proves it from 8 named statements: `Sard.TrivialH0` (about
+curves in general) and `SurfaceBackground63` (`CokernelTwist.lean`). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
-`CokernelPairing`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
-what is left is a nonzero map `N ⊗ A → i^*L`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
+`TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
+what is left is a family of maps `N → i^*L` satisfying the relation of `E^∨`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
 Bertini in characteristic 0, generic smoothness and `N_C ≅ ω_C` are proved; what is left is
 three facts about the base locus of `|L|`, the Brill–Noether pieces with their tangent data, linear deformations, flat base change for `H⁰`, and Pareschi's
 computation). A named statement is a `Prop` with a
@@ -17,7 +17,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CokernelPairing` | the map ι : 𝒪^h → E_{C,A} is a monomorphism, its cokernel is i_*N with N invertible of degree deg K − deg D (all proved); left: a nonzero map N ⊗ A → i^*L (then equal degrees make it an isomorphism, Stacks 0B40, and [N] + [A] = [L\|_C]); classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | the relation Σ v_k φ_k = 0, stalkwise or through a natural evaluation pairing |
+| `TwistFamily` | the cokernel of ι : 𝒪^h → E_{C,A} is i_*N, N invertible of degree deg K − deg D (proved); left: maps φ_k : N → i^*L, not all zero, such that 𝒪_X^h → i_*(i^*L ⊗ N⁻¹), e_k ↦ φ_k, kills E^∨ (then A ≅ i^*L ⊗ N⁻¹ by equal degrees, Stacks 0B40); classically φ_k is the k-th coordinate of 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | dualMap of multiplication by t; the relation Σ v_k φ_k = 0 |
 | `BasePointsClosed` | the base points of \|L\| are closed points (\|L\| has no fixed component: a fixed curve has class mL, m ≥ 1, mod Pic⁰, leaving a moving part of class (1 − m)L) | p. 1 | fixed and moving parts |
 | `BaseLengthBound` | multiplicities μ ≥ 1 on Bs\|L\| (μ = i_x(C₁, C₂) for two general members), 1 only at simple base points, summing to at most C₁·C₂ = L² = 2n | p. 1 | local intersection multiplicities |
 | `KLTranslations` | K(L) = {y : t_y^*L ≅ L}, of order χ(L)² = n², acts freely on Bs\|L\| by translations | p. 1 | deg φ_L = χ(L)² (Mumford) |
