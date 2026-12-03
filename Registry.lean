@@ -169,6 +169,9 @@ attribute [publish "a canonical divisor exists on a smooth projective curve over
 attribute [publish "two first-order deformations of C in X with the same normal section are equal"]
   InfBN.ENU.embeddedNormalUnique
 attribute [publish "translation normal sections scale linearly"] InfBN.nTransSMul
+attribute [publish "the two-parameter decomposition over ℂ[ε₁, ε₂] (flatness)"]
+  InfBN.TPD.twoParamDecomp
+attribute [publish "translation normal sections are additive"] InfBN.TPD.nTransAdd
 attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]
   openPareschi18Split_of_decomp
 attribute [publish "the relative Picard atlas over the smooth members of |L|, with a Poincaré family"]

@@ -99,3 +99,4 @@ import AbelianPetri.KLSeesaw
 import AbelianPetri.CanonicalExists
 import AbelianPetri.BNStrata
 import AbelianPetri.TranslationNormal
+import AbelianPetri.TwoParam
