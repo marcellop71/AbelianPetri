@@ -1,10 +1,10 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_44` proves it from 8 named statements about the
-surface, collected in `SurfaceBackground44` (`FlatInTrivialProof.lean`); of the original 14,
-`LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount` and `FlatInTrivial` are proved, and
-`LMStableE` follows from `DegreeDivisible` (`lmStableE_of`, `lmStability_of`). A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_46` proves it from 6 named statements about the
+surface, collected in `SurfaceBackground46` (`ExtensionStableProof.lean`); of the original 14,
+`LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`,
+`LMStableE` and `ExtensionStable` are proved. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -13,12 +13,10 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
 | `Prop314` | ker φ is unipotent (K canonical) | Prop 3.14 | **thesis** |
-| `ExtensionStable` | non-split extensions of E by 𝒪_X are stable | Prop 3.15 | **thesis**, see [thesis-notes.md](thesis-notes.md) |
 | `Prop315` | the rest of 3.15, given `ExtensionStable` (K canonical) | Prop 3.15 | **thesis** |
 | `InfinitesimalCriterion` | hom = 1 on every curve ⇒ Petri on the generic one | Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10 | **thesis** (1.8 cited) |
 
@@ -32,7 +30,9 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) is i_*(A^∨ ⊗ K_C(−P)), P ≥ 0; φ onto if deg P = 0 | Prop 3.1 | `imageOnCurve` (`ImageOnCurveProof.lean`: the coimage is i_*G, G ⊆ B invertible of class D' − P), 2026-12-03 |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | `homCount` (`HomCountProof.lean`: homTwist = dim Hom(E, i_*B) through the twist and pullback–pushforward adjunctions, E^∨ reflexive; a finite-dimensional ℂ-algebra whose nonzero elements are units is ℂ), 2026-12-03 |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | standard | `flatInTrivial` (`FlatInTrivialProof.lean`: induction on m, Hartogs extension at depth-2 points, Stacks 0E9I), 2026-12-03 |
-| `LMStableE` | E_{C,A} is μ_H-stable: from `DegreeDivisible` (and `FlatInTrivial`, proved) | Prop 2.1 | `lmStability_of` (`LMStabilityProof.lean`: E^∨ stable for every LM data by the argument of `lazarsfeldMukaiStable_of`; the dual of a μ_H-stable vector bundle is μ_H-stable, `isMuStable_dualSheaf`), 2026-12-03 |
+| `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, from Pic = ℤH + Pic⁰ | hypothesis | `degreeDivisible` (`DegreeDivisibleProof.lean`: Pic⁰ is numerically trivial by the theorem of the cube, (H·H) = 2χ(H), integral curves are Cartier, Stacks 0BEN and 01YG), 2026-12-03 |
+| `ExtensionStable` | non-split extensions of E by 𝒪_X are 𝒪^k ⊕ stable | Prop 3.15 | `extensionStable` (`MinimalExtension.lean`, `ExtensionStableProof.lean`: split off the trivial part, a minimal extension is stable; see [thesis-notes.md](thesis-notes.md)), 2026-12-03 |
+| `LMStableE` | E_{C,A} is μ_H-stable | Prop 2.1 | `lmStability_of` (`LMStabilityProof.lean`: E^∨ stable for every LM data by the argument of `lazarsfeldMukaiStable_of`; the dual of a μ_H-stable vector bundle is μ_H-stable, `isMuStable_dualSheaf`), 2026-12-03 |
 | `LMStableE`, invariants | rk E = h⁰(A), c₁(E)·H = 2χ(L), χ(E) = n − deg A | Prop 2.1 | `lmStableE_of` from `LMStability` (`LMDualFree.lean`: E^∨ is a vector bundle; `BundleDuality.lean`, `DegDual.lean`: dualising keeps rk and χ and negates c₁·H), 2026-12-03 |
 
 ## Correction (2026-12-03)

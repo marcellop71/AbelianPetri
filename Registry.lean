@@ -67,7 +67,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 8 open points left"]
+attribute [publish "the thesis theorem, conditional on the 6 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -112,6 +112,17 @@ attribute [publish "a degree-0 subsheaf of a trivial sheaf lies in a trivial sub
 attribute [publish "an ideal of degree 0: every map to the structure sheaf extends"] hartogsUnit
 attribute [publish "OpenFlatInTrivial is proved"] openFlatInTrivial
 attribute [publish "the thesis theorem from 8 named statements"] mainTheorem_of_44
+attribute [publish "2χ(L) divides c₁(G)·H for every coherent G when Pic = ℤL + Pic⁰"] degreeDivisible
+attribute [publish "OpenDegreeDivisible is proved"] openDegreeDivisible
+attribute [publish "OpenLMStability is proved"] openLMStability
+attribute [publish "the thesis theorem from 7 named statements"] mainTheorem_of_45
+attribute [publish "an extension by trivial sheaves splits as a trivial part plus a minimal extension"]
+  ExtSplit.extSplitOff
+attribute [publish "a minimal extension of a stable E with c₁·H = H² by trivial sheaves is stable"]
+  ExtMin.minimalExtensionStable
+attribute [publish "the claim of Prop 3.15 taken from 2.3, for summands all trivial"] extensionStable
+attribute [publish "OpenExtensionStable is proved"] openExtensionStable
+attribute [publish "the thesis theorem from 6 named statements"] mainTheorem_of_46
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

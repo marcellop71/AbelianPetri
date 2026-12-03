@@ -44,4 +44,6 @@ changes; commit it with the code. See [ca.md](ca.md).
 If Mathlib, Stacks, MMP and Mordell are already built at the same commits
 elsewhere, `.lake/packages/<name>` may be a symbolic link to that checkout: Lake
 accepts it when its `origin` remote and `HEAD` match `lake-manifest.json`, and
-nothing upstream is rebuilt.
+nothing upstream is rebuilt. The project imports a few Stacks modules that a
+build of Stacks's default targets does not produce (the theorem of the cube,
+`TorsionQuasicoherent.Quotient`); `lake build` builds them on first use.

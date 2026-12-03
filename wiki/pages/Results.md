@@ -95,6 +95,16 @@ Composition with $\mathrm{can}$ identifies $\mathrm{End}(E)$ with $\mathrm{Hom}(
 finite-dimensional $\mathbb{C}$-algebra whose nonzero elements are units is $\mathbb{C}$.
 :::
 
+::: Theorem | div | Degrees are divisible | DegreeDivisible degreeDivisible
+If $\mathrm{Pic}\,X = \mathbb{Z}H + \mathrm{Pic}^0 X$, then $c_1(F) \cdot H \in 2\chi(H)\,\mathbb{Z}$ for every
+coherent $F$.
+
+Classes in $\mathrm{Pic}^0$ are numerically trivial (theorem of the cube: $[2]^*p = 2p$,
+$[-1]^*p = -p$, $\deg [2] = 16$), and $H \cdot H = 2\chi(H)$ since $\chi(\mathcal{O}_X) = 0$. An
+integral curve is a Cartier divisor (the local rings are factorial), a sheaf of rank $0$ has
+$c_1 \cdot H = \sum m_Z (H \cdot Z)$, and dévissage reduces every coherent sheaf to these.
+:::
+
 ::: Theorem | flat | Flat subsheaves of trivial sheaves | FlatInTrivial flatInTrivial hartogsUnit
 A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
 $\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
@@ -106,10 +116,9 @@ points, where $X$ has depth $2$, so every map $I \to \mathcal{O}_X$ extends to $
 :::
 
 ::: Theorem | lmstab | Prop. 2.1: $E$ is stable | LMStability lmStability_of isMuStable_dualSheaf
-Given that degrees are divisible ([named statement](Named-statements)), $E_{C,A}$ is
-$\mu_H$-stable.
+$E_{C,A}$ is $\mu_H$-stable.
 
-$E^\vee_{C,A}$ is stable: a subsheaf $G$ with $c_1(G) \cdot H \ge 0$ would be flat and, by the second
+$E^\vee_{C,A}$ is stable: a subsheaf $G$ with $c_1(G) \cdot H \ge 0$ would be flat (degrees are [divisible](#div)) and, by the
 result [above](#flat), give global sections of $E^\vee$, which has none. The dual of a stable vector
 bundle $F$ is stable: for $G \subseteq F^\vee$ of rank $0 < r < \operatorname{rk} F$ the map
 $F \to G^\vee$ has image $Q$ of rank $r$ and kernel $K$, and
@@ -159,4 +168,18 @@ $H^0(\mathcal{O}_X) = \mathbb{C}$ and give a linear relation among the basis, so
 On a curve of genus $n+1$, if the Petri map is injective for every base-point-free $D$ with
 $h^0(D) \ge 2$ and $\deg D < n$, it is injective for every $A$ with $h^0(A) = r + 1$ and degree
 $d \ne g - 1$.
+:::
+
+::: Theorem | ext | Prop. 3.15: stable extensions | ExtensionStable extensionStable
+A non-split extension $0 \to \mathcal{O}_X^m \to F \to E_{C,A} \to 0$ is
+$F \cong \mathcal{O}_X^k \oplus F''$ with $k < m$ and $F''$ $\mu_H$-stable.
+
+The thesis cites Prop. 2.3, whose induction needs distinct summands
+([notes](Notes-on-the-thesis#stable-extensions)). Instead: split off one $\mathcal{O}_X$ at a time
+(a nonzero endomorphism of $\mathcal{O}_X$ is invertible) until the extension is minimal, i.e. no
+quotient $\mathcal{O}^m \to \mathcal{O}^j$ extends to $F$. For a minimal one and a saturated
+$G \subseteq F$, the slopes leave only the case where $G \cap \mathcal{O}^m$ has degree $0$ and $G$
+maps onto $E$ up to rank; then $G \cap \mathcal{O}^m$ lies in a trivial summand
+$\mathcal{O}^k \subseteq \mathcal{O}^m$, the complement maps isomorphically onto $F/G$ (Hartogs), and
+$F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 :::

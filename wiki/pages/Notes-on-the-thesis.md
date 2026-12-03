@@ -11,9 +11,7 @@ p. 8) could land in degree $g-1$; passing to $K - A$ first avoids it.
 
 Prop. 3.15 cites the stability induction of Prop. 2.3 for extensions by $V \otimes \mathcal{O}_X$.
 That induction uses distinct $\alpha_i \in \mathrm{Pic}^0 X$; with all $\alpha_i = \mathcal{O}_X$
-the stability needs its own argument. A direct sketch, in the docstring of `ExtensionStable`, uses
-the stability of $E$, $\mathrm{NS}(X) = \mathbb{Z}H$, $c_1(E) = c_1(H)$ and
-$\mathrm{Ext}^1(\mathcal{O}_Z, \mathcal{O}_X) = 0$ for zero-dimensional $Z$.
+the stability needs its own argument. It is now [proved](Results#ext) without 2.3.
 
 ## The zero section
 

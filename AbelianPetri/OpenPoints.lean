@@ -10,6 +10,8 @@ import AbelianPetri.LMStable
 import AbelianPetri.HomCountProof
 import AbelianPetri.LMStabilityProof
 import AbelianPetri.FlatInTrivialProof
+import AbelianPetri.DegreeDivisibleProof
+import AbelianPetri.ExtensionStableProof
 
 /-!
 # The named statements as closed propositions
@@ -20,7 +22,7 @@ with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a singl
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
 `openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
-theorem as conditional on exactly 8 (`OpenFlatInTrivial` is proved, `OpenHomCount` is proved too, and `OpenLMStability` follows
+theorem as conditional on exactly 6 (`OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability` and `OpenExtensionStable` are proved, `OpenHomCount` is proved too, and `OpenLMStability` follows
 from `OpenDegreeDivisible` and `OpenFlatInTrivial`, `openLMStability_of`): `OpenImageOnCurve` is proved (`openImageOnCurve`) and
 `OpenLMStableE` is reduced to `OpenLMStability` (`openLMStableE_of`).
 -/
@@ -130,16 +132,27 @@ theorem openFlatInTrivial : OpenFlatInTrivial := fun X _ _ hdim L _ hamp _ _ _ _
   exact flatInTrivial hdim hamp (chiStructureZero X hdim L hamp)
 
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible)
+/-- **`OpenDegreeDivisible` is proved** (`degreeDivisible`). -/
+theorem openDegreeDivisible : OpenDegreeDivisible :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS => degreeDivisible X hdim L hamp n hn hh0 hNS
+
+/-- **`OpenLMStability` is proved.** -/
+theorem openLMStability : OpenLMStability :=
+  openLMStability_of openDegreeDivisible openFlatInTrivial
+
+/-- **`OpenExtensionStable` is proved** (`extensionStable`). -/
+theorem openExtensionStable : OpenExtensionStable :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS => extensionStable X hdim L hamp n hn hh0 hNS
+
+/-- **The thesis's theorem, conditional on the 6 open points left.** -/
+theorem mainTheorem_of_openPoints
     (hcan : OpenCanonicalMap) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (h314 : OpenProp314)
-    (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
+    (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
-  mainTheorem_of_44 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
-    ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
-      hM X hdim L hamp n hn hh0 hNS, hcan X hdim L hamp n hn hh0 hNS,
-      h314 X hdim L hamp n hn hh0 hNS, hext X hdim L hamp n hn hh0 hNS,
+  mainTheorem_of_46 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hBog X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
+      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
       h315 X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

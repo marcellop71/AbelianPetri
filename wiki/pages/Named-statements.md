@@ -1,18 +1,10 @@
 # The named statements
 
-These eight propositions are what the theorem still rests on (five more are now proved, among them [flat subsheaves](Results#flat):
-[global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi),
-[the image on the curve](Results#image) and [the hom count](Results#count); and Prop. 2.1 follows from the first one, [below](Results#lmstab)). Each is stated in Lean for given
+These six propositions are what the theorem still rests on. Eight more are now proved, among them
+[divisible degrees](Results#div), [flat subsheaves](Results#flat),
+[Prop. 2.1](Results#lmstab) and [stable extensions](Results#ext). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
-
-## Standard results missing from the libraries
-
-::: Named statement | degdiv | Degrees are divisible | DegreeDivisible
-For every coherent $F$: $c_1(F) \cdot H \in 2\chi(H)\,\mathbb{Z}$. This is
-$\mathrm{NS}(X) = \mathbb{Z}H$, a hypothesis of the thesis; it needs determinants of coherent
-sheaves.
-:::
 
 ## Constructions
 
@@ -36,11 +28,6 @@ $c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
 ::: Named statement | p314 | Prop. 3.14 | Prop314
 For $K$ canonical: when $\chi(E) \ne 0$ and the kernels are homogeneous, the kernel of every
 nonzero $\varphi$ is unipotent.
-:::
-
-::: Named statement | ext | Prop. 3.15, stable extensions | ExtensionStable
-A non-split extension of $E$ by $\mathcal{O}_X^m$ splits off a trivial summand of smaller rank and
-a $\mu_H$-stable part. See [Notes](Notes-on-the-thesis#stable-extensions).
 :::
 
 ::: Named statement | p315 | Prop. 3.15 | Prop315

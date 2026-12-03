@@ -22,15 +22,15 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 8 named statements, each closed over the setting (`OpenDegreeDivisible`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); also `OpenLMStableE` and `OpenLMStability`, which follow from `OpenDegreeDivisible` (`openLMStableE_of`, `openLMStability_of`); `OpenFlatInTrivial` is proved (`openFlatInTrivial`) |
-| conditional | `mainTheorem_of_openPoints`: the theorem, with the 8 open points as `status_deps` |
+| open | 6 named statements, each closed over the setting (`OpenBogomolovSemistable`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability` and `OpenExtensionStable` are proved |
+| conditional | `mainTheorem_of_openPoints`: the theorem, with the 6 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 
 ## Why it matters here
 
 - **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 8 statement ids (`OpenLMGeneration`,
+  main theorem as conditional on exactly 6 statement ids (`OpenLMGeneration`,
   `OpenChiStructureZero`, `OpenH1StructureTwo`, `OpenImageOnCurve` and `OpenHomCount` are now
   *proved*). When one of them is
   proved, here or in another project, the status follows from the ids alone.

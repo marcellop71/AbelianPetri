@@ -44,3 +44,6 @@ import AbelianPetri.LMStable
 import AbelianPetri.HomCountProof
 import AbelianPetri.LMStabilityProof
 import AbelianPetri.FlatInTrivialProof
+import AbelianPetri.DegreeDivisibleProof
+import AbelianPetri.MinimalExtension
+import AbelianPetri.ExtensionStableProof

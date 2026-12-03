@@ -5,12 +5,14 @@
   follows by the symmetry A ↦ K_C ⊗ A^∨ (`rho_serre`, `lmCh2_serre`), which the
   thesis does not state. The base-point reduction (Avvertenza, p. 8) could land
   in degree g − 1; passing to K − A first avoids it.
-- **Isolated** (`ExtensionStable`). Prop 3.15 cites the stability induction of
+- **Settled** (`ExtensionStable`, proved 2026-12-03 in `ExtensionStableProof.lean`). Prop 3.15 cites the stability induction of
   Prop 2.3 for extensions by V ⊗ 𝒪_X. That induction uses distinct αᵢ ∈ Pic⁰
   (hom(N_{J′}, α_ī) = 0); with all αᵢ = 𝒪_X the stability needs its own
-  argument. A direct sketch is in the docstring of `ExtensionStable`; it uses
-  stability of E, NS = ℤH, c₁(E) = c₁(H) and Ext¹(𝒪_Z, 𝒪_X) = 0 for
-  0-dimensional Z.
+  argument. It is now proved without 2.3: an extension of E by 𝒪^m is
+  𝒪^k ⊕ F'' with F'' a minimal extension (`extSplitOff`), and a minimal
+  extension is μ_H-stable (`minimalExtensionStable`, from the stability of E,
+  NS = ℤH, c₁(E)·H = H² and a Hartogs extension in codimension 2). It needs L
+  ample: for L = 𝒪 a non-split extension of 𝒪 by 𝒪 is not stable.
 - Slips: the proof of 3.11 cites "3.11"; Cor 2.2 lacks a minus sign
   (`sq_sub_one_eq`); in 3.11 "se si avesse c₁(ker ψ)" is missing "= 0".
 

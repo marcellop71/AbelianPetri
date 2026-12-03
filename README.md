@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_44`: the theorem from 8 named statements, collected in `SurfaceBackground44` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount` and `FlatInTrivial` are proved, and `LMStableE` follows from `DegreeDivisible`) |
+| current reduction | `AbelianPetri.mainTheorem_of_46`: the theorem from 6 named statements, collected in `SurfaceBackground46` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved) |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 standard result missing from the libraries (DegreeDivisible), 1 construction (CanonicalMap), 2 big theorems (Bogomolov, Mukai), 4 of the thesis's own arguments (Prop314, ExtensionStable, Prop315, InfinitesimalCriterion) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 8 open points |
+| named statements | 1 construction (CanonicalMap), 2 big theorems (Bogomolov, Mukai), 3 of the thesis's own arguments (Prop314, Prop315, InfinitesimalCriterion) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 6 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem
