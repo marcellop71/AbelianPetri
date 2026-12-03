@@ -7,13 +7,13 @@ open point (`OpenPoints.lean`).
 
 ## Standard results missing from the libraries
 
-::: Named statement | chi | Euler characteristic of the structure sheaf | ChiStructureZero
-$\chi(\mathcal{O}_X) = 0$.
+::: Named statement | chi | The irregularity is two | H1StructureTwo
+$h^1(\mathcal{O}_X) \ge 2$.
 
-The libraries give $h^1(\mathcal{O}_X) \le h^0(\Omega^1_X) = 2$ and $h^2(\mathcal{O}_X) = 1$, so
-$\chi(\mathcal{O}_X) = 2 - h^1(\mathcal{O}_X) \ge 0$; equality needs $h^1(\mathcal{O}_X) = 2$:
-$b_1 = 4$, or the vanishing of the cohomology of nontrivial $P \in \mathrm{Pic}^0 X$, or
-$\chi([m]^*F) = m^4 \chi(F)$.
+This replaces $\chi(\mathcal{O}_X) = 0$, to which it is [proved equivalent](Results#r-chi). It is
+the half of Hodge symmetry in degree one, $h^1(\mathcal{O}_X) \ge h^0(\Omega^1_X)$, that the
+libraries do not have: $b_1 = 4$, or the vanishing of the cohomology of nontrivial
+$P \in \mathrm{Pic}^0 X$, or $\chi([m]^*F) = m^4 \chi(F)$ would give it.
 :::
 
 ::: Named statement | degdiv | Degrees are divisible | DegreeDivisible

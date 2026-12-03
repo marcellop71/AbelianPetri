@@ -20,6 +20,8 @@ The 14 named statements the theorem rested on at first, each closed over the set
 classified by CA from its hypotheses: `conditional` when one of them reaches an open point (the
 open points are listed in its `status_deps`), `proved` otherwise. An open point becomes
 *proved* once a published theorem states it: `openLMGeneration` does so for `OpenLMGeneration`.
+`OpenChiStructureZero` is reduced to the open point `OpenH1StructureTwo`
+(`openChiStructureZero_of_h1`), which replaces it among the hypotheses of the theorem.
 -/
 
 namespace AbelianPetri
@@ -28,6 +30,8 @@ namespace AbelianPetri
 
 attribute [open_point "χ(𝒪_X) = 0 for an abelian surface"]
   OpenChiStructureZero
+attribute [open_point "h¹(𝒪_X) ≥ 2 for an abelian surface (Hodge symmetry, h¹(𝒪) ≥ h⁰(Ω¹))"]
+  OpenH1StructureTwo
 attribute [open_point "c₁(F)·H ∈ 2χ(H)ℤ: NS(X) = ℤH (thesis hypothesis)"]
   OpenDegreeDivisible
 attribute [open_point "a subsheaf of 𝒪^m with c₁·H = 0 lies in 𝒪^k, k its rank"]
@@ -65,6 +69,10 @@ attribute [publish "the thesis theorem, conditional on the 13 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
+attribute [publish "χ(𝒪_X) = 2 - h¹(𝒪_X) on an abelian surface"] chi_unit_eq
+attribute [publish "h¹(𝒪_X) ≤ 2 on an abelian surface (Hodge symmetry, MMP)"] hi_unit_one_le_two
+attribute [publish "χ(𝒪_X) = 0 ↔ h¹(𝒪_X) ≥ 2"] chiStructureZero_iff
+attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 
 /-! ### Reductions and results proved on the way -/
 

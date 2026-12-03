@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 13 named statements, each closed over the setting (`OpenChiStructureZero`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`) |
+| open | 13 named statements, each closed over the setting (`OpenH1StructureTwo`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); also `OpenChiStructureZero`, reduced to `OpenH1StructureTwo` by `openChiStructureZero_of_h1` (conditional) and no longer among the theorem's hypotheses |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 13 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |

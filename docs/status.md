@@ -3,7 +3,9 @@
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
 `AbelianPetri.mainTheorem_of_39` proves it from 13 named statements about the
 surface, collected in `SurfaceBackground39` (`LMGenerationProof.lean`); a 14th,
-`LMGeneration`, is proved (`lmGeneration`). A named statement is a `Prop` with a
+`LMGeneration`, is proved (`lmGeneration`), and `ChiStructureZero` is reduced to the
+sharper `H1StructureTwo` (`chiStructureZero_iff`), which replaces it among the open points
+(`mainTheorem_of_openPoints`). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -12,7 +14,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `ChiStructureZero` | χ(𝒪_X) = 0 | | standard; open in the libraries: MMP gives h¹(𝒪) ≤ h⁰(Ω¹) = 2 and h²(𝒪) = 1 by duality, so χ(𝒪) = 2 − h¹(𝒪) ≥ 0; equality needs h¹(𝒪) = 2 (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
+| `ChiStructureZero` → `H1StructureTwo` | χ(𝒪_X) = 0, proved equivalent to h¹(𝒪_X) ≥ 2 (`chiStructureZero_iff`, `StructureChi.lean`: h⁰(𝒪) = 1, h²(𝒪) = 1 by Serre duality with K_X ≅ 𝒪_X, so χ(𝒪) = 2 − h¹(𝒪), and h¹(𝒪) ≤ h⁰(Ω¹) = 2 by MMP's Hodge symmetry) | | standard; open in the libraries: the other half of Hodge symmetry in degree one, h¹(𝒪) ≥ h⁰(Ω¹) (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |

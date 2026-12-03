@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
 import AbelianPetri.LMGenerationProof
+import AbelianPetri.StructureChi
 
 /-!
 # The named statements as closed propositions
@@ -12,7 +13,9 @@ Each named statement of `SurfaceBackground38` depends on the surface `X`, the po
 and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian surface, `L` ample
 with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
-`mainTheorem_of_openPoints` states the theorem as conditional on exactly the other 13.
+`openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`);
+`mainTheorem_of_openPoints` states the theorem as conditional on exactly 13: `H1StructureTwo` and
+the 12 others.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -37,6 +40,8 @@ def OnEverySetting
 
 /-- `ChiStructureZero`, closed over the setting. -/
 def OpenChiStructureZero : Prop := OnEverySetting fun X _ _ _ _ _ => ChiStructureZero X
+/-- `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), closed over the setting. -/
+def OpenH1StructureTwo : Prop := OnEverySetting fun X _ _ _ _ _ => H1StructureTwo X
 /-- `DegreeDivisible`, closed over the setting. -/
 def OpenDegreeDivisible : Prop := OnEverySetting fun X _ _ L _ _ => DegreeDivisible X L
 /-- `FlatInTrivial`, closed over the setting. -/
@@ -70,8 +75,14 @@ def OpenInfinitesimalCriterion : Prop :=
 theorem openLMGeneration : OpenLMGeneration :=
   fun X _ _ _ L _ _ _ _ _ _ => lmGeneration X L
 
+/-- **`χ(𝒪_X) = 0` from `h¹(𝒪_X) ≥ 2`** (`chiStructureZero_iff`: `χ(𝒪_X) = 2 - h¹(𝒪_X)` and
+`h¹(𝒪_X) ≤ 2`). -/
+theorem openChiStructureZero_of_h1 (h : OpenH1StructureTwo) : OpenChiStructureZero :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    (chiStructureZero_iff X hdim L hamp).2 (h X hdim L hamp n hn hh0 hNS)
+
 /-- **The thesis's theorem, conditional on the 13 open points left.** -/
-theorem mainTheorem_of_openPoints (hO : OpenChiStructureZero) (hdiv : OpenDegreeDivisible)
+theorem mainTheorem_of_openPoints (hO : OpenH1StructureTwo) (hdiv : OpenDegreeDivisible)
     (hF : OpenFlatInTrivial) (hImg : OpenImageOnCurve)
     (hcan : OpenCanonicalMap) (hcount : OpenHomCount) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (hE : OpenLMStableE) (h314 : OpenProp314)
@@ -80,7 +91,7 @@ theorem mainTheorem_of_openPoints (hO : OpenChiStructureZero) (hdiv : OpenDegree
   mainTheorem_of_38 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
       openLMGeneration X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
-      hO X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
+      openChiStructureZero_of_h1 hO X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
       hImg X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
       hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
       hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,
