@@ -11062,6 +11062,23 @@
   "kind": "theorem",
   "description": "OpenImageOnCurve, proved"},
  {"type_hash":
+  "e989d3f4783c55a98ed59818aa1f80d2b832a68670120abb0fc4b3578b0af585",
+  "type_deps":
+  ["AbelianPetri.OpenKLGlobalVanishM",
+   "AbelianPetri.OpenKLMumfordRTwoH0Le",
+   "AbelianPetri.OpenKLRqSuppFinite",
+   "AbelianPetri.OpenKLChiKernelLe"],
+  "stmt": "8NUPSGvBrc6ogPP1zGoXv7JoxDTXNcTdWoajgYjYu7ZY",
+  "status": "proved",
+  "ref": "8NUPSGvBrc6ogPP1zGoXv7JoxDTXNcTdWoajgYjYu7ZY",
+  "pp_type":
+  "AbelianPetri.OpenKLGlobalVanishM →\n  AbelianPetri.OpenKLRqSuppFinite → AbelianPetri.OpenKLMumfordRTwoH0Le → AbelianPetri.OpenKLChiKernelLe",
+  "name": "AbelianPetri.openKLChiKernelLe_of_global",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "ChiKernelLe from global vanishing, zero-dimensional support, length ≤ 1"},
+ {"type_hash":
   "92a77b6cfe773d2fd9f9b0607fd0b6737a02714082fb2abc2d7e8aa483802a10",
   "type_deps":
   ["AbelianPetri.OpenKLMumfordRTwoSuppDim",
@@ -13961,6 +13978,37 @@
   "module": "AbelianPetri.KLGroup",
   "kind": "theorem",
   "description": "translations preserving L preserve the base locus of |L|"},
+ {"type_hash":
+  "3e9185390336e9a82fbd9f901979034050ed4a1ccb851b47b01e9e23f958d218",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AbelianPetri.KL.MumfordVanish",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "AbelianPetri.KL.RqSuppFinite",
+   "CommRingCat.of",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AbelianPetri.KL.GlobalVanishM",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField"],
+  "stmt": "8zmnT8MPBPQHKb6Euu6AdLMGib3aN7mBPWRunCKUx9YP",
+  "status": "proved",
+  "ref": "8zmnT8MPBPQHKb6Euu6AdLMGib3aN7mBPWRunCKUx9YP",
+  "pp_type":
+  "∀ (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) [inst : CategoryTheory.GrpObj X] (L : X.left.Modules)\n  [AlgebraicGeometry.IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L],\n  AbelianPetri.KL.GlobalVanishM X L → AbelianPetri.KL.RqSuppFinite X L → AbelianPetri.KL.MumfordVanish X L",
+  "name": "AbelianPetri.KL.mumfordVanish_of_global",
+  "module": "AbelianPetri.KLMumford",
+  "kind": "theorem",
+  "description":
+  "R^q pr₁_*M = 0 for q ≠ 2 from global vanishing and zero-dimensional support"},
  {"type_hash":
   "54243a23140af71dc3283c9dcb0792f4fd02053066d25b0639fbb6de98b211bd",
   "type_deps":

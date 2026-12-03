@@ -388,6 +388,10 @@ attribute [publish "the thesis theorem conditional on the universal curve's base
   mainTheorem_of_openPoints_univ
 attribute [publish "the Leray edge isomorphism Hⁿ(Y, F) ≅ Γ(Z, Rⁿf_*F) is ℂ-linear"] KL.lerayEdgeLinear
 attribute [publish "ChiKernelLe from Mumford's three facts on R^q pr₁_*M"] openKLChiKernelLe_of_mumford
+attribute [publish "R^q pr₁_*M = 0 for q ≠ 2 from global vanishing and zero-dimensional support"]
+  KL.mumfordVanish_of_global
+attribute [publish "ChiKernelLe from global vanishing, zero-dimensional support, length ≤ 1"]
+  openKLChiKernelLe_of_global
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

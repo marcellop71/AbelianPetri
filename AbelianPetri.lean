@@ -86,3 +86,4 @@ import AbelianPetri.StalkTwist
 import AbelianPetri.KLLeray
 import AbelianPetri.SardFamily
 import AbelianPetri.KLEdge
+import AbelianPetri.KLMumford

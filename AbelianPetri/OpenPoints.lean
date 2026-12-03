@@ -45,6 +45,7 @@ import AbelianPetri.StalkTwist
 import AbelianPetri.KLLeray
 import AbelianPetri.SardFamily
 import AbelianPetri.KLEdge
+import AbelianPetri.KLMumford
 
 /-!
 # The named statements as closed propositions
@@ -817,6 +818,22 @@ theorem openKLChiKernelLe_of_mumford (hv : OpenKLMumfordVanish)
 theorem openKLOrderChiLower_of_mumford_pieces (hv : OpenKLMumfordVanish)
     (hs : OpenKLMumfordRTwoSuppDim) (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
   openKLOrderChiLower_of_edge' KL.lerayEdgeLinear hv hs h0
+
+/-- Global vanishing on `X × X` outside degree 2, closed over the setting. -/
+def OpenKLGlobalVanishM : Prop := OnEverySetting fun X _ _ L _ _ => KL.GlobalVanishM X L
+
+/-- Zero-dimensional support of every `Rᵠ pr₁_* M`, closed over the setting. -/
+def OpenKLRqSuppFinite : Prop := OnEverySetting fun X _ _ L _ _ => KL.RqSuppFinite X L
+
+/-- **`OpenKLChiKernelLe` from global vanishing, zero-dimensional support and length `≤ 1`.** -/
+theorem openKLChiKernelLe_of_global (hg : OpenKLGlobalVanishM) (hs : OpenKLRqSuppFinite)
+    (h0 : OpenKLMumfordRTwoH0Le) : OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_mumford
+    (fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+      KL.mumfordVanish_of_global X L (hg X hdim L hamp n hn hh0 hNS) (hs X hdim L hamp n hn hh0 hNS))
+    (fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+      KL.mumfordRTwoSuppDim_of_rqSuppFinite X L (hs X hdim L hamp n hn hh0 hNS))
+    h0
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=
