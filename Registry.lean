@@ -67,7 +67,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 9 open points left"]
+attribute [publish "the thesis theorem, conditional on the 8 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -107,6 +107,11 @@ attribute [publish "rk F^∨ = rk F for F coherent"] rk_dualSheaf_of_isCoherent
 attribute [publish "LMStability from DegreeDivisible and FlatInTrivial"] lmStability_of
 attribute [publish "OpenLMStability from OpenDegreeDivisible and OpenFlatInTrivial"] openLMStability_of
 attribute [publish "the thesis theorem from 9 named statements"] mainTheorem_of_43
+attribute [publish "a degree-0 subsheaf of a trivial sheaf lies in a trivial subsheaf of its rank"]
+  flatInTrivial
+attribute [publish "an ideal of degree 0: every map to the structure sheaf extends"] hartogsUnit
+attribute [publish "OpenFlatInTrivial is proved"] openFlatInTrivial
+attribute [publish "the thesis theorem from 8 named statements"] mainTheorem_of_44
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

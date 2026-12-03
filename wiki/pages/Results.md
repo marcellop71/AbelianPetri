@@ -95,12 +95,22 @@ Composition with $\mathrm{can}$ identifies $\mathrm{End}(E)$ with $\mathrm{Hom}(
 finite-dimensional $\mathbb{C}$-algebra whose nonzero elements are units is $\mathbb{C}$.
 :::
 
+::: Theorem | flat | Flat subsheaves of trivial sheaves | FlatInTrivial flatInTrivial hartogsUnit
+A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
+$\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
+
+By induction on $m$ along the first coordinate: the kernel and the image of the projection both
+have degree $0$, since $\mathcal{O}_X^m$ is semistable. The base case is a Hartogs statement: an
+ideal $I \subseteq \mathcal{O}_X$ of degree $0$ has $\mathcal{O}_X / I$ supported on finitely many
+points, where $X$ has depth $2$, so every map $I \to \mathcal{O}_X$ extends to $\mathcal{O}_X$.
+:::
+
 ::: Theorem | lmstab | Prop. 2.1: $E$ is stable | LMStability lmStability_of isMuStable_dualSheaf
-Given that degrees are divisible and flat subsheaves of trivial sheaves lie in trivial subsheaves
-([named statements](Named-statements)), $E_{C,A}$ is $\mu_H$-stable.
+Given that degrees are divisible ([named statement](Named-statements)), $E_{C,A}$ is
+$\mu_H$-stable.
 
 $E^\vee_{C,A}$ is stable: a subsheaf $G$ with $c_1(G) \cdot H \ge 0$ would be flat and, by the second
-named statement, give global sections of $E^\vee$, which has none. The dual of a stable vector
+result [above](#flat), give global sections of $E^\vee$, which has none. The dual of a stable vector
 bundle $F$ is stable: for $G \subseteq F^\vee$ of rank $0 < r < \operatorname{rk} F$ the map
 $F \to G^\vee$ has image $Q$ of rank $r$ and kernel $K$, and
 $c_1(G) \cdot H \le -c_1(Q) \cdot H = c_1(K) \cdot H - c_1(F) \cdot H$ with $\mu(K) < \mu(F)$.

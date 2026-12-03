@@ -9,6 +9,7 @@ import AbelianPetri.HodgeSymmetry
 import AbelianPetri.LMStable
 import AbelianPetri.HomCountProof
 import AbelianPetri.LMStabilityProof
+import AbelianPetri.FlatInTrivialProof
 
 /-!
 # The named statements as closed propositions
@@ -19,7 +20,7 @@ with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a singl
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
 `openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
-theorem as conditional on exactly 9 (`OpenHomCount` is proved too, and `OpenLMStability` follows
+theorem as conditional on exactly 8 (`OpenFlatInTrivial` is proved, `OpenHomCount` is proved too, and `OpenLMStability` follows
 from `OpenDegreeDivisible` and `OpenFlatInTrivial`, `openLMStability_of`): `OpenImageOnCurve` is proved (`openImageOnCurve`) and
 `OpenLMStableE` is reduced to `OpenLMStability` (`openLMStableE_of`).
 -/
@@ -120,17 +121,25 @@ theorem openLMStability_of (hdiv : OpenDegreeDivisible) (hF : OpenFlatInTrivial)
       (by rw [chi_eq_h0 X hdim L hamp, hh0]; exact_mod_cast (by omega : 0 < n))
       (hdiv X hdim L hamp n hn hh0 hNS) (hF X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 9 open points left.** -/
-theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible) (hF : OpenFlatInTrivial)
+/-- **`OpenFlatInTrivial` is proved.** -/
+theorem openFlatInTrivial : OpenFlatInTrivial := fun X _ _ hdim L _ hamp _ _ _ _ => by
+  have : IsProper X.hom := inferInstance
+  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : Smooth X.hom := smooth_hom X
+  have : IsNormal X.left := isNormal_of_smooth_over_field X.hom
+  exact flatInTrivial hdim hamp (chiStructureZero X hdim L hamp)
+
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible)
     (hcan : OpenCanonicalMap) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (h314 : OpenProp314)
     (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
-  mainTheorem_of_43 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  mainTheorem_of_44 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
-      hF X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
-      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
-      hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,
-      h1 X hdim L hamp n hn hh0 hNS⟩
+      hM X hdim L hamp n hn hh0 hNS, hcan X hdim L hamp n hn hh0 hNS,
+      h314 X hdim L hamp n hn hh0 hNS, hext X hdim L hamp n hn hh0 hNS,
+      h315 X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

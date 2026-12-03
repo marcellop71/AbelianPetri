@@ -43,3 +43,4 @@ import AbelianPetri.ImageOnCurveProof
 import AbelianPetri.LMStable
 import AbelianPetri.HomCountProof
 import AbelianPetri.LMStabilityProof
+import AbelianPetri.FlatInTrivialProof

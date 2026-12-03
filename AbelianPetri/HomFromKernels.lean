@@ -73,7 +73,8 @@ def Prop314 : Prop :=
     [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
     (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ)
     (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections),
-    IsBasePointFree (curveOf X L t) D → IsLMData L t D s → chi X (lmE _ s) ≠ 0 →
+    IsCanonicalDivisor (curveOf X L t) K → IsBasePointFree (curveOf X L t) D →
+    IsLMData L t D s → chi X (lmE _ s) ≠ 0 →
     (∀ φ : lmE _ s ⟶ pushedLineBundle L t (K - D), φ ≠ 0 → IsHomogeneous X (kernel φ)) →
     ∀ φ : lmE _ s ⟶ pushedLineBundle L t (K - D), φ ≠ 0 → IsUnipotent (kernel φ)
 
@@ -99,7 +100,8 @@ def Prop315 : Prop :=
     [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
     (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ)
     (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections),
-    IsBasePointFree (curveOf X L t) D → IsLMData L t D s → 0 < chi X (lmE _ s) →
+    IsCanonicalDivisor (curveOf X L t) K → IsBasePointFree (curveOf X L t) D →
+    IsLMData L t D s → 0 < chi X (lmE _ s) →
     ∀ can : lmE _ s ⟶ pushedLineBundle L t (K - D), Epi can →
     ∀ φ : lmE _ s ⟶ pushedLineBundle L t (K - D), φ ≠ 0 →
       IsHomogeneous X (kernel φ) → IsUnipotent (kernel φ) →
@@ -134,9 +136,9 @@ theorem homFromHomogeneousKernels_of {n : ℕ} (hE : LMStableE X L n)
   intro t _ _ _ _ D K s hKc hD _ hs hχE hhom
   obtain ⟨can, hcanepi, hcan0⟩ := hcan t D K s hKc hD hs
   have hstab := (hE t D s hD hs).1
-  have hunip := h314 t D K s hD hs hχE.ne' hhom
+  have hunip := h314 t D K s hKc hD hs hχE.ne' hhom
   refine hcount t D K s hs can hcan0 (fun φ hφ => ?_) (fun e he => hsimple _ hstab e he)
-  obtain ⟨e, -, he⟩ := h315 hext t D K s hD hs hχE can hcanepi φ hφ (hhom φ hφ) (hunip φ hφ)
+  obtain ⟨e, -, he⟩ := h315 hext t D K s hKc hD hs hχE can hcanepi φ hφ (hhom φ hφ) (hunip φ hφ)
   exact ⟨e, he⟩
 
 end

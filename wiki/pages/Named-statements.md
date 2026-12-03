@@ -1,8 +1,8 @@
 # The named statements
 
-These nine propositions are what the theorem still rests on (four more are now proved:
+These eight propositions are what the theorem still rests on (five more are now proved, among them [flat subsheaves](Results#flat):
 [global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi),
-[the image on the curve](Results#image) and [the hom count](Results#count); and Prop. 2.1 follows from two of the nine, [below](Results#lmstab)). Each is stated in Lean for given
+[the image on the curve](Results#image) and [the hom count](Results#count); and Prop. 2.1 follows from the first one, [below](Results#lmstab)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
@@ -12,11 +12,6 @@ open point (`OpenPoints.lean`).
 For every coherent $F$: $c_1(F) \cdot H \in 2\chi(H)\,\mathbb{Z}$. This is
 $\mathrm{NS}(X) = \mathbb{Z}H$, a hypothesis of the thesis; it needs determinants of coherent
 sheaves.
-:::
-
-::: Named statement | flat | Flat subsheaves of trivial sheaves | FlatInTrivial
-A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
-$\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
 :::
 
 ## Constructions
@@ -39,8 +34,8 @@ $c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
 ## The thesis's own arguments
 
 ::: Named statement | p314 | Prop. 3.14 | Prop314
-When $\chi(E) \ne 0$ and the kernels are homogeneous, the kernel of every nonzero $\varphi$ is
-unipotent.
+For $K$ canonical: when $\chi(E) \ne 0$ and the kernels are homogeneous, the kernel of every
+nonzero $\varphi$ is unipotent.
 :::
 
 ::: Named statement | ext | Prop. 3.15, stable extensions | ExtensionStable
@@ -49,7 +44,7 @@ a $\mu_H$-stable part. See [Notes](Notes-on-the-thesis#stable-extensions).
 :::
 
 ::: Named statement | p315 | Prop. 3.15 | Prop315
-Given the stable extensions, every nonzero $\varphi$ with homogeneous unipotent kernel is
+For $K$ canonical, given the stable extensions, every nonzero $\varphi$ with homogeneous unipotent kernel is
 $e \circ \mathrm{can}$ for a nonzero endomorphism $e$ of $E$.
 :::
 
