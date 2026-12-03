@@ -307,6 +307,10 @@ attribute [publish "the thesis theorem from 8 named statements, Prop 1.8 on expl
   mainTheorem_of_64
 attribute [publish "the thesis theorem conditional on Pareschi18NormalSpan (superseded)"]
   mainTheorem_of_openPoints_normalSpan
+attribute [publish "the base points of |L| are closed points (no fixed component)"]
+  openBasePointsClosed
+attribute [publish "the thesis theorem conditional on 8 open points (superseded)"]
+  mainTheorem_of_openPoints_closed
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

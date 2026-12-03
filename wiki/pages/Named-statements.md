@@ -1,6 +1,6 @@
 # The named statements
 
-These eight propositions are what the theorem still rests on. Everything else is proved:
+These seven propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -28,13 +28,8 @@ abstractly trivial, so $A$ extends along them for free.
 
 The base locus of $|L|$ is [counted](Results#bert): if nonempty it has at most $L^2 = 2n$ points
 with multiplicity and at least $|K(L)| = n^2$, so it is empty for $n \ge 3$ and consists of 4
-simple points for $n = 2$; Bertini then gives a smooth generic $C \in |L|$. Three facts are used:
-
-::: Named statement | bert | Closed base points | BasePointsClosed
-The base points of $|L|$ are closed points: $|L|$ has no fixed component, since a fixed curve
-would have class $mL$ with $m \ge 1$ (as $\mathrm{NS}(X) = \mathbb{Z}L$), leaving a moving part of
-class $(1 - m)L$.
-:::
+simple points for $n = 2$; Bertini then gives a smooth generic $C \in |L|$. Its points are closed ([proved](Results#bert): every member has a single curve component,
+since $L \cdot W > 0$ is divisible by $L^2 = 2n$ for every curve $W$). Two facts are used:
 
 ::: Named statement | len | Multiplicities | BaseLengthBound
 At each base point the local intersection multiplicity of two general members is at least 1,

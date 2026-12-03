@@ -70,3 +70,4 @@ import AbelianPetri.SardBN
 import AbelianPetri.CokernelTwist
 import AbelianPetri.KLGroup
 import AbelianPetri.PareschiExplicit
+import AbelianPetri.BasePointsClosed

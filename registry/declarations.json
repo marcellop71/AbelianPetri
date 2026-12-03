@@ -489,8 +489,9 @@
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
   "stmt": "sqi6N5j4zEoAUDrvSuZzHdmX1b8m6MKriDVzChrQNPq",
-  "status": "open",
+  "status": "proved",
   "ref": "3JHFK3ZW5S4dhAwmsRyk9Z8hNF3jyb7z2tsUsiE25N6T",
+  "proved_by": ["AbelianPetri.openBasePointsClosed"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 => AbelianPetri.BasePointsClosed X L",
   "name": "AbelianPetri.OpenBasePointsClosed",
@@ -1469,14 +1470,13 @@
   "description":
   "Prop 1.8 [Pareschi]: δ(C, A) w ≠ 0 gives a first-order deformation along which A does not extend"},
  {"type_hash":
-  "3e33773a983d1b340b7bbcf0b8ff3e62df9f36f8dad4f487237c27e2e8306f0b",
+  "3c921f14f9581860b5e933928b0a59922d0140689af70d8f098cc654c6eef00e",
   "type_deps":
   ["CategoryTheory.Over",
    "AlgebraicGeometry.Spec",
    "AlgebraicGeometry.Scheme",
    "Complex.commRing",
-   "AbelianPetri.OpenPareschi18Explicit._proof_4",
-   "AbelianPetri.OpenPareschi18Explicit._proof_3",
+   "AbelianPetri.BasePointsClosedProof.instInv",
    "CategoryTheory.instCategoryOver",
    "Stacks.Ample.IsInvertibleModule",
    "CategoryTheory.Over.left",
@@ -1491,11 +1491,12 @@
    "Complex",
    "AbelianPetri.OpenPareschi18Explicit._proof_2",
    "AbelianPetri.OpenDegreeDivisible._proof_1",
+   "AbelianPetri.OpenPareschi18Explicit._proof_1",
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
-  "stmt": "7L1JYYwJq3B4T6jzF55qXtATJPeKsS1RmcDnDamgBTLN",
+  "stmt": "HxVjwbkVrSGCHsY6Rx8L2U4wTo5UiYPJkxxWeqtAMnP",
   "status": "open",
-  "ref": "DcwLSpJ5fr3YRmbjrJD9i3LRQC4G89DYYk4s3f5FetEG",
+  "ref": "22K1ckxVhqLL2kngnvoSxZpHxiN82X4xoTC98xWCPpTR",
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.InfBN.Pareschi18Explicit X L n",
   "name": "AbelianPetri.OpenPareschi18Explicit",
@@ -9484,31 +9485,29 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "5f201fa5adf4de276839e5fb8fa2de0e2cb5abf53c2dbba406b6ccd8b8b1ca1a",
+  "d38abb870e35fc5959d7ebdd66fa80a1ed4675b2b53b14b84a8218f3ccb1e12a",
   "type_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenPareschi18Explicit",
    "AbelianPetri.OpenLinearIsDirection",
-   "AbelianPetri.OpenBasePointsClosed",
    "AbelianPetri.MainTheorem",
    "AbelianPetri.Sard.TrivialH0",
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
-  "stmt": "9Csbsdt4vnec1RN5FhaojfZFgwaVo9uUWLyTDvrgKqYc",
+  "stmt": "8kJ3yyoVKrWkzRyEynUe8MVuMuqn4Xrf9f4STxWznnYc",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenPareschi18Explicit",
    "AbelianPetri.OpenLinearIsDirection",
-   "AbelianPetri.OpenBasePointsClosed",
    "AbelianPetri.Sard.TrivialH0",
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
   "status": "conditional",
-  "ref": "9Csbsdt4vnec1RN5FhaojfZFgwaVo9uUWLyTDvrgKqYc",
+  "ref": "8kJ3yyoVKrWkzRyEynUe8MVuMuqn4Xrf9f4STxWznnYc",
   "pp_type":
-  "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLOrderChiLower →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBaseLengthBound →\n    AbelianPetri.OpenKLOrderChiLower →\n      AbelianPetri.OpenLinearIsDirection →\n        AbelianPetri.OpenExistsPiecesWithTangents →\n          AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
@@ -9643,6 +9642,37 @@
   "kind": "theorem",
   "description":
   "the thesis theorem conditional on CokernelClassInv (superseded)"},
+ {"type_hash":
+  "5f201fa5adf4de276839e5fb8fa2de0e2cb5abf53c2dbba406b6ccd8b8b1ca1a",
+  "type_deps":
+  ["AbelianPetri.OpenBaseLengthBound",
+   "AbelianPetri.OpenPareschi18Explicit",
+   "AbelianPetri.OpenLinearIsDirection",
+   "AbelianPetri.OpenBasePointsClosed",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.Sard.TrivialH0",
+   "AbelianPetri.OpenExistsPiecesWithTangents",
+   "AbelianPetri.OpenTwistFamily",
+   "AbelianPetri.OpenKLOrderChiLower"],
+  "stmt": "2tPN7ejcrgs68pTFgY7DmMTLWV49xMnhWh5riDMu3pFu",
+  "status_deps":
+  ["AbelianPetri.OpenBaseLengthBound",
+   "AbelianPetri.OpenPareschi18Explicit",
+   "AbelianPetri.OpenLinearIsDirection",
+   "AbelianPetri.OpenBasePointsClosed",
+   "AbelianPetri.Sard.TrivialH0",
+   "AbelianPetri.OpenExistsPiecesWithTangents",
+   "AbelianPetri.OpenTwistFamily",
+   "AbelianPetri.OpenKLOrderChiLower"],
+  "status": "conditional",
+  "ref": "2tPN7ejcrgs68pTFgY7DmMTLWV49xMnhWh5riDMu3pFu",
+  "pp_type":
+  "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLOrderChiLower →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_closed",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the thesis theorem conditional on 8 open points (superseded)"},
  {"type_hash":
   "b77cf4a67cf1b5f3aa8fc04db0f87575080d4875f9f6935c7ea5b1879f2325f9",
   "type_deps":
@@ -10112,6 +10142,19 @@
   "kind": "theorem",
   "description":
   "without t ≠ 0 the adjunction statement fails: the zero section is not a curve"},
+ {"type_hash":
+  "db8131b24c75cdfb0243e60641c61f01b0f54736d28399ea4e010822d4c99efa",
+  "type_deps": ["AbelianPetri.OpenBasePointsClosed"],
+  "stmt": "6b8eUxMBZXQ1nNK93EaHk61WRqMxTQtqy6pp2t7hjsbM",
+  "status": "proved",
+  "ref": "6b8eUxMBZXQ1nNK93EaHk61WRqMxTQtqy6pp2t7hjsbM",
+  "proves": ["AbelianPetri.OpenBasePointsClosed"],
+  "pp_type": "AbelianPetri.OpenBasePointsClosed",
+  "name": "AbelianPetri.openBasePointsClosed",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the base points of |L| are closed points (no fixed component)"},
  {"type_hash":
   "593cfa4085b834fae2686b1280841aad14f70e4faa55740209b51608d1b164de",
   "type_deps": ["AbelianPetri.OpenBogomolovSemistable"],

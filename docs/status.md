@@ -1,8 +1,9 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_64` proves it from 8 named statements: `Sard.TrivialH0` (about
-curves in general) and the 7 statements about `(X, L, n)` of `mainTheorem_of_64` (`PareschiExplicit.lean`). Of
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 7 named statements: `Sard.TrivialH0`
+(about curves in general) and 6 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
 what is left is a family of maps `N → i^*L` satisfying the relation of `E^∨`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
@@ -18,7 +19,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `TwistFamily` | the cokernel of ι : 𝒪^h → E_{C,A} is i_*N, N invertible of degree deg K − deg D (proved); left: maps φ_k : N → i^*L, not all zero, such that 𝒪_X^h → i_*(i^*L ⊗ N⁻¹), e_k ↦ φ_k, kills E^∨ (then A ≅ i^*L ⊗ N⁻¹ by equal degrees, Stacks 0B40); classically φ_k is the k-th coordinate of 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | dualMap of multiplication by t; the relation Σ v_k φ_k = 0 |
-| `BasePointsClosed` | the base points of \|L\| are closed points (\|L\| has no fixed component: a fixed curve has class mL, m ≥ 1, mod Pic⁰, leaving a moving part of class (1 − m)L) | p. 1 | fixed and moving parts |
 | `BaseLengthBound` | multiplicities μ ≥ 1 on Bs\|L\| (μ = i_x(C₁, C₂) for two general members), 1 only at simple base points, summing to at most C₁·C₂ = L² = 2n | p. 1 | local intersection multiplicities |
 | `KL.OrderChiLower` | K(L) = {a : t_a^*L ≅ L} has at least χ(L)² = n² points (classically exactly: K(L) = ker φ_L, deg φ_L = χ(L)², `KL.OrderChi`); with closed base points it gives `KLTranslations` (`openKLTranslations_of`: translations preserving L preserve Bs\|L\|, act freely at closed points) | p. 1 | dual abelian variety, deg φ_L (Mumford §16, §23) |
 | `Sard.ExistsPiecesWithTangents` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that A extends with its sections along V(t + εu) whenever the direction u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
@@ -49,6 +49,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiEndFormula` | χ(End F) = 2rχ(F) − (c₁·H)²/H² for F μ_H-stable locally free | | `chiEndFormula` (`ChiEndProof.lean`: c₁(F) = c₁(det F) tested on every coherent sheaf by dévissage, Riemann–Roch on curves, NS = ℤH; no ch₂), 2026-12-03 |
 | Lemma 1.10 | dim ker δ(C, A) + 1 = hom | Lemma 1.10 | `Costruzione.finrank_ker_delta_add` (`Lemma110.lean`); `InfinitesimalCriterion` from `SmoothGenerically`, `SardStep`, `Pareschi18` (`InfinitesimalProof.lean`), 2026-12-03 |
 | `NormalIsCanonical` | N_C = i^*L ≅ ω_C on every smooth C ∈ \|L\| | Prop 1.8 | `InfBN.normalIsCanonical` (`CanonicalNormal.lean`: adjunction, K_X ≅ 𝒪_X, Ω_C ≅ ω_C), 2026-12-03 |
+| `BasePointsClosed` | the base points of \|L\| are closed points | p. 1 | `basePointsClosed_of` (`BasePointsClosed.lean`: each member has one curve component, as L·W > 0 is divisible by 2χ(L) = L²; a member through a closed point off the closure of a non-closed base point), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |
 | `Sard.ExistsSmoothPiece` | generic smoothness in characteristic 0, at a ℂ-point | Cor 1.9 | `Sard.existsSmoothPiece` (`SardStrata.lean`: on rings, minimal primes, formal smoothness of the fraction field, Nullstellensatz), 2026-12-03 |

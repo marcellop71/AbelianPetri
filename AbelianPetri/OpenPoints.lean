@@ -32,6 +32,7 @@ import AbelianPetri.SardBN
 import AbelianPetri.CokernelTwist
 import AbelianPetri.KLGroup
 import AbelianPetri.PareschiExplicit
+import AbelianPetri.BasePointsClosed
 
 /-!
 # The named statements as closed propositions
@@ -515,8 +516,8 @@ theorem mainTheorem_of_openPoints_normalSpan (hc : OpenTwistFamily) (hcl : OpenB
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_openPoints_kl hc hcl hlen (openKLTranslations_of hcl hK) hA hP hT hp
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
+/-- The theorem conditional on 8 open points, `BasePointsClosed` among them. -/
+theorem mainTheorem_of_openPoints_closed (hc : OpenTwistFamily) (hcl : OpenBasePointsClosed)
     (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
     (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18Explicit) : MainTheorem :=
@@ -525,5 +526,16 @@ theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcl : OpenBasePointsCl
       hlen X hdim L hamp n hn hh0 hNS, openKLTranslations_of hcl hK X hdim L hamp n hn hh0 hNS,
       hA X hdim L hamp n hn hh0 hNS, hP X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenBasePointsClosed` is proved.** -/
+theorem openBasePointsClosed : OpenBasePointsClosed :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS => basePointsClosed_of X hdim L hamp n hn hh0 hNS
+
+/-- **The thesis's theorem, conditional on the 7 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily)
+    (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
+    (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18Explicit) : MainTheorem :=
+  mainTheorem_of_openPoints_closed hc openBasePointsClosed hlen hK hA hP hT hp
 
 end AbelianPetri
