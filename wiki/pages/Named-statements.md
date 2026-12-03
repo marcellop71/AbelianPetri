@@ -1,6 +1,6 @@
 # The named statements
 
-These nine propositions are what the theorem still rests on. Everything else is proved:
+These eight propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -56,32 +56,32 @@ $\chi(M) \le |K(L)|$: the higher direct images $R^i \mathrm{pr}_{1*} M$ live on 
 $i = 2$, with length one at each point.
 :::
 
-::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsPiecesWithTangentBounds
-In coordinates on $H^0(L)$, for each $(r, d)$ there is a scheme $W$ of finite type over
-$\mathbb{A}^n$ (the relative $W^r_d$ over the curves of the linear system) whose points cover the
-curves on which the Petri map fails with $h^0(A) = r + 1$, $\deg A = d$, such that at a point of
-$W$, whenever a tangent direction $u$ of $\mathbb{A}^n$ lifts to $W$, $A$ has an invertible
-extension $A_\varepsilon$ along $V(t + \varepsilon u)$ with $h^0(A_\varepsilon) \ge 2h^0(A)$.
+Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is
+defined; two statements give the Brill–Noether pieces:
+
+::: Named statement | sard | Brill–Noether strata over the universal curve | ExistsPiecesUniversal
+For each $(r, d)$ there is a scheme $W$ of finite type over $\mathbb{A}^n$ (the relative $W^r_d$)
+whose points cover the curves on which the Petri map fails with $h^0(A) = r + 1$, $\deg A = d$,
+such that whenever a tangent direction $u$ lifts to $W$, $A$ has an invertible extension over the
+universal curve restricted to $u$ with $h^0 \ge 2h^0(A)$ (Grauert on the reduced stratum).
 :::
 
-::: Named statement | heps | Sections over $\mathbb{C}[\varepsilon]$ | H0EpsUpperBound
-For a line bundle $A_\varepsilon$ on $C \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ (or
-any first-order deformation) extending $A$, $h^0(A_\varepsilon) \le 2h^0(A)$. With the previous
-statement, $A$ extends with all its sections.
+::: Named statement | ucb | The universal curve along a tangent vector | UniversalCurveBaseChange
+The universal curve restricted along the $\mathbb{C}[\varepsilon]$-point $c + \varepsilon u$ of
+$\mathbb{A}^n$ is $V(t + \varepsilon u) \subset X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$.
+:::
+
+::: Named statement | heps | Sections over $\mathbb{C}[\varepsilon]$ | EpsSequence
+On a first-order deformation $Z$ of $C$, a line bundle $A_\varepsilon$ extending $A$ fits in
+$0 \to A \to A_\varepsilon \to A \to 0$ (multiplication by $\varepsilon$; $Z$ is flat over
+$\mathbb{C}[\varepsilon]$). Hence $h^0(A_\varepsilon) \le 2h^0(A)$, and with the strata, $A$ extends
+with all its sections.
 :::
 
 Every section of $L$ over $X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ is
-$a + \varepsilon w$ (flat base change, [proved](Results#l110)). Two facts make every deformation of
-$C_t$ inside $|L|$ of the form $V(t + \varepsilon u)$:
-
-::: Named statement | lin | Closed fibre | ZeroSchemeClosedFibre
-If $V(a + \varepsilon w)$ is a first-order deformation of $C_t$, then $V(a) = C_t$.
-:::
-
-::: Named statement | unit | Same zero scheme | SameZeroSchemeUnit
-On an integral scheme, two sections of an invertible sheaf with the same zero scheme differ by a
-unit.
-:::
+$a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformation of $C_t$ inside $|L|$ is
+of the form $V(t + \varepsilon u)$ ([proved](Results#l110): zero schemes commute with restriction to the closed
+fibre, and two sections with the same zero scheme differ by a unit).
 
 ::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Split
 Two families of first-order deformations of $C = V(t)$ in $X$ are built: $V(t + \varepsilon s)$

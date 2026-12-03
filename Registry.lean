@@ -68,6 +68,12 @@ attribute [open_point "|L| has no base points for n ≥ 3, and simple closed bas
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
 attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
 attribute [open_point "on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) (0BEU on the curve)"] OpenCurveCut
+attribute [open_point "0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 on a first-order deformation (flatness)"]
+  Sard.EpsSequence
+attribute [open_point "the universal curve over 𝔸ⁿ restricted along dualPt c u is V(t + εu)"]
+  OpenUniversalCurveBaseChange
+attribute [open_point "Brill–Noether strata over the universal curve with their tangent extensions"]
+  OpenPiecesUniversal
 attribute [open_point "a relation among maps into i_*N that holds on stalks holds as sheaves (twisted by N⁻¹)"]
   CanSeq.TwistFam.StalkTwistRelation
 attribute [open_point "Koszul: χ(𝒪_{C₁ ∩ C₂}) = L·L for two members meeting in points"]
@@ -356,6 +362,11 @@ attribute [publish "TwistFamily from the stalk relation (φ_k built, some φ_k �
   CanSeq.TwistFam.twistFamily_of_stalkTwistRelation
 attribute [publish "the thesis theorem conditional on TwistFamily (superseded)"]
   mainTheorem_of_openPoints_twist
+attribute [publish "two sections with the same zero scheme differ by a unit (integral scheme)"]
+  Sard.sameZeroSchemeUnit
+attribute [publish "V(a + εw) a deformation of C_t ⇒ V(a) = C_t"] Sard.zeroSchemeClosedFibre
+attribute [publish "the thesis theorem conditional on the zero-scheme facts (superseded)"]
+  mainTheorem_of_openPoints_zeroScheme
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

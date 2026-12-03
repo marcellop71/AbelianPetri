@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 9 named statements: three about schemes
-in general (`Sard.ZeroSchemeClosedFibre`, `Sard.SameZeroSchemeUnit`, `Sard.H0EpsUpperBound`) and 6 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 8 named statements: two general ones
+(`CanSeq.TwistFam.StalkTwistRelation`, `Sard.EpsSequence`) and 6 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -22,10 +22,9 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Koszul.CurveCut` | on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) for two members meeting in points; with L·L = (L·C₁) (Stacks 0BEU, proved) it gives the Koszul identity χ(𝒪_{C₁∩C₂}) = L·L, and with the lengths (proved) `BaseLengthBound` (`openBaseLengthBound_of`, `openKoszulIdentity_of`) | p. 1 | s₂\|_{C₁} regular (a regular local ring is a UFD); Z(s₂\|_{C₁}) = C₁ ∩ C₂ over X |
 | `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) on X × X | p. 1 | Künneth (no library has it) |
 | `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | higher direct images (Mumford §13, §16) |
-| `Sard.ExistsPiecesWithTangentBounds` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, with an invertible extension of A along V(t + εu) with h⁰ ≥ 2h⁰(A) whenever u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
-| `Sard.H0EpsUpperBound` | h⁰(A_ε) ≤ 2h⁰(A) for a line bundle A_ε on C[ε] extending A (0 → εA_ε → A_ε → A → 0); with the pieces it gives `ExistsPiecesWithTangents` | Cor 1.9 | flatness of A_ε |
-| `Sard.ZeroSchemeClosedFibre` | if V(a + εw) ⊂ X[ε] is a deformation of C_t then V(a) = C_t (zero schemes commute with base change) | Cor 1.9 | |
-| `Sard.SameZeroSchemeUnit` | on an integral scheme, two sections of an invertible module with the same zero scheme differ by a unit (Aut of an invertible module is Γ(𝒪)^×). With the first it gives `LinearIsDirection` (`linearIsDirection_of`; every section of L[ε] is a + εw by flat base change) | Cor 1.9 | |
+| `OpenUniversalCurveBaseChange` | the universal curve V(Σ xᵢbᵢ) ⊂ X × 𝔸ⁿ, base-changed along dualPt c u : Spec ℂ[ε] → 𝔸ⁿ, is V(t + εu) over X[ε] (zero schemes and pullback) | Cor 1.9 | `zeroScheme_pullback` |
+| `OpenPiecesUniversal` | for each stratum (r, d), a finite-type W → 𝔸ⁿ covering the failing curves, with an extension of A over the base-changed universal curve with h⁰ ≥ 2h⁰(A) along lifted directions (Grauert on the reduced stratum); with the base change it gives the pieces with tangent bounds (`openPiecesWithTangentBounds_of`) | Cor 1.9 | relative Brill–Noether loci, Grauert |
+| `Sard.EpsSequence` | on a first-order deformation Z of C, a line bundle A_ε fits in 0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 (Z flat over ℂ[ε], (ε) ≅ ℂ); gives h⁰(A_ε) ≤ 2h⁰(A) (`h0EpsUpperBound_of`) | Cor 1.9 | flatness |
 | `OpenPareschi18Split` | Prop 1.8 on two families: for some map nT from tangent vectors of X to H⁰(N_C), a Costruzione with δ and α : N_C ≅ ω_C such that A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nT ξ) kills im δ (`Pareschi18Vanishing`); and the nT ξ span 2 dimensions modulo H⁰(L)\|_C (`TranslationsIndependentFor`). `restrictionCodim` (proved: the cokernel of H⁰(L) → H⁰(N_C) embeds in H¹(𝒪_X)) then gives spanning (`pareschi18Explicit_of_split`). The two families are built: V(t + εs) flat over ℂ[ε] (Stacks 062Y), c ↦ c + εξ | Prop 1.8 [Pareschi] | a Čech computation; nT = the derivative of t along ξ, dφ_L |
 
 ### No longer needed
@@ -54,6 +53,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `BasePointsClosed` | the base points of \|L\| are closed points | p. 1 | `basePointsClosed_of` (`BasePointsClosed.lean`: each member has one curve component, as L·W > 0 is divisible by 2χ(L) = L²; a member through a closed point off the closure of a non-closed base point), 2026-12-03 |
 | `LengthBoundProof.ZeroDimLength` | on a 0-dimensional subscheme the lengths are ≥ 1 on the support and sum to at most χ(𝒪_Z) | p. 1 | `ZeroDim.zeroDimLength_of` (Stacks' components formula for χ in dimension 0), 2026-12-03 |
 | `LengthBoundProof.LocalLengthOne` | at length one the local equations f₁, f₂ generate the maximal ideal | p. 1 | `LocalLength.localLengthOne_of` (stalk of a sum of ideal sheaves), 2026-12-03 |
+| `Sard.ZeroSchemeClosedFibre` | V(a + εw) a deformation of C_t ⇒ V(a) = C_t | Cor 1.9 | `Sard.zeroSchemeClosedFibre` (`SardUniversal.lean`), 2026-12-03 |
+| `Sard.SameZeroSchemeUnit` | sections with the same zero scheme differ by a unit (integral scheme) | Cor 1.9 | `Sard.sameZeroSchemeUnit` (glued from trivializing affines), 2026-12-03 |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | `Sard.trivialH0` (`SardBaseChange.lean`: Γ(Z, p^*F) = ℂ[ε] ⊗ Γ(C, F), Stacks 02KH), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |

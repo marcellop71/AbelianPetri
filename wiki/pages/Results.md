@@ -226,7 +226,7 @@ $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the c
 that of $L|_C$, [above](#can)).
 :::
 
-::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_round2 trivialH0 sectionsDualBaseChange restrictionCodim linearZero_flat pareschi18For_of_explicit degreeBound lineBundleH0 nu_separates normalIsCanonical liftAtSmoothPoint existsSmoothPiece
+::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_round2 sameZeroSchemeUnit zeroSchemeClosedFibre trivialH0 sectionsDualBaseChange restrictionCodim linearZero_flat pareschi18For_of_explicit degreeBound lineBundleH0 nu_separates normalIsCanonical liftAtSmoothPoint existsSmoothPiece
 $\dim \ker \delta(C, A) + 1 = \hom(E_{C,A}, i_*(A^\vee \otimes K_C))$, so $\delta(C, A)$ is injective
 exactly when the hom is one-dimensional. Given [the three statements of chapter
 1](Named-statements#bert), Petri holds on the generic curve when the hom is $1$ on every curve.

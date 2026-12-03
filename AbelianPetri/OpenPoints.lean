@@ -39,6 +39,7 @@ import AbelianPetri.LocalLength
 import AbelianPetri.ZeroDim
 import AbelianPetri.Koszul
 import AbelianPetri.TwistFamilyProof
+import AbelianPetri.SardUniversal
 
 /-!
 # The named statements as closed propositions
@@ -673,11 +674,35 @@ theorem mainTheorem_of_openPoints_twist (hc : OpenTwistFamily) (hcut : OpenCurve
 theorem openTwistFamily_of (h : CanSeq.TwistFam.StalkTwistRelation) : OpenTwistFamily :=
   fun X _ _ hdim L _ _ _ _ _ _ => CanSeq.TwistFam.twistFamily_of_stalkTwistRelation X hdim L h
 
-/-- **The thesis's theorem, conditional on the 9 open points left.** -/
-theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+/-- The theorem conditional on 9 open points, the zero-scheme facts among them. -/
+theorem mainTheorem_of_openPoints_zeroScheme (hst : CanSeq.TwistFam.StalkTwistRelation)
     (hcut : OpenCurveCut) (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
     (hF : Sard.ZeroSchemeClosedFibre) (hU : Sard.SameZeroSchemeUnit) (hE : Sard.H0EpsUpperBound)
     (hB : OpenPiecesWithTangentBounds) (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_twist (openTwistFamily_of hst) hcut hkun hler hF hU hE hB hp
+
+/-- The universal curve's base change along `dualPt c u` is `V(t + εu)`, closed over the
+setting. -/
+def OpenUniversalCurveBaseChange : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.UniversalCurveBaseChange X L n
+
+/-- Brill–Noether pieces over the universal curve, closed over the setting. -/
+def OpenPiecesUniversal : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.ExistsPiecesUniversal X L n
+
+/-- `OpenPiecesWithTangentBounds` from the universal curve. -/
+theorem openPiecesWithTangentBounds_of (hU : OpenUniversalCurveBaseChange)
+    (hP : OpenPiecesUniversal) : OpenPiecesWithTangentBounds :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    Sard.existsPiecesWithTangentBounds_of_universal (hU X hdim L hamp n hn hh0 hNS)
+      (hP X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+    (hcut : OpenCurveCut) (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
+    (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_zeroScheme hst hcut hkun hler Sard.zeroSchemeClosedFibre
+    Sard.sameZeroSchemeUnit (Sard.h0EpsUpperBound_of hE) (openPiecesWithTangentBounds_of hU hP) hp
 
 end AbelianPetri
