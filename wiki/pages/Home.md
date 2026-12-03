@@ -4,7 +4,7 @@ A readable version of the Lean formalization of M. Paris, *La proprietà di Petr
 superfici abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi), in
 mathematical notation.
 
-::: Theorem | main | Paris 2000 | MainTheorem mainTheorem
+::: Theorem | main | the Petri property | MainTheorem mainTheorem
 Let $X$ be a complex abelian surface with $\mathrm{NS}(X) = \mathbb{Z}\,c_1(H)$, of type $(1,n)$
 with $n \ge 2$, so that every smooth $C \in |H|$ has genus $g = n+1$. Then
 
