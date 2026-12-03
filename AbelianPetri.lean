@@ -20,3 +20,4 @@ import AbelianPetri.TrivialSemistable
 import AbelianPetri.CurveQuotient
 import AbelianPetri.StableSimple
 import AbelianPetri.TorsionDegree
+import AbelianPetri.PushedDegree

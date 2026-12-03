@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_30` proves it from 20 named statements about the
-surface, collected in `SurfaceBackground30`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_31` proves it from 20 named statements about the
+surface, collected in `SurfaceBackground31`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -28,7 +28,7 @@ The named statements:
 | `chi X L = n` | h¹(H) = h²(H) = 0 | | standard |
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
-| `PushedDegree` | c₁(i_*A)·H = C·H = 2χ(H) | | standard |
+| `CurveDegree` | deg(L\|_C) = 2χ(L) on every smooth C ∈ \|L\| | | standard |
 | `CurveQuotientZeroDim` | i_*A / Q has zero-dimensional support for Q ≠ 0 | | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `LMConstruction` | E^∨_{C,A}: evaluation onto, invariants | Costruzione p. 8–9 | construction |
@@ -117,13 +117,17 @@ Chapter 3:
   the surface; in dimension 0, c₁·H = 0; in dimension 1, c₁·H = Σ m_Z (L·Z)
   over the curves Z of the support (Stacks 0BEN), and (L·Z) > 0 for L ample
   (Stacks 0BEV).
+- `PushedDegree.lean`: `PushedDegree` from `CurveDegree`. Proved: for A of
+  rank 1 on a closed curve Z ⊂ X, c₁(i_*A)·H = deg(L|_Z)
+  (`degH_pushforward_rankOne`: projection formula, χ(i_*A) = χ(Z, A), and
+  Stacks 0AYX).
 - `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
   endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
   slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
