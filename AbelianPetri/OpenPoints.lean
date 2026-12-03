@@ -33,6 +33,7 @@ import AbelianPetri.CokernelTwist
 import AbelianPetri.KLGroup
 import AbelianPetri.PareschiExplicit
 import AbelianPetri.BasePointsClosed
+import AbelianPetri.KLRiemannRoch
 
 /-!
 # The named statements as closed propositions
@@ -531,11 +532,55 @@ theorem mainTheorem_of_openPoints_closed (hc : OpenTwistFamily) (hcl : OpenBaseP
 theorem openBasePointsClosed : OpenBasePointsClosed :=
   fun X _ _ hdim L _ hamp n hn hh0 hNS => basePointsClosed_of X hdim L hamp n hn hh0 hNS
 
-/-- **The thesis's theorem, conditional on the 7 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily)
+/-- The theorem conditional on 7 open points, `|K(L)| ≥ χ(L)²` among them. -/
+theorem mainTheorem_of_openPoints_orderChi (hc : OpenTwistFamily)
     (hlen : OpenBaseLengthBound) (hK : OpenKLOrderChiLower) (hA : OpenLinearIsDirection)
     (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18Explicit) : MainTheorem :=
   mainTheorem_of_openPoints_closed hc openBasePointsClosed hlen hK hA hP hT hp
+
+/-- `KL.ShearChi`, closed over the setting. -/
+def OpenKLShearChi : Prop := OnEverySetting fun X _ _ L _ _ => KL.ShearChi X L
+/-- `KL.ChiProduct`, closed over the setting. -/
+def OpenKLChiProduct : Prop := OnEverySetting fun X _ _ L _ _ => KL.ChiProduct X L
+/-- `KL.ChiKernel`, closed over the setting. -/
+def OpenKLChiKernel : Prop := OnEverySetting fun X _ _ L _ _ => KL.ChiKernel X L
+
+/-- **`OpenKLOrderChi` from shear invariance, Künneth and Leray.** -/
+theorem openKLOrderChi_of_mumford (hs : OpenKLShearChi) (hk : OpenKLChiProduct)
+    (hl : OpenKLChiKernel) : OpenKLOrderChi := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  KL.orderChi_of X L
+    (KL.chi_mumfordBundle X L hdim hamp (hs X hdim L hamp n hn hh0 hNS)
+      (hk X hdim L hamp n hn hh0 hNS))
+    (hl X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenKLOrderChiLower`** from the three Mumford pieces. -/
+theorem openKLOrderChiLower_of_mumford (hs : OpenKLShearChi) (hk : OpenKLChiProduct)
+    (hl : OpenKLChiKernel) : OpenKLOrderChiLower :=
+  openKLOrderChiLower_of (openKLOrderChi_of_mumford hs hk hl)
+
+/-- **`OpenKLOrderChi` from Künneth and Leray** (`ShearChi` is proved). -/
+theorem openKLOrderChi_of_kunneth (hk : OpenKLChiProduct) (hl : OpenKLChiKernel) :
+    OpenKLOrderChi :=
+  openKLOrderChi_of_mumford (fun X _ _ _ L _ _ _ _ _ _ => KL.shearChi X L) hk hl
+
+/-- `KL.ChiKernelLe`, closed over the setting. -/
+def OpenKLChiKernelLe : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KL.ChiKernelLe X L
+
+/-- **`OpenKLOrderChiLower` from Künneth and the Leray inequality `χ(M) ≤ |K(L)|`.** -/
+theorem openKLOrderChiLower_of_kunneth_le (hk : OpenKLChiProduct) (hl : OpenKLChiKernelLe) :
+    OpenKLOrderChiLower := fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  have hχ : chi X L = n := by rw [chi_eq_h0 X hdim L hamp, hh0]
+  KL.orderChiLower_of_le X L (by rw [hχ]; exact_mod_cast (by omega : n ≠ 0))
+    (KL.chi_mumfordBundle X L hdim hamp (KL.shearChi X L) (hk X hdim L hamp n hn hh0 hNS))
+    (hl X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 8 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily)
+    (hlen : OpenBaseLengthBound) (hk : OpenKLChiProduct) (hl : OpenKLChiKernelLe)
+    (hA : OpenLinearIsDirection) (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
+    (hp : OpenPareschi18Explicit) : MainTheorem :=
+  mainTheorem_of_openPoints_orderChi hc hlen (openKLOrderChiLower_of_kunneth_le hk hl) hA hP hT hp
 
 end AbelianPetri

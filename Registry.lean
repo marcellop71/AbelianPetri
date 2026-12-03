@@ -66,6 +66,9 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
+attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) ≤ |K(L)|"] OpenKLChiKernelLe
+attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) = |K(L)|"] OpenKLChiKernel
 attribute [open_point "Prop 1.8 on the linear deformations V(t + εs) and the translations of C"]
   OpenPareschi18Explicit
 attribute [open_point "K(L) = {a : t_a^*L ≅ L} has at least χ(L)² points"] OpenKLOrderChiLower
@@ -311,6 +314,13 @@ attribute [publish "the base points of |L| are closed points (no fixed component
   openBasePointsClosed
 attribute [publish "the thesis theorem conditional on 8 open points (superseded)"]
   mainTheorem_of_openPoints_closed
+attribute [publish "φ_L(a) = [t_a^*L] - [L] is additive (theorem of the square)"] KL.phi_mul
+attribute [publish "the shear of X × X preserves χ: χ(μ^*L ⊗ pr₂^*L^∨) = χ(pr₁^*L ⊗ pr₂^*L^∨)"]
+  KL.shearChi
+attribute [publish "|K(L)| ≥ χ(L)² from Künneth and the Leray inequality"]
+  openKLOrderChiLower_of_kunneth_le
+attribute [publish "the thesis theorem conditional on |K(L)| ≥ χ(L)² (superseded)"]
+  mainTheorem_of_openPoints_orderChi
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

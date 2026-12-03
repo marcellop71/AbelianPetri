@@ -1,8 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 7 named statements: `Sard.TrivialH0`
-(about curves in general) and 6 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 8 named statements: `Sard.TrivialH0`
+(about curves in general) and 7 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -20,7 +20,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 |---|---|---|---|
 | `TwistFamily` | the cokernel of ι : 𝒪^h → E_{C,A} is i_*N, N invertible of degree deg K − deg D (proved); left: maps φ_k : N → i^*L, not all zero, such that 𝒪_X^h → i_*(i^*L ⊗ N⁻¹), e_k ↦ φ_k, kills E^∨ (then A ≅ i^*L ⊗ N⁻¹ by equal degrees, Stacks 0B40); classically φ_k is the k-th coordinate of 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | dualMap of multiplication by t; the relation Σ v_k φ_k = 0 |
 | `BaseLengthBound` | multiplicities μ ≥ 1 on Bs\|L\| (μ = i_x(C₁, C₂) for two general members), 1 only at simple base points, summing to at most C₁·C₂ = L² = 2n | p. 1 | local intersection multiplicities |
-| `KL.OrderChiLower` | K(L) = {a : t_a^*L ≅ L} has at least χ(L)² = n² points (classically exactly: K(L) = ker φ_L, deg φ_L = χ(L)², `KL.OrderChi`); with closed base points it gives `KLTranslations` (`openKLTranslations_of`: translations preserving L preserve Bs\|L\|, act freely at closed points) | p. 1 | dual abelian variety, deg φ_L (Mumford §16, §23) |
+| `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) on X × X | p. 1 | Künneth (no library has it) |
+| `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | higher direct images (Mumford §13, §16) |
 | `Sard.ExistsPiecesWithTangents` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that A extends with its sections along V(t + εu) whenever the direction u lifts | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
 | `Sard.LinearIsDirection` | every deformation of C_t ⊂ X cut by a section of L[ε] is V(t + εu), u ∈ H⁰(L) | Cor 1.9 | H⁰(X[ε], L[ε]) = H⁰(L) ⊗ ℂ[ε] |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε], C proper, h⁰ of a pulled-back line bundle is 2 h⁰(C, F); gives `TrivialExtends` (`trivialExtends_of`) | Cor 1.9 | flat base change for H⁰ |
