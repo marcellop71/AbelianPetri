@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_34` proves it from 17 named statements about the
-surface, collected in `SurfaceBackground34`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_35` proves it from 16 named statements about the
+surface, collected in `SurfaceBackground35`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -27,7 +27,6 @@ The named statements:
 | `Adjunction` | a smooth C ∈ \|H\| is a curve of genus n + 1 | Notazione 1.1 | standard |
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
-| `CurveQuotientZeroDim` | i_*A / Q has zero-dimensional support for Q ≠ 0 | | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `LMConstruction` | E^∨_{C,A}: evaluation onto, invariants | Costruzione p. 8–9 | construction |
 | `ElementaryKernel` | rank, c₁, χ and torsion-freeness of ker φ | §3 | construction |
@@ -135,13 +134,17 @@ Chapter 3:
   every twist is zero (`isZero_of_chi_twist_eq_zero`: the d-th mixed difference
   of the Euler polynomial, d = dim Supp Q, is Σ m_Z (L^d·Z) > 0 by Stacks 0BEN
   and 0BEV); the cokernel of an injective endomorphism is such a Q.
+- `CurveQuotientZero.lean`: `CurveQuotientZeroDim` proved. At the generic point of
+  C the stalk of i_*A is a line over the function field and a nonzero Q ⊆ i_*A
+  fills it (A is torsion free), so the cokernel's support is a proper closed
+  subset of C, of dimension ≤ 0.
 - `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
   endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
   slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`, `_of_35`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
