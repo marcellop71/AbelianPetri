@@ -54,3 +54,4 @@ import AbelianPetri.CanonicalSequenceProof
 import AbelianPetri.Lemma110
 import AbelianPetri.InfinitesimalProof
 import AbelianPetri.ChiEndProof
+import AbelianPetri.CokernelImage

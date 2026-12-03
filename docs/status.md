@@ -1,9 +1,9 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_52` proves it from 4 named statements, collected in
-`SurfaceBackground52` (`ChiEndProof.lean`). Of the original 14 every one is proved or no longer
-needed except `CanonicalMap` (now `CokernelOnCurve`, on the curve) and `InfinitesimalCriterion`
+`AbelianPetri.mainTheorem_of_53` proves it from 4 named statements, collected in
+`SurfaceBackground53` (`CokernelImage.lean`). Of the original 14 every one is proved or no longer
+needed except `CanonicalMap` (now `CokernelClass`: the cokernel is proved to be `i_*N`, what is left is the class of `N`) and `InfinitesimalCriterion`
 (chapter 1, split into `SmoothGenerically`, `SardStep` and `Pareschi18`, with Lemma 1.10
 proved). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
@@ -14,7 +14,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CokernelOnCurve` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h (a monomorphism, `mono_lmIota`) has cokernel i_*N with N invertible, [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C)); gives `CanonicalSequence` (`canonicalSequence_of_cokernelOnCurve`) | p. 8, §3 | construction |
+| `CokernelClass` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h is a monomorphism (`mono_lmIota`) and its cokernel is i_*N for some N on C (`cokernel_lmIota_mem_essImage`); left: N is invertible with [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C)); gives `CokernelOnCurve` and `CanonicalSequence` | p. 8, §3 | construction |
 | `InfBN.SmoothGenerically` | the generic C ∈ \|L\| is smooth of genus n + 1 | p. 1 | Bertini (the library's needs φ_L an immersion) |
 | `InfBN.SardStep` | if Petri fails on a dense set of curves, some failing (C, A) has every embedded first-order deformation of C ⊂ X extending with A and its sections | Cor 1.9 | families: relative W^r_d, generic smoothness, translations of C |
 | `InfBN.Pareschi18` | for the Costruzione of p. 11, w ∈ ker μ₀ with δ(C, A) w ≠ 0 gives an embedded first-order deformation along which A does not extend | Prop 1.8 [Pareschi] | first-order deformations, Serre duality on C |

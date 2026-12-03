@@ -18,6 +18,7 @@ import AbelianPetri.BogomolovProof
 import AbelianPetri.CanonicalSequenceProof
 import AbelianPetri.InfinitesimalProof
 import AbelianPetri.ChiEndProof
+import AbelianPetri.CokernelImage
 
 /-!
 # The named statements as closed propositions
@@ -78,6 +79,9 @@ def OpenChiEndFormula : Prop := OnEverySetting fun X _ _ L _ _ => Bogo.ChiEndFor
 /-- `CokernelOnCurve` (the cokernel of `𝒪^h → E` is `i_*N`, `[N] + [A] = [L|_C]`), closed over
 the setting. -/
 def OpenCokernelOnCurve : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelOnCurve X L
+/-- `CokernelClass` (the sheaf `N` on `C` with `i_*N ≅ coker ι` is invertible of class
+`[L|_C] - [A]`), closed over the setting. -/
+def OpenCokernelClass : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelClass X L
 /-- Generic smoothness of `C ∈ |L|`, closed over the setting. -/
 def OpenSmoothGenerically : Prop := OnEverySetting fun X _ _ L _ n => InfBN.SmoothGenerically X L n
 /-- The Sard step of Corollario 1.9, closed over the setting. -/
@@ -262,11 +266,23 @@ theorem openChiEndFormula : OpenChiEndFormula :=
 theorem openBogomolovSemistable : OpenBogomolovSemistable :=
   openBogomolovSemistable_of openChiEndFormula
 
-/-- **The thesis's theorem, conditional on the 4 open points left.** -/
-theorem mainTheorem_of_openPoints (hq : OpenCokernelOnCurve)
+/-- The theorem conditional on `CokernelOnCurve` and chapter 1. -/
+theorem mainTheorem_of_openPoints_cokernel (hq : OpenCokernelOnCurve)
     (hsm : OpenSmoothGenerically) (hsard : OpenSardStep) (hp : OpenPareschi18) : MainTheorem :=
   mainTheorem_of_52 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hq X hdim L hamp n hn hh0 hNS, hsm X hdim L hamp n hn hh0 hNS,
+      hsard X hdim L hamp n hn hh0 hNS, hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenCokernelOnCurve` from `OpenCokernelClass`** (`CanSeq.cokernelOnCurve_of_class`). -/
+theorem openCokernelOnCurve_of_class (h : OpenCokernelClass) : OpenCokernelOnCurve :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    CanSeq.cokernelOnCurve_of_class X hdim L (h X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 4 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelClass)
+    (hsm : OpenSmoothGenerically) (hsard : OpenSardStep) (hp : OpenPareschi18) : MainTheorem :=
+  mainTheorem_of_53 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hsm X hdim L hamp n hn hh0 hNS,
       hsard X hdim L hamp n hn hh0 hNS, hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

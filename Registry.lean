@@ -50,6 +50,8 @@ attribute [open_point "χ(End F) = 2rχ(F) − c₁(F)² for μ_H-stable vector 
   OpenChiEndFormula
 attribute [open_point "the cokernel of 𝒪^h → E_{C,A} is i_*N, N invertible with [N] + [A] = [L|_C]"]
   OpenCokernelOnCurve
+attribute [open_point "the sheaf N on C with i_*N ≅ coker(𝒪^h → E_{C,A}) is invertible with [N] + [A] = [L|_C]"]
+  OpenCokernelClass
 attribute [open_point "the generic C ∈ |L| is smooth of genus n + 1 (Bertini)"] OpenSmoothGenerically
 attribute [open_point "Cor 1.9, families: a dense Petri failure has a point where every embedded first-order deformation extends with A and its sections"]
   OpenSardStep
@@ -180,6 +182,14 @@ attribute [publish "OpenBogomolovSemistable is proved"] openBogomolovSemistable
 attribute [publish "the thesis theorem from 4 named statements"] mainTheorem_of_52
 attribute [publish "the thesis theorem conditional on 5 open points (superseded)"]
   mainTheorem_of_openPoints_five
+attribute [publish "a sheaf killed stalkwise by the ideal of a closed subscheme is a direct image"]
+  CanSeq.essImage_of_germ
+attribute [publish "the cokernel of 𝒪^h → E_{C,A} is a direct image from C"]
+  CanSeq.cokernel_lmIota_mem_essImage
+attribute [publish "CokernelOnCurve from CokernelClass"] CanSeq.cokernelOnCurve_of_class
+attribute [publish "the thesis theorem from 4 named statements, the cokernel on the curve"] mainTheorem_of_53
+attribute [publish "the thesis theorem conditional on CokernelOnCurve (superseded)"]
+  mainTheorem_of_openPoints_cokernel
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

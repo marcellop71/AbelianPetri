@@ -9,11 +9,12 @@ published as a CA open point (`OpenPoints.lean`).
 
 ## A construction on the curve
 
-::: Named statement | cs | The canonical sequence | CokernelOnCurve
+::: Named statement | cs | The canonical sequence | CokernelClass
 For $K$ canonical, the map $\iota \colon H^0(A)^\vee \otimes \mathcal{O}_X \to E_{C,A}$ dual to
-$E^\vee \subset H^0(A) \otimes \mathcal{O}_X$, which is injective ([proved](Results#cs)), has cokernel
-$i_*N$ for a line bundle $N$ on $C$ with $N \otimes A \cong L|_C$; classically
-$\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$ (p. 8, §3). Then
+$E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective and its cokernel is $i_*N$ for a sheaf
+$N$ on $C$ (both [proved](Results#cs)). The statement: $N$ is a line bundle with
+$N \otimes A \cong L|_C$; classically $\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong
+i_*(A^\vee \otimes K_C)$ (p. 8, §3). Then
 $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
 :::
 

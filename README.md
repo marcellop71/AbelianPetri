@@ -17,9 +17,9 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_52`: the theorem from 4 named statements: the cokernel of the canonical sequence on the curve, and chapter 1 in three pieces (Bertini for \|L\|, the Sard step of Cor 1.9, Pareschi's Prop 1.8). Proved along the way: Prop 2.1, the stable extensions of 3.15, Bogomolov's inequality (through Riemann–Roch for End F, without ch₂), Prop 3.15 and hom = 1 without Mukai's theorem, and Lemma 1.10 |
+| current reduction | `AbelianPetri.mainTheorem_of_53`: the theorem from 4 named statements: the class of the cokernel of the canonical sequence (it is proved to live on the curve), and chapter 1 in three pieces (Bertini for \|L\|, the Sard step of Cor 1.9, Pareschi's Prop 1.8). Proved along the way: Prop 2.1, the stable extensions of 3.15, Bogomolov's inequality (through Riemann–Roch for End F, without ch₂), Prop 3.15 and hom = 1 without Mukai's theorem, and Lemma 1.10 |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 construction on the curve (CokernelOnCurve: the injective map 𝒪^h → E has cokernel i_*N, N ≅ A^∨ ⊗ L\|_C), Bertini for \|L\| (SmoothGenerically), the family half of Cor 1.9 (SardStep: needs relative Brill–Noether loci), Pareschi's Prop 1.8 (Pareschi18: a first-order deformation computation) |
+| named statements | 1 construction on the curve (CokernelClass: the injective map 𝒪^h → E has cokernel i_*N, proved; N is invertible with N ≅ A^∨ ⊗ L\|_C), Bertini for \|L\| (SmoothGenerically), the family half of Cor 1.9 (SardStep: needs relative Brill–Noether loci), Pareschi's Prop 1.8 (Pareschi18: a first-order deformation computation) |
 | content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 4 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
