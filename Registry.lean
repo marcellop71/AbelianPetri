@@ -80,6 +80,39 @@ attribute [publish "without t ≠ 0 the adjunction statement fails: the zero sec
 attribute [publish "base points can be removed without changing L(D)"] basePointRemoval
 attribute [publish "Riemann–Roch spaces are finite dimensional"] rrSpaceFinite
 
+/-! ### Every declaration stated on the wiki pages -/
+
+attribute [publish] Adjunction
+attribute [publish] CurveDegree
+attribute [publish] curveDegree_of
+attribute [publish] TorsionDegreeNonneg
+attribute [publish] MonoEndIsIso
+attribute [publish] StableIsSimple
+attribute [publish] stableIsSimple_of
+attribute [publish] CurveQuotientZeroDim
+attribute [publish] TrivialSemistable
+attribute [publish] trivialSemistable_of
+attribute [publish] exists_section_span_germ_eq_top
+attribute [publish] petri_of_base_case
+attribute [publish] part1_of
+attribute [publish] LazarsfeldMukaiStable
+attribute [publish] lazarsfeldMukaiStable_of
+attribute [publish] LMConstruction
+attribute [publish] LMNoFlatSubsheaf
+attribute [publish] lmNoFlatSubsheaf_of
+attribute [publish] Bogomolov
+attribute [publish] bogomolov_of_semistable
+attribute [publish] part2_of
+attribute [publish] GenericPetriBasePointFree
+attribute [publish] genericPetri_of
+attribute [publish] HomIsOne
+attribute [publish] homIsOne_of
+attribute [publish] prop_3_1
+attribute [publish] prop_3_3
+attribute [publish] HomFromHomogeneousKernels
+attribute [publish] homFromHomogeneousKernels_of
+attribute [publish] ElementaryKernel
+
 end AbelianPetri
 
 #ca_registry "registry/"
