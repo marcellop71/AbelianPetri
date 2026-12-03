@@ -33,6 +33,7 @@ still rests on.
 | [docs/status.md](docs/status.md) | the 14 named statements, what each needs, and the 2026-12-03 correction |
 | [docs/files.md](docs/files.md) | every file: what it proves and from what |
 | [docs/thesis-notes.md](docs/thesis-notes.md) | points of the thesis the formalization settles or isolates, and slips |
+| [wiki: Catalogue](../../wiki/Catalogue) | the classical algebraic geometry proved along the way (surfaces, abelian varieties, curves, families), with Lean names, hypotheses and gaps |
 | [docs/ca.md](docs/ca.md) | the CA registry: content addresses, open points, statuses |
 | [docs/building.md](docs/building.md) | requirements, build, checking the axioms, the registry |
 

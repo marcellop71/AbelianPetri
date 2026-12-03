@@ -45,5 +45,7 @@ The typeset statement is our reading of that Lean text; the Lean text is what is
 - [The argument, from the theorem down](The-argument)
 - [The named statements](Named-statements)
 - [Results on the surface and on the curve](Results)
+- [Catalogue: classical algebraic geometry proved along the way](Catalogue): surfaces, abelian
+  varieties, curves, families, each result with its Lean name, hypotheses and gaps
 - [Notes on the thesis](Notes-on-the-thesis)
 - [Content addresses](Content-addresses)

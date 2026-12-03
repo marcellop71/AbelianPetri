@@ -176,6 +176,7 @@ for page, txt in PAGES.items():
 (OUT / "_Sidebar.md").write_text(
     "**[Home](Home)**\n\n"
     "- [The argument](The-argument)\n- [Named statements](Named-statements)\n"
-    "- [Results](Results)\n- [Notes on the thesis](Notes-on-the-thesis)\n"
+    "- [Results](Results)\n- [Catalogue of classical results](Catalogue)\n"
+    "- [Notes on the thesis](Notes-on-the-thesis)\n"
     "- [Content addresses](Content-addresses)\n")
 print(f"{len(PAGES)} pages, {len(WHERE)} declarations, commit {COMMIT[:8]}")
