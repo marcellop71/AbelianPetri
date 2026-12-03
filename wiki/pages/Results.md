@@ -63,6 +63,15 @@ $h^1(\mathcal{O}_X) \le h^0(\Omega^1_X)$, and $\Omega^1_X \cong \mathcal{O}_X^2$
 $h^0(\Omega^1_X) = 2$.
 :::
 
+::: Lemma | r-bundle | Serre duality for vector bundles | finrank_dual_eq chi_dual_eq isFiniteLocallyFree_lmE
+For a vector bundle $F$ on $X$: $h^i(F) = h^{2-i}(F^\vee)$, so $\chi(F^\vee) = \chi(F)$. The dual of a
+coherent sheaf on $X$ is a vector bundle; in particular $E_{C,A} = (E^\vee_{C,A})^\vee$ is one.
+
+The perfect Serre pairing $H^{2-i}(\omega_X \otimes F^\vee) \times H^i(F) \to \mathbb{C}$ (Stacks) and
+$\omega_X \cong \bigwedge^2 \Omega_X \cong \mathcal{O}_X$. A dual of a coherent sheaf is coherent and
+reflexive, and on a regular surface reflexive coherent sheaves are locally free (Stacks 0B3N).
+:::
+
 ::: Lemma | r-evalepi | The evaluation map is onto | exists_epi_evalMap
 For $A = \mathcal{O}_C(D)$ base point free on a smooth $C \in |L|$, $h = h^0(A) > 0$, and the
 sections of a basis of $H^0(C, A)$ define a surjection $\mathcal{O}_X^h \to i_*A$.

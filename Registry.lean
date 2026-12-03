@@ -71,6 +71,9 @@ attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
 attribute [publish "χ(𝒪_X) = 2 - h¹(𝒪_X) on an abelian surface"] chi_unit_eq
 attribute [publish "h¹(𝒪_X) ≤ 2 on an abelian surface (Hodge symmetry, MMP)"] hi_unit_one_le_two
+attribute [publish "Serre duality for vector bundles on the abelian surface"] finrank_dual_eq
+attribute [publish "χ(F^∨) = χ(F) for a vector bundle F on the abelian surface"] chi_dual_eq
+attribute [publish "E_{C,A} is a vector bundle"] isFiniteLocallyFree_lmE
 attribute [publish "χ(𝒪_X) = 0 ↔ h¹(𝒪_X) ≥ 2"] chiStructureZero_iff
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

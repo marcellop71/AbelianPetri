@@ -22,7 +22,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
-| `LMStableE` | Prop 2.1 for E = (E^∨)^∨ | Prop 2.1 | **thesis** |
+| `LMStableE` | Prop 2.1 for E = (E^∨)^∨ | Prop 2.1 | **thesis**; proved toward it (`BundleDuality.lean`): E is a vector bundle, and χ(F^∨) = χ(F) for vector bundles. The invariants still need E^∨ locally free (so that E^∨ is the dual of E) and c₁(F^∨)·H = −c₁(F)·H |
 | `Prop314` | ker φ is unipotent | Prop 3.14 | **thesis** |
 | `ExtensionStable` | non-split extensions of E by 𝒪_X are stable | Prop 3.15 | **thesis**, see [thesis-notes.md](thesis-notes.md) |
 | `Prop315` | the rest of 3.15, given `ExtensionStable` | Prop 3.15 | **thesis** |

@@ -60,6 +60,9 @@ $c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
 ::: Named statement | lmstable | Prop. 2.1 for $E$ | LMStableE
 $E_{C,A}$ is $\mu_H$-stable, with $c_1 \cdot H = 2\chi(L)$, rank $h^0(A)$ and
 $\chi = n - \deg A$ (Prop. 2.1).
+
+Proved toward it: $E_{C,A}$ is a [vector bundle](Results#r-bundle), and
+$\chi(F^\vee) = \chi(F)$ for vector bundles on $X$.
 :::
 
 ::: Named statement | p314 | Prop. 3.14 | Prop314

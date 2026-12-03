@@ -35,3 +35,4 @@ import AbelianPetri.CurveGeneration
 import AbelianPetri.EvalEpi
 import AbelianPetri.LMGenerationProof
 import AbelianPetri.StructureChi
+import AbelianPetri.BundleDuality
