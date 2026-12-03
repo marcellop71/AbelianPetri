@@ -1,11 +1,9 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_39` proves it from 13 named statements about the
-surface, collected in `SurfaceBackground39` (`LMGenerationProof.lean`); a 14th,
-`LMGeneration`, is proved (`lmGeneration`), and `ChiStructureZero` is reduced to the
-sharper `H1StructureTwo` (`chiStructureZero_iff`), which replaces it among the open points
-(`mainTheorem_of_openPoints`). A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_40` proves it from 12 named statements about the
+surface, collected in `SurfaceBackground40` (`HodgeSymmetry.lean`); of the original 14,
+`LMGeneration` (`lmGeneration`) and `ChiStructureZero` (`chiStructureZero`) are proved. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -14,7 +12,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `ChiStructureZero` → `H1StructureTwo` | χ(𝒪_X) = 0, proved equivalent to h¹(𝒪_X) ≥ 2 (`chiStructureZero_iff`, `StructureChi.lean`: h⁰(𝒪) = 1, h²(𝒪) = 1 by Serre duality with K_X ≅ 𝒪_X, so χ(𝒪) = 2 − h¹(𝒪), and h¹(𝒪) ≤ h⁰(Ω¹) = 2 by MMP's Hodge symmetry) | | standard; open in the libraries: the other half of Hodge symmetry in degree one, h¹(𝒪) ≥ h⁰(Ω¹) (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
@@ -34,6 +31,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | proof |
 |---|---|---|---|
 | `LMGeneration` | a base-point-free A on C: h⁰(A) > 0, a basis of H⁰ makes 𝒪_X^h → i_*A onto, H⁰(E^∨) = 0 | Costruzione p. 8 | `lmGeneration` (`CurveGeneration.lean`, `EvalEpi.lean`, `LMGenerationProof.lean`), 2026-12-03 |
+| `ChiStructureZero` | χ(𝒪_X) = 0 | | `chiStructureZero` (`StructureChi.lean`: χ(𝒪) = 2 − h¹(𝒪), h¹(𝒪) ≤ h⁰(Ω¹) = 2; `HodgeSymmetry.lean`: h⁰(Ω¹) ≤ h¹(𝒪) on a smooth projective surface, from MMP's degree-one Hodge decomposition: the classes W of holomorphic forms and their conjugates meet in 0, so 2h⁰(Ω¹) ≤ b₁ = h⁰(Ω¹) + h¹(𝒪)), 2026-12-03 |
 
 ## Correction (2026-12-03)
 

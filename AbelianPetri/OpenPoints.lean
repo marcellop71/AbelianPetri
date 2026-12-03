@@ -5,6 +5,7 @@ Authors: Marcello Paris
 -/
 import AbelianPetri.LMGenerationProof
 import AbelianPetri.StructureChi
+import AbelianPetri.HodgeSymmetry
 
 /-!
 # The named statements as closed propositions
@@ -13,9 +14,9 @@ Each named statement of `SurfaceBackground38` depends on the surface `X`, the po
 and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian surface, `L` ample
 with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
-`openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`);
-`mainTheorem_of_openPoints` states the theorem as conditional on exactly 13: `H1StructureTwo` and
-the 12 others.
+`openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
+`openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
+theorem as conditional on exactly the 12 others.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -81,8 +82,16 @@ theorem openChiStructureZero_of_h1 (h : OpenH1StructureTwo) : OpenChiStructureZe
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     (chiStructureZero_iff X hdim L hamp).2 (h X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 13 open points left.** -/
-theorem mainTheorem_of_openPoints (hO : OpenH1StructureTwo) (hdiv : OpenDegreeDivisible)
+/-- `OpenH1StructureTwo`, proved: Hodge symmetry in degree one (`h1StructureTwo`). -/
+theorem openH1StructureTwo : OpenH1StructureTwo :=
+  fun X _ _ hdim L _ hamp _ _ _ _ => h1StructureTwo X hdim L hamp
+
+/-- `OpenChiStructureZero`, proved. -/
+theorem openChiStructureZero : OpenChiStructureZero :=
+  openChiStructureZero_of_h1 openH1StructureTwo
+
+/-- **The thesis's theorem, conditional on the 12 open points left.** -/
+theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible)
     (hF : OpenFlatInTrivial) (hImg : OpenImageOnCurve)
     (hcan : OpenCanonicalMap) (hcount : OpenHomCount) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (hE : OpenLMStableE) (h314 : OpenProp314)
@@ -91,7 +100,7 @@ theorem mainTheorem_of_openPoints (hO : OpenH1StructureTwo) (hdiv : OpenDegreeDi
   mainTheorem_of_38 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
       openLMGeneration X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
-      openChiStructureZero_of_h1 hO X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
+      openChiStructureZero X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
       hImg X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
       hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
       hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,

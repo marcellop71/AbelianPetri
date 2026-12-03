@@ -1,20 +1,12 @@
 # The named statements
 
-These thirteen propositions are what the theorem still rests on (a fourteenth, global
-generation by a basis, is now [proved](Results#gen)). Each is stated in Lean for given
+These twelve propositions are what the theorem still rests on (two more, global
+generation by a basis and $\chi(\mathcal{O}_X) = 0$, are now [proved](Results#gen),
+[proved](Results#chi)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
 ## Standard results missing from the libraries
-
-::: Named statement | chi | The irregularity is two | H1StructureTwo
-$h^1(\mathcal{O}_X) \ge 2$.
-
-This replaces $\chi(\mathcal{O}_X) = 0$, to which it is [proved equivalent](Results#r-chi). It is
-the half of Hodge symmetry in degree one, $h^1(\mathcal{O}_X) \ge h^0(\Omega^1_X)$, that the
-libraries do not have: $b_1 = 4$, or the vanishing of the cohomology of nontrivial
-$P \in \mathrm{Pic}^0 X$, or $\chi([m]^*F) = m^4 \chi(F)$ would give it.
-:::
 
 ::: Named statement | degdiv | Degrees are divisible | DegreeDivisible
 For every coherent $F$: $c_1(F) \cdot H \in 2\chi(H)\,\mathbb{Z}$. This is

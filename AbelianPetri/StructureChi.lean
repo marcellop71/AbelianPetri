@@ -25,7 +25,7 @@ On the abelian surface `X`:
 
 So `ChiStructureZero` is exactly the lower bound `h¹(𝒪_X) ≥ 2` (`H1StructureTwo`,
 `chiStructureZero_iff`): the other half of Hodge symmetry in degree one,
-`h¹(𝒪_X) ≥ h⁰(Ω¹_X)`, which the libraries do not have.
+`h¹(𝒪_X) ≥ h⁰(Ω¹_X)`, proved in `HodgeSymmetry.lean` from MMP's degree-one Hodge decomposition.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.SheafOfModules.Invertible

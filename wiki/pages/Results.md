@@ -63,6 +63,16 @@ $h^1(\mathcal{O}_X) \le h^0(\Omega^1_X)$, and $\Omega^1_X \cong \mathcal{O}_X^2$
 $h^0(\Omega^1_X) = 2$.
 :::
 
+::: Theorem | chi | The Euler characteristic of the structure sheaf | ChiStructureZero chiStructureZero finrank_differentials_le_finrank_unit_one_of_surface
+$h^1(\mathcal{O}_X) = 2$ and $\chi(\mathcal{O}_X) = 0$.
+
+By [above](Results#r-chi) it is enough that $h^1(\mathcal{O}_X) \ge h^0(\Omega^1_X)$, which holds on
+every smooth projective surface: the de Rham classes of holomorphic one-forms span
+$W \subseteq H^1(X^{an}; \mathbb{C})$ with $\dim W \ge h^0(\Omega^1_X)$ and
+$W \cap \overline{W} = 0$ (MMP, degree-one Hodge decomposition), so
+$2h^0(\Omega^1_X) \le b_1 = h^0(\Omega^1_X) + h^1(\mathcal{O}_X)$.
+:::
+
 ::: Lemma | r-bundle | Serre duality for vector bundles | finrank_dual_eq chi_dual_eq isFiniteLocallyFree_lmE
 For a vector bundle $F$ on $X$: $h^i(F) = h^{2-i}(F^\vee)$, so $\chi(F^\vee) = \chi(F)$. The dual of a
 coherent sheaf on $X$ is a vector bundle; in particular $E_{C,A} = (E^\vee_{C,A})^\vee$ is one.

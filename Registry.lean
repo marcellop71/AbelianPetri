@@ -65,7 +65,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 13 open points left"]
+attribute [publish "the thesis theorem, conditional on the 12 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -75,6 +75,13 @@ attribute [publish "Serre duality for vector bundles on the abelian surface"] fi
 attribute [publish "χ(F^∨) = χ(F) for a vector bundle F on the abelian surface"] chi_dual_eq
 attribute [publish "E_{C,A} is a vector bundle"] isFiniteLocallyFree_lmE
 attribute [publish "χ(𝒪_X) = 0 ↔ h¹(𝒪_X) ≥ 2"] chiStructureZero_iff
+attribute [publish "Hodge symmetry in degree one, lower half: h⁰(Ω¹) ≤ h¹(𝒪) on a smooth projective surface"]
+  finrank_differentials_le_finrank_unit_one_of_surface
+attribute [publish "h¹(𝒪_X) ≥ 2 on an abelian surface"] h1StructureTwo
+attribute [publish "χ(𝒪_X) = 0 on an abelian surface"] chiStructureZero
+attribute [publish "OpenH1StructureTwo, proved"] openH1StructureTwo
+attribute [publish "OpenChiStructureZero, proved"] openChiStructureZero
+attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 
 /-! ### Reductions and results proved on the way -/

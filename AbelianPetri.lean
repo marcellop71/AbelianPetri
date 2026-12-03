@@ -36,3 +36,4 @@ import AbelianPetri.EvalEpi
 import AbelianPetri.LMGenerationProof
 import AbelianPetri.StructureChi
 import AbelianPetri.BundleDuality
+import AbelianPetri.HodgeSymmetry
