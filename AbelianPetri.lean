@@ -28,3 +28,4 @@ import AbelianPetri.MonoEnd
 import AbelianPetri.CurveQuotientZero
 import AbelianPetri.ZeroSection
 import AbelianPetri.CurveGenus
+import AbelianPetri.ElementaryModification

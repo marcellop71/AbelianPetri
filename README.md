@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_36` proves it from 15 named statements about the
-surface, collected in `SurfaceBackground36`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_37` proves it from 14 named statements about the
+surface, collected in `SurfaceBackground37`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -24,11 +24,10 @@ The named statements:
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
+| `ChiStructureZero` | χ(𝒪_X) = 0 | | standard; open in the libraries: MMP gives h¹(𝒪) ≤ h⁰(Ω¹) = 2 and h²(𝒪) = 1 by duality, so χ(𝒪) = 2 − h¹(𝒪) ≥ 0; equality needs h¹(𝒪) = 2 (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `LMConstruction` | E^∨_{C,A}: evaluation onto, invariants | Costruzione p. 8–9 | construction |
-| `ElementaryKernel` | rank, c₁, χ and torsion-freeness of ker φ | §3 | construction |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |
@@ -146,6 +145,10 @@ Chapter 3:
 - `CurveGenus.lean`: `Adjunction` proved from `ChiStructureZero`. A smooth
   C = Z(t), t ≠ 0, is connected (Stacks 0FD9, depth ≥ 2 on the smooth surface),
   hence integral, of dimension 1, and χ(𝒪_C) = χ(𝒪_X) − χ(L⁻¹) = −n = 1 − g.
+- `ElementaryModification.lean`: `ElementaryKernel` proved from `LMStableE`.
+  Additivity on 0 → ker φ → E → i_*A' → 0 with rk(i_*A') = 0,
+  c₁(i_*A')·H = 2χ(L) and χ(i_*A') = deg A' + 1 − g (Riemann–Roch on C,
+  `chi_pushedLineBundle`); ker φ is torsion free as a subsheaf of E.
 - `ZeroSection.lean`: why part 1 and `Adjunction` say `t ≠ 0`. The zero section
   cuts out all of X, smooth but not a curve; without `t ≠ 0` both statements are
   false on every abelian surface (`not_isSmoothCurveOfGenus_zero`).
@@ -159,7 +162,7 @@ Chapter 3:
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`, `_of_35`, `_of_36`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`, `_of_35`, `_of_36`, `_of_37`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
