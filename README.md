@@ -49,6 +49,7 @@ varieties, curves, families), each result with its Lean name, hypotheses and gap
 | [wiki: Catalogue](../../wiki/Catalogue) | classical algebraic geometry proved along the way: surfaces, abelian varieties, curves, families, each result with its Lean name, hypotheses and gaps |
 | [docs/building.md](docs/building.md) | requirements, build, checking the axioms, the registry |
 | [docs/ca.md](docs/ca.md) | the CA registry: content addresses and statuses |
+| [docs/statement.md](docs/statement.md) | the Lean statement, definition by definition, with the points a reader should agree with |
 | [docs/formalized.md](docs/formalized.md) | what the formalization found in the thesis (gaps, steps settled differently, slips), and what is formalized, by part of the thesis |
 | [docs/status.md](docs/status.md) | what is proved, statement by statement, with the Lean names |
 | [docs/files.md](docs/files.md) | every file: what it proves |
