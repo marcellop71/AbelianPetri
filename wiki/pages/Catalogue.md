@@ -11,19 +11,20 @@ left out as well.
 
 ## Pages
 
-- [Surfaces](Catalogue-Surfaces): sheaves on a proper surface, Hodge symmetry in degree one,
+- [Surfaces](Catalogue-Surfaces): sheaves on a proper surface, the lower half of Hodge symmetry in degree one
+  ($h^0(\Omega^1) \le h^1(\mathcal O)$),
   Bertini in characteristic $0$, intersection numbers.
 - [Abelian varieties](Catalogue-Abelian-varieties): the abelian surface. This covers
   $\chi(\mathcal O_X) = 0$, Kodaira vanishing, Serre duality
-  for vector bundles, the theorem of the square, the seesaw, $K(L)$ finite with $T_0K(L) = 0$, line bundles on $X[\varepsilon]$,
+  for vector bundles, the theorem of the square, the local half of the seesaw, $K(L)$ finite with $T_0K(L) = 0$, line bundles on $X[\varepsilon]$,
   Künneth for $\chi$, Riemann–Roch for $\mathrm{End}\,F$, Bogomolov, and the curves of
   $|L|$.
 - [Curves](Catalogue-Curves): smooth projective curves over $\mathbb C$, including the
-  canonical divisor, Riemann–Roch with Serre duality, $L(D)$ finite-dimensional, Riemann's
-  inequality, base points, base-point free $\Leftrightarrow$ globally generated, and Petri $\Rightarrow \rho \ge 0$.
+  canonical divisor, Riemann–Roch with Serre duality, $L(D)$ finite-dimensional, the bound
+  $h^0(D) \le \deg D + 1$, base points, base-point free $\Leftrightarrow$ globally generated, and Petri $\Rightarrow \rho \ge 0$.
 - [Families](Catalogue-Families): families, base change and Picard. This covers $H^0$ of a
   proper flat family as the kernel of a matrix, Grauert to first order over a reduced base,
-  generic smoothness, base-point freeness open in families, the smooth locus and relative
+  generic smoothness at a point, base-point freeness open in families, the smooth locus and relative
   Picard atlas of a linear system, first-order deformations, and Leray.
 
 ## How the objects are encoded

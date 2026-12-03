@@ -80,7 +80,7 @@ In particular, for $C$ proper and $F$ invertible, $h^0(C[\varepsilon], F) = 2h^0
 
 Let $W$ be of finite type over $\mathbb C$ with $p : W \to \mathbb A^m$, and suppose the
 images of the $\mathbb C$-points of $W$ are Zariski dense in $\mathbb C^m$. Then there are a
-locally closed piece $V \to W$ and a $\mathbb C$-point $v$ of $V$ at which
+scheme $V$ with a map $V \to W$ (in the proof a locally closed piece) and a $\mathbb C$-point $v$ of $V$ at which
 $V \to \mathbb A^m$ is smooth.
 
 - **Lean:** statement `AbelianPetri.Sard.ExistsSmoothPiece` (`AbelianPetri/SardDecomposition.lean`),
@@ -120,10 +120,12 @@ point of the fibre carries a non-vanishing section of $F_s$ form an open set.
   - On a chart of the kernel model of $H^0$, the frames of the free kernel span every fibre's
     sections.
   - The locus where all frames vanish is closed, and its image under the proper map is closed.
-- **Consequence on the Brill–Noether strata of $|L|$:** base-point freeness is open on each
-  stratum $h^0 = r+1$ of the relative Picard atlas (next entries). This is statement
-  `AbelianPetri.OpenBPFOpenOnStratum`, proved by `AbelianPetri.openBPFOpenOnStratum`,
-  `AbelianPetri/BPFOpen.lean`, in setting form. Status: proved.
+- **Consequence on the Brill–Noether strata of $|L|$:** on each stratum $h^0 = r+1$ of the
+  relative Picard atlas (next entries) the base-point-free points are those off a closed set:
+  statement `AbelianPetri.Sard.BPFClosedCut`, proved by `AbelianPetri.Sard.bpfClosedCut`,
+  `AbelianPetri/BPFOpen.lean`. The setting form `AbelianPetri.OpenBPFOpenOnStratum` (proved by
+  `AbelianPetri.openBPFOpenOnStratum`) records the weaker chart form used downstream: on each
+  affine chart these points are a finite union of sets $V(I_k) \cap D(g_k)$. Status: proved.
 
 ---
 
@@ -159,7 +161,9 @@ That is, an atlas of the relative $\mathrm{Pic}^d$ with a Poincaré family.
   structure `Sard.PicardAtlas`), proved by `AbelianPetri.openPicardAtlas`,
   `AbelianPetri/BNStrata.lean`. Status: proved.
 - **Hypotheses in Lean:** setting form.
-- **Gap:** this is an atlas *with its universal property on $\mathbb C$-points*. It does not
+- **Gap:** this is an atlas *onto the $\mathbb C$-points*: every divisor of degree $d$ on a smooth
+  member is the fibre of the family at some $\mathbb C$-point. Nothing is said about uniqueness
+  or étaleness, and it does not
   prove representability of the relative Picard functor. The docstring notes that Stacks has
   $\mathrm{Pic}$ of a curve over a field and the Picard functor of a morphism as an fppf
   sheaf, but not its representability over a base, nor a Poincaré family étale-locally.

@@ -122,12 +122,13 @@ $X$.
 ## Line bundles on $X[\varepsilon]$ with $R^2$ of length 2
 
 For a complex abelian surface $X$ and an invertible $P$ on $X \times \mathrm{Spec}\mathbb C[\varepsilon]$
-whose $R^2q_*P$ has length 2 over $\mathbb C[\varepsilon]$, $P$ is trivial.
+that is trivial on the closed fibre and whose $R^2q_*P$ has length 2 over
+$\mathbb C[\varepsilon]$, $P$ is trivial.
 
 - **Lean:** `AbelianPetri.KL.dualTopTrivial` (the statement `KL.DualTopTrivial X`),
   `AbelianPetri/KLDualTop.lean`. Status: proved.
 - **Hypotheses in Lean:** an abelian surface over $\mathbb C$ (no ample bundle needed).
-- **Gap:** the statement needs $X$ connected: on $A \times (\mathbb Z/2)$ a bundle trivial on the
+- **Remark:** connectedness of $X$ (part of being an abelian variety) is used: on $A \times (\mathbb Z/2)$ a bundle trivial on the
   closed fibre with nonzero deformation class on both components has $R^2$ of length $1 + 1$.
 - **Proof idea:** length over $\mathbb C[\varepsilon]$ is dimension over $\mathbb C$; Leray over
   $\mathrm{Spec}\mathbb C[\varepsilon]$ gives $h^2(X, p_*P) = 2$; top-degree Serre duality with
@@ -181,7 +182,7 @@ $$
 1. A nontrivial $P \in \mathrm{Pic}^0(X)$ has $H^i(X, P) = 0$ for all $i$
    (Mumford §8 (vii)).
 2. $H^n(X\times X, \mu^*L\otimes\mathrm{pr}_2^*L^\vee) = 0$ for $n \ne 2$.
-3. In the top degree, cohomology commutes with base change along $\mathrm{pr}_1$:
+3. In the top degree, the base-change bound along $\mathrm{pr}_1$:
    $\dim R^2\mathrm{pr}_{1*}M \otimes \kappa(a) \le h^2(M|_{\{a\}\times X})$.
 
 - **Lean:**
@@ -315,7 +316,7 @@ $\mathcal O_C(K) \cong L|_C$ in $\mathrm{Pic}\,C$.
   $\deg K = 2g-2$ and $h^0(K) = g$). The theorem shows such a $K$ has the class of $L|_C$.
 
 **Restriction of sections.** The cokernel of $H^0(X, L) \to H^0(C, N_C)$ has dimension at most
-$2$; it embeds in $H^1(X,\mathcal O_X)$.
+$2$ (in the proof it embeds in $H^1(X,\mathcal O_X)$).
 - **Lean:** statement `AbelianPetri.InfBN.RestrictionCodim L t`, proved by
   `AbelianPetri.InfBN.restrictionCodim`, `AbelianPetri/PareschiSplit.lean`. Status: proved.
 - **Hypotheses in Lean:** $L$ ample and `[IsCurve ℂ (curveOf X L t)]`.

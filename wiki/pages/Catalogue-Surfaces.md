@@ -77,8 +77,8 @@ $$
 ## Degree-zero subsheaves of a trivial sheaf
 
 On a normal proper surface with $\chi(\mathcal O_X)=0$, a coherent subsheaf
-$G \subseteq \mathcal O_X^{m}$ with $c_1(G)\cdot H = 0$ lies in a trivial subsheaf
-$\mathcal O_X^{k} \subseteq \mathcal O_X^{m}$ with $k = \mathrm{rk}\,G$.
+$G \subseteq \mathcal O_X^{m}$ with $c_1(G)\cdot H = 0$ factors through a map
+$\mathcal O_X^{k} \to \mathcal O_X^{m}$ with $k = \mathrm{rk}\,G$ (injective, since the ranks agree; injectivity is not part of the Lean statement).
 
 - **Lean:** statement `AbelianPetri.FlatInTrivial X L` (`AbelianPetri/NoFlat.lean`), proved by
   `AbelianPetri.flatInTrivial`, `AbelianPetri/FlatInTrivialProof.lean`. Status: proved.
@@ -112,6 +112,9 @@ $F'$ with $\lambda(F') \le \lambda(F)$. The docstrings take $F' = F^{\vee\vee}$.
   `topologicalKrullDim X.left = 2`, `L` invertible. No ampleness is assumed.
 - **Gap:** $\lambda$ is `lam`, Mukai's $\lambda$ only when $\mathrm{NS} = \mathbb Z H$
   (see the [index](Catalogue)). The statement holds as written for `lam`.
+- **Gap:** the Lean statement records no relation between $F'$ and $F$ (neither
+  $F' = F^{\vee\vee}$ nor equal rank, though the proof constructs $F^{\vee\vee}$). As stated it
+  serves the proof of Bogomolov's inequality here and is too weak to be reused elsewhere.
 
 ---
 
@@ -186,7 +189,8 @@ $$
 
 On a closed subscheme $Z$ whose points are all closed, the local lengths are $\ge 1$ on the
 support and add up to at most $\chi(\mathcal O_Z)$. At a point where two members of $|L|$
-meet with length one, their local equations generate the maximal ideal.
+meet with length one, their local equations generate the maximal ideal of the local ring
+(provided the two members meet in closed points only).
 
 - **Lean:**
   - statement `AbelianPetri.OpenZeroDimLength` (setting form of `LengthBoundProof.ZeroDimLength`),

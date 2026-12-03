@@ -22,7 +22,7 @@ For every divisor $D$ on $C$, $L(D)$ is a finite-dimensional $\mathbb C$-vector 
   $L(\mathrm{div}s)$ embeds in $H^0(C, L)$, which is finite by Serre's finiteness
   theorem, and multiplication by $h$ embeds $L(D)$ into it.
 
-## Riemann's inequality
+## The bound $h^0(D) \le \deg D + 1$
 
 If $h^0(D) \ge 1$, then
 
@@ -59,7 +59,8 @@ $$
 - **Hypotheses in Lean:** as above, and `IsDualizingDivisor g K`: the class of $K$ is that of the
   dualizing sheaf. Such a $K$ exists (`exists_isDualizingDivisor`).
 - **Rests on:** Riemann–Roch $h^0 - h^1 = \deg + 1 - g$ and Serre duality
-  $h^1(D) = h^0(K - D)$ (`h1_eq_h0_canonical_sub`) from Stacks.
+  $h^1(D) = h^0(K - D)$ (`h1_eq_h0_canonical_sub`, `AbelianPetri/CanonicalExists.lean`, on Stacks's Riemann–Roch and
+  duality).
 
 ## Removing base points
 
