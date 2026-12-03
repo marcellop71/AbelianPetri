@@ -20,6 +20,7 @@ import AbelianPetri.InfinitesimalProof
 import AbelianPetri.ChiEndProof
 import AbelianPetri.CokernelImage
 import AbelianPetri.NormalSections
+import AbelianPetri.CanonicalNormal
 
 /-!
 # The named statements as closed propositions

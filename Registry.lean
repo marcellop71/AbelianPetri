@@ -198,6 +198,8 @@ attribute [publish "Pareschi18 from Pareschi18Normal"] InfBN.pareschi18_of_norma
 attribute [publish "the thesis theorem from 4 named statements, Prop 1.8 on normal sections"] mainTheorem_of_54
 attribute [publish "the thesis theorem conditional on Pareschi18 (superseded)"]
   mainTheorem_of_openPoints_deformations
+attribute [publish "the normal bundle i^*L of a smooth C ∈ |L| on an abelian surface is ω_C"]
+  InfBN.normalIsCanonical
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

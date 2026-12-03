@@ -224,7 +224,7 @@ $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the c
 that of $L|_C$, [above](#can)).
 :::
 
-::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of nu_separates
+::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of nu_separates normalIsCanonical
 $\dim \ker \delta(C, A) + 1 = \hom(E_{C,A}, i_*(A^\vee \otimes K_C))$, so $\delta(C, A)$ is injective
 exactly when the hom is one-dimensional. Given [the three statements of chapter
 1](Named-statements#bert), Petri holds on the generic curve when the hom is $1$ on every curve.
@@ -234,7 +234,8 @@ $0 \to H^0(\mathcal{O}_C) \to \mathrm{Hom}(E|_C, A^\vee \otimes K_C) \to \ker \m
 \xrightarrow{\delta} H^1(\mathcal{O}_C)$. If Petri failed on a dense set, the Sard step gives a
 failing $(C, A)$ along every deformation of which $A$ extends, while a $w \ne 0$ in $\ker \mu_0$
 has $\delta w \ne 0$, and Prop. 1.8 gives a deformation along which $A$ does not extend; the pairing with
-$H^1(\mathcal{O}_C)$ is Serre duality on $C$, through $N_C \cong K_C$.
+$H^1(\mathcal{O}_C)$ is Serre duality on $C$, through $N_C \cong K_C$ (adjunction, $K_X$
+trivial: proved).
 :::
 
 ::: Theorem | chiend | Riemann–Roch for $\mathrm{End}\,F$ | ChiEndFormula chiEndFormula detCore
