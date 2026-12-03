@@ -122,10 +122,13 @@ def DeformSpans (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L
       EmbeddedFirstOrder X L t) : Prop :=
   Submodule.span ℂ {u | linOrTriv X L t (deform u)} = ⊤
 
-/-- **`Pareschi18Normal` with the spanning clause** for the same `deform`
-(`deform (i^* s) = V(t + ε s)` is linear for `s ∈ H⁰(L)`; the normal sections of translations are
-trivial; together they span `H⁰(N_C)` since `H⁰(L) → H⁰(N_C)` has cokernel `H¹(𝒪_X)` and
-`T_0 X → H¹(𝒪_X)` is `dφ_L`, an isomorphism). -/
+/-- **Proposizione 1.8 on normal sections, on a spanning set of deformations.** The clause is
+asked only where `deform u` is linear or trivial: `deform` need only be honest there (elsewhere
+any value would do, and a trivial one always extends). Prop. 1.8 says it for every deformation
+along which `A` extends, so in particular for these. Spanning: `deform (i^* s) = V(t + ε s)` is
+linear for `s ∈ H⁰(L)`, the normal sections of translations are trivial, and together they span
+`H⁰(N_C)` since `H⁰(L) → H⁰(N_C)` has cokernel `H¹(𝒪_X)` and `T_0 X → H¹(𝒪_X)` is `dφ_L`, an
+isomorphism. -/
 def Pareschi18NormalSpan (n : ℕ) : Prop :=
   ∀ (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
     [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
@@ -139,7 +142,8 @@ def Pareschi18NormalSpan (n : ℕ) : Prop :=
       (deform : cohomologyOverField ℂ (curveOf X L t) (normalBundle L t) 0 →
         EmbeddedFirstOrder X L t),
       Function.Exact (cohomologyOverFieldMap ℂ (curveOf X L t) c.S.g 0) d ∧
-      (∀ u, ExtendsWithSections (deform u) D → ∀ w, nu L t α u (c.delta d w) = 0) ∧
+      (∀ u, linOrTriv X L t (deform u) → ExtendsWithSections (deform u) D →
+        ∀ w, nu L t α u (c.delta d w) = 0) ∧
       DeformSpans X L t deform
 
 /-! ### Compositions -/
@@ -223,7 +227,7 @@ theorem pareschi18For_of_normalSpan (h : Pareschi18NormalSpan X L n) :
   have hzero : ∀ u, nu L t α u (c.delta d w) = 0 := by
     refine eq_zero_of_span_top hspan
       ((LinearMap.applyₗ (c.delta d w)).comp (nu L t α).toLinearMap) (fun u hu => ?_)
-    exact h18 u (hcon _ hu) w
+    exact h18 u hu (hcon _ hu) w
   obtain ⟨u, hu⟩ := nu_separates L t α _ hw
   exact hu (hzero u)
 
@@ -462,12 +466,6 @@ theorem corollary19_of_decomposed [IsIntegral X.left] [IsProper X.hom]
     Corollary19 X L n :=
   corollary19_of_normalSpan hsm (sardLinear_of_family hF (sardLift_of h1 liftAtSmoothPoint))
     htriv hp
-
-/-- The spanning version implies the repo's `Pareschi18Normal` (drop the clause). -/
-theorem pareschi18Normal_of_span (h : Pareschi18NormalSpan X L n) : Pareschi18Normal X L n := by
-  intro t _ _ _ _ D K hK hD h2 hdeg s hs
-  obtain ⟨c, d, α, deform, hex, h18, -⟩ := h t D K hK hD h2 hdeg s hs
-  exact ⟨c, d, α, deform, hex, h18⟩
 
 end Sard
 end AbelianPetri

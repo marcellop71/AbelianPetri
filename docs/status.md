@@ -20,7 +20,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Sard.ExistsBNFamily` | a finite-type scheme W → 𝔸ⁿ (the relative W^r_d over \|L\|, finitely many (r, d)) whose ℂ-points cover the Petri failure locus, such that at a ℂ-point where every tangent direction of 𝔸ⁿ lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
 | `Sard.ExistsSmoothPiece` | a finite-type ℂ-scheme over 𝔸^m whose ℂ-points are Zariski dense has a ℂ-point of a piece smooth over 𝔸^m (generic smoothness, characteristic 0) | Cor 1.9 | generic smoothness (MMP has it for smooth sources) |
 | `Sard.TrivialExtends` | along an abstractly trivial deformation C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | flat base change for H⁰ |
-| `Sard.Pareschi18NormalSpan` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations, linear (V(t + εs)) or abstractly trivial on a spanning set, with: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved) | Prop 1.8 [Pareschi] | first-order deformations, a Čech computation; spanning from dφ_L |
+| `Sard.Pareschi18NormalSpan` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations, spanning by its linear (V(t + εs)) and abstractly trivial values, with, for those u: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`; N_C ≅ ω_C proved) | Prop 1.8 [Pareschi] | first-order deformations, a Čech computation; spanning from dφ_L |
 
 ### No longer needed
 
