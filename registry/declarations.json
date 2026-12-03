@@ -11133,6 +11133,21 @@
   "description":
   "ChiKernelLe from base change along pr₁, K(L) finite, length ≤ 1"},
  {"type_hash":
+  "b5bec300c8d63f3dfffad564166e64dfeb9057104e7c8507e97f81d90985b36c",
+  "type_deps":
+  ["AbelianPetri.OpenKLMumfordRTwoH0Le",
+   "AbelianPetri.OpenKLFinite",
+   "AbelianPetri.OpenKLChiKernelLe"],
+  "stmt": "HWfxuvLFCWqGMVUpHFr6SomjvrkSYuDzKpa76o7rWzJ9",
+  "status": "proved",
+  "ref": "HWfxuvLFCWqGMVUpHFr6SomjvrkSYuDzKpa76o7rWzJ9",
+  "pp_type":
+  "AbelianPetri.OpenKLFinite → AbelianPetri.OpenKLMumfordRTwoH0Le → AbelianPetri.OpenKLChiKernelLe",
+  "name": "AbelianPetri.openKLChiKernelLe_of_finite",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "ChiKernelLe from K(L) finite and length ≤ 1"},
+ {"type_hash":
   "e989d3f4783c55a98ed59818aa1f80d2b832a68670120abb0fc4b3578b0af585",
   "type_deps":
   ["AbelianPetri.OpenKLGlobalVanishM",
@@ -11188,6 +11203,18 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "Hⁿ(X × X, μ^*L ⊗ pr₂^*L^∨) = 0 for n ≠ 2"},
+ {"type_hash":
+  "994b3268f1b946db1bae46d88881af47b36cefd1bd59cb22933548239ee7251b",
+  "type_deps": ["AbelianPetri.OpenKLMumfordBaseChange"],
+  "stmt": "9pKTodpzrDM6RQwXt4xWNSU3icjpi3audHDwJLuhwq8C",
+  "status": "proved",
+  "ref": "9pKTodpzrDM6RQwXt4xWNSU3icjpi3audHDwJLuhwq8C",
+  "pp_type": "AbelianPetri.OpenKLMumfordBaseChange",
+  "name": "AbelianPetri.openKLMumfordBaseChange",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "cohomology and base change along pr₁: no fibre cohomology at a ⇒ a ∉ supp Rᵠpr₁_*M"},
  {"type_hash":
   "43c649c1f818beaae53c5e70d4fd0cc2c4d18d382b45409d5ed24a0c0b4fe971",
   "type_deps":

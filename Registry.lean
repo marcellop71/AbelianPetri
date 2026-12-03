@@ -404,6 +404,9 @@ attribute [publish "constant rank over a reduced base is constant to first order
   Sard.kernelDimDualNumbers
 attribute [publish "the thesis theorem conditional on GrauertDualNumbers and BNStratumFamily (superseded)"]
   mainTheorem_of_openPoints_grauert
+attribute [publish "cohomology and base change along pr₁: no fibre cohomology at a ⇒ a ∉ supp Rᵠpr₁_*M"]
+  openKLMumfordBaseChange
+attribute [publish "ChiKernelLe from K(L) finite and length ≤ 1"] openKLChiKernelLe_of_finite
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

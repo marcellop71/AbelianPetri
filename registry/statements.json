@@ -1153,6 +1153,11 @@
    "name": "AbelianPetri.openKLChiKernelLe_of_bc",
    "decoration":
    "AQIADEFiZWxpYW5QZXRyaQAXb3BlbktMQ2hpS2VybmVsTGVfb2ZfYmMABJEEkgSTBNUDAAMBAANoYmMBAARoZmluAQACaDD/"},
+  {"unit": "AQADjASNBM8DBSUxAAAlMQEAJTECACgAAQIBKAAABAEABA==",
+   "stmt": "HWfxuvLFCWqGMVUpHFr6SomjvrkSYuDzKpa76o7rWzJ9",
+   "name": "AbelianPetri.openKLChiKernelLe_of_finite",
+   "decoration":
+   "AQIADEFiZWxpYW5QZXRyaQAbb3BlbktMQ2hpS2VybmVsTGVfb2ZfZmluaXRlAAOSBJME1QMAAgEABGhmaW4BAAJoMP8="},
   {"unit": "AQAEjgSPBI0EzwMHJTEAACUxAQAlMQIAJTEDACgAAgIBKAABBAEoAAAGAQAG",
    "stmt": "8NUPSGvBrc6ogPP1zGoXv7JoxDTXNcTdWoajgYjYu7ZY",
    "name": "AbelianPetri.openKLChiKernelLe_of_global",
@@ -1172,6 +1177,11 @@
    "name": "AbelianPetri.openKLGlobalVanishM",
    "decoration":
    "AQIADEFiZWxpYW5QZXRyaQATb3BlbktMR2xvYmFsVmFuaXNoTQABlAQAAP8="},
+  {"unit": "AQABiwQBJTEAAAAA",
+   "stmt": "9pKTodpzrDM6RQwXt4xWNSU3icjpi3audHDwJLuhwq8C",
+   "name": "AbelianPetri.openKLMumfordBaseChange",
+   "decoration":
+   "AQIADEFiZWxpYW5QZXRyaQAXb3BlbktMTXVtZm9yZEJhc2VDaGFuZ2UAAZEEAAD/"},
   {"unit":
    "AQAFkgSQBJEEjQTnAwklMQAAJTEBACUxAgAlMQMAJTEEACgAAwIBKAACBAEoAAEGASgAAAgBAAg=",
    "stmt": "2iQdxz5f1rpxTniuk7pbffZQ1ruU5zCjhomCkDxNVR2z",

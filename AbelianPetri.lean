@@ -89,3 +89,4 @@ import AbelianPetri.KLEdge
 import AbelianPetri.KLMumford
 import AbelianPetri.KLVanish
 import AbelianPetri.SardGrauert
+import AbelianPetri.KLBaseChange

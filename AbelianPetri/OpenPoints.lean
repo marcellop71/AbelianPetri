@@ -48,6 +48,7 @@ import AbelianPetri.KLEdge
 import AbelianPetri.KLMumford
 import AbelianPetri.KLVanish
 import AbelianPetri.SardGrauert
+import AbelianPetri.KLBaseChange
 
 /-!
 # The named statements as closed propositions
@@ -859,6 +860,16 @@ theorem openKLRqSuppFinite_of (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFini
 theorem openKLChiKernelLe_of_bc (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFinite)
     (h0 : OpenKLMumfordRTwoH0Le) : OpenKLChiKernelLe :=
   openKLChiKernelLe_of_global openKLGlobalVanishM (openKLRqSuppFinite_of hbc hfin) h0
+
+/-- **`OpenKLMumfordBaseChange` is proved**: cohomology and base change along `pr₁`. -/
+theorem openKLMumfordBaseChange : OpenKLMumfordBaseChange := by
+  intro X _ _ _ L _ _ _ _ _ _
+  exact KLBaseChange.mumfordBaseChange L
+
+/-- **`OpenKLChiKernelLe` from `K(L)` finite and the length bound.** -/
+theorem openKLChiKernelLe_of_finite (hfin : OpenKLFinite) (h0 : OpenKLMumfordRTwoH0Le) :
+    OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_bc openKLMumfordBaseChange hfin h0
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=
