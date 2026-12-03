@@ -24,3 +24,4 @@ import AbelianPetri.PushedDegree
 import AbelianPetri.AbelianSurface
 import AbelianPetri.SurfaceDuality
 import AbelianPetri.Kodaira
+import AbelianPetri.MonoEnd

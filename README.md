@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_33` proves it from 18 named statements about the
-surface, collected in `SurfaceBackground33`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_34` proves it from 17 named statements about the
+surface, collected in `SurfaceBackground34`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -34,7 +34,6 @@ The named statements:
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |
-| `MonoEndIsIso` | an injective endomorphism of a coherent sheaf is an isomorphism | | standard |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
 | `LMStableE` | Prop 2.1 for E = (E^∨)^∨ | Prop 2.1 | **thesis** |
@@ -132,13 +131,17 @@ Chapter 3:
 - `Kodaira.lean`: χ(H) = n proved. Hⁱ(X, L) = 0 for i > 0 and L ample
   (`finrank_cohomology_eq_zero_of_pos`: Serre duality, K_X ≅ 𝒪_X, L⁻¹ ≅ L^∨,
   and MMP's Kodaira vanishing), so χ(L) = h⁰(L) (`chi_eq_h0`).
+- `MonoEnd.lean`: `MonoEndIsIso` proved. A coherent Q with χ(Q ⊗ L^m) = 0 for
+  every twist is zero (`isZero_of_chi_twist_eq_zero`: the d-th mixed difference
+  of the Euler polynomial, d = dim Supp Q, is Σ m_Z (L^d·Z) > 0 by Stacks 0BEN
+  and 0BEV); the cokernel of an injective endomorphism is such a Q.
 - `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
   endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
   slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`, `_of_34`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
