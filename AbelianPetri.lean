@@ -29,3 +29,4 @@ import AbelianPetri.CurveQuotientZero
 import AbelianPetri.ZeroSection
 import AbelianPetri.CurveGenus
 import AbelianPetri.ElementaryModification
+import AbelianPetri.LMKernel
