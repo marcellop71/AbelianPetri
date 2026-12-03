@@ -49,6 +49,8 @@ import AbelianPetri.KLMumford
 import AbelianPetri.KLVanish
 import AbelianPetri.SardGrauert
 import AbelianPetri.KLBaseChange
+import AbelianPetri.MumfordStalks
+import AbelianPetri.SardH0BaseChange
 
 /-!
 # The named statements as closed propositions
@@ -870,6 +872,24 @@ theorem openKLMumfordBaseChange : OpenKLMumfordBaseChange := by
 theorem openKLChiKernelLe_of_finite (hfin : OpenKLFinite) (h0 : OpenKLMumfordRTwoH0Le) :
     OpenKLChiKernelLe :=
   openKLChiKernelLe_of_bc openKLMumfordBaseChange hfin h0
+
+/-- The stalks of `R² pr₁_* M` are killed by the maximal ideal (`K(L)` reduced), over the
+setting. -/
+def OpenKLStalkReduced : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KL.MumfordRTwoStalkReduced X L
+
+/-- **The length bound from `K(L)` finite and reduced.** -/
+theorem openKLMumfordRTwoH0Le_of (hfin : OpenKLFinite) (hred : OpenKLStalkReduced) :
+    OpenKLMumfordRTwoH0Le := fun X _ _ hdim L _ hamp n hn hh0 hNS => by
+  have hs : KL.MumfordRTwoSuppDim X L :=
+    openKLRqSuppFinite_of openKLMumfordBaseChange hfin X hdim L hamp n hn hh0 hNS 2
+  exact KL.mumfordRTwoH0Le_of_reduced X L hdim hamp hs
+    (KLBaseChange.mumfordRTwoSuppSub L hdim hamp hNS hs) (hred X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenKLChiKernelLe` from `K(L)` finite and reduced.** -/
+theorem openKLChiKernelLe_of_reduced (hfin : OpenKLFinite) (hred : OpenKLStalkReduced) :
+    OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_finite hfin (openKLMumfordRTwoH0Le_of hfin hred)
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=

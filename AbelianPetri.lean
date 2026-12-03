@@ -90,3 +90,5 @@ import AbelianPetri.KLMumford
 import AbelianPetri.KLVanish
 import AbelianPetri.SardGrauert
 import AbelianPetri.KLBaseChange
+import AbelianPetri.MumfordStalks
+import AbelianPetri.SardH0BaseChange

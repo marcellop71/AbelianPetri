@@ -406,6 +406,10 @@ attribute [publish "the thesis theorem conditional on GrauertDualNumbers and BNS
   mainTheorem_of_openPoints_grauert
 attribute [publish "cohomology and base change along pr₁: no fibre cohomology at a ⇒ a ∉ supp Rᵠpr₁_*M"]
   openKLMumfordBaseChange
+attribute [publish "top-degree base change: R²pr₁_*M ⊗ κ(x) ≅ H² of the fibre"] KL.mumfordTopBaseChange
+attribute [publish "ChiKernelLe from K(L) finite and reduced"] openKLChiKernelLe_of_reduced
+attribute [publish "H0TwoTermComplex from a finite free complex computing H⁰ after any base change"]
+  Sard.h0TwoTermComplex_of
 attribute [publish "ChiKernelLe from K(L) finite and length ≤ 1"] openKLChiKernelLe_of_finite
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
