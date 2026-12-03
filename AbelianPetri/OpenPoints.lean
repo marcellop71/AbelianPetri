@@ -65,9 +65,9 @@ with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a singl
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
 `openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
-theorem as conditional on exactly 6 (`OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability` and `OpenExtensionStable` are proved, `OpenHomCount` is proved too, and `OpenLMStability` follows
-from `OpenDegreeDivisible` and `OpenFlatInTrivial`, `openLMStability_of`): `OpenImageOnCurve` is proved (`openImageOnCurve`) and
-`OpenLMStableE` is reduced to `OpenLMStability` (`openLMStableE_of`).
+theorem as conditional on the open points left (`OpenKLStalkReduced`, `OpenBNStratumPoincare`,
+`OpenPareschi18Split`); the earlier forms (`mainTheorem_of_openPoints_*`) stay as records of
+each reduction.
 -/
 
 open AlgebraicGeometry CategoryTheory
