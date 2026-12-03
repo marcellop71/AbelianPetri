@@ -19,7 +19,7 @@ In Lean the polarization is an ample $L$ with $h^0(L) = n$ and $\mathrm{Pic}\,X 
 
 ## Where the proof stands
 
-The theorem is proved from **10 named statements**: propositions the formalization does not
+The theorem is proved from **9 named statements**: propositions the formalization does not
 prove yet. Each is a hypothesis of the theorems that use it, never an axiom, so `#print axioms`
 shows only `propext`, `Classical.choice` and `Quot.sound`, and the list of named statements is
 exactly what the theorem still rests on.

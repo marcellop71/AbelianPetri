@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_42`: the theorem from 10 named statements, collected in `SurfaceBackground42` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve` and `HomCount` are proved, and `LMStableE` is reduced to the stability of E alone, `LMStability`) |
+| current reduction | `AbelianPetri.mainTheorem_of_43`: the theorem from 9 named statements, collected in `SurfaceBackground43` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve` and `HomCount` are proved, and `LMStableE` follows from `DegreeDivisible` and `FlatInTrivial`) |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 2 standard results missing from the libraries (DegreeDivisible, FlatInTrivial), 1 construction (CanonicalMap), 2 big theorems (Bogomolov, Mukai), 5 of the thesis's own arguments (LMStability, Prop314, ExtensionStable, Prop315, InfinitesimalCriterion) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 10 open points |
+| named statements | 2 standard results missing from the libraries (DegreeDivisible, FlatInTrivial), 1 construction (CanonicalMap), 2 big theorems (Bogomolov, Mukai), 4 of the thesis's own arguments (Prop314, ExtensionStable, Prop315, InfinitesimalCriterion) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 9 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

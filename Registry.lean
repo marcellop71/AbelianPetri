@@ -67,7 +67,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 10 open points left"]
+attribute [publish "the thesis theorem, conditional on the 9 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -101,6 +101,12 @@ attribute [publish "dim Hom(E, P) = 1 when every nonzero map factors through can
 attribute [publish "HomCount, proved"] homCount
 attribute [publish "OpenHomCount, proved"] openHomCount
 attribute [publish "the thesis theorem from 10 named statements"] mainTheorem_of_42
+attribute [publish "the dual of a μ_H-stable vector bundle on the abelian surface is μ_H-stable"]
+  isMuStable_dualSheaf
+attribute [publish "rk F^∨ = rk F for F coherent"] rk_dualSheaf_of_isCoherent
+attribute [publish "LMStability from DegreeDivisible and FlatInTrivial"] lmStability_of
+attribute [publish "OpenLMStability from OpenDegreeDivisible and OpenFlatInTrivial"] openLMStability_of
+attribute [publish "the thesis theorem from 9 named statements"] mainTheorem_of_43
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

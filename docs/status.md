@@ -1,10 +1,10 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_42` proves it from 10 named statements about the
-surface, collected in `SurfaceBackground42` (`HomCountProof.lean`); of the original 14,
-`LMGeneration`, `ChiStructureZero`, `ImageOnCurve` and `HomCount` are proved, and `LMStableE` is reduced to
-`LMStability`, the μ_H-stability of E alone (`lmStableE_of`: its invariants are proved). A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_43` proves it from 9 named statements about the
+surface, collected in `SurfaceBackground43` (`LMStabilityProof.lean`); of the original 14,
+`LMGeneration`, `ChiStructureZero`, `ImageOnCurve` and `HomCount` are proved, and `LMStableE` follows from
+`DegreeDivisible` and `FlatInTrivial` (`lmStableE_of`, `lmStability_of`). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -18,7 +18,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
-| `LMStability` | E_{C,A} is μ_H-stable (replaces `LMStableE`, whose invariants rk E = h⁰(A), c₁(E)·H = 2χ(L), χ(E) = n − deg A are proved: `lmStableE_of`) | Prop 2.1 | **thesis** |
 | `Prop314` | ker φ is unipotent | Prop 3.14 | **thesis** |
 | `ExtensionStable` | non-split extensions of E by 𝒪_X are stable | Prop 3.15 | **thesis**, see [thesis-notes.md](thesis-notes.md) |
 | `Prop315` | the rest of 3.15, given `ExtensionStable` | Prop 3.15 | **thesis** |
@@ -33,6 +32,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | `chiStructureZero` (`StructureChi.lean`: χ(𝒪) = 2 − h¹(𝒪), h¹(𝒪) ≤ h⁰(Ω¹) = 2; `HodgeSymmetry.lean`: h⁰(Ω¹) ≤ h¹(𝒪) on a smooth projective surface, from MMP's degree-one Hodge decomposition: the classes W of holomorphic forms and their conjugates meet in 0, so 2h⁰(Ω¹) ≤ b₁ = h⁰(Ω¹) + h¹(𝒪)), 2026-12-03 |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) is i_*(A^∨ ⊗ K_C(−P)), P ≥ 0; φ onto if deg P = 0 | Prop 3.1 | `imageOnCurve` (`ImageOnCurveProof.lean`: the coimage is i_*G, G ⊆ B invertible of class D' − P), 2026-12-03 |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | `homCount` (`HomCountProof.lean`: homTwist = dim Hom(E, i_*B) through the twist and pullback–pushforward adjunctions, E^∨ reflexive; a finite-dimensional ℂ-algebra whose nonzero elements are units is ℂ), 2026-12-03 |
+| `LMStableE` | E_{C,A} is μ_H-stable: from `DegreeDivisible` and `FlatInTrivial` | Prop 2.1 | `lmStability_of` (`LMStabilityProof.lean`: E^∨ stable for every LM data by the argument of `lazarsfeldMukaiStable_of`; the dual of a μ_H-stable vector bundle is μ_H-stable, `isMuStable_dualSheaf`), 2026-12-03 |
 | `LMStableE`, invariants | rk E = h⁰(A), c₁(E)·H = 2χ(L), χ(E) = n − deg A | Prop 2.1 | `lmStableE_of` from `LMStability` (`LMDualFree.lean`: E^∨ is a vector bundle; `BundleDuality.lean`, `DegDual.lean`: dualising keeps rk and χ and negates c₁·H), 2026-12-03 |
 
 ## Correction (2026-12-03)

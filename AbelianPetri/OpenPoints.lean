@@ -8,6 +8,7 @@ import AbelianPetri.StructureChi
 import AbelianPetri.HodgeSymmetry
 import AbelianPetri.LMStable
 import AbelianPetri.HomCountProof
+import AbelianPetri.LMStabilityProof
 
 /-!
 # The named statements as closed propositions
@@ -18,7 +19,8 @@ with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a singl
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
 `openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` states the
-theorem as conditional on exactly 10 (`OpenHomCount` is proved too): `OpenImageOnCurve` is proved (`openImageOnCurve`) and
+theorem as conditional on exactly 9 (`OpenHomCount` is proved too, and `OpenLMStability` follows
+from `OpenDegreeDivisible` and `OpenFlatInTrivial`, `openLMStability_of`): `OpenImageOnCurve` is proved (`openImageOnCurve`) and
 `OpenLMStableE` is reduced to `OpenLMStability` (`openLMStableE_of`).
 -/
 
@@ -109,18 +111,26 @@ theorem openLMStableE_of (h : OpenLMStability) : OpenLMStableE :=
 /-- `OpenHomCount`, proved (`homCount`). -/
 theorem openHomCount : OpenHomCount := fun X _ _ hdim L _ _ _ _ _ _ => homCount X L hdim
 
-/-- **The thesis's theorem, conditional on the 10 open points left.** -/
+/-- **`OpenLMStability` from `OpenDegreeDivisible` and `OpenFlatInTrivial`**
+(`lmStability_of`). -/
+theorem openLMStability_of (hdiv : OpenDegreeDivisible) (hF : OpenFlatInTrivial) :
+    OpenLMStability :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    lmStability_of X hdim L hamp
+      (by rw [chi_eq_h0 X hdim L hamp, hh0]; exact_mod_cast (by omega : 0 < n))
+      (hdiv X hdim L hamp n hn hh0 hNS) (hF X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 9 open points left.** -/
 theorem mainTheorem_of_openPoints (hdiv : OpenDegreeDivisible) (hF : OpenFlatInTrivial)
     (hcan : OpenCanonicalMap) (hBog : OpenBogomolovSemistable)
-    (hM : OpenMukaiKernelHomogeneous) (hS : OpenLMStability) (h314 : OpenProp314)
+    (hM : OpenMukaiKernelHomogeneous) (h314 : OpenProp314)
     (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
-  mainTheorem_of_41 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  mainTheorem_of_43 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
-      hF X hdim L hamp n hn hh0 hNS, hS X hdim L hamp n hn hh0 hNS,
-      hM X hdim L hamp n hn hh0 hNS, hcan X hdim L hamp n hn hh0 hNS,
-      h314 X hdim L hamp n hn hh0 hNS, hext X hdim L hamp n hn hh0 hNS,
-      h315 X hdim L hamp n hn hh0 hNS, openHomCount X hdim L hamp n hn hh0 hNS,
+      hF X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
+      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
+      hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,
       h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

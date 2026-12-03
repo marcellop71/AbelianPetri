@@ -1,8 +1,8 @@
 # The named statements
 
-These ten propositions are what the theorem still rests on (four more are now proved:
+These nine propositions are what the theorem still rests on (four more are now proved:
 [global generation by a basis](Results#gen), [$\chi(\mathcal{O}_X) = 0$](Results#chi),
-[the image on the curve](Results#image) and [the hom count](Results#count); the invariants in Prop. 2.1 are [proved](Results#lminv)). Each is stated in Lean for given
+[the image on the curve](Results#image) and [the hom count](Results#count); and Prop. 2.1 follows from two of the nine, [below](Results#lmstab)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
@@ -37,11 +37,6 @@ $c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
 :::
 
 ## The thesis's own arguments
-
-::: Named statement | lmstable | Prop. 2.1: stability of $E$ | LMStability
-$E_{C,A}$ is $\mu_H$-stable (Prop. 2.1). Its invariants, $c_1 \cdot H = 2\chi(L)$, rank $h^0(A)$ and
-$\chi = n - \deg A$, are [proved](Results#lminv).
-:::
 
 ::: Named statement | p314 | Prop. 3.14 | Prop314
 When $\chi(E) \ne 0$ and the kernels are homogeneous, the kernel of every nonzero $\varphi$ is
