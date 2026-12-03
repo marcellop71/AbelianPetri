@@ -61,6 +61,8 @@ attribute [open_point "Prop 1.8 on normal sections: A extending along the deform
   OpenPareschi18Normal
 attribute [open_point "|L| is base-point-free for n ≥ 3, and its generic member is smooth for n = 2"]
   OpenBertiniInput
+attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C,A}) has [N] + [A] = [L|_C]"]
+  OpenCokernelClassInv
 attribute [open_point "a finite-type Brill–Noether family over |L| covering the Petri failure locus, realising the Sard conclusion at points where all directions lift"]
   OpenExistsBNFamily
 attribute [open_point "generic smoothness in characteristic 0, pointwise: a finite-type scheme over 𝔸^m with dense ℂ-points has a ℂ-point of a piece smooth over 𝔸^m"]
@@ -225,6 +227,13 @@ attribute [publish "the thesis theorem from 6 named statements, the Sard step ov
   mainTheorem_of_56
 attribute [publish "the thesis theorem conditional on SardStep and Pareschi18Normal (superseded)"]
   mainTheorem_of_openPoints_sard
+attribute [publish "Ext¹(R/(f), R) ≅ R/(f) over a local ring, f a nonzerodivisor, in kernel form"]
+  CanSeq.exists_cokernel_transpose
+attribute [publish "the sheaf N on C with i_*N ≅ coker(𝒪^h → E_{C,A}) is invertible"]
+  CanSeq.isInvertible_of_pushforward_iso_cokernel
+attribute [publish "the thesis theorem from 6 named statements, N known invertible"] mainTheorem_of_57
+attribute [publish "the thesis theorem conditional on CokernelClass (superseded)"]
+  mainTheorem_of_openPoints_class
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

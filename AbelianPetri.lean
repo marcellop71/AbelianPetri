@@ -59,3 +59,4 @@ import AbelianPetri.NormalSections
 import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
 import AbelianPetri.SardDecomposition
+import AbelianPetri.CokernelInvertible

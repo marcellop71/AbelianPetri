@@ -211,14 +211,15 @@ duality) and $h^1(\mathrm{End}\,F) \ge h^1(\mathcal{O}_X) = 2$, since the trace 
 $\mathcal{O}_X \to \mathrm{End}\,F \to \mathcal{O}_X$. Hence $\lambda = (h^1(\mathrm{End}\,F) - 2)/2 \ge 0$.
 :::
 
-::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage
+::: Theorem | cs | The canonical sequence | CanonicalSequence canonicalSequence_of_cokernelOnCurve mono_lmIota cokernel_lmIota_mem_essImage isInvertible_of_pushforward_iso_cokernel
 Given the [cokernel on the curve](Named-statements#cs), the canonical map is onto with kernel
 $H^0(A)^\vee \otimes \mathcal{O}_X$.
 
 The dual $\iota$ of $E^\vee \subset H^0(A) \otimes \mathcal{O}_X$ is injective: multiplication by
 $t$ kills $i_*A$, so every stalk of $\mathcal{O}_X^h$ has a nonzero multiple in $E^\vee$. The
 same stalkwise lift shows that $t$ kills the cokernel, so the cokernel is $i_*N$ for a sheaf $N$
-on $C$. Its
+on $C$. Stalkwise the cokernel is $\mathcal{O}_X/(f)$ ($\mathrm{Ext}^1(R/(f), R) \cong R/(f)$), so
+$N$ is a line bundle. Its
 cokernel has $\chi = n - \deg A = \chi(A^\vee \otimes K_C)$, and a line bundle $N$ with
 $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the canonical class is
 that of $L|_C$, [above](#can)).

@@ -23,6 +23,7 @@ import AbelianPetri.NormalSections
 import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
 import AbelianPetri.SardDecomposition
+import AbelianPetri.CokernelInvertible
 
 /-!
 # The named statements as closed propositions
@@ -92,6 +93,8 @@ def OpenPareschi18Normal : Prop :=
 /-- Bertini's input (`|L|` base-point-free for `n ≥ 3`, the generic curve smooth for `n = 2`),
 closed over the setting. -/
 def OpenBertiniInput : Prop := OnEverySetting fun X _ _ L _ n => BertiniInput X L n
+/-- The class of the invertible `N` with `i_*N ≅ coker ι`, closed over the setting. -/
+def OpenCokernelClassInv : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelClassInv X L
 /-- A Brill–Noether family over `|L|`, closed over the setting. -/
 def OpenExistsBNFamily : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNFamily X L n
 /-- Abstractly trivial first-order deformations extend every line bundle with its sections,
@@ -329,11 +332,25 @@ theorem mainTheorem_of_openPoints_sard (hc : OpenCokernelClass)
     ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
       hsard X hdim L hamp n hn hh0 hNS, hp X hdim L hamp n hn hh0 hNS⟩
 
-/-- **The thesis's theorem, conditional on the 6 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelClass) (hb : OpenBertiniInput)
+/-- The theorem conditional on `CokernelClass`. -/
+theorem mainTheorem_of_openPoints_class (hc : OpenCokernelClass) (hb : OpenBertiniInput)
     (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
     (hp : OpenPareschi18NormalSpan) : MainTheorem :=
   mainTheorem_of_56 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
+      hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenCokernelClass` from `OpenCokernelClassInv`** (`N` is invertible). -/
+theorem openCokernelClass_of_inv (h : OpenCokernelClassInv) : OpenCokernelClass :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    CanSeq.cokernelClass_of_inv X hdim L (h X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 6 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelClassInv) (hb : OpenBertiniInput)
+    (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_57 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
       hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
       hp X hdim L hamp n hn hh0 hNS⟩

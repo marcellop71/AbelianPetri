@@ -1,10 +1,10 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_56` proves it from 6 named statements: `Sard.ExistsSmoothPiece`
-(about schemes over ℂ) and `SurfaceBackground56` (`SardDecomposition.lean`). Of the original 14
-every one is proved or no longer needed except `CanonicalMap` (now `CokernelClass`: the cokernel
-is proved to be `i_*N`, what is left is the class of `N`) and `InfinitesimalCriterion`
+`AbelianPetri.mainTheorem_of_57` proves it from 6 named statements: `Sard.ExistsSmoothPiece`
+(about schemes over ℂ) and `SurfaceBackground57` (`CokernelInvertible.lean`). Of the original 14
+every one is proved or no longer needed except `CanonicalMap` (now `CokernelClassInv`: the cokernel
+is proved to be `i_*N` with `N` invertible, what is left is the class of `N`) and `InfinitesimalCriterion`
 (chapter 1: Lemma 1.10, Bertini in characteristic 0 and `N_C ≅ ω_C` are proved; what is left is
 `BertiniInput`, the Sard step decomposed over `|L|` alone, and Pareschi's computation). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
@@ -15,7 +15,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CokernelClass` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h is a monomorphism (`mono_lmIota`) and its cokernel is i_*N for some N on C (`cokernel_lmIota_mem_essImage`); left: N is invertible with [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C)); gives `CokernelOnCurve` and `CanonicalSequence` | p. 8, §3 | construction |
+| `CokernelClassInv` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h is a monomorphism (`mono_lmIota`), its cokernel is i_*N (`cokernel_lmIota_mem_essImage`) and N is invertible (`isInvertible_of_pushforward_iso_cokernel`); left: [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C); degrees alone give only [N] = [L\|_C] − [P], P effective of degree d) | p. 8, §3 | a nonzero map N ⊗ A → i^*L |
 | `BertiniInput` | \|L\| is base-point-free for n ≥ 3 (a (1, n) polarisation with NS = ℤL), and the generic C ∈ \|L\| is smooth for n = 2 (4 base points, members transversal there); gives `SmoothGenerically` through Bertini in characteristic 0 (`CharZeroBertini.forGeneral_smooth_of_charZero`, proved) | p. 1 | geometry of (1, n) polarisations |
 | `Sard.ExistsBNFamily` | a finite-type scheme W → 𝔸ⁿ (the relative W^r_d over \|L\|, finitely many (r, d)) whose ℂ-points cover the Petri failure locus, such that at a ℂ-point where every tangent direction of 𝔸ⁿ lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
 | `Sard.ExistsSmoothPiece` | a finite-type ℂ-scheme over 𝔸^m whose ℂ-points are Zariski dense has a ℂ-point of a piece smooth over 𝔸^m (generic smoothness, characteristic 0) | Cor 1.9 | generic smoothness (MMP has it for smooth sources) |
