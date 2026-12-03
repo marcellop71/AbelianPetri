@@ -21,3 +21,6 @@ import AbelianPetri.CurveQuotient
 import AbelianPetri.StableSimple
 import AbelianPetri.TorsionDegree
 import AbelianPetri.PushedDegree
+import AbelianPetri.AbelianSurface
+import AbelianPetri.SurfaceDuality
+import AbelianPetri.Kodaira

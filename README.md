@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_31` proves it from 20 named statements about the
-surface, collected in `SurfaceBackground31`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_33` proves it from 18 named statements about the
+surface, collected in `SurfaceBackground33`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -25,10 +25,8 @@ The named statements:
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `Adjunction` | a smooth C ∈ \|H\| is a curve of genus n + 1 | Notazione 1.1 | standard |
-| `chi X L = n` | h¹(H) = h²(H) = 0 | | standard |
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
-| `CurveDegree` | deg(L\|_C) = 2χ(L) on every smooth C ∈ \|L\| | | standard |
 | `CurveQuotientZeroDim` | i_*A / Q has zero-dimensional support for Q ≠ 0 | | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
 | `LMConstruction` | E^∨_{C,A}: evaluation onto, invariants | Costruzione p. 8–9 | construction |
@@ -121,13 +119,26 @@ Chapter 3:
   rank 1 on a closed curve Z ⊂ X, c₁(i_*A)·H = deg(L|_Z)
   (`degH_pushforward_rankOne`: projection formula, χ(i_*A) = χ(Z, A), and
   Stacks 0AYX).
+- `AbelianSurface.lean`: the abelian surface X as the smooth projective surface
+  the library theorems ask for (Riemann–Roch, Serre duality, Kodaira
+  vanishing). Proved: X is smooth (Cartier, Stacks 047N), smooth of relative
+  dimension 2, projective given an ample L, and K_X = ⋀²Ω_X ≅ 𝒪_X
+  (`canonical_iso_unit`: Ω_X is free, Stacks 047I, of rank 2).
+- `SurfaceDuality.lean`: `CurveDegree` from `ChiStructureZero`. Proved:
+  χ(L⁻¹) = χ(L) (`chi_invL`: Serre duality on the surface with K_X ≅ 𝒪_X), a
+  section cutting out a curve is nonzero hence regular, and from
+  0 → 𝒪_X → L → L|_C → 0 and 0 → L⁻¹ → 𝒪_X → 𝒪_C → 0 (Stacks 0C6K),
+  χ(L|_C) − χ(𝒪_C) = 2χ(L) − 2χ(𝒪_X) (`curveDegree_of`).
+- `Kodaira.lean`: χ(H) = n proved. Hⁱ(X, L) = 0 for i > 0 and L ample
+  (`finrank_cohomology_eq_zero_of_pos`: Serre duality, K_X ≅ 𝒪_X, L⁻¹ ≅ L^∨,
+  and MMP's Kodaira vanishing), so χ(L) = h⁰(L) (`chi_eq_h0`).
 - `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
   endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
   slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`, `_of_31`, `_of_32`, `_of_33`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates
