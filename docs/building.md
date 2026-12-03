@@ -1,0 +1,40 @@
+# Building
+
+## Requirements
+
+- [elan](https://github.com/leanprover/elan), which installs the Lean toolchain
+  named in `lean-toolchain` (`leanprover/lean4:v4.35.0`).
+- git, and about 16 GB of memory: importing MMP and Mordell takes about 12 GB.
+
+Every dependency is pinned to a commit in `lakefile.toml`; the
+[README](../README.md#dependencies) lists them.
+
+## Build
+
+    git clone https://github.com/marcellop71/AbelianPetri
+    cd AbelianPetri
+    lake exe cache get      # Mathlib's prebuilt .olean files
+    lake build
+
+`lake exe cache get` covers Mathlib only. The modules of Stacks, MMP and Mordell
+that the project imports are compiled from source on the first build, which is
+the long step (the whole build is about 35,600 jobs).
+
+The build replays warnings from Stacks and Mordell (long lines, deprecations);
+none come from this project. `lake build --log-level=error` hides them.
+
+## Checking the result
+
+    echo 'import AbelianPetri
+    #print axioms AbelianPetri.mainTheorem_of_38' > Check.lean
+    lake env lean Check.lean
+
+The expected output lists only `propext`, `Classical.choice` and `Quot.sound`.
+`grep -rn sorry AbelianPetri` finds nothing.
+
+## Reusing an existing build
+
+If Mathlib, Stacks, MMP and Mordell are already built at the same commits
+elsewhere, `.lake/packages/<name>` may be a symbolic link to that checkout: Lake
+accepts it when its `origin` remote and `HEAD` match `lake-manifest.json`, and
+nothing upstream is rebuilt.

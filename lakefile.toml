@@ -9,8 +9,7 @@ relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 weak.linter.mathlibStandardSet = true
 
-# Same pins as MMP, Mordell and the canode store: Lean v4.35.0,
-# Mathlib 56a00585, Stacks c496df0d.
+# MMP and Mordell require the same Mathlib and Stacks commits.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
@@ -21,14 +20,15 @@ name = "Stacks"
 git = "https://github.com/AxiomMath/Stacks"
 rev = "c496df0d9beea9deaeabcea8492605f9a0a2313b"
 
-# Built in place on PF1 (/data/lean/MMP, /data/lean/Mordell).
 [[require]]
 name = "MMP"
-path = "../MMP"
+git = "https://github.com/AxiomMath/MMP"
+rev = "1f9ade367087ec711a2ce1382bad279a5a0284c3"
 
 [[require]]
 name = "Mordell"
-path = "../Mordell"
+git = "https://github.com/AxiomMath/Mordell"
+rev = "82a30cb7857f6e3cfdb1be91f5533c0ccb57d493"
 
 [[lean_lib]]
 name = "AbelianPetri"
