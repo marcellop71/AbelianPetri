@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_50`: the theorem from 3 named statements (Riemann–Roch for End F, the cokernel of the canonical sequence on the curve, chapter 1's infinitesimal criterion). Of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved; Prop 3.15 is proved from the canonical sequence and Bogomolov by a new argument that also gives hom = 1 directly, so Mukai's theorem and Prop 3.14 are no longer needed; Bogomolov is proved from Riemann–Roch for End F |
+| current reduction | `AbelianPetri.mainTheorem_of_52`: the theorem from 4 named statements: the cokernel of the canonical sequence on the curve, and chapter 1 in three pieces (Bertini for \|L\|, the Sard step of Cor 1.9, Pareschi's Prop 1.8). Proved along the way: Prop 2.1, the stable extensions of 3.15, Bogomolov's inequality (through Riemann–Roch for End F, without ch₂), Prop 3.15 and hom = 1 without Mukai's theorem, and Lemma 1.10 |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 standard result missing from the libraries (ChiEndFormula: χ(End F) = 2rχ(F) − c₁², Riemann–Roch with ch₂), 1 construction (CokernelOnCurve: the map 𝒪^h → E, proved injective, has cokernel i_*N with N ≅ A^∨ ⊗ L|_C), 1 of the thesis's own arguments (InfinitesimalCriterion, citing Pareschi's Prop 1.8) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 3 open points |
+| named statements | 1 construction on the curve (CokernelOnCurve: the injective map 𝒪^h → E has cokernel i_*N, N ≅ A^∨ ⊗ L\|_C), Bertini for \|L\| (SmoothGenerically), the family half of Cor 1.9 (SardStep: needs relative Brill–Noether loci), Pareschi's Prop 1.8 (Pareschi18: a first-order deformation computation) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 4 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

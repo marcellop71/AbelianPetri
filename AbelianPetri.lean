@@ -51,3 +51,6 @@ import AbelianPetri.CanonicalMapProof
 import AbelianPetri.Prop315Proof
 import AbelianPetri.BogomolovProof
 import AbelianPetri.CanonicalSequenceProof
+import AbelianPetri.Lemma110
+import AbelianPetri.InfinitesimalProof
+import AbelianPetri.ChiEndProof

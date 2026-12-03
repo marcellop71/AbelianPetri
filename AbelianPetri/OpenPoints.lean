@@ -16,6 +16,8 @@ import AbelianPetri.CanonicalMapProof
 import AbelianPetri.Prop315Proof
 import AbelianPetri.BogomolovProof
 import AbelianPetri.CanonicalSequenceProof
+import AbelianPetri.InfinitesimalProof
+import AbelianPetri.ChiEndProof
 
 /-!
 # The named statements as closed propositions
@@ -76,6 +78,12 @@ def OpenChiEndFormula : Prop := OnEverySetting fun X _ _ L _ _ => Bogo.ChiEndFor
 /-- `CokernelOnCurve` (the cokernel of `𝒪^h → E` is `i_*N`, `[N] + [A] = [L|_C]`), closed over
 the setting. -/
 def OpenCokernelOnCurve : Prop := OnEverySetting fun X _ _ L _ _ => CanSeq.CokernelOnCurve X L
+/-- Generic smoothness of `C ∈ |L|`, closed over the setting. -/
+def OpenSmoothGenerically : Prop := OnEverySetting fun X _ _ L _ n => InfBN.SmoothGenerically X L n
+/-- The Sard step of Corollario 1.9, closed over the setting. -/
+def OpenSardStep : Prop := OnEverySetting fun X _ _ L _ n => InfBN.SardStep X L n
+/-- Proposizione 1.8 [Pareschi], closed over the setting. -/
+def OpenPareschi18 : Prop := OnEverySetting fun X _ _ L _ n => InfBN.Pareschi18 X L n
 /-- `HomCount`, closed over the setting. -/
 def OpenHomCount : Prop := OnEverySetting fun X _ _ L _ _ => HomCount X L
 /-- `BogomolovSemistable`, closed over the setting. -/
@@ -223,11 +231,42 @@ theorem openCanonicalSequence_of_cokernelOnCurve (h : OpenCokernelOnCurve) :
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     CanSeq.canonicalSequence_of_cokernelOnCurve X hdim L hamp n hh0 (h X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (hC : OpenChiEndFormula)
+/-- The theorem conditional on `χ(End F)`, the cokernel on the curve and chapter 1. -/
+theorem mainTheorem_of_openPoints_three (hC : OpenChiEndFormula)
     (hq : OpenCokernelOnCurve) (h1 : OpenInfinitesimalCriterion) : MainTheorem :=
   mainTheorem_of_50 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hC X hdim L hamp n hn hh0 hNS, hq X hdim L hamp n hn hh0 hNS,
       h1 X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenInfinitesimalCriterion` from its three ingredients** (`InfBN.infinitesimalCriterion_of`,
+Lemma 1.10 proved). -/
+theorem openInfinitesimalCriterion_of (hsm : OpenSmoothGenerically) (hsard : OpenSardStep)
+    (hp : OpenPareschi18) : OpenInfinitesimalCriterion :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    InfBN.infinitesimalCriterion_of (hsm X hdim L hamp n hn hh0 hNS)
+      (hsard X hdim L hamp n hn hh0 hNS) (hp X hdim L hamp n hn hh0 hNS)
+
+/-- The theorem conditional on 5 open points, `χ(End F)` among them. -/
+theorem mainTheorem_of_openPoints_five (hC : OpenChiEndFormula) (hq : OpenCokernelOnCurve)
+    (hsm : OpenSmoothGenerically) (hsard : OpenSardStep) (hp : OpenPareschi18) : MainTheorem :=
+  mainTheorem_of_51 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hC X hdim L hamp n hn hh0 hNS, hq X hdim L hamp n hn hh0 hNS,
+      hsm X hdim L hamp n hn hh0 hNS, hsard X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenChiEndFormula` is proved** (`chiEndFormula`). -/
+theorem openChiEndFormula : OpenChiEndFormula :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS => chiEndFormula X hdim L hamp n hn hh0 hNS
+
+/-- **`OpenBogomolovSemistable` is proved.** -/
+theorem openBogomolovSemistable : OpenBogomolovSemistable :=
+  openBogomolovSemistable_of openChiEndFormula
+
+/-- **The thesis's theorem, conditional on the 4 open points left.** -/
+theorem mainTheorem_of_openPoints (hq : OpenCokernelOnCurve)
+    (hsm : OpenSmoothGenerically) (hsard : OpenSardStep) (hp : OpenPareschi18) : MainTheorem :=
+  mainTheorem_of_52 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hq X hdim L hamp n hn hh0 hNS, hsm X hdim L hamp n hn hh0 hNS,
+      hsard X hdim L hamp n hn hh0 hNS, hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

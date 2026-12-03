@@ -22,15 +22,15 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 3 named statements, each closed over the setting: `OpenChiEndFormula`, `OpenCokernelOnCurve`, `OpenInfinitesimalCriterion` (`OpenPoints.lean`); `OpenCanonicalSequence` follows from `OpenCokernelOnCurve` (`openCanonicalSequence_of_cokernelOnCurve`); `OpenBogomolovSemistable` follows from `OpenChiEndFormula` (`openBogomolovSemistable_of`); `OpenProp315`, `OpenCanonicalMap` follow from them (`openProp315_of`, `openCanonicalMap_of_sequence`); `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published but nothing current depends on them; `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved |
-| conditional | `mainTheorem_of_openPoints`: the theorem, with the 3 open points as `status_deps` |
+| open | 4 named statements, each closed over the setting: `OpenCokernelOnCurve`, `OpenSmoothGenerically`, `OpenSardStep`, `OpenPareschi18` (`OpenPoints.lean`); `OpenCanonicalSequence` and `OpenInfinitesimalCriterion` follow from them; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved; `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published, nothing current depends on them |
+| conditional | `mainTheorem_of_openPoints`: the theorem, with the 4 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 
 ## Why it matters here
 
 - **What the theorem rests on is data, not prose.** The registry records the
-  main theorem as conditional on exactly 3 statement ids (`OpenLMGeneration`,
+  main theorem as conditional on exactly 4 statement ids (`OpenLMGeneration`,
   `OpenChiStructureZero`, `OpenH1StructureTwo`, `OpenImageOnCurve` and `OpenHomCount` are now
   *proved*). When one of them is
   proved, here or in another project, the status follows from the ids alone.

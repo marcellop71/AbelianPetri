@@ -50,6 +50,11 @@ attribute [open_point "χ(End F) = 2rχ(F) − c₁(F)² for μ_H-stable vector 
   OpenChiEndFormula
 attribute [open_point "the cokernel of 𝒪^h → E_{C,A} is i_*N, N invertible with [N] + [A] = [L|_C]"]
   OpenCokernelOnCurve
+attribute [open_point "the generic C ∈ |L| is smooth of genus n + 1 (Bertini)"] OpenSmoothGenerically
+attribute [open_point "Cor 1.9, families: a dense Petri failure has a point where every embedded first-order deformation extends with A and its sections"]
+  OpenSardStep
+attribute [open_point "Prop 1.8 [Pareschi]: δ(C, A) w ≠ 0 gives a first-order deformation along which A does not extend"]
+  OpenPareschi18
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -160,6 +165,21 @@ attribute [publish "the canonical sequence from its cokernel on the curve"]
 attribute [publish "χ of the cokernel of 𝒪^h → E_{C,A} is n − deg A"] CanSeq.chi_cokernel_lmIota
 attribute [publish "the thesis theorem from 3 named statements, the canonical sequence on the curve"]
   mainTheorem_of_50
+attribute [publish "Lemma 1.10: dim ker δ(C, A) + h⁰(𝒪_C) = hom(E, i_*(A^∨ ⊗ K_C))"]
+  Costruzione.finrank_ker_delta_add
+attribute [publish "InfinitesimalCriterion from Corollario 1.9 stated with δ"]
+  infinitesimalCriterion_of_corollary19
+attribute [publish "Corollario 1.9 from generic smoothness, the Sard step and Prop 1.8"] InfBN.corollary19_of
+attribute [publish "the thesis theorem from 5 named statements, chapter 1 split"] mainTheorem_of_51
+attribute [publish "the thesis theorem conditional on chapter 1 whole (superseded)"]
+  mainTheorem_of_openPoints_three
+attribute [publish "c₁(F) = c₁(det F) tested on every coherent sheaf of a surface"] ChiEndCore.detCore
+attribute [publish "χ(End F) = 2rχ(F) − (c₁·H)²/H² on the abelian surface with NS = ℤH"] chiEndFormula
+attribute [publish "OpenChiEndFormula is proved"] openChiEndFormula
+attribute [publish "OpenBogomolovSemistable is proved"] openBogomolovSemistable
+attribute [publish "the thesis theorem from 4 named statements"] mainTheorem_of_52
+attribute [publish "the thesis theorem conditional on 5 open points (superseded)"]
+  mainTheorem_of_openPoints_five
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

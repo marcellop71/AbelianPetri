@@ -200,7 +200,7 @@ Prop. 3.14 is not needed.
 :::
 
 ::: Theorem | bog | Bogomolov's inequality | BogomolovSemistable bogomolovSemistable_of_chiEndFormula endCohomology
-Given [Riemann–Roch for $\mathrm{End}\,F$](Named-statements#chiend), $\lambda(F) \ge 0$ for every
+By [Riemann–Roch for $\mathrm{End}\,F$](#chiend), $\lambda(F) \ge 0$ for every
 $\mu_H$-semistable $F$.
 
 A semistable sheaf has a filtration by saturated subsheaves with stable quotients of the same
@@ -220,4 +220,26 @@ $t$ kills $i_*A$, so every stalk of $\mathcal{O}_X^h$ has a nonzero multiple in 
 cokernel has $\chi = n - \deg A = \chi(A^\vee \otimes K_C)$, and a line bundle $N$ with
 $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the canonical class is
 that of $L|_C$, [above](#can)).
+:::
+
+::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of
+$\dim \ker \delta(C, A) + 1 = \hom(E_{C,A}, i_*(A^\vee \otimes K_C))$, so $\delta(C, A)$ is injective
+exactly when the hom is one-dimensional. Given [the three statements of chapter
+1](Named-statements#bert), Petri holds on the generic curve when the hom is $1$ on every curve.
+
+The construction of p. 11 is a short exact sequence on $C$ whose long exact sequence starts
+$0 \to H^0(\mathcal{O}_C) \to \mathrm{Hom}(E|_C, A^\vee \otimes K_C) \to \ker \mu_0
+\xrightarrow{\delta} H^1(\mathcal{O}_C)$. If Petri failed on a dense set, the Sard step gives a
+failing $(C, A)$ along every deformation of which $A$ extends, while a $w \ne 0$ in $\ker \mu_0$
+has $\delta w \ne 0$, and Prop. 1.8 gives a deformation along which $A$ does not extend.
+:::
+
+::: Theorem | chiend | Riemann–Roch for $\mathrm{End}\,F$ | ChiEndFormula chiEndFormula detCore
+For a $\mu_H$-stable vector bundle $F$ of rank $r$:
+$\chi(F^\vee \otimes F) = 2r\chi(F) - (c_1(F) \cdot H)^2 / H^2$.
+
+Without $\mathrm{ch}_2$: the defect $T(E, G) = \chi(E \otimes G) - \operatorname{rk} E\,\chi(G) -
+\operatorname{rk} G\,\chi(E)$ satisfies $T(F, G) = T(\det F, G)$ for every coherent $G$, by
+dévissage of $G$ down to curves and points, where it is Riemann–Roch on a curve. Hence
+$T(F^\vee, F) = T(\det F, \det F^\vee) = -(c_1(F) \cdot H)^2 / H^2$ since $\mathrm{NS}(X) = \mathbb{Z}H$.
 :::
