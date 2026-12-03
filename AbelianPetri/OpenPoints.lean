@@ -43,6 +43,7 @@ import AbelianPetri.SardUniversal
 import AbelianPetri.CurveCut
 import AbelianPetri.StalkTwist
 import AbelianPetri.KLLeray
+import AbelianPetri.SardFamily
 
 /-!
 # The named statements as closed propositions
@@ -800,10 +801,30 @@ theorem openKLOrderChiLower_of_leray' (hL : KL.LerayOneRow) (hpv : OpenKLProduct
     (h0 : OpenKLMumfordRTwoH0Le) : OpenKLOrderChiLower :=
   openKLOrderChiLower_of_leray hL hpv hpr hv openKLMumfordRTwoCoherent hs h0
 
-/-- **The thesis's theorem, conditional on the 5 open points left.** -/
-theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe)
+/-- The theorem conditional on 5 open points, the universal curve's base change among them. -/
+theorem mainTheorem_of_openPoints_univ (hler : OpenKLChiKernelLe)
     (hE : Sard.EpsSequence) (hU : OpenUniversalCurveBaseChange) (hP : OpenPiecesUniversal)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_chiProduct openKLChiProduct hler hE hU hP hp
+
+/-- **`OpenUniversalCurveBaseChange` is proved.** -/
+theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=
+  fun _ _ _ _ _ _ _ _ _ _ _ => Sard.universalCurveBaseChange
+
+/-- Brill–Noether strata with families of line bundles, closed over the setting. -/
+def OpenBNStratumFamily : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.ExistsBNStratumFamily X L n
+
+/-- `OpenPiecesUniversal` from the strata and Grauert over `ℂ[ε]`. -/
+theorem openPiecesUniversal_of (hG : Sard.GrauertDualNumbers) (hS : OpenBNStratumFamily) :
+    OpenPiecesUniversal :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    Sard.existsPiecesUniversal_of hG (hS X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 4 open points left.** -/
+theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hG : Sard.GrauertDualNumbers)
+    (hS : OpenBNStratumFamily) (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_univ hler Sard.epsSequence openUniversalCurveBaseChange
+    (openPiecesUniversal_of hG hS) hp
 
 end AbelianPetri

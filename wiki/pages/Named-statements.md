@@ -1,6 +1,6 @@
 # The named statements
 
-These five propositions are what the theorem still rests on. Everything else is proved:
+These four propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -42,25 +42,19 @@ $i = 2$, with length one at each point.
 :::
 
 Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is
-defined; two statements give the Brill–Noether pieces:
+defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and a line bundle on a
+first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
+Two statements give the Brill–Noether pieces:
 
-::: Named statement | sard | Brill–Noether strata over the universal curve | ExistsPiecesUniversal
-For each $(r, d)$ there is a scheme $W$ of finite type over $\mathbb{A}^n$ (the relative $W^r_d$)
-whose points cover the curves on which the Petri map fails with $h^0(A) = r + 1$, $\deg A = d$,
-such that whenever a tangent direction $u$ lifts to $W$, $A$ has an invertible extension over the
-universal curve restricted to $u$ with $h^0 \ge 2h^0(A)$ (Grauert on the reduced stratum).
+::: Named statement | sard | Brill–Noether strata over $L$ | BNStratumFamily
+For each $(r, d)$ there is a reduced scheme $W$ of finite type over $\mathbb{A}^n$ (the relative
+$W^r_d$) whose points cover the curves on which the Petri map fails with $h^0(A) = r + 1$,
+$\deg A = d$, carrying a line bundle on the universal curve over $W$ whose fibres are the $A$.
 :::
 
-::: Named statement | ucb | The universal curve along a tangent vector | UniversalCurveBaseChange
-The universal curve restricted along the $\mathbb{C}[\varepsilon]$-point $c + \varepsilon u$ of
-$\mathbb{A}^n$ is $V(t + \varepsilon u) \subset X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$.
-:::
-
-::: Named statement | heps | Sections over $\mathbb{C}[\varepsilon]$ | EpsSequence
-On a first-order deformation $Z$ of $C$, a line bundle $A_\varepsilon$ extending $A$ fits in
-$0 \to A \to A_\varepsilon \to A \to 0$ (multiplication by $\varepsilon$; $Z$ is flat over
-$\mathbb{C}[\varepsilon]$). Hence $h^0(A_\varepsilon) \le 2h^0(A)$, and with the strata, $A$ extends
-with all its sections.
+::: Named statement | heps | Grauert over $\mathbb{C}[\varepsilon]$ | GrauertDualNumbers
+For a proper flat family over a reduced base of finite type with $h^0 = m$ on every fibre, the
+restriction to any $\mathbb{C}[\varepsilon]$-point has $h^0 \ge 2m$.
 :::
 
 Every section of $L$ over $X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ is

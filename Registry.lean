@@ -68,6 +68,10 @@ attribute [open_point "|L| has no base points for n ≥ 3, and simple closed bas
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
 attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
 attribute [open_point "on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) (0BEU on the curve)"] OpenCurveCut
+attribute [open_point "h⁰ constant on the ℂ-fibres of a proper flat family over a reduced base ⇒ h⁰ ≥ 2m over ℂ[ε]-points (Grauert)"]
+  Sard.GrauertDualNumbers
+attribute [open_point "Brill–Noether strata over |L| carrying a family of line bundles (relative W^r_d)"]
+  OpenBNStratumFamily
 attribute [open_point "0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 on a first-order deformation (flatness)"]
   Sard.EpsSequence
 attribute [open_point "the universal curve over 𝔸ⁿ restricted along dualPt c u is V(t + εu)"]
@@ -378,6 +382,10 @@ attribute [publish "|K(L)| ≥ χ(L)² from ℂ-linear Leray and Mumford's three
   openKLOrderChiLower_of_edge'
 attribute [publish "the thesis theorem conditional on ChiProduct (superseded)"]
   mainTheorem_of_openPoints_chiProduct
+attribute [publish "0 → A → A_ε → A → 0 on a first-order deformation"] Sard.epsSequence
+attribute [publish "the universal curve along c + εu is V(t + εu)"] openUniversalCurveBaseChange
+attribute [publish "the thesis theorem conditional on the universal curve's base change (superseded)"]
+  mainTheorem_of_openPoints_univ
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
