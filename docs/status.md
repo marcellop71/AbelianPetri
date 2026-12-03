@@ -2,7 +2,7 @@
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
 `MainTheoremFull` (`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from
-`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`MainReduction.lean`; `mainTheorem_of_64`
+`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`KLReduced.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -18,7 +18,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `OpenKLStalkReduced` | the stalks of R²pr₁_*M (M = μ^*L ⊗ pr₂^*L^∨ on X × X) are killed by the maximal ideal: K(L) is reduced. With it \|K(L)\| ≥ χ(L)² (`openKLChiKernelLe_of_stalkReduced`) | p. 1 | Cartier (reducedness in characteristic 0) through the tangent space of K(L) at 0 |
+| `OpenDualPointOfNonReduced` | if a stalk of R² of the Mumford bundle at a point a of K(L) is not reduced, there is a non-constant ℂ[ε]-point of X through a along which R² has length 2. With it `OpenKLStalkReduced` (`openKLStalkReduced_of_dualPoint`: such a point has trivial Mumford bundle, `KL.dualTopTrivial`, so it is constant since T₀K(L) = 0) | Lemma 1.10 (K(L) reduced) | the Artinian stalk mapped onto ℂ[ε] (the algebra is proved), then the point of X |
 | `OpenPetriClosedOnStratum` | on each Brill–Noether stratum (h⁰ = r + 1) of the relative Picard atlas over \|L\|, the points where the Petri map fails are a minor condition on every affine chart. With it `OpenBNStratumPoincare` (`openBNStratumPoincare_of_petri`: the relative Picard atlas `openPicardAtlas`, `fibreH0EqH0`, base-point freeness open `openBPFOpenOnStratum` are proved) | Cor 1.9 | the Petri map as a map of vector bundles on the stratum |
 | `OpenPareschi18Vanishing` | Prop 1.8, vanishing clauses, for the normal sections `nTrans` of translations: A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nTrans ξ) kills im δ. The independence half of `OpenPareschi18Split` is proved (`openPareschi18Split_of_vanishing`: nTrans linear, `TPD.twoParamDecomp`; independent modulo H⁰(L)\|_C from T₀K(L) = 0, `openTangentKernelZeroPic`, `KLOrigin.lean`) | Prop 1.8 [Pareschi] | first-order deformations; the linear and translation splittings |
 

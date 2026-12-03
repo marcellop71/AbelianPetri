@@ -1171,6 +1171,36 @@
   "kind": "definition",
   "description": "c₁(F)·H ∈ 2χ(H)ℤ: NS(X) = ℤH (thesis hypothesis)"},
  {"type_hash":
+  "c9fd73eec2a41c92c5bfb090523e9387764e9425ae4f2f7d51754af22410a393",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "CategoryTheory.instCategoryOver",
+   "AbelianPetri.KL.Reduced.DualPointOfNonReduced",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField"],
+  "stmt": "E6nFL53675xSSyWb5aq7Nmm2UgTQUae9i2SmFfMqDb8j",
+  "status": "open",
+  "ref": "Cws6oPm7N9EsrqV48WpnG3asX7AhpG7DQQGCG7B3jj5w",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 => AbelianPetri.KL.Reduced.DualPointOfNonReduced X L",
+  "name": "AbelianPetri.OpenDualPointOfNonReduced",
+  "module": "AbelianPetri.KLReduced",
+  "kind": "definition",
+  "description": "first-order points of K(L) along which R² has length 2"},
+ {"type_hash":
   "db9cbea163582d9c05b5e231694c78bce20de260adc326fa669fe3991bcee399",
   "type_deps":
   ["CategoryTheory.Over",
@@ -6005,23 +6035,23 @@
   "description":
   "the full statement follows from MainTheorem (Riemann–Roch, a canonical divisor exists)"},
  {"type_hash":
-  "fe3a10d5734f71fa101217e3ab53cd867b76c93072f871254800fc1e352ef842",
+  "0ee8af50d907e333a24144ada87c1483a47e35024aef3d960835b6574f820bf9",
   "type_deps":
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
    "AbelianPetri.MainTheoremFull",
-   "AbelianPetri.OpenKLStalkReduced"],
-  "stmt": "CcwQ97vTQVQd7tnoB5ZEHsKPFYcrSyU1QE4EVb5umYYy",
+   "AbelianPetri.OpenDualPointOfNonReduced"],
+  "stmt": "FE3KvpMa5Px2hQWcmZgzNBiwXVTGMha6kdaZVMMUuME",
   "status_deps":
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
-   "AbelianPetri.OpenKLStalkReduced"],
+   "AbelianPetri.OpenDualPointOfNonReduced"],
   "status": "conditional",
-  "ref": "CcwQ97vTQVQd7tnoB5ZEHsKPFYcrSyU1QE4EVb5umYYy",
+  "ref": "FE3KvpMa5Px2hQWcmZgzNBiwXVTGMha6kdaZVMMUuME",
   "pp_type":
-  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheoremFull",
+  "AbelianPetri.OpenDualPointOfNonReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheoremFull",
   "name": "AbelianPetri.mainTheoremFull_of_openPoints",
-  "module": "AbelianPetri.MainReduction",
+  "module": "AbelianPetri.KLReduced",
   "kind": "theorem",
   "description": "the full statement, conditional on the 3 open points left"},
  {"type_hash":
@@ -10323,23 +10353,23 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "12c434830b95764e7cdf877ce3dd0932da3a2279a8c6e80c01844cc0540d56a5",
+  "c0e3b7d4b71f86ccff8d627fcadd6fc35c37c8ce619bc4f70871b7c610fb3732",
   "type_deps":
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
-   "AbelianPetri.OpenKLStalkReduced",
+   "AbelianPetri.OpenDualPointOfNonReduced",
    "AbelianPetri.MainTheorem"],
-  "stmt": "AZp8mctTh7VV7jwH46V59wetRAD7vfdVWLJ5dWRz6Kvn",
+  "stmt": "2x6wva7P9HN7WV2bJo3yjV2ijXmEeWt529fAqk4fF2vD",
   "status_deps":
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
-   "AbelianPetri.OpenKLStalkReduced"],
+   "AbelianPetri.OpenDualPointOfNonReduced"],
   "status": "conditional",
-  "ref": "AZp8mctTh7VV7jwH46V59wetRAD7vfdVWLJ5dWRz6Kvn",
+  "ref": "2x6wva7P9HN7WV2bJo3yjV2ijXmEeWt529fAqk4fF2vD",
   "pp_type":
-  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenDualPointOfNonReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
-  "module": "AbelianPetri.MainReduction",
+  "module": "AbelianPetri.KLReduced",
   "kind": "theorem",
   "description": "the thesis theorem, conditional on the 3 open points left"},
  {"type_hash":
@@ -10731,6 +10761,27 @@
   "description":
   "the thesis theorem conditional on KLTranslations (superseded)"},
  {"type_hash":
+  "12c434830b95764e7cdf877ce3dd0932da3a2279a8c6e80c01844cc0540d56a5",
+  "type_deps":
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenPetriClosedOnStratum",
+   "AbelianPetri.OpenKLStalkReduced",
+   "AbelianPetri.MainTheorem"],
+  "stmt": "AZp8mctTh7VV7jwH46V59wetRAD7vfdVWLJ5dWRz6Kvn",
+  "status_deps":
+  ["AbelianPetri.OpenPareschi18Vanishing",
+   "AbelianPetri.OpenPetriClosedOnStratum",
+   "AbelianPetri.OpenKLStalkReduced"],
+  "status": "conditional",
+  "ref": "AZp8mctTh7VV7jwH46V59wetRAD7vfdVWLJ5dWRz6Kvn",
+  "pp_type":
+  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_klStalk",
+  "module": "AbelianPetri.MainReduction",
+  "kind": "theorem",
+  "description":
+  "the thesis theorem conditional on StalkTwistRelation (superseded)"},
+ {"type_hash":
   "0f37bdbc229365700f79658a52d4c4a09828e417d8ad03c319f024e0a024c7e3",
   "type_deps":
   ["AbelianPetri.OpenZeroDimLength",
@@ -11065,7 +11116,7 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description":
-  "the thesis theorem conditional on StalkTwistRelation (superseded)"},
+  "the thesis theorem conditional on KLStalkReduced (superseded)"},
  {"type_hash":
   "0589409f361d6d9ca36feb9815b0c3b59ec20c441246704be1891e42fb0082b8",
   "type_deps":
@@ -11800,6 +11851,20 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "|K(L)| ≥ χ(L)² from Künneth and the Leray inequality"},
+ {"type_hash":
+  "dabadbf8deb90b215538e758dbf87b0773fc234cdf3bb60d8320c6b963fceb67",
+  "type_deps":
+  ["AbelianPetri.OpenKLStalkReduced", "AbelianPetri.OpenDualPointOfNonReduced"],
+  "stmt": "FxJz5RgGAgibKZbCF7EBb1bjvYW1iHvPzZMozM58DKRN",
+  "status_deps": ["AbelianPetri.OpenDualPointOfNonReduced"],
+  "status": "conditional",
+  "ref": "FxJz5RgGAgibKZbCF7EBb1bjvYW1iHvPzZMozM58DKRN",
+  "pp_type":
+  "AbelianPetri.OpenDualPointOfNonReduced → AbelianPetri.OpenKLStalkReduced",
+  "name": "AbelianPetri.openKLStalkReduced_of_dualPoint",
+  "module": "AbelianPetri.KLReduced",
+  "kind": "theorem",
+  "description": "KLStalkReduced from the first-order points of K(L)"},
  {"type_hash":
   "7d5f9815bed36403e4afad992335734bdc0ffabffcfd23d3a27eaef8cb717091",
   "type_deps":
@@ -14811,6 +14876,53 @@
   "module": "AbelianPetri.PareschiSplit",
   "kind": "theorem",
   "description": "H⁰(L) restricts to H⁰(N_C) with codimension ≤ 2"},
+ {"type_hash":
+  "cc034eb347c081cb438a818c4f126e29cfeb046e2d195a8d87bccd14b66dd677",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier",
+   "WithBot",
+   "AlgebraicGeometry.Scheme",
+   "AlgebraicGeometry.PresheafedSpace.carrier",
+   "Complex.commRing",
+   "ENat.instNatCast",
+   "CommRingCat",
+   "Nat.instAtLeastTwoHAddOfNat",
+   "WithBot.instNatCast",
+   "CommRingCat.instCategory",
+   "instOfNatNat",
+   "CategoryTheory.instCategoryOver",
+   "CategoryTheory.Over.left",
+   "AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "TopCat.carrier",
+   "Nat.instNeZeroSucc",
+   "topologicalKrullDim",
+   "Nat",
+   "ENat",
+   "CommRingCat.of",
+   "AbelianPetri.KL.DualTopTrivial",
+   "AlgebraicGeometry.SheafedSpace.toPresheafedSpace",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "OfNat.ofNat",
+   "Eq",
+   "instOfNatAtLeastTwo",
+   "AlgebraicGeometry.Scheme.toLocallyRingedSpace",
+   "Complex.instField"],
+  "stmt": "FcRUi1UobMmk4NTgNCe7cgk4KZaiyiXwyZfg5tmBXMgx",
+  "status": "proved",
+  "ref": "FcRUi1UobMmk4NTgNCe7cgk4KZaiyiXwyZfg5tmBXMgx",
+  "pp_type":
+  "∀ (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) [inst : CategoryTheory.GrpObj X]\n  [AlgebraicGeometry.IsAbelianVariety ℂ X], topologicalKrullDim ↥X.left = 2 → AbelianPetri.KL.DualTopTrivial X",
+  "name": "AbelianPetri.KL.dualTopTrivial",
+  "module": "AbelianPetri.KLDualTop",
+  "kind": "theorem",
+  "description":
+  "a line bundle on X[ε] with R² of length 2 is trivial (abelian surface)"},
  {"type_hash":
   "979e118d35f6d0ed1f635cc12df0fdb60a804d8851079a25ebe657ed6e15351f",
   "type_deps": ["AbelianPetri.KL.LerayEdgeLinear"],

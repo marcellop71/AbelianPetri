@@ -103,3 +103,5 @@ import AbelianPetri.TwoParam
 import AbelianPetri.KLOrigin
 import AbelianPetri.BPFOpen
 import AbelianPetri.MainReduction
+import AbelianPetri.KLDualTop
+import AbelianPetri.KLReduced

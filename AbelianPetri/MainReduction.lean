@@ -39,14 +39,10 @@ theorem mainTheorem_of_openPoints_strata (hred : OpenKLStalkReduced) (hS : OpenB
     (hV : OpenPareschi18Vanishing) : MainTheorem :=
   mainTheorem_of_openPoints_split hred hS (openPareschi18Split_of_vanishing hV)
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (hred : OpenKLStalkReduced) (hP : OpenPetriClosedOnStratum)
+/-- The theorem conditional on 3 open points, `KLStalkReduced` among them. -/
+theorem mainTheorem_of_openPoints_klStalk (hred : OpenKLStalkReduced) (hP : OpenPetriClosedOnStratum)
     (hV : OpenPareschi18Vanishing) : MainTheorem :=
   mainTheorem_of_openPoints_strata hred (openBNStratumPoincare_of_petri hP) hV
 
-/-- **The full statement** (both clauses of part 2), on the same 3 open points. -/
-theorem mainTheoremFull_of_openPoints (hred : OpenKLStalkReduced) (hP : OpenPetriClosedOnStratum)
-    (hV : OpenPareschi18Vanishing) : MainTheoremFull :=
-  mainTheoremFull_of_mainTheorem (mainTheorem_of_openPoints hred hP hV)
 
 end AbelianPetri

@@ -38,9 +38,18 @@ $\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and Künneth
 $K(L)$, which is closed and finite (all [proved](Results#bert)); $\chi(M) \le |K(L)|$ follows once
 each stalk has length one. What is left:
 
-::: Named statement | kl | $K(L)$ is reduced | MumfordRTwoStalkReduced
-The maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of $R^2 \mathrm{pr}_{1*} M$ at each point
-$x \in K(L)$; this is the reducedness of $K(L)$ (Cartier, characteristic $0$).
+The reducedness of $K(L)$ (the maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of
+$R^2 \mathrm{pr}_{1*} M$ at each $x \in K(L)$) is [proved](Results#kl) from its first-order points:
+along a non-constant $b : \operatorname{Spec} \mathbb{C}[\varepsilon] \to X$ through $x$ with
+$R^2$ of length 2, the Mumford bundle is trivial (top-degree Serre duality on $X[\varepsilon]$ with
+$\omega_X \cong \mathcal{O}_X$), so $d\varphi_L$ kills the tangent vector of $b$, and
+$T_0 K(L) = 0$ (Cartier) makes $b$ constant. What is left:
+
+::: Named statement | kl | First-order points of $K(L)$ | DualPointOfNonReduced
+If the stalk of $R^2 \mathrm{pr}_{1*} M$ at $x \in K(L)$ is not killed by the maximal ideal, there is
+a non-constant $\mathbb{C}[\varepsilon]$-point of $X$ through $x$ along which $R^2$ has length 2.
+(The algebra, a surjection of the Artinian stalk onto $\mathbb{C}[\varepsilon]$ killing the
+annihilator, is proved; the point of $X$ is what is left.)
 :::
 
 Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is

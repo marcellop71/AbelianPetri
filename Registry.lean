@@ -184,6 +184,14 @@ attribute [publish "BNStratumPoincare from Petri failure being a minor condition
   openBNStratumPoincare_of_petri
 attribute [publish "the thesis theorem conditional on BNStratumPoincare (superseded)"]
   mainTheorem_of_openPoints_strata
+attribute [publish "the thesis theorem conditional on KLStalkReduced (superseded)"]
+  mainTheorem_of_openPoints_stalk
+attribute [publish "a line bundle on X[ε] with R² of length 2 is trivial (abelian surface)"]
+  KL.dualTopTrivial
+attribute [publish "KLStalkReduced from the first-order points of K(L)"]
+  openKLStalkReduced_of_dualPoint
+attribute [open_point "first-order points of K(L) along which R² has length 2"]
+  OpenDualPointOfNonReduced
 attribute [publish "the thesis theorem conditional on Pareschi18Split (superseded)"]
   mainTheorem_of_openPoints_split
 attribute [publish "Pareschi18Split from its vanishing clauses, the two-parameter decomposition and T₀K(L) = 0"]
@@ -425,7 +433,7 @@ attribute [publish "the thesis theorem conditional on CurveCut (superseded)"]
   mainTheorem_of_openPoints_curveCut
 attribute [publish "the canonical sequence: TwistFamily on every abelian surface"] openTwistFamily
 attribute [publish "the thesis theorem conditional on StalkTwistRelation (superseded)"]
-  mainTheorem_of_openPoints_stalk
+  mainTheorem_of_openPoints_klStalk
 attribute [publish "Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] openKLChiProduct
 attribute [publish "|K(L)| ≥ χ(L)² from ℂ-linear Leray and Mumford's three facts"]
   openKLOrderChiLower_of_edge'
