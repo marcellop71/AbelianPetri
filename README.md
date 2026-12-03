@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_27` proves it from 21 named statements about the
-surface, collected in `SurfaceBackground27`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_28` proves it from 21 named statements about the
+surface, collected in `SurfaceBackground28`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -37,7 +37,7 @@ The named statements:
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |
-| `StableIsSimple` | a μ_H-stable sheaf is simple | | standard |
+| `MonoEndIsIso` | an injective endomorphism of a coherent sheaf is an isomorphism | | standard |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
 | `LMStableE` | Prop 2.1 for E = (E^∨)^∨ | Prop 2.1 | **thesis** |
@@ -113,9 +113,13 @@ Chapter 3:
   `HomIsOne` derived.
 - `Chapter3End.lean`: the rest of `HomIsOne` from `CanonicalMap`, `Prop314`,
   `ExtensionStable`, `Prop315`, `StableIsSimple` and `HomCount`.
+- `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
+  endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
+  slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
+  (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_27`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates

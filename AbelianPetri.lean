@@ -18,3 +18,4 @@ import AbelianPetri.Trivial
 import AbelianPetri.CurveSheaf
 import AbelianPetri.TrivialSemistable
 import AbelianPetri.CurveQuotient
+import AbelianPetri.StableSimple
