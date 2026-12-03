@@ -16,3 +16,4 @@ import AbelianPetri.SameRank
 import AbelianPetri.KernelCurve
 import AbelianPetri.Trivial
 import AbelianPetri.CurveSheaf
+import AbelianPetri.TrivialSemistable
