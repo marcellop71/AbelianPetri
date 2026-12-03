@@ -13,6 +13,14 @@ Prop. 3.15 cites the stability induction of Prop. 2.3 for extensions by $V \otim
 That induction uses distinct $\alpha_i \in \mathrm{Pic}^0 X$; with all $\alpha_i = \mathcal{O}_X$
 the stability needs its own argument. It is now [proved](Results#ext) without 2.3.
 
+## Proposition 3.15
+
+The thesis proves $\hom(E, i_*(A^\vee \otimes K_C)) = 1$ through Mukai's description of
+homogeneous kernels and Prop. 3.14, then a tower of extensions $E^{(k)}$. Two steps there need
+more than is written: that $E^{(k)}$ has no trivial summand, and $\operatorname{rk} E^{(1)}$,
+which is $\operatorname{rk} E + h^0(A) - 1$. The formalization [avoids both and Mukai
+altogether](Results#p315).
+
 ## The zero section
 
 The curves of $|L|$ are the $C_t$ with $t \ne 0$. The zero section cuts out all of $X$, smooth

@@ -13,6 +13,7 @@ import AbelianPetri.FlatInTrivialProof
 import AbelianPetri.DegreeDivisibleProof
 import AbelianPetri.ExtensionStableProof
 import AbelianPetri.CanonicalMapProof
+import AbelianPetri.Prop315Proof
 
 /-!
 # The named statements as closed propositions
@@ -65,6 +66,9 @@ def OpenCanonicalMap : Prop := OnEverySetting fun X _ _ L _ _ => CanonicalMap X 
 /-- `CanonicalQuotientOnCurve`, closed over the setting. -/
 def OpenCanonicalQuotientOnCurve : Prop :=
   OnEverySetting fun X _ _ L _ _ => CanonicalQuotientOnCurve X L
+/-- `CanonicalSequence` (the canonical map is onto with kernel `𝒪^h`), closed over the setting. -/
+def OpenCanonicalSequence : Prop :=
+  OnEverySetting fun X _ _ L _ _ => P315.CanonicalSequence X L
 /-- `HomCount`, closed over the setting. -/
 def OpenHomCount : Prop := OnEverySetting fun X _ _ L _ _ => HomCount X L
 /-- `BogomolovSemistable`, closed over the setting. -/
@@ -156,8 +160,9 @@ theorem openCanonicalMap_of (hq : OpenCanonicalQuotientOnCurve)
     canonicalMap_of_quotient X hdim L hamp n hn hh0 hNS (hBog X hdim L hamp n hn hh0 hNS)
       (hq X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 6 open points left.** -/
-theorem mainTheorem_of_openPoints
+/-- The theorem conditional on 6 open points, through `CanonicalQuotientOnCurve`, Mukai,
+3.14 and 3.15 (superseded by `mainTheorem_of_openPoints`). -/
+theorem mainTheorem_of_openPoints_six
     (hq : OpenCanonicalQuotientOnCurve) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (h314 : OpenProp314)
     (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
@@ -166,5 +171,27 @@ theorem mainTheorem_of_openPoints
     ⟨hBog X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
       hq X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
       h315 X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
+
+/-- **`OpenProp315` from `OpenBogomolovSemistable` and `OpenCanonicalSequence`**
+(`P315.prop315_of_canonicalSequence`). -/
+theorem openProp315_of (hBog : OpenBogomolovSemistable) (hcs : OpenCanonicalSequence) :
+    OpenProp315 :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    P315.prop315_of_canonicalSequence hdim hamp
+      (by rw [chi_eq_h0 X hdim L hamp, hh0]; exact_mod_cast (by omega : 0 < n))
+      (degreeDivisible X hdim L hamp n hn hh0 hNS) (hBog X hdim L hamp n hn hh0 hNS)
+      (hcs X hdim L hamp n hn hh0 hNS)
+
+/-- **`OpenCanonicalMap` from `OpenCanonicalSequence`**. -/
+theorem openCanonicalMap_of_sequence (hcs : OpenCanonicalSequence) : OpenCanonicalMap :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    P315.canonicalMap_of_canonicalSequence X L (hcs X hdim L hamp n hn hh0 hNS)
+
+/-- **The thesis's theorem, conditional on the 3 open points left.** -/
+theorem mainTheorem_of_openPoints (hBog : OpenBogomolovSemistable)
+    (hcs : OpenCanonicalSequence) (h1 : OpenInfinitesimalCriterion) : MainTheorem :=
+  mainTheorem_of_48 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hBog X hdim L hamp n hn hh0 hNS, hcs X hdim L hamp n hn hh0 hNS,
+      h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

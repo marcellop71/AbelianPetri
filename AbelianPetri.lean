@@ -48,3 +48,4 @@ import AbelianPetri.DegreeDivisibleProof
 import AbelianPetri.MinimalExtension
 import AbelianPetri.ExtensionStableProof
 import AbelianPetri.CanonicalMapProof
+import AbelianPetri.Prop315Proof

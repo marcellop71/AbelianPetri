@@ -44,6 +44,8 @@ attribute [open_point "the canonical map E → i_*(A^∨ ⊗ K_C) (§3)"]
   OpenCanonicalMap
 attribute [open_point "a nonzero i^*E_{C,A} → N on the curve with [N] + [A] = [L|_C] (§3)"]
   OpenCanonicalQuotientOnCurve
+attribute [open_point "the canonical sequence 0 → 𝒪^h → E → i_*(A^∨ ⊗ K_C) → 0 (p. 8, §3)"]
+  OpenCanonicalSequence
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -69,7 +71,7 @@ attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
-attribute [publish "the thesis theorem, conditional on the 6 open points left"]
+attribute [publish "the thesis theorem, conditional on the 3 open points left"]
   mainTheorem_of_openPoints
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
@@ -132,6 +134,14 @@ attribute [publish "OpenCanonicalMap from OpenCanonicalQuotientOnCurve and OpenB
   openCanonicalMap_of
 attribute [publish "the thesis theorem from 6 named statements, the construction on the curve"]
   mainTheorem_of_47
+attribute [publish "Prop 3.15 from Bogomolov and the canonical sequence"]
+  P315.prop315_of_canonicalSequence
+attribute [publish "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from Bogomolov and the canonical sequence, without Mukai"]
+  P315.homIsOne_of_canonicalSequence
+attribute [publish "OpenProp315 from OpenBogomolovSemistable and OpenCanonicalSequence"] openProp315_of
+attribute [publish "the thesis theorem from 3 named statements"] mainTheorem_of_48
+attribute [publish "the thesis theorem conditional on 6 open points (superseded)"]
+  mainTheorem_of_openPoints_six
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

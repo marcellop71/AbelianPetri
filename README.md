@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_47`: the theorem from 6 named statements, collected in `SurfaceBackground47` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved, and `CanonicalMap` is reduced to `CanonicalQuotientOnCurve`, a nonzero map on the curve) |
+| current reduction | `AbelianPetri.mainTheorem_of_48`: the theorem from 3 named statements (Bogomolov, the canonical sequence, chapter 1's infinitesimal criterion). Of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved; Prop 3.15 is proved from the canonical sequence and Bogomolov by a new argument that also gives hom = 1 directly, so Mukai's theorem and Prop 3.14 are no longer needed |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 construction (CanonicalQuotientOnCurve), 2 big theorems (Bogomolov, Mukai), 3 of the thesis's own arguments (Prop314, Prop315, InfinitesimalCriterion) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 6 open points |
+| named statements | 1 construction (CanonicalSequence: the canonical map is onto with kernel 𝒪^h), 1 big theorem (Bogomolov), 1 of the thesis's own arguments (InfinitesimalCriterion, citing Pareschi's Prop 1.8) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 3 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

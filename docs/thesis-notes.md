@@ -13,6 +13,17 @@
   extension is μ_H-stable (`minimalExtensionStable`, from the stability of E,
   NS = ℤH, c₁(E)·H = H² and a Hartogs extension in codimension 2). It needs L
   ample: for L = 𝒪 a non-split extension of 𝒪 by 𝒪 is not stable.
+- **Settled differently** (Prop 3.15, `Prop315Proof.lean`, 2026-12-03). The
+  thesis shows hom(E, i_*(A^∨ ⊗ K_C)) = 1 through Mukai (homogeneous kernels,
+  4.6, 4.14) and 3.14 (unipotent kernels), then builds the tower E^(k) of
+  extensions. Two points there are not justified as written: the claim that
+  E^(k) has no trivial summand ("h = 0") assumes the kernel lies in E′, and
+  rk E^(1) is rk E + h⁰(A) − 1, not rk E + 1 (harmless). The formalization
+  avoids both and Mukai altogether: for any φ, pull the canonical map (onto,
+  kernel 𝒪^h) back along φ; a split extension makes φ a scalar multiple of the
+  canonical map (E is simple), a non-split one contains a minimal extension,
+  stable (above), with λ lower by mχ(E) > 0, and Bogomolov bounds the descent.
+  Ext¹(i_*(K − A), 𝒪) ≅ H⁰(A) is not needed.
 - Slips: the proof of 3.11 cites "3.11"; Cor 2.2 lacks a minus sign
   (`sq_sub_one_eq`); in 3.11 "se si avesse c₁(ker ψ)" is missing "= 0".
 

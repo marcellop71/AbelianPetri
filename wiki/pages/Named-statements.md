@@ -1,41 +1,28 @@
 # The named statements
 
-These six propositions are what the theorem still rests on. Eight more are now proved, among them
-[divisible degrees](Results#div), [flat subsheaves](Results#flat),
-[Prop. 2.1](Results#lmstab) and [stable extensions](Results#ext). Each is stated in Lean for given
-$(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
-open point (`OpenPoints.lean`).
+These three propositions are what the theorem still rests on. Eleven more are now proved or no
+longer needed, among them [divisible degrees](Results#div), [flat subsheaves](Results#flat),
+[Prop. 2.1](Results#lmstab), [stable extensions](Results#ext) and
+[Prop. 3.15](Results#p315), whose new proof makes Mukai's theorem and Prop. 3.14 unnecessary.
+Each is stated in Lean for given $(X, L, n)$; closed over the setting of the theorem it is a
+single proposition, published as a CA open point (`OpenPoints.lean`).
 
-## Constructions
+## A construction
 
-::: Named statement | can | The canonical map, on the curve | CanonicalQuotientOnCurve
-The restriction $E_{C,A}|_C$ has a nonzero map to a line bundle $N$ on $C$ with
-$N \otimes A \cong L|_C$. This gives the canonical map $E_{C,A} \to i_*(A^\vee \otimes K_C)$
-([below](Results#can)).
+::: Named statement | cs | The canonical sequence | CanonicalSequence
+For $K$ canonical there is an exact sequence
+$0 \to \mathcal{O}_X^m \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ with nonzero quotient map: the dual
+of $0 \to E^\vee \to H^0(A) \otimes \mathcal{O}_X \to i_*A \to 0$, since
+$\mathcal{E}xt^1(i_*A, \mathcal{O}_X) \cong i_*(A^\vee \otimes K_C)$ (p. 8, §3).
 :::
 
-## Big theorems
+## A big theorem
 
 ::: Named statement | bog | Bogomolov's inequality | BogomolovSemistable
 $\lambda(F) \ge 0$ for every $\mu_H$-semistable $F$ (p. 14).
 :::
 
-::: Named statement | mukai | Mukai, homogeneous kernels | MukaiKernelHomogeneous
-The kernel of a surjection $E \to i_*(A^\vee \otimes K_C)$ that is $\mu_H$-semistable, with
-$c_1 \cdot H = 0$ and $\chi = 0$, is homogeneous (Mukai 4.6, 4.14).
-:::
-
-## The thesis's own arguments
-
-::: Named statement | p314 | Prop. 3.14 | Prop314
-For $K$ canonical: when $\chi(E) \ne 0$ and the kernels are homogeneous, the kernel of every
-nonzero $\varphi$ is unipotent.
-:::
-
-::: Named statement | p315 | Prop. 3.15 | Prop315
-For $K$ canonical, given the stable extensions, every nonzero $\varphi$ with homogeneous unipotent kernel is
-$e \circ \mathrm{can}$ for a nonzero endomorphism $e$ of $E$.
-:::
+## The thesis's own argument
 
 ::: Named statement | inf | The infinitesimal criterion | InfinitesimalCriterion
 If $\hom(E_{C,A}, i_*(A^\vee \otimes K_C)) = 1$ on every smooth $C \in |L|$, the Petri map is

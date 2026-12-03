@@ -184,12 +184,17 @@ $\mathcal{O}^k \subseteq \mathcal{O}^m$, the complement maps isomorphically onto
 $F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 :::
 
-::: Theorem | can | The canonical map | CanonicalMap canonicalMap_of_quotient divisorClass_canonical_eq_restriction
-Given the [named statement](Named-statements#can) on the curve, there is a surjection
-$E_{C,A} \to i_*(A^\vee \otimes K_C)$.
+::: Theorem | p315 | Prop. 3.15: every map is a multiple of the canonical one | Prop315 P315.prop315_of_canonicalSequence P315.homIsOne_of_canonicalSequence
+Given the [canonical sequence](Named-statements#cs) and [Bogomolov's
+inequality](Named-statements#bog), every $\varphi \colon E_{C,A} \to i_*(A^\vee \otimes K_C)$ is a
+multiple of the canonical map, so $\hom(E_{C,A}, i_*(A^\vee \otimes K_C)) = 1$.
 
-A divisor $K$ on $C$ of degree $2g - 2$ with $h^0 = g$ has the class of $L|_C$: by adjunction
-$L|_C$ has degree $2g - 2$ and $h^1(L|_C) = h^2(\mathcal{O}_X) = 1$, and two such classes agree by
-Serre duality. So $N \cong A^\vee \otimes K_C$, a nonzero map gives one $E \to i_*N$, and every
-nonzero such map is onto (Prop. 3.1).
+Let $T$ be $\mu_H$-stable with $c_1(T) \cdot H = H^2$ and $\chi(T) > 0$, $a \colon T \to S$ onto with
+kernel $\mathcal{O}_X^m$, and $b \colon T \to S$. Pulling $a$ back along $b$ gives an extension of
+$T$ by $\mathcal{O}_X^m$. If it splits, $b = e \circ a$ for an endomorphism $e$ of $T$, a scalar
+since $T$ is simple. If not, it contains a minimal extension $T'$ of $T$ by
+$\mathcal{O}_X^{m'}$, $m' \ge 1$, which is stable ([above](#ext)) with
+$\lambda(T') = \lambda(T) - m'\chi(T)$; apply the same to the two maps $T' \to T$. Bogomolov's
+$\lambda \ge 0$ ends the descent. The thesis's route through Mukai's homogeneous kernels and
+Prop. 3.14 is not needed.
 :::
