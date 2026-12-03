@@ -8,7 +8,7 @@ import AbelianPetri.Curves
 import StacksFrontier.AlgebraicGeometry.ProjectiveSpace.Cohomology.HypersurfaceCohomology
 
 /-!
-# Chapter 2: non-existence on every smooth curve
+# No line bundles below the bound on every smooth curve of |L| (thesis, chapter 2)
 
 Part 1 of `MainTheorem` (Corollario 2.2, extended to line bundles with base points) proved
 from named statements. Each named statement is a `Prop` with a thesis reference. It is a

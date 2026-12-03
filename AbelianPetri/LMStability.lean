@@ -3,7 +3,7 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Chapter3End
+import AbelianPetri.HomFromKernels
 
 /-!
 # Proposizione 2.1: `E_{C,A}` is μ_H-stable

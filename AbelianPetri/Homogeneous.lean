@@ -3,7 +3,7 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Chapter3Steps
+import AbelianPetri.LMBundleMaps
 
 /-!
 # Homogeneous kernels: Proposizione 3.3 and the end of chapter 3

@@ -82,8 +82,8 @@ The curve (fully proved):
 
 Chapter 2:
 
-- `Chapter2.lean`: part 1 from Prop 2.1 and Bogomolov (`part1_of`).
-- `Prop21.lean`: Prop 2.1 from `LMConstruction`, `DegreeDivisible`,
+- `NoLineBundle.lean`: part 1 from Prop 2.1 and Bogomolov (`part1_of`).
+- `LMStability.lean`: Prop 2.1 from `LMConstruction`, `DegreeDivisible`,
   χ(H) = n and `LMNoFlatSubsheaf` (a nonzero subsheaf of E^∨ has c₁·H < 0).
   The argument is the dual of the thesis's and avoids homogeneous sheaves.
 - `NoFlat.lean`: `LMNoFlatSubsheaf` from `TrivialSemistable`, `FlatInTrivial`,
@@ -110,13 +110,13 @@ Chapter 2:
 
 Chapter 3:
 
-- `Chapter3.lean`: part 2 from `InfinitesimalCriterion` and `HomIsOne`
+- `GenericPetri.lean`: part 2 from `InfinitesimalCriterion` and `HomIsOne`
   (hom(E_{C,A}, i_*(A^∨ ⊗ K_C)) = 1, computed as h⁰(C, 𝒪_C(K − D) ⊗ i^*E^∨)).
-- `Stability.lean`, `Chapter3Steps.lean`: the Lemma on p. 20 (a kernel of
+- `Stability.lean`, `LMBundleMaps.lean`: the Lemma on p. 20 (a kernel of
   E → i_*L is semistable) and **Prop 3.1** (every nonzero φ is onto).
 - `Homogeneous.lean`: translations, `IsHomogeneous`, **Prop 3.3**, and
   `HomIsOne` derived.
-- `Chapter3End.lean`: the rest of `HomIsOne` from `CanonicalMap`, `Prop314`,
+- `HomFromKernels.lean`: the rest of `HomIsOne` from `CanonicalMap`, `Prop314`,
   `ExtensionStable`, `Prop315`, `StableIsSimple` and `HomCount`.
 - `TorsionDegree.lean`: **`TorsionDegreeNonneg` proved** (a coherent sheaf of
   rank 0 has c₁·H ≥ 0, for L ample). Its support is a proper closed subset of

@@ -3,7 +3,7 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Prop21
+import AbelianPetri.LMStability
 import StacksFrontier.AlgebraicGeometry.ProperCohomologyFinite.OverFieldProper
 
 /-!
@@ -14,7 +14,7 @@ import StacksFrontier.AlgebraicGeometry.ProperCohomologyFinite.OverFieldProper
 * `TrivialSemistable`: `𝒪_X^m` is μ_H-semistable, so a subsheaf has `c₁ · H ≤ 0`;
 * `FlatInTrivial`: a subsheaf `G ⊆ 𝒪_X^m` with `c₁(G) · H = 0` lies in a trivial subsheaf
   `𝒪_X^k → 𝒪_X^m` with `k = rk G` (its saturation is `W ⊗ 𝒪_X`, by the determinant argument
-  of `AbelianPetri.Prop21`; only this weaker form is used);
+  of `AbelianPetri.LMStability`; only this weaker form is used);
 * `H0Detects`: a coherent `F` with `H⁰(F) = 0` has no nonzero map from `𝒪_X^k`; **proved**
   for `X` proper (`h0Detects`: Serre finiteness, `H⁰ = Γ(X, F)`, `SheafOfModules.freeHomEquiv`);
 * `KernelToCurve`: the kernel of a nonzero `𝒪_X^k → i_* A` is coherent of rank `k` with

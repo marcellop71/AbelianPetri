@@ -3,11 +3,11 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Chapter3
+import AbelianPetri.GenericPetri
 import AbelianPetri.Stability
 
 /-!
-# Chapter 3, step by step
+# Maps from the Lazarsfeld–Mukai bundle to the curve, and their kernels (thesis, chapter 3)
 
 `E_{C,A} = (E^∨_{C,A})^∨` (`lmE`, the dual sheaf `𝓗om(-, 𝒪_X)` of Stacks), and the Lemma on
 p. 20 applied to it: for `φ : E_{C,A} → i_* L` onto, `ker φ` is μ_H-semistable

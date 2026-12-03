@@ -3,10 +3,10 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Chapter2
+import AbelianPetri.NoLineBundle
 
 /-!
-# Chapters 1 and 3: the Petri condition on the generic curve
+# The Petri condition on the generic curve of |L| (thesis, chapters 1 and 3)
 
 Part 2 of `MainTheorem`, and then the whole theorem, proved from named statements.
 
