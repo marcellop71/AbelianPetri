@@ -8,7 +8,7 @@ without coordinating.
 
 `lake build` writes the project's registry to `registry/`: for each published declaration its
 statement id, its statement as a unit anyone can re-hash without Lean, and its status. The
-theorem, `mainTheorem_of_openPoints`, is recorded as **conditional** on the named statements left (3 at present),
+theorem, `mainTheorem_of_petriClosed`, is recorded as **conditional** on the named statement left (1 at present),
 each closed over the setting as an **open point**. When one of them is proved, here or in another
 project stating it over the same definitions, the status follows from the ids alone.
 

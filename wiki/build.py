@@ -25,7 +25,8 @@ COMMIT = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=T
 DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|private|protected)\s+)*"
                   r"(theorem|lemma|def|abbrev)\s+([^\s(:\[{]+)")
 SOURCE = {}
-for f in sorted((ROOT / "AbelianPetri").glob("*.lean")):
+SRC = ROOT / "AbelianPetri"
+for f in sorted(SRC.glob("*.lean")) + sorted(SRC.glob("*/*.lean")):
     lines = f.read_text().splitlines()
     for i, l in enumerate(lines):
         m = DECL.match(l)
@@ -42,7 +43,7 @@ for f in sorted((ROOT / "AbelianPetri").glob("*.lean")):
                 out.append(l2[: l2.index(":=")].rstrip())
                 break
             out.append(l2)
-        SOURCE.setdefault(name, (f.name, i + 1, kind, "\n".join(out)))
+        SOURCE.setdefault(name, (f.relative_to(SRC).as_posix(), i + 1, kind, "\n".join(out)))
 
 # ---------- the registry
 REG = {d["name"]: d for d in json.loads((ROOT / "registry" / "declarations.json").read_text())}
