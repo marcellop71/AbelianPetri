@@ -33,3 +33,4 @@ import AbelianPetri.LMKernel
 import AbelianPetri.OpenPoints
 import AbelianPetri.CurveGeneration
 import AbelianPetri.EvalEpi
+import AbelianPetri.LMGenerationProof

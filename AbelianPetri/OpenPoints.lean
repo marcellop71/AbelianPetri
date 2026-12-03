@@ -3,7 +3,7 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.LMKernel
+import AbelianPetri.LMGenerationProof
 
 /-!
 # The named statements as closed propositions
@@ -11,8 +11,8 @@ import AbelianPetri.LMKernel
 Each named statement of `SurfaceBackground38` depends on the surface `X`, the polarization `L`
 and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian surface, `L` ample
 with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
-address, published as a CA open point (`Registry.lean`), and `mainTheorem_of_openPoints` states
-the theorem as conditional on exactly these 14 propositions.
+address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
+`mainTheorem_of_openPoints` states the theorem as conditional on exactly the other 13.
 -/
 
 open AlgebraicGeometry CategoryTheory
@@ -66,16 +66,20 @@ def OpenProp315 : Prop := OnEverySetting fun X _ _ L _ _ => Prop315 X L
 def OpenInfinitesimalCriterion : Prop :=
   OnEverySetting fun X _ _ L _ n => InfinitesimalCriterion X L n
 
-/-- **The thesis's theorem, conditional on the 14 open points.** -/
+/-- **`OpenLMGeneration` is proved** (`lmGeneration`). -/
+theorem openLMGeneration : OpenLMGeneration :=
+  fun X _ _ _ L _ _ _ _ _ _ => lmGeneration X L
+
+/-- **The thesis's theorem, conditional on the 13 open points left.** -/
 theorem mainTheorem_of_openPoints (hO : OpenChiStructureZero) (hdiv : OpenDegreeDivisible)
-    (hF : OpenFlatInTrivial) (hgen : OpenLMGeneration) (hImg : OpenImageOnCurve)
+    (hF : OpenFlatInTrivial) (hImg : OpenImageOnCurve)
     (hcan : OpenCanonicalMap) (hcount : OpenHomCount) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (hE : OpenLMStableE) (h314 : OpenProp314)
     (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
   mainTheorem_of_38 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
-      hgen X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
+      openLMGeneration X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
       hO X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
       hImg X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
       hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,

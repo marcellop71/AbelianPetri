@@ -1,6 +1,7 @@
 # The named statements
 
-These fourteen propositions are what the theorem still rests on. Each is stated in Lean for given
+These thirteen propositions are what the theorem still rests on (a fourteenth, global
+generation by a basis, is now [proved](Results#gen)). Each is stated in Lean for given
 $(X, L, n)$; closed over the setting of the theorem it is a single proposition, published as a CA
 open point (`OpenPoints.lean`).
 
@@ -24,16 +25,6 @@ sheaves.
 ::: Named statement | flat | Flat subsheaves of trivial sheaves | FlatInTrivial
 A subsheaf $G \subseteq \mathcal{O}_X^m$ with $c_1(G) \cdot H = 0$ lies in a trivial subsheaf
 $\mathcal{O}_X^k \subseteq \mathcal{O}_X^m$ with $k = \operatorname{rk} G$.
-:::
-
-::: Named statement | gen | Global generation by a basis | LMGeneration
-For $A = \mathcal{O}_C(D)$ base point free on a smooth $C \in |L|$: $h = h^0(A) > 0$, and there
-are $h$ sections of $A$ for which $\mathcal{O}_X^h \to i_*A$ is surjective with kernel
-$E^\vee_{C,A}$ satisfying $H^0(E^\vee_{C,A}) = 0$ (Costruzione, p. 8: a basis of $H^0(C, A)$).
-
-In progress: $h^0(A) > 0$ and the surjectivity are proved ([Results](Results#r-gen),
-[Results](Results#r-evalepi)); left is $H^0(E^\vee_{C,A}) = 0$, i.e. that
-$H^0(\mathcal{O}_X^h) = \mathbb{C}^h \to H^0(A)$ is injective on a basis.
 :::
 
 ::: Named statement | count | Counting homomorphisms | HomCount

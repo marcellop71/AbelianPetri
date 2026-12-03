@@ -1,8 +1,9 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_38` proves it from 14 named statements about the
-surface, collected in `SurfaceBackground38`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_39` proves it from 13 named statements about the
+surface, collected in `SurfaceBackground39` (`LMGenerationProof.lean`); a 14th,
+`LMGeneration`, is proved (`lmGeneration`). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -14,7 +15,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard; open in the libraries: MMP gives h¹(𝒪) ≤ h⁰(Ω¹) = 2 and h²(𝒪) = 1 by duality, so χ(𝒪) = 2 − h¹(𝒪) ≥ 0; equality needs h¹(𝒪) = 2 (b₁ = 4, or H^i(P) = 0 for nontrivial P ∈ Pic⁰, or χ([m]^*F) = m⁴χ(F)) |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
-| `LMGeneration` | a base-point-free A on C: h⁰(A) > 0, a basis of H⁰ makes 𝒪_X^h → i_*A onto, iso on H⁰ | Costruzione p. 8 | standard; h⁰ > 0 and surjectivity proved (`EvalEpi.lean`), H⁰(E^∨) = 0 left |
 | `ImageOnCurve` | the image of φ : E → i_*(A^∨ ⊗ K_C) | Prop 3.1 | construction |
 | `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
 | `HomCount` | hom(E, i_*(A^∨ ⊗ K_C)) = dim End(E) = 1 | §3 | standard |
@@ -26,6 +26,12 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `Prop315` | the rest of 3.15, given `ExtensionStable` | Prop 3.15 | **thesis** |
 | `InfinitesimalCriterion` | hom = 1 on every curve ⇒ Petri on the generic one | Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10 | **thesis** (1.8 cited) |
 
+
+## Proved named statements
+
+| statement | content | thesis | proof |
+|---|---|---|---|
+| `LMGeneration` | a base-point-free A on C: h⁰(A) > 0, a basis of H⁰ makes 𝒪_X^h → i_*A onto, H⁰(E^∨) = 0 | Costruzione p. 8 | `lmGeneration` (`CurveGeneration.lean`, `EvalEpi.lean`, `LMGenerationProof.lean`), 2026-12-03 |
 
 ## Correction (2026-12-03)
 

@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_38`: the theorem from 14 named statements, collected in `SurfaceBackground38` |
+| current reduction | `AbelianPetri.mainTheorem_of_39`: the theorem from 13 named statements, collected in `SurfaceBackground39` (of the original 14, `LMGeneration` is proved) |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 5 standard results missing from the libraries, 2 constructions, 2 big theorems (Bogomolov, Mukai), 5 of the thesis's own arguments |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 14 open points |
+| named statements | 4 standard results missing from the libraries, 2 constructions, 2 big theorems (Bogomolov, Mukai), 5 of the thesis's own arguments |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 13 open points; the 14th is proved |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

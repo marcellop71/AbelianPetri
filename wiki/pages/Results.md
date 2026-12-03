@@ -60,6 +60,16 @@ Off $C$ the stalks of $i_*A$ are zero; at $i(z)$ the stalk is $A_z$, generated b
 the coordinate of a meromorphic section.
 :::
 
+::: Theorem | gen | Global generation by a basis (Costruzione, p. 8) | LMGeneration lmGeneration
+For $A = \mathcal{O}_C(D)$ base point free on a smooth $C \in |L|$: $h = h^0(A) > 0$, and a basis
+of $H^0(C, A)$ gives a surjection $\mathcal{O}_X^h \to i_*A$ whose kernel $E^\vee_{C,A}$ has
+$H^0(E^\vee_{C,A}) = 0$.
+
+Surjectivity is [above](Results#r-evalepi). A global section of $E^\vee_{C,A}$ is a map
+$u : \mathcal{O}_X \to \mathcal{O}_X^h$ killed by the evaluation; its coordinates lie in
+$H^0(\mathcal{O}_X) = \mathbb{C}$ and give a linear relation among the basis, so they are zero.
+:::
+
 ::: Lemma | r-basecase | Reduction to the base case | petri_of_base_case
 On a curve of genus $n+1$, if the Petri map is injective for every base-point-free $D$ with
 $h^0(D) \ge 2$ and $\deg D < n$, it is injective for every $A$ with $h^0(A) = r + 1$ and degree

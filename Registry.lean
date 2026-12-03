@@ -15,10 +15,11 @@ from the elaborated statement, with every constant it mentions addressed the sam
 not depend on the names or files of this repository. `lake build` writes `registry/`
 (`declarations.json`, `statements.json`, `meta.json`).
 
-The 14 named statements the theorem still rests on, each closed over the setting of
+The 14 named statements the theorem rested on at first, each closed over the setting of
 `MainTheorem` (`OpenPoints.lean`), are **open points**. Each published theorem is
 classified by CA from its hypotheses: `conditional` when one of them reaches an open point (the
-open points are listed in its `status_deps`), `proved` otherwise.
+open points are listed in its `status_deps`), `proved` otherwise. An open point becomes
+*proved* once a published theorem states it: `openLMGeneration` does so for `OpenLMGeneration`.
 -/
 
 namespace AbelianPetri
@@ -59,8 +60,11 @@ attribute [open_point "Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10: hom = 1 on ever
 attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis 2000)"]
   MainTheorem
 attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
-attribute [publish "the thesis theorem, conditional on the 14 open points"]
+attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
+attribute [publish "the thesis theorem, conditional on the 13 open points left"]
   mainTheorem_of_openPoints
+attribute [publish "LMGeneration, proved"] lmGeneration
+attribute [publish "OpenLMGeneration, proved"] openLMGeneration
 
 /-! ### Reductions and results proved on the way -/
 

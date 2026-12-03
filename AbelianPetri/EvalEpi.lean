@@ -165,16 +165,22 @@ theorem exists_epi_evalMap {X : Over (Spec (.of ℂ))} (L : X.left.Modules) (t :
     (hD : IsBasePointFree (curveOf X L t) D) :
     0 < h0 (curveOf X L t) D ∧
       ∃ s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections,
-        Epi (evalMap _ s) := by
+        Epi (evalMap _ s) ∧ ∀ c : Fin (h0 (curveOf X L t) D) → ℂ,
+          ∑ j, globalAlgebraMap (curveOf X L t) (c j) •
+            (show Γ(divisorSheaf (curveOf X L t) D, ⊤) from (s j).eval (op ⊤)) = 0 → c = 0 := by
   let g := curveOf X L t
   let := ffAlg g
   constructor
   · exact h0_pos_of_isBasePointFree g D hD
-  obtain ⟨b, hb, -⟩ := exists_sections_basis g D
+  obtain ⟨b, hb, hlin⟩ := exists_sections_basis g D
   let s : Fin (h0 g D) → (pushedLineBundle L t D).sections := fun j =>
     sectionOfGlobalValue (pushedLineBundle L t D) (b j)
   refine ⟨s, epi_freeHom_pushforward (curveι L t) _ s ?_
-    (exists_section_span_germ_eq_top g D hD)⟩
+    (exists_section_span_germ_eq_top g D hD), fun c hc => hlin c ?_⟩
+  swap
+  · refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) hc
+    rw [show (show Γ(divisorSheaf (curveOf X L t) D, ⊤) from (s j).eval (op ⊤)) = b j from
+      sectionOfGlobalValue_eval_top (pushedLineBundle L t D) (b j)]
   intro z τ
   let A := divisorSheaf g D
   let S : Submodule
