@@ -1,0 +1,35 @@
+name = "AbelianPetri"
+version = "0.1.0"
+defaultTargets = ["AbelianPetri"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+# Same pins as MMP, Mordell and the canode store: Lean v4.35.0,
+# Mathlib 56a00585, Stacks c496df0d.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks"
+rev = "c496df0d9beea9deaeabcea8492605f9a0a2313b"
+
+# Built in place on PF1 (/data/lean/MMP, /data/lean/Mordell).
+[[require]]
+name = "MMP"
+path = "../MMP"
+
+[[require]]
+name = "Mordell"
+path = "../Mordell"
+
+[[lean_lib]]
+name = "AbelianPetri"
+roots = ["AbelianPetri"]
