@@ -34,6 +34,7 @@ import AbelianPetri.KLGroup
 import AbelianPetri.PareschiExplicit
 import AbelianPetri.BasePointsClosed
 import AbelianPetri.KLRiemannRoch
+import AbelianPetri.LengthBound
 
 /-!
 # The named statements as closed propositions
@@ -576,11 +577,69 @@ theorem openKLOrderChiLower_of_kunneth_le (hk : OpenKLChiProduct) (hl : OpenKLCh
     (KL.chi_mumfordBundle X L hdim hamp (KL.shearChi X L) (hk X hdim L hamp n hn hh0 hNS))
     (hl X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 8 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily)
+/-- The theorem conditional on 8 open points, `BaseLengthBound` and `TrivialH0` among them. -/
+theorem mainTheorem_of_openPoints_length (hc : OpenTwistFamily)
     (hlen : OpenBaseLengthBound) (hk : OpenKLChiProduct) (hl : OpenKLChiKernelLe)
     (hA : OpenLinearIsDirection) (hP : OpenExistsPiecesWithTangents) (hT : Sard.TrivialH0)
     (hp : OpenPareschi18Explicit) : MainTheorem :=
   mainTheorem_of_openPoints_orderChi hc hlen (openKLOrderChiLower_of_kunneth_le hk hl) hA hP hT hp
+
+/-- The Koszul identity `χ(𝒪_{C₁ ∩ C₂}) = L·L`, closed over the setting. -/
+def OpenKoszulIdentity : Prop :=
+  OnEverySetting fun X _ _ L _ _ => ∀ hd, LengthBoundProof.KoszulIdentity L hd
+/-- Lengths on a `0`-dimensional subscheme sum to at most `χ`, closed over the setting. -/
+def OpenZeroDimLength : Prop := OnEverySetting fun X _ _ _ _ _ => LengthBoundProof.ZeroDimLength X
+/-- The stalk of `C₁ ∩ C₂` is `A_P/(f₁, f₂)`, at length one, closed over the setting. -/
+def OpenLocalLengthOne : Prop :=
+  OnEverySetting fun X _ _ L _ _ => LengthBoundProof.LocalLengthOne L
+/-- Brill–Noether pieces with the tangent lower bound, closed over the setting. -/
+def OpenPiecesWithTangentBounds : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.ExistsPiecesWithTangentBounds X L n
+/-- Prop. 1.8 split: a normal map of the translations with both vanishing clauses and the
+spanning, closed over the setting. -/
+def OpenPareschi18Split : Prop :=
+  OnEverySetting fun X _ _ L _ n => ∃ nT : ∀ t : Γ(L, ⊤), InfBN.TangentVector X → InfBN.H0N L t,
+    InfBN.Pareschi18Vanishing X L n nT ∧ InfBN.TranslationsIndependentFor X L nT
+
+/-- **`Sard.TrivialH0` is proved** (flat base change of `H⁰`, Stacks 02KH). -/
+theorem trivialH0_proved : Sard.TrivialH0 := Sard.trivialH0
+
+/-- `BaseLengthBound` from the Koszul identity, lengths and the local length-one statement. -/
+theorem openBaseLengthBound_of (hk : OpenKoszulIdentity) (hz : OpenZeroDimLength)
+    (hl : OpenLocalLengthOne) : OpenBaseLengthBound := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  have hd : topologicalKrullDim X.left = ((2 : ℕ) : WithBot ℕ∞) := by exact_mod_cast hdim
+  intro _
+  exact LengthBoundProof.baseLengthBound_of L hd hamp n hh0 hn
+    (hk X hdim L hamp n hn hh0 hNS hd.le) (hz X hdim L hamp n hn hh0 hNS)
+    (LengthBoundProof.lengthOneSimple_of L hd (hl X hdim L hamp n hn hh0 hNS))
+    (LengthBoundProof.twoMembers_of L hd hamp n hn hh0 hNS)
+
+/-- `LinearIsDirection` from the closed fibre of a zero scheme and units. -/
+theorem openLinearIsDirection_of (hF : Sard.ZeroSchemeClosedFibre)
+    (hU : Sard.SameZeroSchemeUnit) : OpenLinearIsDirection :=
+  fun _ _ _ _ _ _ _ _ _ _ _ => Sard.linearIsDirection_of hF hU
+
+/-- `ExistsPiecesWithTangents` from the upper bound on `h⁰(A_ε)` and the pieces. -/
+theorem openExistsPiecesWithTangents_of (hE : Sard.H0EpsUpperBound)
+    (hB : OpenPiecesWithTangentBounds) : OpenExistsPiecesWithTangents :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    Sard.existsPiecesWithTangents_of hE (hB X hdim L hamp n hn hh0 hNS)
+
+/-- `Pareschi18Explicit` from the split (spanning through `restrictionCodim`, proved). -/
+theorem openPareschi18Explicit_of_split (h : OpenPareschi18Split) : OpenPareschi18Explicit := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  obtain ⟨nT, hv, hi⟩ := h X hdim L hamp n hn hh0 hNS
+  exact InfBN.pareschi18Explicit_of_split hdim hamp nT hv hi
+
+/-- **The thesis's theorem, conditional on the 11 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hk : OpenKoszulIdentity)
+    (hz : OpenZeroDimLength) (hl : OpenLocalLengthOne) (hkun : OpenKLChiProduct)
+    (hler : OpenKLChiKernelLe) (hF : Sard.ZeroSchemeClosedFibre) (hU : Sard.SameZeroSchemeUnit)
+    (hE : Sard.H0EpsUpperBound) (hB : OpenPiecesWithTangentBounds) (hp : OpenPareschi18Split) :
+    MainTheorem :=
+  mainTheorem_of_openPoints_length hc (openBaseLengthBound_of hk hz hl) hkun hler
+    (openLinearIsDirection_of hF hU) (openExistsPiecesWithTangents_of hE hB) trivialH0_proved
+    (openPareschi18Explicit_of_split hp)
 
 end AbelianPetri

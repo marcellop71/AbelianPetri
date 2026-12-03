@@ -226,7 +226,7 @@ $N \otimes A \cong L|_C$ is $A^\vee \otimes K_C$ because $L|_C \cong K_C$ (the c
 that of $L|_C$, [above](#can)).
 :::
 
-::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_round2 linearZero_flat pareschi18For_of_explicit degreeBound lineBundleH0 nu_separates normalIsCanonical liftAtSmoothPoint existsSmoothPiece
+::: Theorem | l110 | Lemma 1.10 and the infinitesimal criterion | Costruzione.finrank_ker_delta_add infinitesimalCriterion_of_corollary19 corollary19_of_round2 trivialH0 sectionsDualBaseChange restrictionCodim linearZero_flat pareschi18For_of_explicit degreeBound lineBundleH0 nu_separates normalIsCanonical liftAtSmoothPoint existsSmoothPiece
 $\dim \ker \delta(C, A) + 1 = \hom(E_{C,A}, i_*(A^\vee \otimes K_C))$, so $\delta(C, A)$ is injective
 exactly when the hom is one-dimensional. Given [the three statements of chapter
 1](Named-statements#bert), Petri holds on the generic curve when the hom is $1$ on every curve.
@@ -250,7 +250,7 @@ dévissage of $G$ down to curves and points, where it is Riemann–Roch on a cur
 $T(F^\vee, F) = T(\det F, \det F^\vee) = -(c_1(F) \cdot H)^2 / H^2$ since $\mathrm{NS}(X) = \mathbb{Z}H$.
 :::
 
-::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates forGeneral_smooth_of_simpleBasePoints baseLocus_of klTranslations_of basePointsClosed_of phi_mul shearChi
+::: Theorem | bert | Bertini in characteristic 0 | forGeneral_smooth_of_charZero genericSmoothCurve_of_generates forGeneral_smooth_of_simpleBasePoints baseLocus_of klTranslations_of basePointsClosed_of twoMembers_of lengthOneSimple_of phi_mul shearChi
 If $|L|$ has no base points, the generic $C \in |L|$ is a smooth curve of genus $n + 1$.
 
 The universal member $\sum x_i s_i = 0$ over the parameter space is smooth over $X$ where the

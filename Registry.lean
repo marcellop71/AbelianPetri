@@ -67,6 +67,20 @@ attribute [open_point "|L| has no base points for n ≥ 3, and simple closed bas
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
 attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
+attribute [open_point "Koszul: χ(𝒪_{C₁ ∩ C₂}) = L·L for two members meeting in points"]
+  OpenKoszulIdentity
+attribute [open_point "on a 0-dimensional subscheme the lengths are ≥ 1 and sum to at most χ"]
+  OpenZeroDimLength
+attribute [open_point "the stalk of C₁ ∩ C₂ is A_P/(f₁, f₂): length one gives (f₁, f₂) = P locally"]
+  OpenLocalLengthOne
+attribute [open_point "V(a + εw) a deformation of C_t ⇒ V(a) = C_t"] Sard.ZeroSchemeClosedFibre
+attribute [open_point "two sections of an invertible module with the same zero scheme differ by a unit"]
+  Sard.SameZeroSchemeUnit
+attribute [open_point "h⁰(A_ε) ≤ 2 h⁰(A) for a line bundle A_ε on C[ε] extending A"] Sard.H0EpsUpperBound
+attribute [open_point "Brill–Noether pieces over |L| with extensions with h⁰(A_ε) ≥ 2 h⁰(D) along lifted directions"]
+  OpenPiecesWithTangentBounds
+attribute [open_point "Prop 1.8 split: vanishing on V(t + εs) and translations, translations independent mod H⁰(L)|_C"]
+  OpenPareschi18Split
 attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) ≤ |K(L)|"] OpenKLChiKernelLe
 attribute [open_point "Leray along pr₁: χ(μ^*L ⊗ pr₂^*L^∨) = |K(L)|"] OpenKLChiKernel
 attribute [open_point "Prop 1.8 on the linear deformations V(t + εs) and the translations of C"]
@@ -321,6 +335,13 @@ attribute [publish "|K(L)| ≥ χ(L)² from Künneth and the Leray inequality"]
   openKLOrderChiLower_of_kunneth_le
 attribute [publish "the thesis theorem conditional on |K(L)| ≥ χ(L)² (superseded)"]
   mainTheorem_of_openPoints_orderChi
+attribute [publish "flat base change: Γ(C[ε], F[ε]) = Γ(C, F) ⊗ ℂ[ε]"] Sard.sectionsDualBaseChange
+attribute [publish "along C × Spec ℂ[ε] every line bundle extends with its sections"] trivialH0_proved
+attribute [publish "H⁰(L) restricts to H⁰(N_C) with codimension ≤ 2"] InfBN.restrictionCodim
+attribute [publish "two members of |L| with no common curve component"] LengthBoundProof.twoMembers_of
+attribute [publish "BaseLengthBound from Koszul, lengths and local length one"] openBaseLengthBound_of
+attribute [publish "the thesis theorem conditional on 8 open points (superseded)"]
+  mainTheorem_of_openPoints_length
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

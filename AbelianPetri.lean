@@ -73,3 +73,6 @@ import AbelianPetri.PareschiExplicit
 import AbelianPetri.BasePointsClosed
 import AbelianPetri.KLPhi
 import AbelianPetri.KLRiemannRoch
+import AbelianPetri.SardBaseChange
+import AbelianPetri.PareschiSplit
+import AbelianPetri.LengthBound
