@@ -68,6 +68,8 @@ attribute [open_point "|L| has no base points for n ≥ 3, and simple closed bas
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
 attribute [open_point "Künneth: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"] OpenKLChiProduct
 attribute [open_point "on C₁ = Z(s₁): (L · C₁) = χ(𝒪_{C₁ ∩ C₂}) (0BEU on the curve)"] OpenCurveCut
+attribute [open_point "a relation among maps into i_*N that holds on stalks holds as sheaves (twisted by N⁻¹)"]
+  CanSeq.TwistFam.StalkTwistRelation
 attribute [open_point "Koszul: χ(𝒪_{C₁ ∩ C₂}) = L·L for two members meeting in points"]
   OpenKoszulIdentity
 attribute [open_point "on a 0-dimensional subscheme the lengths are ≥ 1 and sum to at most χ"]
@@ -350,6 +352,10 @@ attribute [publish "at length one the two local equations generate the maximal i
 attribute [publish "L·L = (L · C₁) for C₁ = Z(s₁)"] Koszul.selfIntersection_eq_curve
 attribute [publish "the thesis theorem conditional on 11 open points (superseded)"]
   mainTheorem_of_openPoints_koszul
+attribute [publish "TwistFamily from the stalk relation (φ_k built, some φ_k ≠ 0)"]
+  CanSeq.TwistFam.twistFamily_of_stalkTwistRelation
+attribute [publish "the thesis theorem conditional on TwistFamily (superseded)"]
+  mainTheorem_of_openPoints_twist
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

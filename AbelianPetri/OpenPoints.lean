@@ -38,6 +38,7 @@ import AbelianPetri.LengthBound
 import AbelianPetri.LocalLength
 import AbelianPetri.ZeroDim
 import AbelianPetri.Koszul
+import AbelianPetri.TwistFamilyProof
 
 /-!
 # The named statements as closed propositions
@@ -660,12 +661,23 @@ theorem openKoszulIdentity_of (h : OpenCurveCut) : OpenKoszulIdentity :=
   fun X _ _ hdim L _ hamp n hn hh0 hNS hd =>
     Koszul.koszulIdentity_of L hd (h X hdim L hamp n hn hh0 hNS hd)
 
-/-- **The thesis's theorem, conditional on the 9 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenTwistFamily) (hcut : OpenCurveCut)
+/-- The theorem conditional on 9 open points, `TwistFamily` among them. -/
+theorem mainTheorem_of_openPoints_twist (hc : OpenTwistFamily) (hcut : OpenCurveCut)
     (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe) (hF : Sard.ZeroSchemeClosedFibre)
     (hU : Sard.SameZeroSchemeUnit) (hE : Sard.H0EpsUpperBound) (hB : OpenPiecesWithTangentBounds)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_koszul hc (openKoszulIdentity_of hcut) openZeroDimLength
     openLocalLengthOne hkun hler hF hU hE hB hp
+
+/-- `TwistFamily` from the general stalk statement. -/
+theorem openTwistFamily_of (h : CanSeq.TwistFam.StalkTwistRelation) : OpenTwistFamily :=
+  fun X _ _ hdim L _ _ _ _ _ _ => CanSeq.TwistFam.twistFamily_of_stalkTwistRelation X hdim L h
+
+/-- **The thesis's theorem, conditional on the 9 open points left.** -/
+theorem mainTheorem_of_openPoints (hst : CanSeq.TwistFam.StalkTwistRelation)
+    (hcut : OpenCurveCut) (hkun : OpenKLChiProduct) (hler : OpenKLChiKernelLe)
+    (hF : Sard.ZeroSchemeClosedFibre) (hU : Sard.SameZeroSchemeUnit) (hE : Sard.H0EpsUpperBound)
+    (hB : OpenPiecesWithTangentBounds) (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_twist (openTwistFamily_of hst) hcut hkun hler hF hU hE hB hp
 
 end AbelianPetri
