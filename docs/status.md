@@ -2,7 +2,7 @@
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
 `AbelianPetri.mainTheorem_of_openPoints` proves it from 4 named statements: one general one
-(`Sard.GrauertDualNumbers`) and 3 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+(`Sard.H0TwoTermComplex`) and 3 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -19,8 +19,8 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | Leray along pr₁ with ℂ-linear edge map (proved, `KL.lerayEdgeLinear`, `KLEdge.lean`) reduces it to Rᵠpr₁_*M = 0 for q ≠ 2 (`MumfordVanish`), its support K(L) (`MumfordRTwoSuppDim`), length ≤ 1 (`MumfordRTwoH0Le`); coherence is proved (Stacks 02O5), `openKLOrderChiLower_of_edge'` ; global vanishing on X × X and Pic⁰ vanishing proved (`KLVanish.lean`), left: base change along pr₁ at a point, K(L) finite, length ≤ 1 (`openKLChiKernelLe_of_bc`) |
-| `OpenBNStratumFamily` | for each stratum (r, d), a reduced finite-type W → 𝔸ⁿ covering the curves on which the Petri map fails with h⁰ = r + 1, deg = d, with an invertible 𝒜 on the universal curve over W (proper, flat), fibres 𝒪(D) with h⁰ = r + 1 | Cor 1.9 | relative Picard scheme over the smooth locus of \|L\|, a Poincaré bundle étale-locally |
-| `Sard.GrauertDualNumbers` | for a proper flat family over a reduced finite-type W with h⁰ = m on every ℂ-fibre, h⁰ ≥ 2m on the restriction to every ℂ[ε]-point (semicontinuity + Grauert). With the strata it gives the pieces (`openPiecesUniversal_of`; the lifting of directions is proved, `extendsAtLeastAt_of_family`) | Cor 1.9 | Grauert (Stacks has semicontinuity, 0BDN) |
+| `OpenBNStratumPoincare` | for each stratum (r, d), the reduced W^r_d / Petri stratum in the relative Picard scheme of the smooth curves of \|L\|, on an étale cover carrying a Poincaré family 𝒜, every failing pair (c, D) a point with 𝒜\|_{C_c} ≅ 𝒪(D). The covering clause and the lifting of directions are proved (`openBNStratumFamily_of`, `extendsAtLeastAt_of_family`) | Cor 1.9 | relative Picard scheme; Stacks has it for one curve over a field |
+| `Sard.H0TwoTermComplex` | near a point of a proper flat family over a reduced affine base A, a matrix d over A with h⁰ of each ℂ-fibre = dim ker d(φ) and h⁰ over a ℂ[ε]-point = dim ker (D₀ + εD₁). With `kernelDimDualNumbers` (proved: Nullstellensatz, minors) it gives h⁰ ≥ 2m over ℂ[ε] (`grauertDualNumbers_of_twoTerm`) | Cor 1.9 | EGA III 7: Stacks has the perfect Čech complex over an affine base, not its base change to a non-flat B |
 | `OpenPareschi18Split` | Prop 1.8 on two families: for some map nT from tangent vectors of X to H⁰(N_C), a Costruzione with δ and α : N_C ≅ ω_C such that A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nT ξ) kills im δ (`Pareschi18Vanishing`); and the nT ξ span 2 dimensions modulo H⁰(L)\|_C (`TranslationsIndependentFor`). `restrictionCodim` (proved: the cokernel of H⁰(L) → H⁰(N_C) embeds in H¹(𝒪_X)) then gives spanning (`pareschi18Explicit_of_split`). The two families are built: V(t + εs) flat over ℂ[ε] (Stacks 062Y), c ↦ c + εξ | Prop 1.8 [Pareschi] | a Čech computation; nT = the derivative of t along ξ, dφ_L |
 
 ### No longer needed

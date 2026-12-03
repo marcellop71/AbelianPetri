@@ -72,6 +72,10 @@ attribute [open_point "h⁰ constant on the ℂ-fibres of a proper flat family o
   Sard.GrauertDualNumbers
 attribute [open_point "Brill–Noether strata over |L| carrying a family of line bundles (relative W^r_d)"]
   OpenBNStratumFamily
+attribute [open_point "a two-term complex of finite free modules computing h⁰ near a point of a proper flat family over an affine reduced base (EGA III 7)"]
+  Sard.H0TwoTermComplex
+attribute [open_point "the reduced W^r_d / Petri stratum in the relative Picard scheme over |L|, with a Poincaré family étale-locally"]
+  OpenBNStratumPoincare
 attribute [open_point "0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 on a first-order deformation (flatness)"]
   Sard.EpsSequence
 attribute [open_point "the universal curve over 𝔸ⁿ restricted along dualPt c u is V(t + εu)"]
@@ -396,6 +400,10 @@ attribute [publish "a nontrivial P ∈ Pic⁰(X) has no cohomology (Mumford §8 
 attribute [publish "Hⁿ(X × X, μ^*L ⊗ pr₂^*L^∨) = 0 for n ≠ 2"] openKLGlobalVanishM
 attribute [publish "ChiKernelLe from base change along pr₁, K(L) finite, length ≤ 1"]
   openKLChiKernelLe_of_bc
+attribute [publish "constant rank over a reduced base is constant to first order: dim ker (D₀ + εD₁) = 2m"]
+  Sard.kernelDimDualNumbers
+attribute [publish "the thesis theorem conditional on GrauertDualNumbers and BNStratumFamily (superseded)"]
+  mainTheorem_of_openPoints_grauert
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

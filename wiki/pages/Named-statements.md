@@ -46,15 +46,17 @@ defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and 
 first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
 Two statements give the Brill–Noether pieces:
 
-::: Named statement | sard | Brill–Noether strata over $L$ | ExistsBNStratumFamily
-For each $(r, d)$ there is a reduced scheme $W$ of finite type over $\mathbb{A}^n$ (the relative
-$W^r_d$) whose points cover the curves on which the Petri map fails with $h^0(A) = r + 1$,
-$\deg A = d$, carrying a line bundle on the universal curve over $W$ whose fibres are the $A$.
+::: Named statement | sard | Brill–Noether strata over $L$ | ExistsBNStratumPoincare
+For each $(r, d)$ the reduced stratum of $W^r_d$ where the Petri map fails, inside the relative
+Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poincaré family whose
+restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
 :::
 
-::: Named statement | heps | Grauert over $\mathbb{C}[\varepsilon]$ | GrauertDualNumbers
-For a proper flat family over a reduced base of finite type with $h^0 = m$ on every fibre, the
-restriction to any $\mathbb{C}[\varepsilon]$-point has $h^0 \ge 2m$.
+::: Named statement | heps | A two-term complex for $h^0$ | H0TwoTermComplex
+Near a point of a proper flat family over a reduced affine base $\operatorname{Spec} A$ there is a
+matrix $d$ over $A$ such that $h^0$ of each fibre is $\dim \ker d(\varphi)$, and over a
+$\mathbb{C}[\varepsilon]$-point it is $\dim \ker (D_0 + \varepsilon D_1)$. That constant rank on
+a reduced base stays constant to first order is [proved](Results#l110).
 :::
 
 Every section of $L$ over $X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ is

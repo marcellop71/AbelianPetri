@@ -47,6 +47,7 @@ import AbelianPetri.SardFamily
 import AbelianPetri.KLEdge
 import AbelianPetri.KLMumford
 import AbelianPetri.KLVanish
+import AbelianPetri.SardGrauert
 
 /-!
 # The named statements as closed propositions
@@ -873,10 +874,33 @@ theorem openPiecesUniversal_of (hG : Sard.GrauertDualNumbers) (hS : OpenBNStratu
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     Sard.existsPiecesUniversal_of hG (hS X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 4 open points left.** -/
-theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hG : Sard.GrauertDualNumbers)
+/-- The theorem conditional on 4 open points, Grauert over `ℂ[ε]` and the strata among them. -/
+theorem mainTheorem_of_openPoints_grauert (hler : OpenKLChiKernelLe) (hG : Sard.GrauertDualNumbers)
     (hS : OpenBNStratumFamily) (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_univ hler Sard.epsSequence openUniversalCurveBaseChange
     (openPiecesUniversal_of hG hS) hp
+
+/-- The Brill–Noether strata with Poincaré families, closed over the setting. -/
+def OpenBNStratumPoincare : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.ExistsBNStratumPoincare X L n
+
+/-- **`OpenBNStratumFamily` from the strata with Poincaré families** (the covering clause is
+proved). -/
+theorem openBNStratumFamily_of (h : OpenBNStratumPoincare) : OpenBNStratumFamily :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    Sard.existsBNStratumFamily_of (h X hdim L hamp n hn hh0 hNS)
+
+/-- The theorem through the extension of sections over `ℂ[ε]` in place of the two-term complex. -/
+theorem mainTheorem_of_openPoints_sectionsExtend (hler : OpenKLChiKernelLe)
+    (hE : Sard.SectionsExtendDualNumbers) (hS : OpenBNStratumPoincare)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_grauert hler (Sard.grauertDualNumbers_of hE)
+    (openBNStratumFamily_of hS) hp
+
+/-- **The thesis's theorem, conditional on the 4 open points left.** -/
+theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hC : Sard.H0TwoTermComplex)
+    (hS : OpenBNStratumPoincare) (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_grauert hler (Sard.grauertDualNumbers_of_twoTerm hC)
+    (openBNStratumFamily_of hS) hp
 
 end AbelianPetri
