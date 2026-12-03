@@ -52,6 +52,8 @@ import AbelianPetri.KLBaseChange
 import AbelianPetri.MumfordStalks
 import AbelianPetri.SardH0BaseChange
 import AbelianPetri.SardH0Proof
+import AbelianPetri.KLClosed
+import AbelianPetri.KLFinite
 
 /-!
 # The named statements as closed propositions
@@ -891,6 +893,165 @@ theorem openKLMumfordRTwoH0Le_of (hfin : OpenKLFinite) (hred : OpenKLStalkReduce
 theorem openKLChiKernelLe_of_reduced (hfin : OpenKLFinite) (hred : OpenKLStalkReduced) :
     OpenKLChiKernelLe :=
   openKLChiKernelLe_of_finite hfin (openKLMumfordRTwoH0Le_of hfin hred)
+
+open ExceptionalCurveContraction DegDiv LengthBoundProof BasePointsClosedProof in
+/-- **The geometric half of the curve case**: an infinite `K(L)` that is not every `ℂ`-point
+yields a class `c = [𝒪(D)]` with `(L · c) ≠ 0` and `c² = 0`: the closure of `K(L)` has a
+one-dimensional component, a curve `D` through `0` with `D + D = D`, so `D ∩ (D + y) = ∅` for
+`y ∉ D` and `D² = D·(D + y) = 0` (`t_y^* D - D ∈ Pic⁰`), while `(L · D) > 0`. Open. -/
+def OpenKLIsotropicCurve : Prop :=
+  OnEverySetting fun X _ _ L _ _ => (KL.kernelSet X L).Infinite → KL.kernelSet X L ≠ Set.univ →
+    ∀ hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot ℕ∞),
+    ∃ c : Stacks.Picard.ofScheme X.left,
+      β X hdim.le (cls L) c ≠ 0 ∧ β X hdim.le c c = 0
+
+/-- **The curve case of `K(L)` finite** (route via the Néron–Severi hypothesis): an infinite `K(L)`
+that is not every `ℂ`-point is impossible. Its closure has a one-dimensional component, a curve `D`
+through `0` with `D + D = D`; then `D ∩ (D + y) = ∅` for `y ∉ D`, so `D² = D·(D + y) = 0`, while
+`[D] = m[L]` mod `Pic⁰` with `m ≥ 1` gives `D² = m² L² > 0`. Open. -/
+def OpenKLCurveCase : Prop :=
+  OnEverySetting fun X _ _ L _ _ => (KL.kernelSet X L).Infinite → KL.kernelSet X L ≠ Set.univ → False
+
+/-- **`OpenKLFinite` from the descent half of the seesaw and the curve case.** If `K(L)` is every
+`ℂ`-point, `L` is homogeneous, which `(c)` at `Y = X` forbids. -/
+theorem openKLFinite_of (hs : KL.SeesawDescends) (hc : OpenKLCurveCase) : OpenKLFinite := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS
+  by_contra hinf
+  by_cases hu : KL.kernelSet X L = Set.univ
+  · exact KL.not_isHomogeneous_of_descends X L hs hdim hamp fun a =>
+      (show a ∈ KL.kernelSet X L from hu ▸ Set.mem_univ a)
+  · exact hc X hdim L hamp n hn hh0 hNS hinf hu
+
+/-- **`OpenKLCurveCase` from its geometric half**, by the Néron–Severi step. -/
+theorem openKLCurveCase_of (h : OpenKLIsotropicCurve) : OpenKLCurveCase := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS hinf hu
+  obtain ⟨c, hc, hcc⟩ := h X hdim L hamp n hn hh0 hNS hinf hu hdim
+  have := KLVanish.selfIntersection_pos_of_ns hdim L hamp hNS c hc
+  omega
+
+/-- **`OpenKLFinite` from the descent half of the seesaw and the geometric curve case.** -/
+theorem openKLFinite_of_isotropic (hs : KL.SeesawDescends) (h : OpenKLIsotropicCurve) :
+    OpenKLFinite :=
+  openKLFinite_of hs (openKLCurveCase_of h)
+
+/-- `KL.KLClosed` in setting form, the shape of `KLBaseChange.klClosed L hdim hamp hNS`
+(`Z = supp R²pr₁_* M`). -/
+def OpenKLClosed : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KL.KLClosed X L
+
+open ExceptionalCurveContraction DegDiv LengthBoundProof BasePointsClosedProof in
+/-- **An irreducible curve of `K(L)` is isotropic** (named, true; the geometric core of
+`OpenKLIsotropicCurve`): for `K(L)` not every point, an irreducible closed `C ⊊ X` with infinitely many `ℂ`-points, all in
+`K(L)`, yields `c` with `(L · c) ≠ 0` and `c² = 0`. Mathematics: `C` is a curve (dimension `2`,
+`C ≠ X`, `C` infinite); translating so `0 ∈ C`, the subgroup `K(L)` gives `C + C = C` on closed
+points; the class `c = [𝒪(C)]` exists by Stacks' `picardEquivWeilDivisorClassGroupOfForall…`
+(`Pic ≅ Cl` on factorial local rings; regular local rings are factorial, Stacks
+`RingTheory/RegularLocalRing/UniqueFactorization`); for `y ∉ C`, `C ∩ (C + y) = ∅` so
+`c² = c · t_y^* c = 0` (`t_y^* c - c ∈ Pic⁰`, `β_picZero`), and `(L · c) = deg L|_C > 0`. -/
+def OpenKLCurveIsotropic : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KL.kernelSet X L ≠ Set.univ → ∀ C : Set X.left, IsClosed C → IsIrreducible C →
+    C ≠ Set.univ → {a | KLVanish.pointOf X a ∈ C}.Infinite →
+    (∀ a, KLVanish.pointOf X a ∈ C → a ∈ KL.kernelSet X L) →
+    ∀ hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot ℕ∞),
+    ∃ c : Stacks.Picard.ofScheme X.left,
+      β X hdim.le (cls L) c ≠ 0 ∧ β X hdim.le c c = 0
+
+/-- **`OpenKLIsotropicCurve` from the closedness of `K(L)` and the curve core**: the closed set
+`Z` cutting out `K(L)` contains infinitely many closed points, so one of its finitely many
+irreducible components `C` does (`exists_isIrreducible_inter_infinite`); `C ≠ X` because some
+`ℂ`-point is not in `K(L)`. -/
+theorem openKLIsotropicCurve_of (hcl : OpenKLClosed) (hcur : OpenKLCurveIsotropic) :
+    OpenKLIsotropicCurve := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS hinf hu
+  obtain ⟨Z, hZ, hZK⟩ := hcl X hdim L hamp n hn hh0 hNS
+  have hinj := KL.pointOf_injective X
+  have hS : (KLVanish.pointOf X '' KL.kernelSet X L).Infinite := hinf.image hinj.injOn
+  have hSZ : KLVanish.pointOf X '' KL.kernelSet X L ⊆ Z := by
+    rintro _ ⟨a, ha, rfl⟩
+    exact (hZK a).1 ha
+  obtain ⟨C, hCZ, hCc, hCi, hCS⟩ := KL.exists_isIrreducible_inter_infinite hZ hS hSZ
+  refine hcur X hdim L hamp n hn hh0 hNS hu C hCc hCi ?_ ?_ ?_
+  · obtain ⟨a, ha⟩ : ∃ a, a ∉ KL.kernelSet X L := by
+      by_contra h
+      push_neg at h
+      exact hu (Set.eq_univ_of_forall h)
+    intro hC
+    exact ha ((hZK a).2 (hCZ (hC ▸ Set.mem_univ _)))
+  · intro hfin
+    apply hCS
+    refine (hfin.image (KLVanish.pointOf X)).subset ?_
+    rintro _ ⟨hxC, a, -, rfl⟩
+    exact ⟨a, hxC, rfl⟩
+  · intro a ha
+    exact (hZK a).2 (hCZ ha)
+
+/-- **`OpenKLFinite` from the seesaw descent, the closedness of `K(L)` and the curve core.** -/
+theorem openKLFinite_of_closed (hs : KL.SeesawDescends) (hcl : OpenKLClosed)
+    (hcur : OpenKLCurveIsotropic) : OpenKLFinite :=
+  openKLFinite_of_isotropic hs (openKLIsotropicCurve_of hcl hcur)
+
+open ExceptionalCurveContraction DegDiv LengthBoundProof BasePointsClosedProof
+
+/-- **`OpenKLCurveIsotropic` from four named pieces.** `c = [𝒪(C)]`; for `a ∉ K(L)` the translate
+`t_a^{-1} C` misses `C` (`disjoint_translate`), so `β(c, t_a^* c) = 0`; `t_a^* c - c ∈ Pic⁰` and
+`c ∈ ℤ[L] + Pic⁰` give `β(c, t_a^* c - c) = 0`, so `c² = 0`; and `(L · c) > 0`. -/
+theorem openKLCurveIsotropic_of (hcar : KL.CurveSection) (htr : KL.TranslateSection)
+    (hsq : KL.TranslateSubPicZero) (hdisj : KL.DisjointSectionsZero) :
+    OpenKLCurveIsotropic := by
+  intro X _ _ hdim L _ hamp n hn hh0 hNS hu C hCc hCi hCne hCinf hCK hdim'
+  have hCi' : C.Infinite := fun hf => hCinf (hf.preimage (KL.pointOf_injective X).injOn)
+  obtain ⟨P, _, s, hs, hsC⟩ := hcar X hdim' C hCc hCi hCne hCi'
+  obtain ⟨a, ha⟩ : ∃ a, a ∉ KL.kernelSet X L := by
+    by_contra h
+    push_neg at h
+    exact hu (Set.eq_univ_of_forall h)
+  obtain ⟨P', _, s', hs', hcls, hsupp⟩ := htr X P s hs a
+  have h0 : β X hdim'.le (cls P) (cls P') = 0 :=
+    hdisj X hdim' P P' s s' hs hs' (by
+      rw [hsupp, hsC]
+      exact KL.disjoint_translate L C hCc hCK a ha)
+  have hp : cls P' - cls P ∈ Faltings.picZero ℂ X := hcls ▸ hsq X (cls P) a
+  obtain ⟨m, hm⟩ := hNS (cls P)
+  have hLp : β X hdim'.le (cls L) (cls P' - cls P) = 0 := KLVanish.β_cls_picZero hdim' L hamp hNS hp
+  have hqp : β X hdim'.le (cls P - m • cls L) (cls P' - cls P) = 0 :=
+    β_picZero_picZero hdim'.le (hasCube X) hdim' hm hp
+  rw [β_sub_left, β_zsmul_left, hLp, mul_zero, sub_zero, β_sub_right, h0] at hqp
+  refine ⟨cls P, ?_, ?_⟩
+  · exact (KL.β_cls_pos_of_section hdim' L hamp P s hs (by rw [hsC]; exact hCi.nonempty)).ne'
+  · linarith
+
+/-- **`OpenKLFinite` from the seesaw descent, `K(L)` closed and the four curve pieces.** -/
+theorem openKLFinite_of_pieces (hs : KL.SeesawDescends) (hcl : OpenKLClosed)
+    (hcar : KL.CurveSection) (htr : KL.TranslateSection) (hsq : KL.TranslateSubPicZero)
+    (hdisj : KL.DisjointSectionsZero) : OpenKLFinite :=
+  openKLFinite_of_closed hs hcl (openKLCurveIsotropic_of hcar htr hsq hdisj)
+
+/-- **`OpenKLFinite` from the local seesaw and the curve case.** -/
+theorem openKLFinite_of_seesawOpen (hso : KL.SeesawOpen) (hcur : OpenKLIsotropicCurve) :
+    OpenKLFinite :=
+  openKLFinite_of_isotropic (KL.seesawDescends_of_yy (KL.seesawYY_of_open hso)) hcur
+
+/-- **`OpenKLCurveIsotropic` from `CurvePrimeDivisor` alone.** -/
+theorem openKLCurveIsotropic_of_prime (h : KL.CurvePrimeDivisor) : OpenKLCurveIsotropic :=
+  openKLCurveIsotropic_of (KL.curveSection_of h) KL.translateSection KL.translateSubPicZero
+    KL.disjointSectionsZero
+
+/-- **`OpenKLCurveIsotropic`, proved.** -/
+theorem openKLCurveIsotropic : OpenKLCurveIsotropic :=
+  openKLCurveIsotropic_of_prime KL.curvePrimeDivisor
+
+/-- **`OpenKLClosed` is proved**: `K(L)` is the set of `ℂ`-points of `supp R² pr₁_* M`. -/
+theorem openKLClosed : OpenKLClosed := fun X _ _ hdim L _ hamp _ _ _ hNS =>
+  KLBaseChange.klClosed L hdim hamp hNS
+
+/-- **`K(L)` finite from the seesaw's local half.** -/
+theorem openKLFinite_of_seesaw (hso : KL.SeesawOpen) : OpenKLFinite :=
+  openKLFinite_of_seesawOpen hso (openKLIsotropicCurve_of openKLClosed openKLCurveIsotropic)
+
+/-- **`OpenKLChiKernelLe` from the seesaw's local half and `K(L)` reduced.** -/
+theorem openKLChiKernelLe_of_seesaw (hso : KL.SeesawOpen) (hred : OpenKLStalkReduced) :
+    OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_reduced (openKLFinite_of_seesaw hso) hred
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=

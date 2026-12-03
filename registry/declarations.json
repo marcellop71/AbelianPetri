@@ -11229,6 +11229,21 @@
   "kind": "theorem",
   "description": "ChiKernelLe from K(L) finite and reduced"},
  {"type_hash":
+  "b871e81fb613862c90ecccdb13fc68d401432271ffab28f733c433806ff8ec51",
+  "type_deps":
+  ["AbelianPetri.KL.SeesawOpen",
+   "AbelianPetri.OpenKLStalkReduced",
+   "AbelianPetri.OpenKLChiKernelLe"],
+  "stmt": "FEFeyxYi4PxyPdUYEd7bXEWGQ44W1sdpcfLhvNWjVW1Q",
+  "status": "proved",
+  "ref": "FEFeyxYi4PxyPdUYEd7bXEWGQ44W1sdpcfLhvNWjVW1Q",
+  "pp_type":
+  "AbelianPetri.KL.SeesawOpen → AbelianPetri.OpenKLStalkReduced → AbelianPetri.OpenKLChiKernelLe",
+  "name": "AbelianPetri.openKLChiKernelLe_of_seesaw",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "ChiKernelLe from the seesaw's local half and K(L) reduced"},
+ {"type_hash":
   "f3825532cf15a9f8de1b19905756ece3b87adb63ed6f4145c214285aec615f76",
   "type_deps": ["AbelianPetri.OpenKLChiProduct"],
   "stmt": "7b6HzFV7vmMkq24DbvfEGD1LPPJBEeRXh1JntxUyv5aU",
@@ -11240,6 +11255,29 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L) χ(L^∨) on X × X"},
+ {"type_hash":
+  "f8c9692e8ddf86db0793dee50ef5810a2506d23d18aed1aa6e6509e6275d18e3",
+  "type_deps": ["AbelianPetri.OpenKLClosed"],
+  "stmt": "Kego2HaYS33b76j6Z5MNbfWQV1T17BnLKKbXoiZ3db2",
+  "status": "proved",
+  "ref": "Kego2HaYS33b76j6Z5MNbfWQV1T17BnLKKbXoiZ3db2",
+  "pp_type": "AbelianPetri.OpenKLClosed",
+  "name": "AbelianPetri.openKLClosed",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "K(L) is closed: the ℂ-points of supp R²pr₁_*M"},
+ {"type_hash":
+  "c6ae47ad1907f11565e9614de7b2bdf1e3c60dabc8d7dd780ade18f104cdd4bd",
+  "type_deps": ["AbelianPetri.OpenKLCurveIsotropic"],
+  "stmt": "AhrpFWt3qneF7BBN9n8MQA5ndNYTACYBCPoZfFZwLG8i",
+  "status": "proved",
+  "ref": "AhrpFWt3qneF7BBN9n8MQA5ndNYTACYBCPoZfFZwLG8i",
+  "pp_type": "AbelianPetri.OpenKLCurveIsotropic",
+  "name": "AbelianPetri.openKLCurveIsotropic",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "an irreducible curve in an infinite K(L) would have C² = 0, against NS = ℤL"},
  {"type_hash":
   "fe478480423d0c4c86a4ffd2d1f642ca7a89509e42493c314be7b72a9eaeacd1",
   "type_deps": ["AbelianPetri.OpenKLGlobalVanishM"],

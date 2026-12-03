@@ -93,3 +93,5 @@ import AbelianPetri.KLBaseChange
 import AbelianPetri.MumfordStalks
 import AbelianPetri.SardH0BaseChange
 import AbelianPetri.SardH0Proof
+import AbelianPetri.KLClosed
+import AbelianPetri.KLFinite

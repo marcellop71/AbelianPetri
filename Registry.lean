@@ -415,6 +415,10 @@ attribute [publish "near a point of a proper flat family, a matrix whose kernel 
 attribute [publish "the two-term complex for h⁰ near a point (EGA III 7)"] h0TwoTermComplex
 attribute [publish "the thesis theorem conditional on the two-term complex (superseded)"]
   mainTheorem_of_openPoints_twoTerm
+attribute [publish "an irreducible curve in an infinite K(L) would have C² = 0, against NS = ℤL"]
+  openKLCurveIsotropic
+attribute [publish "K(L) is closed: the ℂ-points of supp R²pr₁_*M"] openKLClosed
+attribute [publish "ChiKernelLe from the seesaw's local half and K(L) reduced"] openKLChiKernelLe_of_seesaw
 attribute [publish "ChiKernelLe from K(L) finite and length ≤ 1"] openKLChiKernelLe_of_finite
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
