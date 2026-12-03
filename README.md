@@ -41,6 +41,16 @@ The named statements:
 | `Prop315` | the rest of 3.15, given `ExtensionStable` | Prop 3.15 | **thesis** |
 | `InfinitesimalCriterion` | hom = 1 on every curve ⇒ Petri on the generic one | Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10 | **thesis** (1.8 cited) |
 
+
+**Correction (2026-12-03).** Until commit `c31cadf`, part 1 of `MainTheorem` and
+`Adjunction` quantified over every section `t` with `C_t` smooth, including `t = 0`,
+whose zero scheme is all of X: smooth, but of dimension 2, not a curve. Both were
+therefore false on every abelian surface, and every `mainTheorem_of_*` before the
+fix rested on an unsatisfiable hypothesis. The thesis means `C ∈ |L|`, i.e.
+`t ≠ 0`; the statements now say so and `ZeroSection.lean` proves the failure of
+the old form. The other named statements were checked for degenerate cases of
+the same kind (zero sections, empty or zero sheaves, `h⁰ = 1`, `m = 0`); none
+was found.
 ## Files
 
 Definitions and statement:
@@ -134,6 +144,9 @@ Chapter 3:
   every twist is zero (`isZero_of_chi_twist_eq_zero`: the d-th mixed difference
   of the Euler polynomial, d = dim Supp Q, is Σ m_Z (L^d·Z) > 0 by Stacks 0BEN
   and 0BEV); the cokernel of an injective endomorphism is such a Q.
+- `ZeroSection.lean`: why part 1 and `Adjunction` say `t ≠ 0`. The zero section
+  cuts out all of X, smooth but not a curve; without `t ≠ 0` both statements are
+  false on every abelian surface (`not_isSmoothCurveOfGenus_zero`).
 - `CurveQuotientZero.lean`: `CurveQuotientZeroDim` proved. At the generic point of
   C the stalk of i_*A is a line over the function field and a nonzero Q ⊆ i_*A
   fills it (A is torsion free), so the cokernel's support is a proper closed

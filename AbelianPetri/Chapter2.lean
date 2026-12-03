@@ -5,6 +5,7 @@ Authors: Marcello Paris
 -/
 import AbelianPetri.Sheaves
 import AbelianPetri.Curves
+import StacksFrontier.AlgebraicGeometry.ProjectiveSpace.Cohomology.HypersurfaceCohomology
 
 /-!
 # Chapter 2: non-existence on every smooth curve
@@ -40,7 +41,33 @@ variable (X : Over (Spec (.of ℂ))) [IsIntegral X.left] (L : X.left.Modules)
 
 /-- **Notazione 1.1.** Every smooth `C ∈ |H|` is a smooth projective curve of genus `n + 1`. -/
 def Adjunction : Prop :=
-  ∀ t : Γ(L, ⊤), Smooth (curveOf X L t) → IsSmoothCurveOfGenus X L t (n + 1)
+  ∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) → IsSmoothCurveOfGenus X L t (n + 1)
+
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
+/-- **A section cutting out a curve is nonzero** on a surface: the zero section cuts out all of
+`X`, and `C_t → X` would then be a homeomorphism onto a space of dimension `2`. -/
+theorem ne_zero_of_isCurve [Stacks.Ample.IsInvertibleModule X.left L]
+    (hdim : topologicalKrullDim X.left = 2) (t : Γ(L, ⊤)) [IsCurve ℂ (curveOf X L t)] :
+    t ≠ 0 := by
+  rintro rfl
+  let i := (Stacks.RegularSectionSequence.zeroScheme X.left L 0).subschemeι
+  have h0 : Stacks.RegularSectionSequence.zeroScheme X.left L 0 = ⊥ :=
+    @AlgebraicGeometry.zeroScheme_zero X.left L
+      ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).1 ‹_›)
+  have hsurj : Function.Surjective i.base := by
+    intro y
+    have hy : y ∈ Set.range i.base := by
+      change y ∈ Set.range (Stacks.RegularSectionSequence.zeroScheme X.left L 0).subschemeι
+      rw [Scheme.IdealSheafData.range_subschemeι, h0, Scheme.IdealSheafData.support_bot]
+      trivial
+    exact hy
+  have hh : IsHomeomorph i.base :=
+    isHomeomorph_iff_isEmbedding_surjective.2 ⟨i.isClosedEmbedding.isEmbedding, hsurj⟩
+  have h1 := hh.topologicalKrullDim_eq
+  have h2 : topologicalKrullDim (Stacks.RegularSectionSequence.zeroScheme X.left L 0).subscheme
+      = 1 := IsCurve.topologicalKrullDim_eq_one (k := ℂ) (f := curveOf X L 0)
+  rw [h2, hdim] at h1
+  exact absurd h1 (by decide)
 
 /-- **Costruzione p. 8, p. 9, and Proposizione 2.1.** For a base-point-free `A = 𝒪_C(D)` on a
 smooth `C ∈ |H|`, with `h⁰(A) = h`, there is a basis `s` of `H⁰(C, A)` whose evaluation map
@@ -104,12 +131,12 @@ theorem part1_of (X : Over (Spec (.of ℂ))) [IsIntegral X.left] (L : X.left.Mod
     [Stacks.Ample.IsInvertibleModule X.left L] (n : ℕ) (hn : 2 ≤ n)
     (hAdj : Adjunction X L n) (hBPR : BasePointRemoval) (hLM : LazarsfeldMukaiStable X L n)
     (hBog : Bogomolov X L) (hχ : chi X L = n) :
-    ∀ t : Γ(L, ⊤), Smooth (curveOf X L t) →
+    ∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) →
       IsSmoothCurveOfGenus X L t (n + 1) ∧
       ∀ r d : ℕ, 1 ≤ r → rho (n + 1) r d < -(r * (r + 2)) →
         NoLineBundle' (curveOf X L t) r d := by
-  intro t ht
-  refine ⟨hAdj t ht, ?_⟩
+  intro t ht0 ht
+  refine ⟨hAdj t ht0 ht, ?_⟩
   intro r d hr hρ _ _ _ _ D hdeg hh0
   obtain ⟨D', hle, hbpf, hh0'⟩ := hBPR (curveOf X L t) D (by omega)
   have hdeg' := divDeg_mono hle

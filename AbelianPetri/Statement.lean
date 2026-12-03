@@ -143,7 +143,8 @@ end Surface
 `h⁰(X, L) = n ≥ 2`, such that `NS(X) = ℤ c₁(L)` (so the polarisation has type `(1, n)` and
 every smooth `C ∈ |L|` has genus `g = n + 1`). Then
 
-1. on every smooth `C ∈ |L|`, if `ρ(g, r, d) < -r(r + 2)` there is no line bundle `A` with
+1. on every smooth `C ∈ |L|` (the zero scheme of a *nonzero* section: the zero section cuts
+   out all of `X`, which is smooth but not a curve), if `ρ(g, r, d) < -r(r + 2)` there is no line bundle `A` with
    `h⁰(C, A) = r + 1` and `deg A = d` (Corollario 2.2);
 2. on the generic `C ∈ |L|`, which is smooth, for `d ≠ g - 1` the Petri map `μ₀(C, A)` is
    injective for every line bundle `A` with `h⁰(C, A) = r + 1` and `deg A = d`
@@ -162,7 +163,7 @@ def MainTheorem : Prop :=
         (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
         Faltings.picZero ℂ X) →
     -- 1. every smooth curve of `|L|`
-    (∀ t : Γ(L, ⊤), Smooth (curveOf X L t) →
+    (∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) →
       IsSmoothCurveOfGenus X L t (n + 1) ∧
       ∀ r d : ℕ, 1 ≤ r → rho (n + 1) r d < -(r * (r + 2)) →
         NoLineBundle' (curveOf X L t) r d) ∧
