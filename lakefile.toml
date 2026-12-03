@@ -1,6 +1,6 @@
 name = "AbelianPetri"
 version = "0.1.0"
-defaultTargets = ["AbelianPetri"]
+defaultTargets = ["AbelianPetri", "AbelianPetriRegistry"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -33,3 +33,13 @@ rev = "82a30cb7857f6e3cfdb1be91f5533c0ccb57d493"
 [[lean_lib]]
 name = "AbelianPetri"
 roots = ["AbelianPetri"]
+
+[[require]]
+name = "ca"
+git = "https://github.com/proofinity-it/CA"
+rev = "v0.4.1"
+
+# The CA registry: `lake build` writes registry/ (content addresses, statuses).
+[[lean_lib]]
+name = "AbelianPetriRegistry"
+roots = ["Registry"]

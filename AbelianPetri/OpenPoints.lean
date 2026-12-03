@@ -1,0 +1,85 @@
+/-
+Copyright (c) 2026 Marcello Paris. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Marcello Paris
+-/
+import AbelianPetri.LMKernel
+
+/-!
+# The named statements as closed propositions
+
+Each named statement of `SurfaceBackground38` depends on the surface `X`, the polarization `L`
+and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian surface, `L` ample
+with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
+address, published as a CA open point (`Registry.lean`), and `mainTheorem_of_openPoints` states
+the theorem as conditional on exactly these 14 propositions.
+-/
+
+open AlgebraicGeometry CategoryTheory
+
+namespace AbelianPetri
+
+/-- The setting of `MainTheorem`: `P X L n` for every abelian surface `X`, ample `L` with
+`h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`. -/
+def OnEverySetting
+    (P : (X : Over (Spec (.of ℂ))) → [GrpObj X] → [IsAbelianVariety ℂ X] →
+      (L : X.left.Modules) → [Stacks.Ample.IsInvertibleModule X.left L] → ℕ → Prop) : Prop :=
+  ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
+    topologicalKrullDim X.left = 2 →
+    ∀ (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L],
+    Scheme.Modules.IsAmple X.left L →
+    ∀ n : ℕ, 2 ≤ n → Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n →
+    (∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+      c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+        (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+        Faltings.picZero ℂ X) →
+    P X L n
+
+/-- `ChiStructureZero`, closed over the setting. -/
+def OpenChiStructureZero : Prop := OnEverySetting fun X _ _ _ _ _ => ChiStructureZero X
+/-- `DegreeDivisible`, closed over the setting. -/
+def OpenDegreeDivisible : Prop := OnEverySetting fun X _ _ L _ _ => DegreeDivisible X L
+/-- `FlatInTrivial`, closed over the setting. -/
+def OpenFlatInTrivial : Prop := OnEverySetting fun X _ _ L _ _ => FlatInTrivial X L
+/-- `LMGeneration`, closed over the setting. -/
+def OpenLMGeneration : Prop := OnEverySetting fun X _ _ L _ _ => LMGeneration X L
+/-- `ImageOnCurve`, closed over the setting. -/
+def OpenImageOnCurve : Prop := OnEverySetting fun X _ _ L _ _ => ImageOnCurve X L
+/-- `CanonicalMap`, closed over the setting. -/
+def OpenCanonicalMap : Prop := OnEverySetting fun X _ _ L _ _ => CanonicalMap X L
+/-- `HomCount`, closed over the setting. -/
+def OpenHomCount : Prop := OnEverySetting fun X _ _ L _ _ => HomCount X L
+/-- `BogomolovSemistable`, closed over the setting. -/
+def OpenBogomolovSemistable : Prop := OnEverySetting fun X _ _ L _ _ => BogomolovSemistable X L
+/-- `MukaiKernelHomogeneous`, closed over the setting. -/
+def OpenMukaiKernelHomogeneous : Prop :=
+  OnEverySetting fun X _ _ L _ _ => MukaiKernelHomogeneous X L
+/-- `LMStableE`, closed over the setting. -/
+def OpenLMStableE : Prop := OnEverySetting fun X _ _ L _ n => LMStableE X L n
+/-- `Prop314`, closed over the setting. -/
+def OpenProp314 : Prop := OnEverySetting fun X _ _ L _ _ => Prop314 X L
+/-- `ExtensionStable`, closed over the setting. -/
+def OpenExtensionStable : Prop := OnEverySetting fun X _ _ L _ _ => ExtensionStable X L
+/-- `Prop315`, closed over the setting. -/
+def OpenProp315 : Prop := OnEverySetting fun X _ _ L _ _ => Prop315 X L
+/-- `InfinitesimalCriterion`, closed over the setting. -/
+def OpenInfinitesimalCriterion : Prop :=
+  OnEverySetting fun X _ _ L _ n => InfinitesimalCriterion X L n
+
+/-- **The thesis's theorem, conditional on the 14 open points.** -/
+theorem mainTheorem_of_openPoints (hO : OpenChiStructureZero) (hdiv : OpenDegreeDivisible)
+    (hF : OpenFlatInTrivial) (hgen : OpenLMGeneration) (hImg : OpenImageOnCurve)
+    (hcan : OpenCanonicalMap) (hcount : OpenHomCount) (hBog : OpenBogomolovSemistable)
+    (hM : OpenMukaiKernelHomogeneous) (hE : OpenLMStableE) (h314 : OpenProp314)
+    (hext : OpenExtensionStable) (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
+    MainTheorem :=
+  mainTheorem_of_38 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hdiv X hdim L hamp n hn hh0 hNS, hBog X hdim L hamp n hn hh0 hNS,
+      hgen X hdim L hamp n hn hh0 hNS, hF X hdim L hamp n hn hh0 hNS,
+      hO X hdim L hamp n hn hh0 hNS, hE X hdim L hamp n hn hh0 hNS,
+      hImg X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
+      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
+      hext X hdim L hamp n hn hh0 hNS, h315 X hdim L hamp n hn hh0 hNS,
+      hcount X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
+
+end AbelianPetri

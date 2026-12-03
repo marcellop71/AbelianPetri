@@ -1,0 +1,85 @@
+/-
+Copyright (c) 2026 Marcello Paris. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Marcello Paris
+-/
+import CA
+import AbelianPetri
+
+/-!
+# The project's CA registry
+
+Every declaration marked here is published under its content address
+([CA](https://github.com/proofinity-it/CA), id scheme 1): its statement id `stmt` is computed
+from the elaborated statement, with every constant it mentions addressed the same way, so it does
+not depend on the names or files of this repository. `lake build` writes `registry/`
+(`declarations.json`, `statements.json`, `meta.json`).
+
+The 14 named statements the theorem still rests on, each closed over the setting of
+`MainTheorem` (`OpenPoints.lean`), are **open points**. Each published theorem is
+classified by CA from its hypotheses: `conditional` when one of them reaches an open point (the
+open points are listed in its `status_deps`), `proved` otherwise.
+-/
+
+namespace AbelianPetri
+
+/-! ### Open points: the named statements of `SurfaceBackground38` -/
+
+attribute [open_point "χ(𝒪_X) = 0 for an abelian surface"]
+  OpenChiStructureZero
+attribute [open_point "c₁(F)·H ∈ 2χ(H)ℤ: NS(X) = ℤH (thesis hypothesis)"]
+  OpenDegreeDivisible
+attribute [open_point "a subsheaf of 𝒪^m with c₁·H = 0 lies in 𝒪^k, k its rank"]
+  OpenFlatInTrivial
+attribute [open_point "global generation of a base-point-free A by a basis of H⁰ (p. 8)"]
+  OpenLMGeneration
+attribute [open_point "the image of a nonzero E → i_*(A^∨ ⊗ K_C) (Prop 3.1)"]
+  OpenImageOnCurve
+attribute [open_point "the canonical map E → i_*(A^∨ ⊗ K_C) (§3)"]
+  OpenCanonicalMap
+attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
+  OpenHomCount
+attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
+  OpenBogomolovSemistable
+attribute [open_point "Mukai: the kernel of φ is homogeneous (Mukai 4.6, 4.14)"]
+  OpenMukaiKernelHomogeneous
+attribute [open_point "Prop 2.1 for E = (E^∨)^∨: μ_H-stability and invariants"]
+  OpenLMStableE
+attribute [open_point "Prop 3.14: the kernel of φ is unipotent"]
+  OpenProp314
+attribute [open_point "Prop 3.15: non-split extensions of E by 𝒪_X are stable"]
+  OpenExtensionStable
+attribute [open_point "Prop 3.15, the rest given ExtensionStable"]
+  OpenProp315
+attribute [open_point "Prop 1.8 [Pareschi], Cor 1.9, Lemma 1.10: hom = 1 on every curve ⇒ Petri"]
+  OpenInfinitesimalCriterion
+
+/-! ### The theorem and its current reduction -/
+
+attribute [publish "Petri property for curves on abelian surfaces (Paris, thesis 2000)"]
+  MainTheorem
+attribute [publish "the thesis theorem from the 14 named statements"] mainTheorem_of_38
+attribute [publish "the thesis theorem, conditional on the 14 open points"]
+  mainTheorem_of_openPoints
+
+/-! ### Reductions and results proved on the way -/
+
+attribute [publish "χ(L) = h⁰(L) for L ample on an abelian surface"] chi_eq_h0
+attribute [publish "Adjunction: a smooth C ∈ |L| has genus n + 1, given χ(𝒪_X) = 0"] adjunction_of
+attribute [publish "E^∨ = ker(𝒪^h → i_*A): torsion free, rk = h, c₁·H = −2n, χ = n − deg A"]
+  lmConstruction_of
+attribute [publish "the kernel of E → i_*A' is torsion free with the expected invariants"]
+  elementaryKernel_of
+attribute [publish "an injective endomorphism of a coherent sheaf on an abelian surface is an iso"]
+  monoEndIsIso
+attribute [publish "a coherent sheaf of rank 0 has c₁·H ≥ 0 for L ample"] torsionDegreeNonneg
+attribute [publish "the quotient of i_*A by a nonzero subsheaf has 0-dimensional support"]
+  curveQuotientZeroDim
+attribute [publish "without t ≠ 0 the adjunction statement fails: the zero section is not a curve"]
+  not_isSmoothCurveOfGenus_zero
+attribute [publish "base points can be removed without changing L(D)"] basePointRemoval
+attribute [publish "Riemann–Roch spaces are finite dimensional"] rrSpaceFinite
+
+end AbelianPetri
+
+#ca_registry "registry/"

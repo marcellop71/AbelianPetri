@@ -32,6 +32,13 @@ none come from this project. `lake build --log-level=error` hides them.
 The expected output lists only `propext`, `Classical.choice` and `Quot.sound`.
 `grep -rn sorry AbelianPetri` finds nothing.
 
+## The CA registry
+
+`lake build` also builds `Registry.lean`, which writes `registry/` (CA's
+`declarations.json`, `statements.json`, `meta.json`): the content address of each
+published declaration and its status. The file is rewritten only when the content
+changes; commit it with the code. See [ca.md](ca.md).
+
 ## Reusing an existing build
 
 If Mathlib, Stacks, MMP and Mordell are already built at the same commits

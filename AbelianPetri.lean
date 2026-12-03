@@ -30,3 +30,5 @@ import AbelianPetri.ZeroSection
 import AbelianPetri.CurveGenus
 import AbelianPetri.ElementaryModification
 import AbelianPetri.LMKernel
+import AbelianPetri.OpenPoints
+import AbelianPetri.CurveGeneration
