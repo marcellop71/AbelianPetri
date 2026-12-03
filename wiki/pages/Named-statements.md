@@ -54,6 +54,13 @@ Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poinc
 restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
 :::
 
+The relative Picard atlas is [proved](Results#sard) (the Hilbert scheme of divisors of degree
+$d + 2n$ of the universal curve over the smooth locus, twisted by $L^{-1}$: on a curve of genus
+$n + 1$ every class of degree $\ge g$ is effective), as are the $h^0$ of the family on each fibre
+and the invariance under $\mathcal{O}(D) \cong \mathcal{O}(D')$. Two statements are left inside it:
+base-point freeness is open on each stratum, and the failure of the Petri map is cut out by minors
+there.
+
 Grauert over $\mathbb{C}[\varepsilon]$ (constant $h^0$ on the fibres of a proper flat family over a
 reduced base gives $h^0 \ge 2m$ at every $\mathbb{C}[\varepsilon]$-point) is
 [proved](Results#l110).

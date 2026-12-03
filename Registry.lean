@@ -166,6 +166,18 @@ attribute [publish "the full statement, conditional on the 3 open points left"]
   mainTheoremFull_of_openPoints
 attribute [publish "a canonical divisor exists on a smooth projective curve over ℂ"]
   exists_isCanonicalDivisor
+attribute [publish "the relative Picard atlas over the smooth members of |L|, with a Poincaré family"]
+  openPicardAtlas
+attribute [publish "the smooth members of |L| form an open set over which the universal curve is smooth"]
+  openSmoothLocus
+attribute [publish "h⁰ of the family on a fibre is h⁰(D)"] Sard.fibreH0EqH0
+attribute [publish "isomorphic line bundles: same degree, base-point freeness, Petri behaviour"]
+  openLineBundleDivisorInvariant
+attribute [publish "BNStratumPoincare from base-point freeness open and Petri failure closed on the strata"]
+  openBNStratumPoincare_of_split
+attribute [open_point "base-point freeness is open on each Brill–Noether stratum"] OpenBPFOpenOnStratum
+attribute [open_point "Petri failure is a minor condition on each Brill–Noether stratum"]
+  OpenPetriClosedOnStratum
 attribute [publish "the Petri condition forces ρ ≥ 0"] rho_nonneg_of_petri
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration

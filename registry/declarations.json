@@ -614,6 +614,36 @@
   "description":
   "the reduced W^r_d / Petri stratum in the relative Picard scheme over |L|, with a Poincaré family étale-locally"},
  {"type_hash":
+  "109d94a8589a48a40bfcceeb62d025ce85b3418465531da22fb42b76580ae6dd",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "AbelianPetri.Sard.BPFOpenOnStratum",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField"],
+  "stmt": "51M6AazU83jVyyJNz5oc6T8ETFp4biqETdUoYPzsDL4r",
+  "status": "open",
+  "ref": "DSYNEd7uT2Pzz9Fz37pPg6Rj1Svx9jRxZEZTDh3GG5Wq",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.BPFOpenOnStratum X L n",
+  "name": "AbelianPetri.OpenBPFOpenOnStratum",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "definition",
+  "description": "base-point freeness is open on each Brill–Noether stratum"},
+ {"type_hash":
   "55bd467d3233808ae1185718ab31b0ef5f8e39505914cbc98149350a2a9c86cd",
   "type_deps":
   ["CategoryTheory.Over",
@@ -2100,6 +2130,37 @@
   "kind": "definition",
   "description":
   "Prop 1.8 split: vanishing on V(t + εs) and translations, translations independent mod H⁰(L)|_C"},
+ {"type_hash":
+  "7e2dab5d3de144268b031797b99d5b00d9820c58266443bb3d235737140b7502",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.Sard.PetriClosedOnStratum",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField"],
+  "stmt": "C24oJV8JcSBGFXV3rgoQTn9u7puUhHffcp43w5Q9ar37",
+  "status": "open",
+  "ref": "99VruWVRiQuwsme4ZeaHFz1dBEH3kUvCcoGDH9F8DWzJ",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.PetriClosedOnStratum X L n",
+  "name": "AbelianPetri.OpenPetriClosedOnStratum",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "definition",
+  "description":
+  "Petri failure is a minor condition on each Brill–Noether stratum"},
  {"type_hash":
   "8653636ea2d775c71e28b09683c9a3c5d0741f7fea6f26c3c847cbde6e108ce7",
   "type_deps":
@@ -11213,6 +11274,25 @@
   "description":
   "without t ≠ 0 the adjunction statement fails: the zero section is not a curve"},
  {"type_hash":
+  "c1334aed452ee505941b5b9fdcd9ca393b44948925ef34c3f98cb174a5cbbef1",
+  "type_deps":
+  ["AbelianPetri.OpenBPFOpenOnStratum",
+   "AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenPetriClosedOnStratum"],
+  "stmt": "3MkigfUU6HJfh6ARNqm4HrEajPyV2gpQw9R1NJdR38iZ",
+  "status_deps":
+  ["AbelianPetri.OpenBPFOpenOnStratum",
+   "AbelianPetri.OpenPetriClosedOnStratum"],
+  "status": "conditional",
+  "ref": "3MkigfUU6HJfh6ARNqm4HrEajPyV2gpQw9R1NJdR38iZ",
+  "pp_type":
+  "AbelianPetri.OpenBPFOpenOnStratum → AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenBNStratumPoincare",
+  "name": "AbelianPetri.openBNStratumPoincare_of_split",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "theorem",
+  "description":
+  "BNStratumPoincare from base-point freeness open and Petri failure closed on the strata"},
+ {"type_hash":
   "962df6c70242776d1c6097d956ff4356776d4657884f321c9c6fee1ea0f2d44b",
   "type_deps":
   ["AbelianPetri.OpenBaseLengthBound",
@@ -11685,6 +11765,18 @@
   "kind": "theorem",
   "description": "OpenLMStableE from OpenLMStability"},
  {"type_hash":
+  "077302821afca88995c76de366d65ae311a2786f487f5c17d31712403123bfdb",
+  "type_deps": ["AbelianPetri.OpenLineBundleDivisorInvariant"],
+  "stmt": "cQCDyYb3h8D7DaRz1cQJ79176XkRDou2bcbAJ4528vV",
+  "status": "proved",
+  "ref": "cQCDyYb3h8D7DaRz1cQJ79176XkRDou2bcbAJ4528vV",
+  "pp_type": "AbelianPetri.OpenLineBundleDivisorInvariant",
+  "name": "AbelianPetri.openLineBundleDivisorInvariant",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "theorem",
+  "description":
+  "isomorphic line bundles: same degree, base-point freeness, Petri behaviour"},
+ {"type_hash":
   "3cb2dbcae62419978851e53c6d878bc87c11bbbbc625034aa8e6cf310952370f",
   "type_deps": ["AbelianPetri.OpenLineBundleH0"],
   "stmt": "9QAeby6Ed3ZPj6Ahny9W6DwkpaPTBc7bVRWwZusH7qom",
@@ -11710,6 +11802,18 @@
   "description":
   "at length one the two local equations generate the maximal ideal"},
  {"type_hash":
+  "721a48643573e96dc4457f7ea246b9caa298713bebf98e9a08eec1bcdd9c323d",
+  "type_deps": ["AbelianPetri.OpenPicardAtlas"],
+  "stmt": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
+  "status": "proved",
+  "ref": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
+  "pp_type": "AbelianPetri.OpenPicardAtlas",
+  "name": "AbelianPetri.openPicardAtlas",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "theorem",
+  "description":
+  "the relative Picard atlas over the smooth members of |L|, with a Poincaré family"},
+ {"type_hash":
   "24b5fff96aae1206a2fa1c65e3e2a31470420a91c52130975a3a8feb357f4706",
   "type_deps":
   ["AbelianPetri.OpenCanonicalSequence",
@@ -11728,6 +11832,18 @@
   "kind": "theorem",
   "description":
   "OpenProp315 from OpenBogomolovSemistable and OpenCanonicalSequence"},
+ {"type_hash":
+  "545c31092805898b6c05312693bcb8ebbbf3e1505bd69706caf7d7c41549c9e3",
+  "type_deps": ["AbelianPetri.OpenSmoothLocus"],
+  "stmt": "5xkTtUbLPYXL8mnZBcoBBDvAYhiS6ZUC38TMfrjWFDNq",
+  "status": "proved",
+  "ref": "5xkTtUbLPYXL8mnZBcoBBDvAYhiS6ZUC38TMfrjWFDNq",
+  "pp_type": "AbelianPetri.OpenSmoothLocus",
+  "name": "AbelianPetri.openSmoothLocus",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "theorem",
+  "description":
+  "the smooth members of |L| form an open set over which the universal curve is smooth"},
  {"type_hash":
   "8fe12d546a11a90fec20f41a34ade2d7c192af6def6c58048c80839f363ae9a0",
   "type_deps": ["AbelianPetri.OpenTwistFamily"],
@@ -16154,6 +16270,30 @@
   "kind": "theorem",
   "description":
   "ExistsBNPieces from linear directions and pieces with tangents"},
+ {"type_hash":
+  "776003febcd87a47120c8b8ada2be1436a98474ec33d7d678bcd96e25a1720f4",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AbelianPetri.Sard.FibreH0EqH0",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "Stacks.Ample.IsInvertibleModule",
+   "CategoryTheory.Over.left",
+   "Nat",
+   "CommRingCat.of",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "Complex",
+   "AlgebraicGeometry.Scheme.Modules"],
+  "stmt": "7mJGCtm2zKVz6FyM1UkG4ic3QYNYiEx28neEy6b5juEs",
+  "status": "proved",
+  "ref": "7mJGCtm2zKVz6FyM1UkG4ic3QYNYiEx28neEy6b5juEs",
+  "pp_type":
+  "∀ {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} {L : X.left.Modules} {n : ℕ}\n  [Stacks.Ample.IsInvertibleModule X.left L], AbelianPetri.Sard.FibreH0EqH0 X L n",
+  "name": "AbelianPetri.Sard.fibreH0EqH0",
+  "module": "AbelianPetri.BNStrata",
+  "kind": "theorem",
+  "description": "h⁰ of the family on a fibre is h⁰(D)"},
  {"type_hash":
   "d4d2af420584b00156482b69c5fc347afd9f5e7c8d514bfe5a32cb67f69f5f21",
   "type_deps": ["AbelianPetri.Sard.H0BaseChangeComplex"],
