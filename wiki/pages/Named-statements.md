@@ -32,12 +32,12 @@ to at most $\chi(\mathcal{O}_Z)$, and length one makes $x$ a simple base point (
 [proved](Results#bert), the multiplicities sum to at most $2n$.
 
 $K(L) = \{a : t_a^* L \cong L\}$ is the kernel of the additive map $\varphi_L(a) = [t_a^*L] - [L]$,
-and translations by it preserve the base locus and act freely on its points ([proved](Results#bert)).
+and translations by it preserve the base locus and act freely on its points ([proved](Results#kl)).
 Its order is at least $\chi(L)^2 = n^2$ by Mumford's argument on $X \times X$ with
 $M = \mu^* L \otimes \mathrm{pr}_2^* L^\vee$: the shear $(x, y) \mapsto (x + y, y)$ carries
 $\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and Künneth $\chi(\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee) = \chi(L)\chi(L^\vee)$ is
-[proved](Results#bert) (Leray along the second factor). $R^i \mathrm{pr}_{1*} M$ vanishes for $i \ne 2$ and $R^2$ lives on
-$K(L)$, which is closed and finite (all [proved](Results#bert)); $\chi(M) \le |K(L)|$ follows once
+[proved](Results#kl) (Leray along the second factor). $R^i \mathrm{pr}_{1*} M$ vanishes for $i \ne 2$ and $R^2$ lives on
+$K(L)$, which is closed and finite (all [proved](Results#kl)); $\chi(M) \le |K(L)|$ follows once
 each stalk has length one:
 
 The reducedness of $K(L)$ (the maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of
@@ -53,7 +53,7 @@ defined; restricted along $c + \varepsilon u$ it is $V(t + \varepsilon u)$, and 
 first-order deformation fits in $0 \to A \to A_\varepsilon \to A \to 0$ (both [proved](Results#l110)).
 The Brill–Noether strata:
 
-::: Theorem | sard | Brill–Noether strata over $L$ (reduced) | ExistsBNStratumPoincare openBNStratumPoincare
+::: Theorem | strata | Brill–Noether strata over $L$ (reduced) | ExistsBNStratumPoincare openBNStratumPoincare
 For each $(r, d)$ the reduced stratum of $W^r_d$ where the Petri map fails, inside the relative
 Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poincaré family whose
 restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
@@ -83,7 +83,7 @@ $a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformatio
 of the form $V(t + \varepsilon u)$ ([proved](Results#l110): zero schemes commute with restriction to the closed
 fibre, and two sections with the same zero scheme differ by a unit).
 
-Pareschi's Prop 1.8 is [proved](Results#l110). Along $V(t + \varepsilon s)$ and along the
+Pareschi's Prop 1.8 is [proved](Results#par18). Along $V(t + \varepsilon s)$ and along the
 translation $c \mapsto c + \varepsilon\xi$, if $A$ extends with all its sections then
 $\nu(u)$ vanishes on the image of $\delta(C, A)$, where $u$ is the normal section and
 $\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality: the restriction
