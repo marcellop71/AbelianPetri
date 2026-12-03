@@ -46,6 +46,7 @@ import AbelianPetri.KLLeray
 import AbelianPetri.SardFamily
 import AbelianPetri.KLEdge
 import AbelianPetri.KLMumford
+import AbelianPetri.KLVanish
 
 /-!
 # The named statements as closed propositions
@@ -834,6 +835,29 @@ theorem openKLChiKernelLe_of_global (hg : OpenKLGlobalVanishM) (hs : OpenKLRqSup
     (fun X _ _ hdim L _ hamp n hn hh0 hNS =>
       KL.mumfordRTwoSuppDim_of_rqSuppFinite X L (hs X hdim L hamp n hn hh0 hNS))
     h0
+
+/-- **`OpenKLGlobalVanishM` is proved**: `Hⁿ(X × X, M) = 0` for `n ≠ 2`. -/
+theorem openKLGlobalVanishM : OpenKLGlobalVanishM := fun X _ _ hdim L _ hamp _ _ _ _ =>
+  KLVanish.globalVanishM X L hdim hamp
+
+/-- `MumfordBaseChange` (cohomology and base change along `pr₁`, vanishing form), over the
+setting. -/
+def OpenKLMumfordBaseChange : Prop :=
+  OnEverySetting fun X _ _ L _ _ => KLVanish.MumfordBaseChange X L
+
+/-- `K(L)` finite, over the setting. -/
+def OpenKLFinite : Prop := OnEverySetting fun X _ _ L _ _ => KLVanish.KLFinite X L
+
+/-- **`OpenKLRqSuppFinite` from base change along `pr₁` and `K(L)` finite.** -/
+theorem openKLRqSuppFinite_of (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFinite) :
+    OpenKLRqSuppFinite := fun X _ _ hdim L _ hamp n hn hh0 hNS q =>
+  KLVanish.suppDim_of_rqSuppFinite L
+    (KLVanish.rqSuppFinite L hdim hamp hNS (hbc X hdim L hamp n hn hh0 hNS) (hfin X hdim L hamp n hn hh0 hNS)) q
+
+/-- **`OpenKLChiKernelLe` from base change along `pr₁`, `K(L)` finite and length `≤ 1`.** -/
+theorem openKLChiKernelLe_of_bc (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFinite)
+    (h0 : OpenKLMumfordRTwoH0Le) : OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_global openKLGlobalVanishM (openKLRqSuppFinite_of hbc hfin) h0
 
 /-- **`OpenUniversalCurveBaseChange` is proved.** -/
 theorem openUniversalCurveBaseChange : OpenUniversalCurveBaseChange :=

@@ -392,6 +392,10 @@ attribute [publish "R^q pr₁_*M = 0 for q ≠ 2 from global vanishing and zero-
   KL.mumfordVanish_of_global
 attribute [publish "ChiKernelLe from global vanishing, zero-dimensional support, length ≤ 1"]
   openKLChiKernelLe_of_global
+attribute [publish "a nontrivial P ∈ Pic⁰(X) has no cohomology (Mumford §8 (vii))"] KLVanish.hi_eq_zero
+attribute [publish "Hⁿ(X × X, μ^*L ⊗ pr₂^*L^∨) = 0 for n ≠ 2"] openKLGlobalVanishM
+attribute [publish "ChiKernelLe from base change along pr₁, K(L) finite, length ≤ 1"]
+  openKLChiKernelLe_of_bc
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
