@@ -1,6 +1,6 @@
 # The named statements
 
-These four propositions are what the theorem still rests on. Everything else is proved:
+These six propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -20,7 +20,9 @@ $0 \to \mathcal{O}_X^h \to E_{C,A} \to i_*(A^\vee \otimes K_C) \to 0$ is exact.
 
 ## Chapter 1
 
-The infinitesimal criterion is proved from three statements ([below](Results#l110)).
+The infinitesimal criterion is proved from the statements below ([how](Results#l110)). The
+family argument of Cor. 1.9 runs over $|L|$ alone: deformations of $C$ that translate it are
+abstractly trivial, so $A$ extends along them for free.
 
 ::: Named statement | bert | The linear system | BertiniInput
 For $n \ge 3$, $|L|$ has no base points; for $n = 2$, the generic $C \in |L|$ is smooth (there
@@ -29,18 +31,30 @@ for a base-point-free system is [proved](Results#bert), so for $n \ge 3$ the gen
 $C \in |L|$ is smooth of genus $n + 1$.
 :::
 
-::: Named statement | sard | Cor. 1.9, the family half | SardStep
-If the Petri map fails to be injective on a Zariski-dense set of curves $C \in |L|$, there is a
-failing $(C, A)$ at which every first-order deformation of $C$ in $X$ carries $A$ along with all
-its sections. (A smooth point of a component of $W^r_d$ dominating the curves; the deformations
-include the translates of $C$, which $|L|$ alone does not reach.)
+::: Named statement | sard | A Brill–Noether family over $L$ | ExistsBNFamily
+In coordinates on $H^0(L)$ there is a scheme $W$ of finite type over $\mathbb{A}^n$ (the relative
+$W^r_d$ over the curves of the linear system) whose points cover the curves on which the Petri
+map fails, such that at a point of $W$ where every tangent direction of $\mathbb{A}^n$ lifts, the
+curve fails with a line bundle $A$ that extends with all its sections along every deformation
+$V(t + \varepsilon u)$.
 :::
 
-::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18Normal
+::: Named statement | smooth | Generic smoothness at a point | ExistsSmoothPiece
+A scheme of finite type over $\mathbb{C}$ mapping to $\mathbb{A}^m$, whose complex points have
+Zariski-dense image, has a complex point of a piece smooth over $\mathbb{A}^m$.
+:::
+
+::: Named statement | triv | Trivial deformations | TrivialExtends
+On $C \times \operatorname{Spec} \mathbb{C}[\varepsilon]$ every line bundle extends with all its
+sections.
+:::
+
+::: Named statement | par | Prop. 1.8 [Pareschi] | Pareschi18NormalSpan
 A normal section $u \in H^0(C, N_C)$, $N_C = L|_C \cong K_C$, gives a first-order deformation
 $V(t + \varepsilon\tilde u)$ of $C$ in $X$. If $A$ extends along it with all its sections, then
 $\nu(u)$ vanishes on the image of $\delta(C, A)$, where
 $\nu \colon H^0(N_C) \cong H^0(K_C) \cong H^1(\mathcal{O}_C)^\vee$ is Serre duality. Since $\nu$ is
 an isomorphism ([proved](Results#l110)), a $w$ with $\delta(C, A)\,w \ne 0$ gives a deformation
-along which $A$ does not extend.
+along which $A$ does not extend. The deformations used are $V(t + \varepsilon s)$, $s \in H^0(L)$,
+and abstractly trivial ones (vector fields of $X$); together they span $H^0(N_C)$.
 :::

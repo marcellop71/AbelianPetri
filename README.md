@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_55`: the theorem from 4 named statements: the class of the cokernel of the canonical sequence (it is proved to live on the curve), and chapter 1 in three pieces (|L| base-point-free for n ≥ 3 and smooth members for n = 2, Bertini itself being proved in characteristic 0, the Sard step of Cor 1.9, Pareschi's Prop 1.8). Proved along the way: Prop 2.1, the stable extensions of 3.15, Bogomolov's inequality (through Riemann–Roch for End F, without ch₂), Prop 3.15 and hom = 1 without Mukai's theorem, Lemma 1.10, and N_C ≅ ω_C for the curves |
+| current reduction | `AbelianPetri.mainTheorem_of_56`: the theorem from 6 named statements: the class of the cokernel of the canonical sequence on the curve; the input to Bertini; and chapter 1's Sard step and Prop 1.8, decomposed so that the families run over \|L\| alone (a Brill–Noether family, generic smoothness at a point, trivial deformations extend, Pareschi's computation on normal sections). Proved along the way: Prop 2.1, the stable extensions of 3.15, Bogomolov's inequality (through Riemann–Roch for End F, without ch₂), Prop 3.15 and hom = 1 without Mukai's theorem, Lemma 1.10, Bertini in characteristic 0, N_C ≅ ω_C |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 construction on the curve (CokernelClass: the injective map 𝒪^h → E has cokernel i_*N, proved; N is invertible with N ≅ A^∨ ⊗ L\|_C), the input to Bertini (BertiniInput: \|L\| base-point-free for n ≥ 3; smooth members despite the 4 base points for n = 2), the family half of Cor 1.9 (SardStep: needs relative Brill–Noether loci), Pareschi's Prop 1.8 (Pareschi18Normal: a first-order deformation computation, paired with H¹(𝒪_C) by Serre duality on the curve) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 4 open points |
+| named statements | CokernelClass (on the curve), BertiniInput (\|L\| base-point-free for n ≥ 3, smooth members for n = 2), ExistsBNFamily (the relative W^r_d over \|L\|), ExistsSmoothPiece (generic smoothness, pointwise), TrivialExtends (flat base change on C × Spec ℂ[ε]), Pareschi18NormalSpan (Pareschi's computation, with deformations spanning H⁰(N_C)) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 6 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

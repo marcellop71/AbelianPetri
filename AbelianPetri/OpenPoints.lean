@@ -22,6 +22,7 @@ import AbelianPetri.CokernelImage
 import AbelianPetri.NormalSections
 import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
+import AbelianPetri.SardDecomposition
 
 /-!
 # The named statements as closed propositions
@@ -91,6 +92,14 @@ def OpenPareschi18Normal : Prop :=
 /-- Bertini's input (`|L|` base-point-free for `n ≥ 3`, the generic curve smooth for `n = 2`),
 closed over the setting. -/
 def OpenBertiniInput : Prop := OnEverySetting fun X _ _ L _ n => BertiniInput X L n
+/-- A Brill–Noether family over `|L|`, closed over the setting. -/
+def OpenExistsBNFamily : Prop := OnEverySetting fun X _ _ L _ n => Sard.ExistsBNFamily X L n
+/-- Abstractly trivial first-order deformations extend every line bundle with its sections,
+closed over the setting. -/
+def OpenTrivialExtends : Prop := OnEverySetting fun X _ _ L _ _ => Sard.TrivialExtends X L
+/-- Prop. 1.8 on normal sections with the spanning clause, closed over the setting. -/
+def OpenPareschi18NormalSpan : Prop :=
+  OnEverySetting fun X _ _ L _ n => Sard.Pareschi18NormalSpan X L n
 /-- Generic smoothness of `C ∈ |L|`, closed over the setting. -/
 def OpenSmoothGenerically : Prop := OnEverySetting fun X _ _ L _ n => InfBN.SmoothGenerically X L n
 /-- The Sard step of Corollario 1.9, closed over the setting. -/
@@ -312,12 +321,21 @@ theorem openSmoothGenerically_of_bertiniInput (h : OpenBertiniInput) : OpenSmoot
   fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     smoothGenerically_of_bertiniInput X hdim L hamp n hn hh0 (h X hdim L hamp n hn hh0 hNS)
 
-/-- **The thesis's theorem, conditional on the 4 open points left.** -/
-theorem mainTheorem_of_openPoints (hc : OpenCokernelClass)
+/-- The theorem conditional on `SardStep` and `Pareschi18Normal`. -/
+theorem mainTheorem_of_openPoints_sard (hc : OpenCokernelClass)
     (hb : OpenBertiniInput) (hsard : OpenSardStep) (hp : OpenPareschi18Normal) :
     MainTheorem :=
   mainTheorem_of_55 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
       hsard X hdim L hamp n hn hh0 hNS, hp X hdim L hamp n hn hh0 hNS⟩
+
+/-- **The thesis's theorem, conditional on the 6 open points left.** -/
+theorem mainTheorem_of_openPoints (hc : OpenCokernelClass) (hb : OpenBertiniInput)
+    (hF : OpenExistsBNFamily) (hS : Sard.ExistsSmoothPiece) (htriv : OpenTrivialExtends)
+    (hp : OpenPareschi18NormalSpan) : MainTheorem :=
+  mainTheorem_of_56 hS fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    ⟨hc X hdim L hamp n hn hh0 hNS, hb X hdim L hamp n hn hh0 hNS,
+      hF X hdim L hamp n hn hh0 hNS, htriv X hdim L hamp n hn hh0 hNS,
+      hp X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

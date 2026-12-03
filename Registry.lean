@@ -61,6 +61,14 @@ attribute [open_point "Prop 1.8 on normal sections: A extending along the deform
   OpenPareschi18Normal
 attribute [open_point "|L| is base-point-free for n ≥ 3, and its generic member is smooth for n = 2"]
   OpenBertiniInput
+attribute [open_point "a finite-type Brill–Noether family over |L| covering the Petri failure locus, realising the Sard conclusion at points where all directions lift"]
+  OpenExistsBNFamily
+attribute [open_point "generic smoothness in characteristic 0, pointwise: a finite-type scheme over 𝔸^m with dense ℂ-points has a ℂ-point of a piece smooth over 𝔸^m"]
+  Sard.ExistsSmoothPiece
+attribute [open_point "on C × Spec ℂ[ε] every line bundle extends with all its sections"]
+  OpenTrivialExtends
+attribute [open_point "Prop 1.8 on normal sections, with deform linear or trivial on a spanning set"]
+  OpenPareschi18NormalSpan
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -209,6 +217,14 @@ attribute [publish "for |L| base-point-free the generic C_t is smooth of genus n
 attribute [publish "the thesis theorem from 4 named statements, Bertini proved"] mainTheorem_of_55
 attribute [publish "the thesis theorem conditional on SmoothGenerically (superseded)"]
   mainTheorem_of_openPoints_smooth
+attribute [publish "at a smooth ℂ-point every first-order deformation of the base lifts"]
+  Sard.liftAtSmoothPoint
+attribute [publish "Cor 1.9 from the decomposed Sard step and Prop 1.8 with spanning normal sections"]
+  Sard.corollary19_of_decomposed
+attribute [publish "the thesis theorem from 6 named statements, the Sard step over |L| alone"]
+  mainTheorem_of_56
+attribute [publish "the thesis theorem conditional on SardStep and Pareschi18Normal (superseded)"]
+  mainTheorem_of_openPoints_sard
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

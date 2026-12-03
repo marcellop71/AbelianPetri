@@ -58,3 +58,4 @@ import AbelianPetri.CokernelImage
 import AbelianPetri.NormalSections
 import AbelianPetri.CanonicalNormal
 import AbelianPetri.CharZeroBertini
+import AbelianPetri.SardDecomposition
