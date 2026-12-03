@@ -154,7 +154,7 @@ As written here this is the thesis's claim, with one difference of form: for `ρ
 also says no such `A` exists; here that clause is not stated separately (Petri injectivity gives
 `ρ ≥ 0` through Riemann–Roch once a canonical divisor exists). The gaps the formalization found in
 the thesis's proof (the case `d > g - 1`, base-point reductions landing in degree `g - 1`) are
-closed in `docs/thesis-notes.md`. -/
+closed in `docs/formalized.md`. -/
 def MainTheorem : Prop :=
   ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
     topologicalKrullDim X.left = 2 →

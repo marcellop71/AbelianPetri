@@ -51,7 +51,7 @@ How the Lean statement reads:
   h⁰(D) = r + 1 and deg D = d, and `PetriCondition' C r d` that the Petri map is injective for
   every such D (and every canonical divisor K). `rho g r d` is ρ(g, r, d) = g − (r + 1)(g − d + r).
 - Two points of the thesis's proof are settled differently, and a few slips
-  are noted: [docs/thesis-notes.md](docs/thesis-notes.md).
+  are noted: [docs/formalized.md](docs/formalized.md).
 
 ## Status
 
@@ -69,14 +69,13 @@ The theorem is **proved**, with no hypothesis left.
 
 | document | content |
 |---|---|
-| [docs/formalized.md](docs/formalized.md) | what is formalized, by part of the thesis: part 1, part 2, the infinitesimal criterion, the linear system |
-| [docs/status.md](docs/status.md) | what is proved, statement by statement, with the Lean names |
-| [docs/files.md](docs/files.md) | every file: what it proves |
-| [docs/thesis-notes.md](docs/thesis-notes.md) | points of the thesis the formalization settles or isolates, and slips |
 | [wiki](../../wiki) | the argument from the theorem down, each statement typeset beside its Lean text |
 | [wiki: Catalogue](../../wiki/Catalogue) | the classical algebraic geometry proved along the way |
-| [docs/ca.md](docs/ca.md) | the CA registry: content addresses and statuses |
 | [docs/building.md](docs/building.md) | requirements, build, checking the axioms, the registry |
+| [docs/ca.md](docs/ca.md) | the CA registry: content addresses and statuses |
+| [docs/formalized.md](docs/formalized.md) | what the formalization found in the thesis (gaps, steps settled differently, slips), and what is formalized, by part of the thesis |
+| [docs/status.md](docs/status.md) | what is proved, statement by statement, with the Lean names |
+| [docs/files.md](docs/files.md) | every file: what it proves |
 
 ## Dependencies
 
