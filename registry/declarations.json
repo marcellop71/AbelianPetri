@@ -2223,8 +2223,9 @@
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
   "stmt": "C24oJV8JcSBGFXV3rgoQTn9u7puUhHffcp43w5Q9ar37",
-  "status": "open",
+  "status": "proved",
   "ref": "99VruWVRiQuwsme4ZeaHFz1dBEH3kUvCcoGDH9F8DWzJ",
+  "proved_by": ["AbelianPetri.openPetriClosedOnStratum"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.PetriClosedOnStratum X L n",
   "name": "AbelianPetri.OpenPetriClosedOnStratum",
@@ -6027,6 +6028,28 @@
   "description":
   "LMStableE from LMStability: the invariants of E_{C,A} are proved"},
  {"type_hash":
+  "cf84e08199d55a413ad636fd32f2fd00ed95e84ed57ecdc3193b199072bc21cd",
+  "type_deps": ["AbelianPetri.MainTheorem"],
+  "stmt": "56xtt1MELewNkQNc4A1qUUDQX8chaVCk7YMjdW6Pokq5",
+  "status": "proved",
+  "ref": "56xtt1MELewNkQNc4A1qUUDQX8chaVCk7YMjdW6Pokq5",
+  "pp_type": "AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem",
+  "module": "AbelianPetri.Petri.MainProof",
+  "kind": "theorem",
+  "description": "the theorem of the thesis"},
+ {"type_hash":
+  "ca79cb09bef46d967a0e0206ae2a505e624d61c93355e4a16d59b341fcc0aba2",
+  "type_deps": ["AbelianPetri.MainTheoremFull"],
+  "stmt": "yh3JAXFWQLDWU2R5yuQYmjR1f2HHdoeRgvzFtD1Jt1Z",
+  "status": "proved",
+  "ref": "yh3JAXFWQLDWU2R5yuQYmjR1f2HHdoeRgvzFtD1Jt1Z",
+  "pp_type": "AbelianPetri.MainTheoremFull",
+  "name": "AbelianPetri.mainTheoremFull",
+  "module": "AbelianPetri.Petri.MainProof",
+  "kind": "theorem",
+  "description": "the theorem of the thesis, full statement"},
+ {"type_hash":
   "5055b9cb63d3a0b30b3ee0e617a7fe1cb3d9e0b531c9caf6871bc3f6ea8ffb1c",
   "type_deps": ["AbelianPetri.MainTheoremFull", "AbelianPetri.MainTheorem"],
   "stmt": "3wVt7sxBceyhxdUL8Rx7NurXkuu5Vpg74LbSYwAkDebF",
@@ -6048,7 +6071,7 @@
   "status_deps":
   ["AbelianPetri.OpenPetriClosedOnStratum",
    "AbelianPetri.OpenDualPointOfNonReduced"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "96YGXh8kNfx5hchgR3gLk69NJ98TY789J7nMWRwJ7KWL",
   "pp_type":
   "AbelianPetri.OpenDualPointOfNonReduced → AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.MainTheoremFull",
@@ -6062,7 +6085,7 @@
   ["AbelianPetri.OpenPetriClosedOnStratum", "AbelianPetri.MainTheoremFull"],
   "stmt": "97Fzy37RhdHEnrUEjybhstq4pptMPrCq8PzZixabvw6S",
   "status_deps": ["AbelianPetri.OpenPetriClosedOnStratum"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "97Fzy37RhdHEnrUEjybhstq4pptMPrCq8PzZixabvw6S",
   "pp_type":
   "AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.MainTheoremFull",
@@ -10379,7 +10402,7 @@
   "status_deps":
   ["AbelianPetri.OpenPetriClosedOnStratum",
    "AbelianPetri.OpenDualPointOfNonReduced"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "GxiEpQM5piuG4jHYP1DQwHT9X9FUsz6bBkjdZu1U5q2q",
   "pp_type":
   "AbelianPetri.OpenDualPointOfNonReduced → AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.MainTheorem",
@@ -10681,7 +10704,7 @@
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
    "AbelianPetri.OpenDualPointOfNonReduced"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "2x6wva7P9HN7WV2bJo3yjV2ijXmEeWt529fAqk4fF2vD",
   "pp_type":
   "AbelianPetri.OpenDualPointOfNonReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
@@ -10808,7 +10831,7 @@
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenPetriClosedOnStratum",
    "AbelianPetri.OpenKLStalkReduced"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "AZp8mctTh7VV7jwH46V59wetRAD7vfdVWLJ5dWRz6Kvn",
   "pp_type":
   "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
@@ -11314,7 +11337,7 @@
   ["AbelianPetri.OpenPetriClosedOnStratum", "AbelianPetri.MainTheorem"],
   "stmt": "3XxWTS7jo5djeUwvNjgG29df8o7TJMYmboCitnrR7fCF",
   "status_deps": ["AbelianPetri.OpenPetriClosedOnStratum"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "3XxWTS7jo5djeUwvNjgG29df8o7TJMYmboCitnrR7fCF",
   "pp_type": "AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_petriClosed",
@@ -11460,7 +11483,7 @@
    "AbelianPetri.OpenPetriClosedOnStratum"],
   "stmt": "7qdpgh6QNuPmWgnpXnXs8QcU9LsNh9ydkUdjaszKH8Wf",
   "status_deps": ["AbelianPetri.OpenPetriClosedOnStratum"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "7qdpgh6QNuPmWgnpXnXs8QcU9LsNh9ydkUdjaszKH8Wf",
   "pp_type":
   "AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenBNStratumPoincare",
@@ -11479,7 +11502,7 @@
   "status_deps":
   ["AbelianPetri.OpenBPFOpenOnStratum",
    "AbelianPetri.OpenPetriClosedOnStratum"],
-  "status": "conditional",
+  "status": "proved",
   "ref": "3MkigfUU6HJfh6ARNqm4HrEajPyV2gpQw9R1NJdR38iZ",
   "pp_type":
   "AbelianPetri.OpenBPFOpenOnStratum → AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenBNStratumPoincare",
@@ -12142,6 +12165,19 @@
   "module": "AbelianPetri.Pareschi.Vanishing",
   "kind": "theorem",
   "description": "Prop 1.8 [Pareschi], vanishing clauses"},
+ {"type_hash":
+  "7f34a02160cac3a0a1fd70a27f0b817ca6581a6b831f1690be3a711abdde67e3",
+  "type_deps": ["AbelianPetri.OpenPetriClosedOnStratum"],
+  "stmt": "5NvLJNPZEu783q5mmb4yKVcxqBpmg43AWx5jbXzHxBnA",
+  "status": "proved",
+  "ref": "5NvLJNPZEu783q5mmb4yKVcxqBpmg43AWx5jbXzHxBnA",
+  "proves": ["AbelianPetri.OpenPetriClosedOnStratum"],
+  "pp_type": "AbelianPetri.OpenPetriClosedOnStratum",
+  "name": "AbelianPetri.openPetriClosedOnStratum",
+  "module": "AbelianPetri.Petri.MainProof",
+  "kind": "theorem",
+  "description":
+  "Petri failure is a minor condition on each Brill–Noether stratum"},
  {"type_hash":
   "721a48643573e96dc4457f7ea246b9caa298713bebf98e9a08eec1bcdd9c323d",
   "type_deps": ["AbelianPetri.OpenPicardAtlas"],
@@ -17541,4 +17577,16 @@
   "module": "AbelianPetri.BPFOpen",
   "kind": "theorem",
   "description":
-  "in a proper flat family, every fibre point carrying a non-vanishing section is open on h⁰ = r + 1"}]
+  "in a proper flat family, every fibre point carrying a non-vanishing section is open on h⁰ = r + 1"},
+ {"type_hash":
+  "d0ef6c40aea3d0620ce3e18ac748591a7b3ed7dc9bb5a15c1af3a91f41e6e49f",
+  "type_deps": ["AbelianPetri.Sard.KernelMulModelHolds"],
+  "stmt": "8X6NhAqyibTR2phX1tGVkF8Y763k1vzGLz8Co7H8RxUE",
+  "status": "proved",
+  "ref": "8X6NhAqyibTR2phX1tGVkF8Y763k1vzGLz8Co7H8RxUE",
+  "pp_type": "AbelianPetri.Sard.KernelMulModelHolds",
+  "name": "AbelianPetri.Sard.KernelMul.kernelMulModelHolds'",
+  "module": "AbelianPetri.Petri.KernelMul",
+  "kind": "theorem",
+  "description":
+  "multiplication of sections in kernel coordinates, compatible with base change"}]

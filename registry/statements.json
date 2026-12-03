@@ -773,6 +773,14 @@
    "name": "AbelianPetri.lmStableE_of",
    "decoration":
    "AQIADEFiZWxpYW5QZXRyaQAMbG1TdGFibGVFX29mAC8AAQIDBAUGDA0ODxAREhMUFRYXGBkaGwgcHR4fINkBCSXaAQcLIjLbAXt8uQGaAis1mwKcAroBAAoBAAFYCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAITE1TdGFibGUBgLz0HQAHX2h5Z0N0eAAEX2h5ZwEMCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAITE1TdGFibGUBgLz0HQAHX2h5Z0N0eAAEX2h5ZwEPAQAEaGRpbQEAAUwIAARpbnN0AAJfQAAMQWJlbGlhblBldHJpAAhMTVN0YWJsZQGAvPQdAAdfaHlnQ3R4AARfaHlnARwBAARoYW1wAQABbgEAA2jPhwEAAmhT/w=="},
+  {"unit": "AQABrQMBJTEAAAAA",
+   "stmt": "56xtt1MELewNkQNc4A1qUUDQX8chaVCk7YMjdW6Pokq5",
+   "name": "AbelianPetri.mainTheorem",
+   "decoration": "AQIADEFiZWxpYW5QZXRyaQALbWFpblRoZW9yZW0AAb0DAAD/"},
+  {"unit": "AQABrgMBJTEAAAAA",
+   "stmt": "yh3JAXFWQLDWU2R5yuQYmjR1f2HHdoeRgvzFtD1Jt1Z",
+   "name": "AbelianPetri.mainTheoremFull",
+   "decoration": "AQIADEFiZWxpYW5QZXRyaQAPbWFpblRoZW9yZW1GdWxsAAG+AwAA/w=="},
   {"unit": "AQACrQOuAwMlMQAAJTEBACgAAAIBAAI=",
    "stmt": "3wVt7sxBceyhxdUL8Rx7NurXkuu5Vpg74LbSYwAkDebF",
    "name": "AbelianPetri.mainTheoremFull_of_mainTheorem",
@@ -1400,6 +1408,11 @@
    "name": "AbelianPetri.openPareschi18Vanishing",
    "decoration":
    "AQIADEFiZWxpYW5QZXRyaQAXb3BlblBhcmVzY2hpMThWYW5pc2hpbmcAAYoEAAD/"},
+  {"unit": "AQABsAMBJTEAAAAA",
+   "stmt": "5NvLJNPZEu783q5mmb4yKVcxqBpmg43AWx5jbXzHxBnA",
+   "name": "AbelianPetri.openPetriClosedOnStratum",
+   "decoration":
+   "AQIADEFiZWxpYW5QZXRyaQAYb3BlblBldHJpQ2xvc2VkT25TdHJhdHVtAAHAAwAA/w=="},
   {"unit": "AQABqAQBJTEAAAAA",
    "stmt": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
    "name": "AbelianPetri.openPicardAtlas",
@@ -1914,7 +1927,12 @@
    "stmt": "6pjcyusfXBoiYQtMPGopRLDZGYmjBZGF9RimBNE4q7j8",
    "name": "AbelianPetri.Sard.CutG.fibreNV_locally_open",
    "decoration":
-   "AQQADEFiZWxpYW5QZXRyaQAEU2FyZAAEQ3V0RwAUZmlicmVOVl9sb2NhbGx5X29wZW4AQAGnAvkC+gL7AgKlAscFBwsJAwQFBhEmJygpECqeBtUF0wVX2QLaAqAGHSUsLS4vdHV23wYx+wEVFhcYGRobVeAGHDP8AdwC5gXnBTroBYQD6QXqBeQE5QTmBAATAQABUwEAAVAIAARpbnN0AAJfQAAMQWJlbGlhblBldHJpAAdCUEZPcGVuAeXD79AIAAdfaHlnQ3R4AARfaHlnAQQBAAFxCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAHQlBGT3BlbgHlw+/QCAAHX2h5Z0N0eAAEX2h5ZwEMCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAHQlBGT3BlbgHlw+/QCAAHX2h5Z0N0eAAEX2h5ZwEPAQABRggABGluc3QAAl9AAAxBYmVsaWFuUGV0cmkAB0JQRk9wZW4B5cPv0AgAB19oeWdDdHgABF9oeWcBEwEAAXIBAAF3AQADaHN0AQACaFABAAFWAQABeAEAAVgBAAFZCgABeAACX0AAB01hdGhsaWIABUJhc2ljAAdGdW5MaWtlAAVCYXNpYwHbk8zPCQAHX2h5Z0N0eAAEX2h5ZwELAQACdycFAAFhAAJfQAAJX2ludGVybmFsAARfaHlnAQD/"}],
+   "AQQADEFiZWxpYW5QZXRyaQAEU2FyZAAEQ3V0RwAUZmlicmVOVl9sb2NhbGx5X29wZW4AQAGnAvkC+gL7AgKlAscFBwsJAwQFBhEmJygpECqeBtUF0wVX2QLaAqAGHSUsLS4vdHV23wYx+wEVFhcYGRobVeAGHDP8AdwC5gXnBTroBYQD6QXqBeQE5QTmBAATAQABUwEAAVAIAARpbnN0AAJfQAAMQWJlbGlhblBldHJpAAdCUEZPcGVuAeXD79AIAAdfaHlnQ3R4AARfaHlnAQQBAAFxCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAHQlBGT3BlbgHlw+/QCAAHX2h5Z0N0eAAEX2h5ZwEMCAAEaW5zdAACX0AADEFiZWxpYW5QZXRyaQAHQlBGT3BlbgHlw+/QCAAHX2h5Z0N0eAAEX2h5ZwEPAQABRggABGluc3QAAl9AAAxBYmVsaWFuUGV0cmkAB0JQRk9wZW4B5cPv0AgAB19oeWdDdHgABF9oeWcBEwEAAXIBAAF3AQADaHN0AQACaFABAAFWAQABeAEAAVgBAAFZCgABeAACX0AAB01hdGhsaWIABUJhc2ljAAdGdW5MaWtlAAVCYXNpYwHbk8zPCQAHX2h5Z0N0eAAEX2h5ZwELAQACdycFAAFhAAJfQAAJX2ludGVybmFsAARfaHlnAQD/"},
+  {"unit": "AQABzQYBJTEAAAAA",
+   "stmt": "8X6NhAqyibTR2phX1tGVkF8Y763k1vzGLz8Co7H8RxUE",
+   "name": "AbelianPetri.Sard.KernelMul.kernelMulModelHolds'",
+   "decoration":
+   "AQQADEFiZWxpYW5QZXRyaQAEU2FyZAAJS2VybmVsTXVsABRrZXJuZWxNdWxNb2RlbEhvbGRzJwAB4QYAAP8="}],
  "refs":
  ["76gwauftNxBgVXLaVNr2CxhgMnTxnYez4dMccMCRQoJ",
   "8tSzgSWFsZscQbtoyPSkkj8iBQJZeX1RMSjB3u1oFYyv",
@@ -2760,7 +2778,8 @@
   "7RdFqFHerHtnfvjMo9uzmH1KUzBUHARn1pcWtuZnB47q",
   "9GKN6DHjBJ5nBPnEx9FerBZRZ8J5QgNzyZQKrnmtvXzA",
   "Cw3WJVGRsJ4epnMgGDtCXQTkCY8v3V4aAPscHs9kWhiS",
-  "GzhcUr92YD1zAJzShoRtaaGsewA4hySR19MXEMPgoN88"],
+  "GzhcUr92YD1zAJzShoRtaaGsewA4hySR19MXEMPgoN88",
+  "cedpAHBUvcU1Hx9ZvyqTpZGy8nbTgrtXwsN4TQ9Wrfa"],
  "payload_format": 1,
  "names":
  [["CategoryTheory", "Over"],
@@ -3672,5 +3691,6 @@
   ["AbelianPetri", "InfBN", "EmbeddedNormalUnique"],
   ["AbelianPetri", "InfBN", "NTransAdd"],
   ["AbelianPetri", "Sard", "CutG", "FibreNV"],
-  ["IsOpen"]],
+  ["IsOpen"],
+  ["AbelianPetri", "Sard", "KernelMulModelHolds"]],
  "ca_scheme_version": 1}

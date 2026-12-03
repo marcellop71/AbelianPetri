@@ -17,10 +17,10 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_petriClosed` (and `mainTheoremFull_of_petriClosed`, with the ρ < 0 clause of part 2): the theorem from **one named statement**, that the failure of the Petri map is cut out by minors on each Brill–Noether stratum over \|L\|. Proved on the way: K(L) is reduced (`openKLStalkReduced`), Pareschi's Prop 1.8 (`openPareschi18Split`), base-point freeness open on the strata, the relative Picard atlas, Bertini in characteristic 0, generic smoothness, Bogomolov's inequality, Prop 3.15 and the canonical sequence of chapter 3; the [wiki catalogue](../../wiki/Catalogue) lists the classical results proved along the way |
+| status | **proved**: `AbelianPetri.mainTheorem : MainTheorem` and `mainTheoremFull : MainTheoremFull` (with the ρ < 0 clause of part 2), in `AbelianPetri/Petri/MainProof.lean`, with no hypothesis left. `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry`. The cited results are proved as well: Pareschi's Prop 1.8, K(L) reduced of order h⁰(L)², the Brill–Noether strata over \|L\| with base-point freeness open and Petri failure closed on them, Bertini in characteristic 0, generic smoothness, Bogomolov's inequality, Prop 3.15 and the canonical sequence of chapter 3. The [wiki catalogue](../../wiki/Catalogue) lists the classical results proved along the way |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statement | PetriClosedOnStratum: on each stratum h⁰(A) = r + 1 of the relative Picard atlas over \|L\|, the points where μ₀ : H⁰(A) ⊗ H⁰(K_C − A) → H⁰(K_C) fails to be injective are cut out by minors on every affine chart (the matrix assembly and the complementary family are proved; what is left is multiplication of sections in kernel coordinates, compatible with base change) |
-| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 1 open point |
+| named statements | none left. Earlier reductions and the statements they went through are kept in the source and the registry (status *open* there means: a `Prop` that was a waypoint and is not proved as stated, not something the theorem rests on) |
+| content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *proved* |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
 hypothesis, not an axiom, so the hypothesis list is exactly what the theorem

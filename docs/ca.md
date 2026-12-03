@@ -22,8 +22,8 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 1 named statement: `OpenPetriClosedOnStratum` (`KLFirstOrder.lean`) |
-| conditional | `mainTheorem_of_petriClosed`: the theorem, with the open point as `status_deps` |
+| open | none on the theorem's path. The registry still lists as *open* the `Prop`s of earlier reductions (waypoints that were bypassed or narrowed, e.g. `OpenPareschi18Explicit`, `OpenProp314`); `mainTheorem` reaches none of them |
+| proved | `mainTheorem`, `mainTheoremFull` (`Petri/MainProof.lean`), no `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |
 

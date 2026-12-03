@@ -202,6 +202,12 @@ attribute [publish "the thesis theorem conditional on Petri failure being closed
   mainTheorem_of_petriClosed
 attribute [publish "the thesis theorem, full statement, conditional on Petri failure on the strata"]
   mainTheoremFull_of_petriClosed
+attribute [publish "Petri failure is a minor condition on each Brill–Noether stratum"]
+  openPetriClosedOnStratum
+attribute [publish "multiplication of sections in kernel coordinates, compatible with base change"]
+  Sard.KernelMul.kernelMulModelHolds'
+attribute [publish "the theorem of the thesis"] mainTheorem
+attribute [publish "the theorem of the thesis, full statement"] mainTheoremFull
 attribute [publish "first-order translations of C twist the restriction by ε times the normal section"]
   TwistProof.translationTwist
 attribute [publish "the thesis theorem conditional on Pareschi18Split (superseded)"]

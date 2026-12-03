@@ -2,22 +2,20 @@
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem; `MainTheoremFull`
 (`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from it
-(`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_petriClosed` (`KLFirstOrder.lean`)
-proves the theorem from **one named statement**. A named statement is a `Prop` with a thesis
-reference; it enters as a hypothesis, not an axiom, so the hypothesis list is exactly what the
-theorem still rests on. `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-There is no `sorry`.
+(`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem : MainTheorem` and `mainTheoremFull : MainTheoremFull`
+(`Petri/MainProof.lean`) prove it with **no hypothesis left**. `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`. There is no `sorry`.
 
-## The named statement
+During the work the theorem was proved from named statements, `Prop`s with a thesis reference
+entering as hypotheses; the last three are below with their proofs. Statements of earlier
+reductions that were bypassed or narrowed stay in the source and are listed as *open* in the
+registry: they are waypoints, and the theorem does not rest on them.
 
-| statement | content | thesis | kind |
-|---|---|---|---|
-| `OpenPetriClosedOnStratum` | on each Brill–Noether stratum (h⁰ = r + 1) of the relative Picard atlas over \|L\|, the points where the Petri map fails are a minor condition on every affine chart. With it `OpenBNStratumPoincare` (`openBNStratumPoincare_of_petri`: the relative Picard atlas `openPicardAtlas`, `fibreH0EqH0`, base-point freeness open `openBPFOpenOnStratum` are proved) | Cor 1.9 | the Petri map as a map of vector bundles on the stratum |
-
-## Proved since the last reduction
+## The last named statements, proved
 
 | statement | proof |
 |---|---|
+| `OpenPetriClosedOnStratum` (Cor 1.9: on each Brill–Noether stratum over \|L\| the failure of the Petri map is a minor condition) | `openPetriClosedOnStratum` (`Petri/*.lean`): H⁰ of a proper flat family as the kernel of a matrix natural in the base; multiplication of sections as a matrix in kernel coordinates, compatible with base change (`Sard.KernelMul.kernelMulModelHolds'`, through the comparison f^*(A ⊗ B) ≅ f^*A ⊗ f^*B along a composite); the complementary family 𝒜^∨ ⊗ pr_X^*L with class K_C − A on every curve; the assembly by minors |
 | `OpenKLStalkReduced` (K(L) reduced, Lemma 1.10) | `openKLStalkReduced` (`KLFirstOrder.lean`, `KLReduced.lean`, `KLDualTop.lean`): a non-reduced stalk gives a non-constant ℂ[ε]-point along which R² has length 2; its Mumford bundle is trivial (Serre duality on X[ε]), so dφ_L kills its tangent vector, and T₀K(L) = 0 |
 | `OpenPareschi18Split` (Prop 1.8) | `openPareschi18Split` (`Pareschi/*.lean`): the vanishing clauses along V(t + εs) and along the translations, and the independence of the translations |
 

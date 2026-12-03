@@ -4,7 +4,7 @@ A readable version of the Lean formalization of M. Paris, *La proprietà di Petr
 superfici abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi), in
 mathematical notation.
 
-::: Theorem | main | Paris 2000 | MainTheorem mainTheorem_of_petriClosed
+::: Theorem | main | Paris 2000 | MainTheorem mainTheorem
 Let $X$ be a complex abelian surface with $\mathrm{NS}(X) = \mathbb{Z}\,c_1(H)$, of type $(1,n)$
 with $n \ge 2$, so that every smooth $C \in |H|$ has genus $g = n+1$. Then
 
@@ -19,10 +19,11 @@ In Lean the polarization is an ample $L$ with $h^0(L) = n$ and $\mathrm{Pic}\,X 
 
 ## Where the proof stands
 
-The theorem is proved from **one named statement**: a proposition the formalization does not
-prove yet. It is a hypothesis of the theorems that use it, never an axiom, so `#print axioms`
-shows only `propext`, `Classical.choice` and `Quot.sound`, and the list of named statements is
-exactly what the theorem still rests on.
+The theorem is **proved**: `mainTheorem : MainTheorem`, with no hypothesis left. `#print axioms`
+shows only `propext`, `Classical.choice` and `Quot.sound`, and there is no `sorry`. The results the
+thesis cites (Pareschi's Proposition 1.8, Lazarsfeld–Mukai bundles, Bogomolov's inequality,
+Bertini, the Brill–Noether strata in the relative Picard scheme) are proved as well. The table
+lists the statements the proof went through.
 
 {STATUS}
 
