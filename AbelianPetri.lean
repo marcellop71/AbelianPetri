@@ -63,3 +63,4 @@ import AbelianPetri.CokernelInvertible
 import AbelianPetri.SimpleBasePoints
 import AbelianPetri.SardStrata
 import AbelianPetri.CokernelPairing
+import AbelianPetri.BaseLocusCount

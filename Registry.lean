@@ -66,6 +66,11 @@ attribute [open_point "the invertible N on C with i_*N ≅ coker(𝒪^h → E_{C
 attribute [open_point "|L| has no base points for n ≥ 3, and simple closed base points for n = 2"]
   OpenBaseLocus
 attribute [open_point "a Brill–Noether piece over |L| for each stratum (r, d)"] OpenExistsBNPieces
+attribute [open_point "the base points of |L| are closed points (no fixed component)"]
+  OpenBasePointsClosed
+attribute [open_point "intersection multiplicities on Bs|L| sum to at most L² = 2n, multiplicity 1 only at simple points"]
+  OpenBaseLengthBound
+attribute [open_point "K(L), of order n², acts freely on Bs|L| by translations"] OpenKLTranslations
 attribute [open_point "a nonzero map N ⊗ A → i^*L for the invertible N with i_*N ≅ coker(𝒪^h → E_{C,A})"]
   OpenCokernelPairing
 attribute [open_point "on a smooth projective curve, h⁰(D) ≥ 1 implies h⁰(D) ≤ deg D + 1"]
@@ -263,6 +268,11 @@ attribute [publish "the thesis theorem from 7 named statements, the class of N f
   mainTheorem_of_60
 attribute [publish "the thesis theorem conditional on CokernelClassInv (superseded)"]
   mainTheorem_of_openPoints_classInv
+attribute [publish "BaseLocus by counting: at most 2n base points, at least n² if any"] baseLocus_of
+attribute [publish "the thesis theorem from 9 named statements, the base locus by counting"]
+  mainTheorem_of_61
+attribute [publish "the thesis theorem conditional on BaseLocus (superseded)"]
+  mainTheorem_of_openPoints_baseLocus
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]

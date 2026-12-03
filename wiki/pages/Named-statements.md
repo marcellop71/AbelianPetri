@@ -1,6 +1,6 @@
 # The named statements
 
-These seven propositions are what the theorem still rests on. Everything else is proved:
+These nine propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -25,13 +25,25 @@ The infinitesimal criterion is proved from the statements below ([how](Results#l
 family argument of Cor. 1.9 runs over $|L|$ alone: deformations of $C$ that translate it are
 abstractly trivial, so $A$ extends along them for free.
 
-::: Named statement | bert | The base locus | BaseLocus
-For $n \ge 3$, $|L|$ has no base points; for $n = 2$, its base points are closed and simple
-(some member is smooth at each). Bertini in characteristic 0 is [proved](Results#bert) for such
-systems, so the generic $C \in |L|$ is smooth of genus $n + 1$. Classically: a $(1, n)$
-polarisation with $n \ge 3$ has base points only along an elliptic curve $E$ with $E \cdot L = 1$,
-excluded when $\mathrm{NS}(X) = \mathbb{Z}L$; for $n = 2$ the 4 base points are permuted freely by
-$K(L) \cong (\mathbb{Z}/2)^2$ and $L^2 = 4$, so the members meet transversally there.
+The base locus of $|L|$ is [counted](Results#bert): if nonempty it has at most $L^2 = 2n$ points
+with multiplicity and at least $|K(L)| = n^2$, so it is empty for $n \ge 3$ and consists of 4
+simple points for $n = 2$; Bertini then gives a smooth generic $C \in |L|$. Three facts are used:
+
+::: Named statement | bert | Closed base points | BasePointsClosed
+The base points of $|L|$ are closed points: $|L|$ has no fixed component, since a fixed curve
+would have class $mL$ with $m \ge 1$ (as $\mathrm{NS}(X) = \mathbb{Z}L$), leaving a moving part of
+class $(1 - m)L$.
+:::
+
+::: Named statement | len | Multiplicities | BaseLengthBound
+At each base point the local intersection multiplicity of two general members is at least 1,
+equal to 1 only where the members are smooth, and these multiplicities sum to at most
+$C_1 \cdot C_2 = L^2 = 2n$.
+:::
+
+::: Named statement | kl | Translations | KLTranslations
+$K(L) = \{y : t_y^* L \cong L\}$, a group of order $\chi(L)^2 = n^2$, acts freely on the base locus
+by translations.
 :::
 
 ::: Named statement | sard | Brill–Noether pieces over $L$ | ExistsBNPieces

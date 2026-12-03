@@ -1,13 +1,13 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_60` proves it from 7 named statements: `Sard.DegreeBound` and
-`Sard.TrivialH0` (about curves in general) and `SurfaceBackground60` (`CokernelPairing.lean`). Of
+`AbelianPetri.mainTheorem_of_61` proves it from 9 named statements: `Sard.DegreeBound` and
+`Sard.TrivialH0` (about curves in general) and `SurfaceBackground61` (`BaseLocusCount.lean`). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `CokernelPairing`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
 what is left is a nonzero map `N ⊗ A → i^*L`) and `InfinitesimalCriterion` (chapter 1: Lemma 1.10,
 Bertini in characteristic 0, generic smoothness and `N_C ≅ ω_C` are proved; what is left is
-`BaseLocus`, the Brill–Noether pieces, three facts about `h⁰` on curves, and Pareschi's
+three facts about the base locus of `|L|`, the Brill–Noether pieces, three facts about `h⁰` on curves, and Pareschi's
 computation). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
@@ -18,7 +18,9 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `CokernelPairing` | the map ι : 𝒪^h → E_{C,A} is a monomorphism, its cokernel is i_*N with N invertible of degree deg K − deg D (all proved); left: a nonzero map N ⊗ A → i^*L (then equal degrees make it an isomorphism, Stacks 0B40, and [N] + [A] = [L\|_C]); classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C) | p. 8, §3 | the relation Σ v_k φ_k = 0, stalkwise or through a natural evaluation pairing |
-| `BaseLocus` | \|L\| is base-point-free for n ≥ 3 (a (1, n) polarisation with NS = ℤL: Birkenhake–Lange §10.1, no elliptic curve since NS has no class of square 0), and for n = 2 its base points are closed and simple (some member smooth there: 4 points permuted freely by K(L) ≅ (ℤ/2)², L² = 4); gives `BertiniInput` through Bertini in characteristic 0 with simple base points (`SimpleBertini.forGeneral_smooth_of_simpleBasePoints`, proved) | p. 1 | K(L), local intersection multiplicities |
+| `BasePointsClosed` | the base points of \|L\| are closed points (\|L\| has no fixed component: a fixed curve has class mL, m ≥ 1, mod Pic⁰, leaving a moving part of class (1 − m)L) | p. 1 | fixed and moving parts |
+| `BaseLengthBound` | multiplicities μ ≥ 1 on Bs\|L\| (μ = i_x(C₁, C₂) for two general members), 1 only at simple base points, summing to at most C₁·C₂ = L² = 2n | p. 1 | local intersection multiplicities |
+| `KLTranslations` | K(L) = {y : t_y^*L ≅ L}, of order χ(L)² = n², acts freely on Bs\|L\| by translations | p. 1 | deg φ_L = χ(L)² (Mumford) |
 | `Sard.ExistsBNPieces` | for each stratum (r, d), a finite-type scheme over 𝔸ⁿ (the relative W^r_d over \|L\|) whose ℂ-points cover the curves failing with h⁰ = r + 1, deg = d, such that at a point where every tangent direction lifts, the curve fails with a D extending along every deformation V(t + εu) | Cor 1.9 | relative Brill–Noether loci, Fitting ideals |
 | `Sard.DegreeBound` | on a smooth projective curve, h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 | | Riemann–Roch spaces |
 | `Sard.LineBundleH0` | h⁰(C_t, lineBundle D) = h⁰(D) | | the bridge H⁰(𝒪(D)) ≅ L(D) (proved by the infalg agent, not yet integrated) |
