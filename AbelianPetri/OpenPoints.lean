@@ -51,6 +51,7 @@ import AbelianPetri.SardGrauert
 import AbelianPetri.KLBaseChange
 import AbelianPetri.MumfordStalks
 import AbelianPetri.SardH0BaseChange
+import AbelianPetri.SardH0Proof
 
 /-!
 # The named statements as closed propositions
@@ -928,10 +929,19 @@ theorem mainTheorem_of_openPoints_sectionsExtend (hler : OpenKLChiKernelLe)
   mainTheorem_of_openPoints_grauert hler (Sard.grauertDualNumbers_of hE)
     (openBNStratumFamily_of hS) hp
 
-/-- **The thesis's theorem, conditional on the 4 open points left.** -/
-theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hC : Sard.H0TwoTermComplex)
+/-- The theorem conditional on 4 open points, the two-term complex among them. -/
+theorem mainTheorem_of_openPoints_twoTerm (hler : OpenKLChiKernelLe) (hC : Sard.H0TwoTermComplex)
     (hS : OpenBNStratumPoincare) (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_grauert hler (Sard.grauertDualNumbers_of_twoTerm hC)
     (openBNStratumFamily_of hS) hp
+
+/-- **`Sard.H0TwoTermComplex` is proved.** -/
+theorem h0TwoTermComplex : Sard.H0TwoTermComplex :=
+  Sard.h0TwoTermComplex_of Sard.h0BaseChangeComplex
+
+/-- **The thesis's theorem, conditional on the 3 open points left.** -/
+theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hS : OpenBNStratumPoincare)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_twoTerm hler h0TwoTermComplex hS hp
 
 end AbelianPetri

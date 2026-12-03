@@ -1,6 +1,6 @@
 # The named statements
 
-These four propositions are what the theorem still rests on. Everything else is proved:
+These three propositions are what the theorem still rests on. Everything else is proved:
 among other things [Prop. 2.1](Results#lmstab), [stable extensions](Results#ext),
 [Bogomolov's inequality](Results#bog), [Prop. 3.15](Results#p315), whose new proof makes
 Mukai's theorem and Prop. 3.14 unnecessary, and [Lemma 1.10](Results#l110). Each is stated in
@@ -52,12 +52,9 @@ Picard scheme of the smooth curves of $|L|$, on an étale cover carrying a Poinc
 restriction to each curve $C_c$ at a point $(c, D)$ is $\mathcal{O}(D)$.
 :::
 
-::: Named statement | heps | A two-term complex for $h^0$ | H0TwoTermComplex
-Near a point of a proper flat family over a reduced affine base $\operatorname{Spec} A$ there is a
-matrix $d$ over $A$ such that $h^0$ of each fibre is $\dim \ker d(\varphi)$, and over a
-$\mathbb{C}[\varepsilon]$-point it is $\dim \ker (D_0 + \varepsilon D_1)$. That constant rank on
-a reduced base stays constant to first order is [proved](Results#l110).
-:::
+Grauert over $\mathbb{C}[\varepsilon]$ (constant $h^0$ on the fibres of a proper flat family over a
+reduced base gives $h^0 \ge 2m$ at every $\mathbb{C}[\varepsilon]$-point) is
+[proved](Results#l110).
 
 Every section of $L$ over $X \times \operatorname{Spec}\mathbb{C}[\varepsilon]$ is
 $a + \varepsilon w$ (flat base change, [proved](Results#l110)). Every deformation of $C_t$ inside $|L|$ is

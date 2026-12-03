@@ -1,8 +1,7 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 4 named statements: one general one
-(`Sard.H0TwoTermComplex`) and 3 statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,
@@ -20,7 +19,6 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 |---|---|---|---|
 | `KL.ChiKernelLe` | χ(M) ≤ \|K(L)\| for M = μ^*L ⊗ pr₂^*L^∨ (Leray along pr₁: R^i pr₁_*M lives on K(L), only for i = 2, length one at each point). With `ChiProduct`, the proved shear invariance (`KL.shearChi`) and χ(L^∨) = χ(L) it gives \|K(L)\| ≥ χ(L)² = n² (`openKLOrderChiLower_of_kunneth_le`), hence `KLTranslations` | p. 1 | Leray along pr₁ with ℂ-linear edge map (proved, `KL.lerayEdgeLinear`, `KLEdge.lean`) reduces it to Rᵠpr₁_*M = 0 for q ≠ 2 (`MumfordVanish`), its support K(L) (`MumfordRTwoSuppDim`), length ≤ 1 (`MumfordRTwoH0Le`); coherence is proved (Stacks 02O5), `openKLOrderChiLower_of_edge'` ; global vanishing on X × X and Pic⁰ vanishing proved (`KLVanish.lean`), base change along pr₁ proved (`KLBaseChange.lean`); top-degree base change proved (`MumfordStalks.lean`); left: K(L) finite and reduced (`openKLChiKernelLe_of_reduced`) |
 | `OpenBNStratumPoincare` | for each stratum (r, d), the reduced W^r_d / Petri stratum in the relative Picard scheme of the smooth curves of \|L\|, on an étale cover carrying a Poincaré family 𝒜, every failing pair (c, D) a point with 𝒜\|_{C_c} ≅ 𝒪(D). The covering clause and the lifting of directions are proved (`openBNStratumFamily_of`, `extendsAtLeastAt_of_family`) | Cor 1.9 | relative Picard scheme; Stacks has it for one curve over a field |
-| `Sard.H0TwoTermComplex` | near a point of a proper flat family over a reduced affine base A, a matrix d over A with h⁰ of each ℂ-fibre = dim ker d(φ) and h⁰ over a ℂ[ε]-point = dim ker (D₀ + εD₁). With `kernelDimDualNumbers` (proved: Nullstellensatz, minors) it gives h⁰ ≥ 2m over ℂ[ε] (`grauertDualNumbers_of_twoTerm`) | Cor 1.9 | EGA III 7: from `H0BaseChangeComplex` (`SardH0BaseChange.lean`), itself from the Čech model over the cover pulled back (`CechH0Model`) and the local finite free model of a flat perfect complex (`FlatPerfectH0Model`) |
 | `OpenPareschi18Split` | Prop 1.8 on two families: for some map nT from tangent vectors of X to H⁰(N_C), a Costruzione with δ and α : N_C ≅ ω_C such that A extends along V(t + εs) ⇒ ν(s\|_C) kills im δ, and along the translation by ξ ⇒ ν(nT ξ) kills im δ (`Pareschi18Vanishing`); and the nT ξ span 2 dimensions modulo H⁰(L)\|_C (`TranslationsIndependentFor`). `restrictionCodim` (proved: the cokernel of H⁰(L) → H⁰(N_C) embeds in H¹(𝒪_X)) then gives spanning (`pareschi18Explicit_of_split`). The two families are built: V(t + εs) flat over ℂ[ε] (Stacks 062Y), c ↦ c + εξ | Prop 1.8 [Pareschi] | a Čech computation; nT = the derivative of t along ξ, dφ_L |
 
 ### No longer needed
@@ -56,6 +54,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | `KL.ChiProduct` | Künneth for χ: χ(pr₁^*L ⊗ pr₂^*L^∨) = χ(L)·χ(L^∨) | p. 1 | `openKLChiProduct` (`KLLeray.lean`: Leray along pr₂ with the row at q = 0, flat base change, the projection formula, ample vanishing), 2026-12-03 |
 | `Sard.EpsSequence` | 0 → A → A_ε → A → 0 on a first-order deformation | Cor 1.9 | `Sard.epsSequence` (`SardFamily.lean`: ker ε = εM on a flat ℂ[ε]-module), 2026-12-03 |
 | `UniversalCurveBaseChange` | the universal curve along c + εu is V(t + εu) | Cor 1.9 | `openUniversalCurveBaseChange` (zero schemes commute with pullback), 2026-12-03 |
+| `Sard.GrauertDualNumbers` (`H0TwoTermComplex`) | h⁰ constant on the fibres of a proper flat family over a reduced base ⇒ h⁰ ≥ 2m over ℂ[ε]-points | Cor 1.9 | `h0TwoTermComplex` (`SardH0Proof.lean`: Stacks' kernel model of H⁰ under every base change; `SardGrauert.lean`: constant rank to first order), 2026-12-03 |
 | `Sard.TrivialH0` | on C × Spec ℂ[ε] every line bundle extends with all its sections | Cor 1.9 | `Sard.trivialH0` (`SardBaseChange.lean`: Γ(Z, p^*F) = ℂ[ε] ⊗ Γ(C, F), Stacks 02KH), 2026-12-03 |
 | `Sard.DegreeBound` | h⁰(D) ≥ 1 ⇒ h⁰(D) ≤ deg D + 1 on a smooth projective curve | | `Sard.Deg.degreeBound` (`SardDegree.lean`: L(D − P) has codimension ≤ 1, L(D) = 0 for deg D < 0), 2026-12-03 |
 | `Sard.LineBundleH0` | h⁰(C, lineBundle D) = h⁰(D) | | `Sard.lineBundleH0` (`SardLineBundle.lean`: H⁰(𝒪(D)) ≅ L(D)), 2026-12-03 |

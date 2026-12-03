@@ -410,6 +410,11 @@ attribute [publish "top-degree base change: R²pr₁_*M ⊗ κ(x) ≅ H² of the
 attribute [publish "ChiKernelLe from K(L) finite and reduced"] openKLChiKernelLe_of_reduced
 attribute [publish "H0TwoTermComplex from a finite free complex computing H⁰ after any base change"]
   Sard.h0TwoTermComplex_of
+attribute [publish "near a point of a proper flat family, a matrix whose kernel is H⁰ after every base change"]
+  Sard.h0BaseChangeComplex
+attribute [publish "the two-term complex for h⁰ near a point (EGA III 7)"] h0TwoTermComplex
+attribute [publish "the thesis theorem conditional on the two-term complex (superseded)"]
+  mainTheorem_of_openPoints_twoTerm
 attribute [publish "ChiKernelLe from K(L) finite and length ≤ 1"] openKLChiKernelLe_of_finite
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
