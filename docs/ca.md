@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 6 named statements, each closed over the setting (`OpenBogomolovSemistable`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability` and `OpenExtensionStable` are proved |
+| open | 6 named statements, each closed over the setting (`OpenBogomolovSemistable`, `OpenCanonicalQuotientOnCurve`, …, `OpenInfinitesimalCriterion` in `OpenPoints.lean`); `OpenCanonicalMap` follows from `OpenCanonicalQuotientOnCurve` and `OpenBogomolovSemistable` (`openCanonicalMap_of`); `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability` and `OpenExtensionStable` are proved |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 6 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |

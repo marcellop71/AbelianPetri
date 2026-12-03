@@ -12,6 +12,7 @@ import AbelianPetri.LMStabilityProof
 import AbelianPetri.FlatInTrivialProof
 import AbelianPetri.DegreeDivisibleProof
 import AbelianPetri.ExtensionStableProof
+import AbelianPetri.CanonicalMapProof
 
 /-!
 # The named statements as closed propositions
@@ -61,6 +62,9 @@ def OpenLMGeneration : Prop := OnEverySetting fun X _ _ L _ _ => LMGeneration X 
 def OpenImageOnCurve : Prop := OnEverySetting fun X _ _ L _ _ => ImageOnCurve X L
 /-- `CanonicalMap`, closed over the setting. -/
 def OpenCanonicalMap : Prop := OnEverySetting fun X _ _ L _ _ => CanonicalMap X L
+/-- `CanonicalQuotientOnCurve`, closed over the setting. -/
+def OpenCanonicalQuotientOnCurve : Prop :=
+  OnEverySetting fun X _ _ L _ _ => CanonicalQuotientOnCurve X L
 /-- `HomCount`, closed over the setting. -/
 def OpenHomCount : Prop := OnEverySetting fun X _ _ L _ _ => HomCount X L
 /-- `BogomolovSemistable`, closed over the setting. -/
@@ -144,15 +148,23 @@ theorem openLMStability : OpenLMStability :=
 theorem openExtensionStable : OpenExtensionStable :=
   fun X _ _ hdim L _ hamp n hn hh0 hNS => extensionStable X hdim L hamp n hn hh0 hNS
 
+/-- **`OpenCanonicalMap` from `OpenCanonicalQuotientOnCurve` and `OpenBogomolovSemistable`**
+(`canonicalMap_of_quotient`). -/
+theorem openCanonicalMap_of (hq : OpenCanonicalQuotientOnCurve)
+    (hBog : OpenBogomolovSemistable) : OpenCanonicalMap :=
+  fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+    canonicalMap_of_quotient X hdim L hamp n hn hh0 hNS (hBog X hdim L hamp n hn hh0 hNS)
+      (hq X hdim L hamp n hn hh0 hNS)
+
 /-- **The thesis's theorem, conditional on the 6 open points left.** -/
 theorem mainTheorem_of_openPoints
-    (hcan : OpenCanonicalMap) (hBog : OpenBogomolovSemistable)
+    (hq : OpenCanonicalQuotientOnCurve) (hBog : OpenBogomolovSemistable)
     (hM : OpenMukaiKernelHomogeneous) (h314 : OpenProp314)
     (h315 : OpenProp315) (h1 : OpenInfinitesimalCriterion) :
     MainTheorem :=
-  mainTheorem_of_46 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
+  mainTheorem_of_47 fun X _ _ hdim L _ hamp n hn hh0 hNS =>
     ⟨hBog X hdim L hamp n hn hh0 hNS, hM X hdim L hamp n hn hh0 hNS,
-      hcan X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
+      hq X hdim L hamp n hn hh0 hNS, h314 X hdim L hamp n hn hh0 hNS,
       h315 X hdim L hamp n hn hh0 hNS, h1 X hdim L hamp n hn hh0 hNS⟩
 
 end AbelianPetri

@@ -47,3 +47,4 @@ import AbelianPetri.FlatInTrivialProof
 import AbelianPetri.DegreeDivisibleProof
 import AbelianPetri.MinimalExtension
 import AbelianPetri.ExtensionStableProof
+import AbelianPetri.CanonicalMapProof

@@ -1,10 +1,11 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_46` proves it from 6 named statements about the
-surface, collected in `SurfaceBackground46` (`ExtensionStableProof.lean`); of the original 14,
+`AbelianPetri.mainTheorem_of_47` proves it from 6 named statements about the
+surface, collected in `SurfaceBackground47` (`CanonicalMapProof.lean`); of the original 14,
 `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`,
-`LMStableE` and `ExtensionStable` are proved. A named statement is a `Prop` with a
+`LMStableE` and `ExtensionStable` are proved, and `CanonicalMap` is reduced to
+`CanonicalQuotientOnCurve` (`canonicalMap_of_quotient`). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -13,7 +14,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 
 | statement | content | thesis | kind |
 |---|---|---|---|
-| `CanonicalMap` | the canonical map E → i_*(A^∨ ⊗ K_C) | §3 | construction |
+| `CanonicalQuotientOnCurve` | i^*E_{C,A} has a nonzero map to a line bundle N on C with [N] + [A] = [L\|_C]; gives `CanonicalMap` (`canonicalMap_of_quotient`: numerically canonical K has the class of L\|_C, a nonzero map is onto by Prop 3.1) | §3 | construction |
 | `BogomolovSemistable` | λ ≥ 0 for μ_H-semistable sheaves | p. 14 | big theorem |
 | `MukaiKernelHomogeneous` | ker φ is homogeneous | Mukai 4.6, 4.14 | big theorem |
 | `Prop314` | ker φ is unipotent (K canonical) | Prop 3.14 | **thesis** |

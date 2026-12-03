@@ -42,6 +42,8 @@ attribute [open_point "the image of a nonzero E → i_*(A^∨ ⊗ K_C) (Prop 3.1
   OpenImageOnCurve
 attribute [open_point "the canonical map E → i_*(A^∨ ⊗ K_C) (§3)"]
   OpenCanonicalMap
+attribute [open_point "a nonzero i^*E_{C,A} → N on the curve with [N] + [A] = [L|_C] (§3)"]
+  OpenCanonicalQuotientOnCurve
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -123,6 +125,13 @@ attribute [publish "a minimal extension of a stable E with c₁·H = H² by triv
 attribute [publish "the claim of Prop 3.15 taken from 2.3, for summands all trivial"] extensionStable
 attribute [publish "OpenExtensionStable is proved"] openExtensionStable
 attribute [publish "the thesis theorem from 6 named statements"] mainTheorem_of_46
+attribute [publish "a numerically canonical divisor on C ∈ |L| has the class of L|_C"]
+  divisorClass_canonical_eq_restriction
+attribute [publish "CanonicalMap from a nonzero map on the curve and Bogomolov"] canonicalMap_of_quotient
+attribute [publish "OpenCanonicalMap from OpenCanonicalQuotientOnCurve and OpenBogomolovSemistable"]
+  openCanonicalMap_of
+attribute [publish "the thesis theorem from 6 named statements, the construction on the curve"]
+  mainTheorem_of_47
 attribute [publish "the thesis theorem from 12 named statements"] mainTheorem_of_40
 attribute [publish "OpenChiStructureZero from OpenH1StructureTwo"] openChiStructureZero_of_h1
 

@@ -17,9 +17,9 @@ G. Pareschi).
 | | |
 |---|---|
 | statement | `AbelianPetri.MainTheorem` (`AbelianPetri/Statement.lean`) |
-| current reduction | `AbelianPetri.mainTheorem_of_46`: the theorem from 6 named statements, collected in `SurfaceBackground46` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved) |
+| current reduction | `AbelianPetri.mainTheorem_of_47`: the theorem from 6 named statements, collected in `SurfaceBackground47` (of the original 14, `LMGeneration`, `ChiStructureZero`, `ImageOnCurve`, `HomCount`, `FlatInTrivial`, `DegreeDivisible`, `LMStableE` and `ExtensionStable` are proved, and `CanonicalMap` is reduced to `CanonicalQuotientOnCurve`, a nonzero map on the curve) |
 | axioms | `propext`, `Classical.choice`, `Quot.sound`; no `sorry` |
-| named statements | 1 construction (CanonicalMap), 2 big theorems (Bogomolov, Mukai), 3 of the thesis's own arguments (Prop314, Prop315, InfinitesimalCriterion) |
+| named statements | 1 construction (CanonicalQuotientOnCurve), 2 big theorems (Bogomolov, Mukai), 3 of the thesis's own arguments (Prop314, Prop315, InfinitesimalCriterion) |
 | content addresses | [`registry/`](registry/): the theorem is recorded by [CA](https://github.com/proofinity-it/CA) as *conditional* on 6 open points |
 
 A named statement is a `Prop` with a reference to the thesis. It enters as a
