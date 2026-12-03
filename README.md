@@ -14,8 +14,8 @@ abeliane*, PhD thesis, Sapienza Università di Roma, 2000 (advisor G. Pareschi).
 ## Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_29` proves it from 21 named statements about the
-surface, collected in `SurfaceBackground29`. A named statement is a `Prop` with a
+`AbelianPetri.mainTheorem_of_30` proves it from 20 named statements about the
+surface, collected in `SurfaceBackground30`. A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry`.
@@ -28,7 +28,6 @@ The named statements:
 | `chi X L = n` | h¹(H) = h²(H) = 0 | | standard |
 | `ChiStructureZero` | χ(𝒪_X) = 0 | | standard |
 | `DegreeDivisible` | c₁(F)·H ∈ 2χ(H)ℤ, i.e. NS(X) = ℤH | hypothesis | standard |
-| `PushedIdealDegreeNonneg` | c₁(i_*I)·H ≥ 0 for an ideal I on an integral point or curve Z ⊂ X | | standard |
 | `PushedDegree` | c₁(i_*A)·H = C·H = 2χ(H) | | standard |
 | `CurveQuotientZeroDim` | i_*A / Q has zero-dimensional support for Q ≠ 0 | | standard |
 | `FlatInTrivial` | a subsheaf of 𝒪^m with c₁·H = 0 lies in some 𝒪^k, k = its rank | | standard |
@@ -113,17 +112,18 @@ Chapter 3:
   `HomIsOne` derived.
 - `Chapter3End.lean`: the rest of `HomIsOne` from `CanonicalMap`, `Prop314`,
   `ExtensionStable`, `Prop315`, `StableIsSimple` and `HomCount`.
-- `TorsionDevissage.lean`: `TorsionDegreeNonneg` (a coherent sheaf of rank 0
-  has c₁·H ≥ 0) from `PushedIdealDegreeNonneg`, by the dévissage of coherent
-  sheaves (Stacks 01YG): the property passes to extensions since rank and c₁·H
-  are additive.
+- `TorsionDegree.lean`: **`TorsionDegreeNonneg` proved** (a coherent sheaf of
+  rank 0 has c₁·H ≥ 0, for L ample). Its support is a proper closed subset of
+  the surface; in dimension 0, c₁·H = 0; in dimension 1, c₁·H = Σ m_Z (L·Z)
+  over the curves Z of the support (Stacks 0BEN), and (L·Z) > 0 for L ample
+  (Stacks 0BEV).
 - `StableSimple.lean`: `StableIsSimple` from `MonoEndIsIso`. Proved: a nonzero
   endomorphism of a μ_H-stable sheaf is injective (`mono_of_isMuStable`, the
   slope argument), using that a rank-0 subsheaf of a torsion-free sheaf is 0
   (`isZero_of_mono_torsionFree`).
 
 The main theorem is restated after each reduction (`mainTheorem_of`,
-`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_29`); the last one is
+`_of_fine`, `_of_finer`, `_of_finest`, `_of_21` … `_of_28`, `_of_30`); the last one is
 the current state.
 
 ## Points in the thesis the formalization settles or isolates

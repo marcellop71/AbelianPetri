@@ -19,4 +19,4 @@ import AbelianPetri.CurveSheaf
 import AbelianPetri.TrivialSemistable
 import AbelianPetri.CurveQuotient
 import AbelianPetri.StableSimple
-import AbelianPetri.TorsionDevissage
+import AbelianPetri.TorsionDegree
