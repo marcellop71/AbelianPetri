@@ -46,6 +46,5 @@ elsewhere, `.lake/packages/<name>` may be a symbolic link to that checkout: Lake
 accepts it when its `origin` remote and `HEAD` match `lake-manifest.json`, and
 nothing upstream is rebuilt. The project imports a few Stacks modules that a
 build of Stacks's default targets does not produce (the theorem of the cube,
-`TorsionQuasicoherent.Quotient`); `lake build` builds them on first use. The project imports a few Stacks modules that a
-build of Stacks's default targets does not produce (the theorem of the cube,
-`TorsionQuasicoherent.Quotient`); `lake build` builds them on first use.
+`TorsionQuasicoherent.Quotient`, first-order deformations, Serre duality on curves,
+coherent dévissage); `lake build` builds them on first use.
