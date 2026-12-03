@@ -76,6 +76,8 @@ attribute [open_point "a two-term complex of finite free modules computing h⁰ 
   Sard.H0TwoTermComplex
 attribute [open_point "the reduced W^r_d / Petri stratum in the relative Picard scheme over |L|, with a Poincaré family étale-locally"]
   OpenBNStratumPoincare
+attribute [open_point "the stalks of R²pr₁_*M are killed by the maximal ideal (K(L) is reduced)"]
+  OpenKLStalkReduced
 attribute [open_point "0 → j_*j^*A_ε → A_ε → j_*j^*A_ε → 0 on a first-order deformation (flatness)"]
   Sard.EpsSequence
 attribute [open_point "the universal curve over 𝔸ⁿ restricted along dualPt c u is V(t + εu)"]
@@ -419,6 +421,11 @@ attribute [publish "an irreducible curve in an infinite K(L) would have C² = 0,
   openKLCurveIsotropic
 attribute [publish "K(L) is closed: the ℂ-points of supp R²pr₁_*M"] openKLClosed
 attribute [publish "ChiKernelLe from the seesaw's local half and K(L) reduced"] openKLChiKernelLe_of_seesaw
+attribute [publish "the seesaw, local half: trivial on every fibre ⇒ trivial near each point of the base"]
+  seesawOpen
+attribute [publish "K(L) is finite for L ample"] openKLFinite
+attribute [publish "the thesis theorem conditional on ChiKernelLe (superseded)"]
+  mainTheorem_of_openPoints_chiKernel
 attribute [publish "ChiKernelLe from K(L) finite and length ≤ 1"] openKLChiKernelLe_of_finite
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence

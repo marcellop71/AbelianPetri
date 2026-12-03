@@ -34,11 +34,13 @@ and translations by it preserve the base locus and act freely on its points ([pr
 Its order is at least $\chi(L)^2 = n^2$ by Mumford's argument on $X \times X$ with
 $M = \mu^* L \otimes \mathrm{pr}_2^* L^\vee$: the shear $(x, y) \mapsto (x + y, y)$ carries
 $\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee$ to $M$ (proved), and Künneth $\chi(\mathrm{pr}_1^* L \otimes \mathrm{pr}_2^* L^\vee) = \chi(L)\chi(L^\vee)$ is
-[proved](Results#bert) (Leray along the second factor). What is left:
+[proved](Results#bert) (Leray along the second factor). $R^i \mathrm{pr}_{1*} M$ vanishes for $i \ne 2$ and $R^2$ lives on
+$K(L)$, which is closed and finite (all [proved](Results#bert)); $\chi(M) \le |K(L)|$ follows once
+each stalk has length one. What is left:
 
-::: Named statement | kl | Leray along the first factor | ChiKernelLe
-$\chi(M) \le |K(L)|$: the higher direct images $R^i \mathrm{pr}_{1*} M$ live on $K(L)$, only for
-$i = 2$, with length one at each point.
+::: Named statement | kl | $K(L)$ is reduced | MumfordRTwoStalkReduced
+The maximal ideal of $\mathcal{O}_{X,x}$ kills the stalk of $R^2 \mathrm{pr}_{1*} M$ at each point
+$x \in K(L)$; this is the reducedness of $K(L)$ (Cartier, characteristic $0$).
 :::
 
 Over $\mathbb{A}^n = H^0(L)$ the universal curve $V(\sum x_i b_i) \subset X \times \mathbb{A}^n$ is

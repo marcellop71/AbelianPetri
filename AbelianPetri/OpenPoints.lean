@@ -54,6 +54,7 @@ import AbelianPetri.SardH0BaseChange
 import AbelianPetri.SardH0Proof
 import AbelianPetri.KLClosed
 import AbelianPetri.KLFinite
+import AbelianPetri.KLSeesaw
 
 /-!
 # The named statements as closed propositions
@@ -1100,9 +1101,24 @@ theorem mainTheorem_of_openPoints_twoTerm (hler : OpenKLChiKernelLe) (hC : Sard.
 theorem h0TwoTermComplex : Sard.H0TwoTermComplex :=
   Sard.h0TwoTermComplex_of Sard.h0BaseChangeComplex
 
-/-- **The thesis's theorem, conditional on the 3 open points left.** -/
-theorem mainTheorem_of_openPoints (hler : OpenKLChiKernelLe) (hS : OpenBNStratumPoincare)
+/-- The theorem conditional on 3 open points, `ChiKernelLe` among them. -/
+theorem mainTheorem_of_openPoints_chiKernel (hler : OpenKLChiKernelLe) (hS : OpenBNStratumPoincare)
     (hp : OpenPareschi18Split) : MainTheorem :=
   mainTheorem_of_openPoints_twoTerm hler h0TwoTermComplex hS hp
+
+/-- **The seesaw's local half is proved.** -/
+theorem seesawOpen : KL.SeesawOpen := KLSeesaw.seesawOpen
+
+/-- **`K(L)` is finite.** -/
+theorem openKLFinite : OpenKLFinite := openKLFinite_of_seesaw seesawOpen
+
+/-- **`OpenKLChiKernelLe` from `K(L)` reduced alone.** -/
+theorem openKLChiKernelLe_of_stalkReduced (hred : OpenKLStalkReduced) : OpenKLChiKernelLe :=
+  openKLChiKernelLe_of_seesaw seesawOpen hred
+
+/-- **The thesis's theorem, conditional on the 3 open points left.** -/
+theorem mainTheorem_of_openPoints (hred : OpenKLStalkReduced) (hS : OpenBNStratumPoincare)
+    (hp : OpenPareschi18Split) : MainTheorem :=
+  mainTheorem_of_openPoints_chiKernel (openKLChiKernelLe_of_stalkReduced hred) hS hp
 
 end AbelianPetri

@@ -1426,6 +1426,37 @@
   "kind": "definition",
   "description": "K(L) = {a : t_a^*L ≅ L} has at least χ(L)² points"},
  {"type_hash":
+  "0b23fa9bfbb070e032178a4a3fb579b35b06b5403e6865b1869b627e13451794",
+  "type_deps":
+  ["CategoryTheory.Over",
+   "AlgebraicGeometry.Spec",
+   "AlgebraicGeometry.Scheme",
+   "Complex.commRing",
+   "CategoryTheory.instCategoryOver",
+   "Stacks.Ample.IsInvertibleModule",
+   "AbelianPetri.KL.MumfordRTwoStalkReduced",
+   "CategoryTheory.Over.left",
+   "CategoryTheory.GrpObj",
+   "AlgebraicGeometry.IsAbelianVariety",
+   "Nat",
+   "CommRingCat.of",
+   "AbelianPetri.OnEverySetting",
+   "AlgebraicGeometry.Scheme.instCategory",
+   "AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme",
+   "Complex",
+   "AlgebraicGeometry.Scheme.Modules",
+   "Complex.instField"],
+  "stmt": "v2BCNmTM3JZu5Ca63zehVxNXHW5RHypz2TmQ5LcSDNe",
+  "status": "open",
+  "ref": "CjQxSSq5mbPAZbFcmK2ufpTYvReHdkz2cm6jEBJ2ydkD",
+  "pp_type":
+  "AbelianPetri.OnEverySetting fun X x x_1 L x_2 x_3 => AbelianPetri.KL.MumfordRTwoStalkReduced X L",
+  "name": "AbelianPetri.OpenKLStalkReduced",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "definition",
+  "description":
+  "the stalks of R²pr₁_*M are killed by the maximal ideal (K(L) is reduced)"},
+ {"type_hash":
   "11d9f9824503638b7ec266851c5a8554e0cb7e161bdf230306d8983180d2fb23",
   "type_deps":
   ["CategoryTheory.Over",
@@ -9981,21 +10012,21 @@
   "description":
   "the thesis theorem from 8 named statements, Prop 1.8 on explicit families"},
  {"type_hash":
-  "cc48dac46c99cb651a3471897be8a2d50ca756a37d5fd0762b3437a43cda105e",
+  "c7972e0b6506877fd3d40273adb41854c11f97432ef0105a2af08d186d818279",
   "type_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.MainTheorem",
-   "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "stmt": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
   "status_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
-   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "ref": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
   "pp_type":
-  "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints",
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
@@ -10074,6 +10105,26 @@
   "module": "AbelianPetri.OpenPoints",
   "kind": "theorem",
   "description": "the thesis theorem conditional on Bogomolov (superseded)"},
+ {"type_hash":
+  "cc48dac46c99cb651a3471897be8a2d50ca756a37d5fd0762b3437a43cda105e",
+  "type_deps":
+  ["AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.MainTheorem",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenPareschi18Split"],
+  "stmt": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "status_deps":
+  ["AbelianPetri.OpenBNStratumPoincare",
+   "AbelianPetri.OpenKLChiKernelLe",
+   "AbelianPetri.OpenPareschi18Split"],
+  "status": "conditional",
+  "ref": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "pp_type":
+  "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
+  "name": "AbelianPetri.mainTheorem_of_openPoints_chiKernel",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "the thesis theorem conditional on ChiKernelLe (superseded)"},
  {"type_hash":
   "2dee11109d8796fea1d0fcc0bd839d0112bae3fb2da6ffd8022b210498761d6a",
   "type_deps":
@@ -11220,7 +11271,8 @@
    "AbelianPetri.OpenKLFinite",
    "AbelianPetri.OpenKLChiKernelLe"],
   "stmt": "CVwinmGJ1ACPMdrmrwQkACgEEBZHiCrM9ZbxsQatNkze",
-  "status": "proved",
+  "status_deps": ["AbelianPetri.OpenKLStalkReduced"],
+  "status": "conditional",
   "ref": "CVwinmGJ1ACPMdrmrwQkACgEEBZHiCrM9ZbxsQatNkze",
   "pp_type":
   "AbelianPetri.OpenKLFinite → AbelianPetri.OpenKLStalkReduced → AbelianPetri.OpenKLChiKernelLe",
@@ -11235,7 +11287,8 @@
    "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.OpenKLChiKernelLe"],
   "stmt": "FEFeyxYi4PxyPdUYEd7bXEWGQ44W1sdpcfLhvNWjVW1Q",
-  "status": "proved",
+  "status_deps": ["AbelianPetri.OpenKLStalkReduced"],
+  "status": "conditional",
   "ref": "FEFeyxYi4PxyPdUYEd7bXEWGQ44W1sdpcfLhvNWjVW1Q",
   "pp_type":
   "AbelianPetri.KL.SeesawOpen → AbelianPetri.OpenKLStalkReduced → AbelianPetri.OpenKLChiKernelLe",
@@ -11278,6 +11331,17 @@
   "kind": "theorem",
   "description":
   "an irreducible curve in an infinite K(L) would have C² = 0, against NS = ℤL"},
+ {"type_hash":
+  "539dce0c5622c88ea5ad166cb8e2cd693c4218489da6b631a396c665bc4b77bc",
+  "type_deps": ["AbelianPetri.OpenKLFinite"],
+  "stmt": "9UriLNHJTWwX8Na4pjY4qBRZvhVi234uYogSsv6G9qwA",
+  "status": "proved",
+  "ref": "9UriLNHJTWwX8Na4pjY4qBRZvhVi234uYogSsv6G9qwA",
+  "pp_type": "AbelianPetri.OpenKLFinite",
+  "name": "AbelianPetri.openKLFinite",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description": "K(L) is finite for L ample"},
  {"type_hash":
   "fe478480423d0c4c86a4ffd2d1f642ca7a89509e42493c314be7b72a9eaeacd1",
   "type_deps": ["AbelianPetri.OpenKLGlobalVanishM"],
@@ -12061,6 +12125,18 @@
   "module": "AbelianPetri.RRFinite",
   "kind": "theorem",
   "description": "Riemann–Roch spaces are finite dimensional"},
+ {"type_hash":
+  "30640e26b68d2a4abed4842d02b238c203d9193dc577367c0e15bf0d2e3fdf06",
+  "type_deps": ["AbelianPetri.KL.SeesawOpen"],
+  "stmt": "53J28sDoRjJGQc4FhUtoB4FK1ycKLt6Ns1ySmomLD6E",
+  "status": "proved",
+  "ref": "53J28sDoRjJGQc4FhUtoB4FK1ycKLt6Ns1ySmomLD6E",
+  "pp_type": "AbelianPetri.KL.SeesawOpen",
+  "name": "AbelianPetri.seesawOpen",
+  "module": "AbelianPetri.OpenPoints",
+  "kind": "theorem",
+  "description":
+  "the seesaw, local half: trivial on every fibre ⇒ trivial near each point of the base"},
  {"type_hash":
   "153b1e4121fed26bdae33e0e4b8f39bddf9586eeb2a6f236d072b08136bc07a6",
   "type_deps":
