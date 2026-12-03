@@ -184,7 +184,7 @@ $\mathcal{O}^k \subseteq \mathcal{O}^m$, the complement maps isomorphically onto
 $F \to F/G$ extends a quotient of $\mathcal{O}^m$, against minimality.
 :::
 
-::: Theorem | p315 | Prop. 3.15: every map is a multiple of the canonical one | Prop315 P315.prop315_of_canonicalSequence P315.homIsOne_of_canonicalSequence
+::: Theorem | p315 | Prop. 3.15: every map is a multiple of the canonical one | Prop315 prop315_of_canonicalSequence homIsOne_of_canonicalSequence
 Given the [canonical sequence](Named-statements#cs) and [Bogomolov's
 inequality](Named-statements#bog), every $\varphi \colon E_{C,A} \to i_*(A^\vee \otimes K_C)$ is a
 multiple of the canonical map, so $\hom(E_{C,A}, i_*(A^\vee \otimes K_C)) = 1$.
