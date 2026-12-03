@@ -1,7 +1,8 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
+`MainTheoremFull` (`CanonicalExists.lean`) adds the thesis's `ρ < 0` clause to part 2 and follows from
+`MainTheorem` (`mainTheoremFull_of_mainTheorem`). `AbelianPetri.mainTheorem_of_openPoints` proves it from 3 named statements about `(X, L, n)` (`OpenPoints.lean`; `mainTheorem_of_64`
 in `PareschiExplicit.lean` with `BasePointsClosed`, now proved). Of
 the original 14 every one is proved or no longer needed except `CanonicalMap` (now
 `TwistFamily`: the cokernel is proved to be `i_*N` with `N` invertible of the right degree,

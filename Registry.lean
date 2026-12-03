@@ -158,6 +158,15 @@ attribute [publish "the thesis theorem from the 14 named statements"] mainTheore
 attribute [publish "the thesis theorem from the 13 named statements left"] mainTheorem_of_39
 attribute [publish "the thesis theorem, conditional on the 3 open points left"]
   mainTheorem_of_openPoints
+attribute [publish "Petri property with the ρ < 0 clause of part 2 (thesis p. 1, both clauses)"]
+  MainTheoremFull
+attribute [publish "the full statement follows from MainTheorem (Riemann–Roch, a canonical divisor exists)"]
+  mainTheoremFull_of_mainTheorem
+attribute [publish "the full statement, conditional on the 3 open points left"]
+  mainTheoremFull_of_openPoints
+attribute [publish "a canonical divisor exists on a smooth projective curve over ℂ"]
+  exists_isCanonicalDivisor
+attribute [publish "the Petri condition forces ρ ≥ 0"] rho_nonneg_of_petri
 attribute [publish "LMGeneration, proved"] lmGeneration
 attribute [publish "OpenLMGeneration, proved"] openLMGeneration
 attribute [publish "χ(𝒪_X) = 2 - h¹(𝒪_X) on an abelian surface"] chi_unit_eq

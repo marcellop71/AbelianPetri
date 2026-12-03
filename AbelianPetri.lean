@@ -96,3 +96,4 @@ import AbelianPetri.SardH0Proof
 import AbelianPetri.KLClosed
 import AbelianPetri.KLFinite
 import AbelianPetri.KLSeesaw
+import AbelianPetri.CanonicalExists
