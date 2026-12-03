@@ -10,3 +10,7 @@ import AbelianPetri.Stability
 import AbelianPetri.Chapter3Steps
 import AbelianPetri.Homogeneous
 import AbelianPetri.Chapter3End
+import AbelianPetri.Prop21
+import AbelianPetri.NoFlat
+import AbelianPetri.SameRank
+import AbelianPetri.KernelCurve

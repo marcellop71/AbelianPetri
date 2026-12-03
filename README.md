@@ -134,7 +134,42 @@ needed 85 Stacks modules that MMP had not built (`Curves.ZetaFunction` and its
      L(D) embeds in L(div s), which is the image of H⁰(C, L), finite by Serre.
      `basePointRemoval` (`BasePoints.lean`): D′ = D − B with B(x) the minimum
      of ord_x φ + D(x) over the nonzero φ ∈ L(D). `mainTheorem_of_finer`
-     now rests only on the surface statements of `SurfaceBackgroundFiner`. That means Prop 3.1 (every
+     now rests only on the surface statements of `SurfaceBackgroundFiner`.
+   - `AbelianPetri/Prop21.lean`: Proposizione 2.1 derived
+     (`lazarsfeldMukaiStable_of`) from `LMConstruction` (p. 8–9 without
+     stability), `DegreeDivisible`, χ(H) = n and `LMNoFlatSubsheaf` (a nonzero
+     subsheaf of E^∨ has c₁·H < 0). The argument is the dual of the thesis's and
+     avoids homogeneous sheaves (4.13, 4.15); the sketch of `LMNoFlatSubsheaf`
+     is in the module docstring. `mainTheorem_of_finest` is the theorem with
+     this split.
+   - `AbelianPetri/NoFlat.lean`: `LMNoFlatSubsheaf` derived
+     (`lmNoFlatSubsheaf_of`) from five standard statements. `TrivialSemistable`:
+     𝒪^m is semistable. `FlatInTrivial`: a degree-0 subsheaf of 𝒪^m lies in some
+     𝒪^k of the same rank. `H0Detects`: H⁰(F) = 0 means no nonzero 𝒪^k → F.
+     `KernelToCurve`: the kernel of a nonzero 𝒪^k → i_*A has rank k and
+     c₁·H = −H². `SameRankSubsheaf`: a same-rank subsheaf has smaller or
+     equal c₁·H. `rk_eq_zero_of_isZero` is proved. `H0Detects` is proved for
+     X proper over ℂ (`h0Detects`: Serre finiteness, H⁰ = Γ(X, F), and a map
+     out of 𝒪^k is k sections), so `SurfaceBackground21` no longer lists it.
+   - `AbelianPetri/SameRank.lean`: `SameRankSubsheaf` derived
+     (`sameRankSubsheaf_of`) from one statement, `TorsionDegreeNonneg` (a
+     coherent sheaf of rank 0 has c₁·H ≥ 0). The rest is proved from Stacks:
+     χ is additive (Tag 08AA), L ⊗ − is exact and keeps coherence, cokernels
+     of coherent sheaves are coherent (Tag 01BY), so c₁·H is additive
+     (`degH_add_of_shortExact`). Rank additivity `rankAdditive` is proved
+     (Tag 0HAI, and a coherent sheaf has finite rank,
+     `rank_lt_aleph0_of_isCoherent`). `SurfaceBackground22` and
+     `mainTheorem_of_22` carry this split: 20 named statements.
+   - `AbelianPetri/KernelCurve.lean`: `KernelToCurve` derived
+     (`kernelToCurve_of`) from `TrivialDegreeZero` (c₁(𝒪^k)·H = 0, i.e.
+     χ(𝒪_X) = 0) and `CurveSubsheaf` (a nonzero coherent subsheaf of i_*A has
+     rank 0 and c₁·H = C·H = 2χ(H)), through 0 → ker φ → 𝒪^k → coim φ → 0.
+     Proved here: 𝒪^k is coherent of rank k, and i_*A is coherent (Stacks
+     02O5). `SurfaceBackground23` and `mainTheorem_of_23`: 21 named
+     statements, each narrower than the one it replaces.
+   - `Numerics.lean` is a module (`module`, `@[expose] public section`), so
+     the build has no warnings from this project.
+     `mainTheorem_of_21` is the theorem with this split. That means Prop 3.1 (every
      φ : E → i_*(A^∨⊗K) is onto), Prop 3.3 (ker φ is homogeneous), Prop
      3.14/3.15 (ker φ is trivial when χ > 0) and simplicity of E (from
      2.1), with Mukai's chapter 4 as named statements. Then prove the steps

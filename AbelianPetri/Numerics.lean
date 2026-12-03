@@ -3,7 +3,9 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
 
 /-!
 # The arithmetic of chapters 1 and 2
@@ -22,6 +24,8 @@ base-point-free line bundle on `C` of degree `d` with `h = h⁰(C, A)`, and
 Everything below is a statement about these integers. The geometry that
 produces them is elsewhere; here the thesis's computations are checked.
 -/
+
+@[expose] public section
 
 namespace AbelianPetri
 
@@ -125,3 +129,5 @@ theorem rho_at_g_sub_one (g r : ℤ) : rho g r (g - 1) = g - (r + 1) ^ 2 := by
   unfold rho; ring
 
 end AbelianPetri
+
+end
