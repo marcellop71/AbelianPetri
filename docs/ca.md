@@ -22,7 +22,7 @@ coordinating.
 
 | status | declarations |
 |---|---|
-| open | 4 named statements, each closed over the setting: `OpenCokernelClass`, `OpenSmoothGenerically`, `OpenSardStep`, `OpenPareschi18Normal` (`OpenPoints.lean`); `OpenCokernelOnCurve`, `OpenCanonicalSequence`, `OpenPareschi18` and `OpenInfinitesimalCriterion` follow from them; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved; `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published, nothing current depends on them |
+| open | 4 named statements, each closed over the setting: `OpenCokernelClass`, `OpenBertiniInput`, `OpenSardStep`, `OpenPareschi18Normal` (`OpenPoints.lean`); `OpenCokernelOnCurve`, `OpenSmoothGenerically`, `OpenCanonicalSequence`, `OpenPareschi18` and `OpenInfinitesimalCriterion` follow from them; `OpenChiEndFormula`, `OpenBogomolovSemistable`, `OpenFlatInTrivial`, `OpenDegreeDivisible`, `OpenLMStability`, `OpenExtensionStable` are proved; `OpenMukaiKernelHomogeneous`, `OpenProp314`, `OpenCanonicalQuotientOnCurve` stay published, nothing current depends on them |
 | conditional | `mainTheorem_of_openPoints`: the theorem, with the 4 open points as `status_deps` |
 | proved | the reductions proved so far (`adjunction_of`, `lmConstruction_of`, `monoEndIsIso`, …), each an implication from its hypotheses |
 | definition | `MainTheorem` |

@@ -1,10 +1,10 @@
 # Status
 
 `AbelianPetri.MainTheorem : Prop` (`Statement.lean`) states the theorem.
-`AbelianPetri.mainTheorem_of_54` proves it from 4 named statements, collected in
-`SurfaceBackground54` (`NormalSections.lean`). Of the original 14 every one is proved or no longer
+`AbelianPetri.mainTheorem_of_55` proves it from 4 named statements, collected in
+`SurfaceBackground55` (`CharZeroBertini.lean`). Of the original 14 every one is proved or no longer
 needed except `CanonicalMap` (now `CokernelClass`: the cokernel is proved to be `i_*N`, what is left is the class of `N`) and `InfinitesimalCriterion`
-(chapter 1, split into `SmoothGenerically`, `SardStep` and `Pareschi18Normal`, with Lemma 1.10
+(chapter 1, split into `BertiniInput` (Bertini proved), `SardStep` and `Pareschi18Normal`, with Lemma 1.10
 proved). A named statement is a `Prop` with a
 thesis reference. It enters as a hypothesis, not an axiom, so the hypothesis list
 is exactly what the theorem still rests on. `#print axioms` shows only `propext`,
@@ -15,7 +15,7 @@ is exactly what the theorem still rests on. `#print axioms` shows only `propext`
 | statement | content | thesis | kind |
 |---|---|---|---|
 | `CokernelClass` | the map ι : 𝒪^h → E_{C,A} dual to E^∨ ⊂ 𝒪^h is a monomorphism (`mono_lmIota`) and its cokernel is i_*N for some N on C (`cokernel_lmIota_mem_essImage`); left: N is invertible with [N] + [A] = [L\|_C] (classically 𝓔xt¹(i_*A, 𝒪_X) ≅ i_*(A^∨ ⊗ L\|_C)); gives `CokernelOnCurve` and `CanonicalSequence` | p. 8, §3 | construction |
-| `InfBN.SmoothGenerically` | the generic C ∈ \|L\| is smooth of genus n + 1 | p. 1 | Bertini (the library's needs φ_L an immersion) |
+| `BertiniInput` | \|L\| is base-point-free for n ≥ 3 (a (1, n) polarisation with NS = ℤL), and the generic C ∈ \|L\| is smooth for n = 2 (4 base points, members transversal there); gives `SmoothGenerically` through Bertini in characteristic 0 (`CharZeroBertini.forGeneral_smooth_of_charZero`, proved) | p. 1 | geometry of (1, n) polarisations |
 | `InfBN.SardStep` | if Petri fails on a dense set of curves, some failing (C, A) has every embedded first-order deformation of C ⊂ X extending with A and its sections | Cor 1.9 | families: relative W^r_d, generic smoothness, translations of C |
 | `InfBN.Pareschi18Normal` | for the Costruzione of p. 11, a map `deform` from normal sections u ∈ H⁰(N_C) to embedded first-order deformations with: A extends along `deform u` ⇒ ν(u) kills im δ(C, A), where ν : H⁰(N_C) ≅ H⁰(ω_C) ≅ H¹(𝒪_C)^∨ (Serre duality, `nu_separates`); gives `Pareschi18` | Prop 1.8 [Pareschi] | first-order deformations V(t + εũ), a Čech computation |
 

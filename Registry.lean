@@ -59,6 +59,8 @@ attribute [open_point "Prop 1.8 [Pareschi]: δ(C, A) w ≠ 0 gives a first-order
   OpenPareschi18
 attribute [open_point "Prop 1.8 on normal sections: A extending along the deformation of u ∈ H⁰(N_C) forces ν(u) ⊥ im δ(C, A), ν = Serre duality"]
   OpenPareschi18Normal
+attribute [open_point "|L| is base-point-free for n ≥ 3, and its generic member is smooth for n = 2"]
+  OpenBertiniInput
 attribute [open_point "hom(E, i_*(A^∨ ⊗ K_C)) = 1 from End(E) = ℂ (§3)"]
   OpenHomCount
 attribute [open_point "Bogomolov: λ ≥ 0 for μ_H-semistable sheaves"]
@@ -200,6 +202,13 @@ attribute [publish "the thesis theorem conditional on Pareschi18 (superseded)"]
   mainTheorem_of_openPoints_deformations
 attribute [publish "the normal bundle i^*L of a smooth C ∈ |L| on an abelian surface is ω_C"]
   InfBN.normalIsCanonical
+attribute [publish "Bertini in characteristic 0 for a base-point-free linear system (no immersion hypothesis)"]
+  CharZeroBertini.forGeneral_smooth_of_charZero
+attribute [publish "for |L| base-point-free the generic C_t is smooth of genus n + 1"]
+  GenericAlg.genericSmoothCurve_of_generates
+attribute [publish "the thesis theorem from 4 named statements, Bertini proved"] mainTheorem_of_55
+attribute [publish "the thesis theorem conditional on SmoothGenerically (superseded)"]
+  mainTheorem_of_openPoints_smooth
 attribute [publish "the thesis theorem conditional on the canonical sequence (superseded)"]
   mainTheorem_of_openPoints_sequence
 attribute [publish "the thesis theorem conditional on Bogomolov (superseded)"]
