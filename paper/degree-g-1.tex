@@ -64,8 +64,11 @@ literature.
 \item The general fixed sheaf is locally free (\S\ref{sec:count}, proved here from standard
   facts on compactified Jacobians). Together these give \textbf{the case $r=1$, $d=g-1$}, and
   more: the generic $C$ has no theta-characteristic with two or more sections
-  (Theorem~\ref{thm:T}). What separates this from a finished proof is one quoted step, stated in
-  \S\ref{sec:open}(1), and the absence of any outside check.
+  (Theorem~\ref{thm:T}). The argument is complete on paper; it has had no outside check (\S\ref{sec:open}(1)).
+\item For $r\ge2$ a partial result (\S\ref{sec:tame}): if $2n\ge(r+2)^2+1$, on the generic
+  $C$ the Petri map is injective at every $A$ of degree $g-1$ at which the tangent cone of
+  the theta divisor, restricted to $H^1(\cO_X)$, has distinct roots. The remaining $A$ (a repeated root, or the
+  restriction vanishing) are not settled.
 \item A complement, not used in the proof: the general symmetric curve on the dual surface is
   smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
@@ -347,6 +350,33 @@ $j=j(\hQ)$; $j=0$ iff $\hQ$ is locally free. $\Pic^0(F)$ acts on $\overline J(F)
 product, the stabilizer of $\hQ$ has Lie algebra $\kappa=\ker\bigl(H^1(\cO_F)\to
 H^1(\mathcal{E}nd\,\hQ)\bigr)$, so the orbit of $\hQ$ has dimension $g-j$.
 
+\begin{lem}[proved here]\label{lem:pairing}
+For every $t=(F,\hQ)\in\widehat M$, $\ \mathrm{im}\,d\hat\pi_t\subset\mathrm{Ann}(\kappa)\subset
+H^0(\omega_F)$, the annihilator of $\kappa\subset H^1(\cO_F)$ for the Serre pairing.
+\end{lem}
+\begin{proof}
+Let $U\subset\widehat M$ be the dense open set of sheaves that are locally free on their
+support. For $t=(F,j_*L)\in U$ the local-to-global spectral sequence, with
+$\mathcal{E}xt^q(j_*L,j_*L)=\wedge^qN_F$, gives
+$0\to H^1(\cO_F)\to\Ext^1(j_*L,j_*L)\to H^0(N_F)\to0$ and $\Ext^2=H^1(N_F)$; the first map
+is the infinitesimal action, the second is $d\hat\pi$ (surjective: the relative Picard scheme
+is smooth over the base), and the Yoneda product of $a\in H^1(\cO_F)$ with $e$ is the cup
+product $a\cup d\hat\pi(e)\in H^1(N_F)$. The trace $H^1(N_F)=\Ext^2\to H^2(\cO_{\hX})$ is an
+isomorphism (dual to $H^0(\cO_{\hX})\cong\Hom(j_*L,j_*L)$) and does not depend on $L$, because
+$R\mathcal{H}om(j_*L,j_*L)\cong R\mathcal{H}om(j_*\cO_F,j_*\cO_F)$ compatibly with products
+and trace. Hence there is an isomorphism of vector bundles on the base,
+$\lambda\colon R^1\hat\pi_*\cO\to\Omega^1_{\widehat{\mathbb{B}}}$, a non-zero multiple of the
+Serre pairing on each fibre, such that on $U$
+\[
+\omega(V_a,\ \cdot\ )=\hat\pi^*\lambda(a)
+\]
+for every local section $a$ of $R^1\hat\pi_*\cO$, where $V_a$ is the vector field of the
+infinitesimal action, $V_a(F,\hQ)=a\cdot\mathrm{id}\in\Ext^1(\hQ,\hQ)$. Both sides are
+holomorphic $1$-forms on the smooth variety $\widehat M$ (over the open set where $a$ is
+defined), so the identity holds on all of it. At a point where $a(F)\in\kappa$ we have
+$V_a=0$, so $\lambda(a)$ vanishes on $\mathrm{im}\,d\hat\pi$.
+\end{proof}
+
 \begin{lem}[proved here]\label{lem:tangent}
 Let $F\in|N|^\varepsilon$ and let $\pm$ denote the eigenspaces of $\iota$.
 \begin{enumerate}[leftmargin=2em]
@@ -363,14 +393,10 @@ Let $F\in|N|^\varepsilon$ and let $\pm$ denote the eigenspaces of $\iota$.
 $\iota=-1$ on $H^1(\cO_{\hX})$, the invariant sections are $H^0(N)^\varepsilon/\langle s\rangle$,
 the tangent space of $|N|^\varepsilon$. The pairing takes values in
 $H^1(\cO_F(F))\cong H^2(\cO_{\hX})$, on which $\iota$ is trivial.
-(2) Under the symplectic form and Serre duality, $d\hat\pi\colon\Ext^1(\hQ,\hQ)\to
-H^0(\omega_F)$ is the transpose of the infinitesimal action $H^1(\cO_F)\to
-H^1(\mathcal{E}nd\,\hQ)\subset\Ext^1(\hQ,\hQ)$, whose kernel is $\kappa$; so
-$\mathrm{im}\,d\hat\pi=\mathrm{Ann}(\kappa)$. (This is the one step quoted and not proved
-here, see \S\ref{sec:open}; only the inclusion $\subset$, hence the inequality $\le$ in the
-statement, is used below.) As $d\hat\pi$ is equivariant,
-$d\hat\pi(E_+)=\mathrm{Ann}(\kappa)^+$, which by (1) is the annihilator of $\kappa^+$ in
-$H^0(\omega_F)^+$.
+(2) By Lemma~\ref{lem:pairing}, $\mathrm{im}\,d\hat\pi\subset\mathrm{Ann}(\kappa)$. Since
+$\hat\sigma$ covers $\iota$ on the base, $d\hat\pi(E_+)\subset\mathrm{Ann}(\kappa)\cap
+H^0(\omega_F)^+$, which by (1) is the annihilator of $\kappa^+$ in $H^0(\omega_F)^+$, of
+dimension $h-1-\dim\kappa^+$ ($\kappa$ is $\iota$-stable because $\hQ$ is fixed).
 (3) $\hat\sigma(\hQ\otimes L)=\hat\sigma(\hQ)\otimes\iota^*L^{-1}$, so $\hQ\otimes L$ is fixed
 iff $L\otimes\iota^*L$ stabilizes $\hQ$. On Lie algebras this is $v+\iota v\in\kappa$, that is
 $v\in H^1(\cO_F)^-\oplus\kappa^+$; modulo $\kappa$ this has dimension
@@ -393,7 +419,7 @@ proper closed subset of $\overline J(F)$, which is irreducible of dimension $g$ 
 integral with planar singularities (Altman--Iarrobino--Kleiman, Rego).
 \end{proof}
 
-\begin{thm}[proved here, modulo \S\ref{sec:open}(1)]\label{thm:T}
+\begin{thm}[proved here]\label{thm:T}
 The generic smooth curve $C$ of class $H$ has no theta-characteristic with two or more
 sections. In particular Claim~T holds, and with the theorem of the thesis the Petri map is
 injective on the generic $C$ for all line bundles with two sections, \emph{of every degree}.
@@ -414,25 +440,86 @@ section of $\cO_F(F)$ does not vanish at it; hence not every member of $|N|^\var
 through that point.
 \end{rem}
 
+\section{Higher rank: the case of distinct tangents}\label{sec:tame}
+
+For $r\ge2$ there is no symmetry, but the dual picture gives the Petri property on an open
+subset of each $W^r_{g-1}(C)$, defined by an explicit condition. Let $A$ have degree $g-1$ and $h^0(A)=m=r+1$. The
+tangent cone of the theta divisor of $C$ at $A$ is $\det$ of the matrix of linear forms on
+$H^1(\cO_C)$ given by $\mu_0$; restrict it to $H^1(\cO_X)\subset H^1(\cO_C)$:
+\[
+\delta_A(v)=\det P_v,\qquad P_v(s,t)=\langle v,\,s\,t\rangle,\quad s\in H^0(A),\
+t\in H^0(K_C\otimes A^{-1}),\ v\in H^1(\cO_X),
+\]
+a binary form of degree $m$. Since $D_A$ is the intersection of a translate of the theta
+divisor with $\Pic^0X$, $\ \mult_0D_A=m$ iff $\delta_A\not\equiv0$, and then $\delta_A$ is the
+tangent cone of $D_A$ at $0$.
+
+\begin{prop}[proved here, from the facts quoted]\label{prop:tame}
+Suppose $2n\ge(m+1)^2+1$. If $\delta_A$ has $m$ distinct roots, then $\hom(E_{C,A},Q)=1$, for
+every smooth $C$ of class $H$. More generally this holds whenever $\mult_0D_A=m$ and
+$\mathcal{E}nd(\hQ)$ is the structure sheaf of the blow-up of $D_A$ at $0$.
+\end{prop}
+\begin{proof}
+Let $R=\cO_{D,0}$, of multiplicity $m$, and $M=\hQ_0$, with $\dim M/\mathfrak{m}M=m$. For a
+general linear form $x$, $\ell(M/xM)=m$, so $\mathfrak{m}M=xM$, and $M$ is a module over the
+blow-up ring $R^{(1)}=R[\mathfrak{m}/x]$. If $\delta_A$ has distinct roots the point is
+ordinary, $R^{(1)}$ is the normalization and $\mathrm{End}(M)=R^{(1)}$. Then
+$\Hom(\mathfrak{m}M,M)=x^{-1}\mathrm{End}(M)=x^{-1}R^{(1)}$, so
+\[
+\Hom(E,Q)=\Hom(\mathfrak{m}_0\hQ,\hQ)=H^0(D^{(1)},\cO(\mathcal{E})),
+\]
+where $D^{(1)}\equiv\pi^*D-m\mathcal{E}$ is the strict transform on the blow-up
+$\pi\colon Y\to\hX$ at $0$, with exceptional curve $\mathcal{E}$. From
+$0\to\cO_Y(\mathcal{E}-D^{(1)})\to\cO_Y(\mathcal{E})\to\cO_{D^{(1)}}(\mathcal{E})\to0$ and
+$h^0(\cO_Y(\mathcal{E}))=1$ it is enough that $H^1(\cO_Y(\mathcal{E}-D^{(1)}))=0$; by Serre
+duality ($K_Y=\mathcal{E}$) this is $H^1(\cO_Y(\pi^*D-m\mathcal{E}))$, which vanishes by
+Kawamata--Viehweg if $\pi^*D-(m+1)\mathcal{E}$ is nef and big: $2n>(m+1)^2$ and the Seshadri
+constant of $\widehat H$ is $\ge m+1$. By Bauer's formula \cite{BaS} for abelian surfaces of
+Picard number one, $\varepsilon(\widehat H)\ge 2n/\sqrt{2n+1}$, which is $\ge m+1$ when
+$2n\ge(m+1)^2+1$.
+\end{proof}
+
+\begin{thm}[proved here, from the facts quoted]\label{thm:tame}
+Let $r\ge1$ and $2n\ge(r+2)^2+1$. On the generic $C$, the Petri map is injective at every $A$
+of degree $g-1$ with $h^0(A)=r+1$ for which $\delta_A$ has distinct roots.
+\end{thm}
+\begin{proof}
+The set $\mathcal{T}$ of $(C,A)$ with $h^0(A)=r+1$ and $\delta_A$ with distinct roots is open
+in the relative Brill--Noether locus $\mathcal{W}^r\setminus\mathcal{W}^{r+1}$. On it
+$\hom(E,Q)=1$, so the Yoneda map $Y$ is injective and $\mathcal{T}$ is smooth of the expected
+dimension (Lemma~1.10 and \S3 of the thesis, which do not use $d\neq g-1$). By generic
+smoothness of $\mathcal{T}\to\mathbb{B}$, as in the thesis, the points of $\mathcal{T}$ where
+$\mu_0$ is not injective do not dominate the family of curves.
+\end{proof}
+
+When $\rho=g-(r+1)^2\ge0$, that is $n\ge r^2+2r$, the numerical condition holds for all
+$r\ge3$, and for $r=2$ except $n=8$ ($g=9$, $\rho=0$), where $\pi^*D-4\mathcal{E}$ is nef of
+self-intersection $0$. It fails, as it must, in the example of Prop.~\ref{prop:false}
+($n=4$, $m=3$).
+
 \section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{One quoted step in the case $r=1$.} In Lemma~\ref{lem:tangent}(2): for
-  $a\in H^1(\cO_F)$ and $e\in\Ext^1(\hQ,\hQ)$, the symplectic pairing of $a\cdot\mathrm{id}$
-  with $e$ equals the Serre pairing of $a$ with $d\hat\pi(e)\in H^0(\omega_F)$. It is the
-  computation that shows the support map is Lagrangian (Mukai, Donagi--Markman); I have not
-  located a statement covering non-locally-free sheaves on singular curves, which is the case
-  needed. Everything else in \S\S\ref{sec:fm}--\ref{sec:count} is now proved from cited
-  theorems. The identification $Y(\tau)=\partial W$ of Remark~\ref{rem:wronskian} is not used.
-\item \textbf{$r\ge2$, $d=g-1$.} By the argument of the thesis (Sard on the relative
-  Brill--Noether locus) it would suffice that the locus $\{\hom(E,Q)\ge2\}$ does not dominate
-  the family of curves. The symmetry used for $r=1$ exists only for theta-characteristics, and
-  for $r\ge2$ a kernel of $\mu_0$ does not force $A^2\cong K_C$. Remark~\ref{rem:Vm}
-  translates the condition: in the expected case it is that the family $V_{r+1}$ of curves
-  with an $(r+1)$-fold point at $0$ is obstructed at $D_A$. For this locus to dominate, the
-  obstructed part of $V_{r+1}$ must have dimension $\ge r(r+1)/2$; I can neither exclude this
-  nor produce it. What is missing is a way to use that $C$ is general: every $C$ sees every
-  curve of the dual class as some $D_B$, so the condition is on the sheaf, not on the curve.
+\item \textbf{The case $r=1$ has no quoted step left}: every statement in
+  \S\S\ref{sec:fm}--\ref{sec:count} is given an argument from cited theorems (Mukai's
+  equivalence and duality formula, semi-homogeneous bundles, irreducibility of compactified
+  Jacobians of integral planar curves, smoothness and the symplectic form of the moduli
+  space). What is missing is a check by someone else. The places I would read first: the
+  extension of the identity in Lemma~\ref{lem:pairing} from $U$ to $\widehat M$; the count
+  of orbits in Theorem~\ref{thm:free}; the last step of Lemma~\ref{lem:G}. I found no
+  treatment of $\chi=0$ in the literature (\cite{BL}, \cite{KLM}, \cite{Yo} all assume
+  $\chi\neq0$ or do not reach it). The identification $Y(\tau)=\partial W$ of
+  Remark~\ref{rem:wronskian} is not used.
+\item \textbf{$r\ge2$, $d=g-1$: the points with a repeated tangent.} After
+  Theorem~\ref{thm:tame}, on the generic $C$ the Petri map can fail only at $A$ where the
+  binary form $\delta_A$ has a repeated root or vanishes. A repeated root is one condition, so
+  such $A$ exist on every $C$ as soon as $\rho\ge1$, and for $\rho=0$ nothing shown here
+  excludes them. Prop.~\ref{prop:tame} still applies at a repeated root when the sheaf $\hQ$
+  comes from a line bundle on the blow-up of $D_A$ (for instance if the blow-up is smooth
+  over $0$); what is left is: $\delta_A\equiv0$; or the blow-up of $D_A$ singular over $0$
+  and $\hQ$ not invertible on it. These need either a vanishing theorem on further blow-ups
+  (a Seshadri-type bound at infinitely near points) or a dimension count showing that they do
+  not dominate the family of curves. I have neither. Also open: $r=2$, $n=8$.
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
@@ -441,6 +528,8 @@ through that point.
 \begin{thebibliography}{KLM}
 \bibitem[Ba]{Bauer} Th.~Bauer, \emph{Projective images of Kummer surfaces}, Math.\ Ann.\ 299
   (1994), 155--170.
+\bibitem[BaS]{BaS} Th.~Bauer, \emph{Seshadri constants on algebraic surfaces}, Math.\ Ann.\ 313
+  (1999), 547--583 (Theorem~6.1).
 \bibitem[BiL]{BiL} Ch.~Birkenhake, H.~Lange, \emph{Complex abelian varieties}, 2nd ed., Springer.
 \bibitem[BL]{BL} A.~Bayer, C.~Li, \emph{Brill--Noether theory for curves on generic abelian
   surfaces}, \href{https://arxiv.org/abs/1704.03546}{arXiv:1704.03546}.
