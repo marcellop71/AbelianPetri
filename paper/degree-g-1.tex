@@ -54,12 +54,15 @@ literature.
   cannot be repaired.
 \item For pencils ($r=1$) the case $d=g-1$ is equivalent to: \emph{the generic $C$ has no
   theta-characteristic with exactly two sections} (\S\ref{sec:pencil}).
-\item Through the Fourier--Mukai transform, theta-characteristics on $C$ correspond to symmetric
-  curves on the dual surface, and sections to a singular point at the origin
-  (\S\ref{sec:fm}). The generic symmetric curve is smooth at every half-period where it is not
-  forced to pass (\S\ref{sec:kummer}, proved here).
-\item These give the case $r=1$, $d=g-1$ under one hypothesis on the singularities of the
-  dual curve (\S\ref{sec:count}). That hypothesis is the open point.
+\item Through the Fourier--Mukai transform, theta-characteristics on $C$ correspond to
+  sheaves on symmetric curves of the dual surface, fixed by an antisymplectic involution, and
+  two sections correspond to the sheaf not being locally free at the origin (\S\ref{sec:fm}).
+\item The general fixed sheaf is locally free (\S\ref{sec:count}, proved here from standard
+  facts on compactified Jacobians). This gives the case $r=1$, $d=g-1$ under one hypothesis,
+  \eqref{eq:G}: that $A\otimes\alpha$ has no sections for general $\alpha\in\Pic^0X$. It holds
+  for $n=2$; in general it is the open point (\S\ref{sec:open}).
+\item A complement, not used in the proof: the general symmetric curve on the dual surface is
+  smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
 
 \section{What the method proves, and why it stops}\label{sec:everywhere}
@@ -192,6 +195,11 @@ rank is $2$, then \eqref{eq:G} holds and $D_A$ has a double point at $0$.
 
 \section{Symmetric curves on the dual surface}\label{sec:kummer}
 
+This section is not used in \S\ref{sec:count}. It was the first route to Claim~T (the curves
+$D_A$ are singular at $0$, and the general symmetric curve is not), and it remains as a check
+that is independent of the deformation argument.
+
+
 Let $Y$ be an abelian surface with $\NS(Y)=\mathbb{Z}[N]$, $N$ symmetric of type $(1,n)$, with
 its normalized isomorphism $\iota^*N\cong N$, and $H^0(N)=H^0(N)^+\oplus H^0(N)^-$. For a
 half-period $y\in Y[2]$ let $q(y)=\pm1$ be the sign with which $\iota$ acts on the fibre
@@ -238,85 +246,114 @@ The argument is that of \cite{Bauer}, who treats the powers $N=L_0^d$, $d\ge2$; 
 primitive bundle the integrality of all members replaces Reider's theorem, and no restriction
 on $n$ is needed.
 
-\section{The count}\label{sec:count}
+\section{The general fixed sheaf is locally free}\label{sec:count}
 
-Let $M$ be the moduli space of sheaves $i_*B$ with $C$ integral of class $H$ and $B$ torsion-free
-of rank one with $\chi(B)=0$: smooth, symplectic, of dimension $2g$. The involution
-$\sigma\colon B\mapsto\mathcal{H}om(B,\omega_C)$ is antisymplectic, and its fixed locus
-$\mathrm{Fix}(\sigma)$ is smooth of pure dimension $g$; over smooth curves it is the family
-$S$ of theta-characteristics. By Prop.~\ref{prop:fm}, $\Phi$ carries it to
-$\mathrm{Fix}(\hat\sigma)\subset\widehat M$, $\hat\sigma(\hQ)=\iota^*\mathcal{H}om(\hQ,\omega_D)$,
-which maps by the support map to the symmetric curves, a disjoint union of the eigensystems
-$|N|^\varepsilon$ of the $16$ symmetric $N$ of the class.
+Let $\widehat M$ be the moduli space of stable sheaves on $\hX$ with Mukai vector
+$(0,\widehat H,0)$: pure sheaves $\hQ$ of rank one on integral curves $F$ of the primitive
+class, with $\chi=0$. It is smooth and symplectic of dimension $2g$; the support map
+$\hat\pi\colon\widehat M\to\widehat{\mathbb{B}}$ to the $g$-dimensional family of curves is a
+Lagrangian fibration with fibres the compactified Jacobians $\overline J(F)$. The involution
+$\hat\sigma(\hQ)=\iota^*\mathcal{H}om(\hQ,\omega_F)$ is antisymplectic (it is the transform of
+$B\mapsto\mathcal{H}om(B,\omega_C)$, which acts by $-1$ on $H^1(\cO_C)$ and by $+1$ on
+$H^0(N_C)$), so $\mathrm{Fix}(\hat\sigma)$ is smooth of pure dimension $g$, with tangent space
+$E_+=\Ext^1(\hQ,\hQ)^{\hat\sigma}$. It lies over the symmetric curves, the disjoint union of
+the eigensystems $|N|^\varepsilon$ of the $16$ symmetric $N$ of the class. Put
+$h=\dim H^0(N)^\varepsilon$.
+
+For $\hQ\in\overline J(F)$ let $\kappa=H^0(\mathcal{E}nd(\hQ)/\cO_F)$, of dimension
+$j=j(\hQ)$; $j=0$ iff $\hQ$ is locally free. $\Pic^0(F)$ acts on $\overline J(F)$ by tensor
+product, the stabilizer of $\hQ$ has Lie algebra $\kappa=\ker\bigl(H^1(\cO_F)\to
+H^1(\mathcal{E}nd\,\hQ)\bigr)$, so the orbit of $\hQ$ has dimension $g-j$.
 
 \begin{lem}[proved here]\label{lem:tangent}
-Let $F\in|N|^\varepsilon$. Then $\dim H^1(\cO_F)^-=g-\dim|N|^\varepsilon$, where $^-$ is the
-$(-1)$-eigenspace of $\iota^*$. If $F'\to F$ is an $\iota$-equivariant partial normalization,
-the line bundles $Q'$ on $F'$ with $\iota^*Q'\cong Q'^{-1}\otimes\omega_{F'}$ form a finite
-union of torsors under a group of dimension $\dim H^1(\cO_{F'})^-\le g-\dim|N|^\varepsilon$.
+Let $F\in|N|^\varepsilon$ and let $\pm$ denote the eigenspaces of $\iota$.
+\begin{enumerate}[leftmargin=2em]
+\item $\dim H^0(\cO_F(F))^+=h-1=\dim H^1(\cO_F)^+$, and the Serre pairing
+  $H^0(\omega_F)\times H^1(\cO_F)\to\mathbb{C}$, with $\omega_F=\cO_F(F)$, is $\iota$-invariant.
+\item For $t=(F,\hQ)\in\mathrm{Fix}(\hat\sigma)$:
+  $\ \mathrm{rank}\,\bigl(d\hat\pi|_{E_+}\bigr)=h-1-\dim\kappa^+$.
+\item The fixed points in the $\Pic^0(F)$-orbit of $\hQ$ form a set of dimension
+  $g-h+1-\dim\kappa^-$.
+\end{enumerate}
 \end{lem}
 \begin{proof}
-$H^1(\cO_F)$ is dual to $H^0(\omega_F)=H^0(\cO_F(F))$, equivariantly since the $2$-form of $Y$
-is $\iota$-invariant. From $0\to\cO_Y\to N\to\cO_F(F)\to0$ and the fact that $\iota$ acts by $-1$
-on $H^1(\cO_Y)$, the invariant part of $H^0(\cO_F(F))$ is $H^0(N)^\varepsilon/\langle s\rangle$,
-the tangent space of $|N|^\varepsilon$ at $F$. For the second statement, two solutions differ
-by $L'\in\Pic^0(F')$ with $\iota^*L'\cong L'^{-1}$, a group with tangent space $H^1(\cO_{F'})^-$,
-and $H^1(\cO_F)\to H^1(\cO_{F'})$ is surjective and equivariant.
+(1) $\iota$ acts on the normal bundle $\cO_F(F)$; from $0\to\cO\to N\to\cO_F(F)\to0$ and
+$\iota=-1$ on $H^1(\cO_{\hX})$, the invariant sections are $H^0(N)^\varepsilon/\langle s\rangle$,
+the tangent space of $|N|^\varepsilon$. The pairing takes values in
+$H^1(\cO_F(F))\cong H^2(\cO_{\hX})$, on which $\iota$ is trivial.
+(2) Under the symplectic form and Serre duality, $d\hat\pi\colon\Ext^1(\hQ,\hQ)\to
+H^0(\omega_F)$ is the transpose of the infinitesimal action $H^1(\cO_F)\to
+H^1(\mathcal{E}nd\,\hQ)\subset\Ext^1(\hQ,\hQ)$, whose kernel is $\kappa$; so
+$\mathrm{im}\,d\hat\pi=\mathrm{Ann}(\kappa)$. As $d\hat\pi$ is equivariant,
+$d\hat\pi(E_+)=\mathrm{Ann}(\kappa)^+$, which by (1) is the annihilator of $\kappa^+$ in
+$H^0(\omega_F)^+$.
+(3) $\hat\sigma(\hQ\otimes L)=\hat\sigma(\hQ)\otimes\iota^*L^{-1}$, so $\hQ\otimes L$ is fixed
+iff $L\otimes\iota^*L$ stabilizes $\hQ$. On Lie algebras this is $v+\iota v\in\kappa$, that is
+$v\in H^1(\cO_F)^-\oplus\kappa^+$; modulo $\kappa$ this has dimension
+$\dim H^1(\cO_F)^--\dim\kappa^-=g-h+1-\dim\kappa^-$.
 \end{proof}
 
-\begin{hyp}\label{hyp:N}
-Suppose Claim~T fails, and let $S_0$ be a component of the family of theta-characteristics on
-which $h^0\ge2$. Then for the general $(C,A)\in S_0$, \eqref{eq:G} holds and the curve $D_A$ has
-a \emph{double point} at each $\alpha$ where $h^0(A_\alpha)\ge2$.
-\end{hyp}
-
-\begin{thm}[conditional on Hypothesis~\ref{hyp:N}]\label{thm:main}
-Claim~T holds. Hence, with the theorem of the thesis, the Petri map is injective on the generic
-$C$ for all line bundles with two sections, of every degree.
+\begin{thm}[proved here, from the facts quoted]\label{thm:free}
+The general point of every component of $\mathrm{Fix}(\hat\sigma)$ is a locally free sheaf on
+its support.
 \end{thm}
 \begin{proof}
-Suppose not, and take $S_0$ as in Hypothesis~\ref{hyp:N}; $\dim S_0=g$. For general
-$(C,A)\in S_0$ the transform $\hQ$ is a sheaf on the symmetric integral curve $D_A$, which
-lies in one eigensystem $|N|^\varepsilon$, the same along $S_0$. As $h^0(A)\ge2$, $\hQ$ is not
-locally free at $0$, so $D_A$ is singular at $0$. By Lemma~\ref{lem:L} the curves of
-$|N|^\varepsilon$ singular at $0$ form a proper closed subset $Z$, so $\dim Z\le
-\dim|N|^\varepsilon-1$.
-
-Fix $F=D_A$ general in the image. At a double point every torsion-free module of rank one is
-invertible over its endomorphism ring, and the overrings form a finite chain (Bass). So by
-Hypothesis~\ref{hyp:N}, $\hQ=\nu_*Q'$ for a line bundle $Q'$ on a partial normalization
-$\nu\colon F'\to F$ at double points, of which there are finitely many, and the condition
-$\hat\sigma(\hQ)\cong\hQ$ reads $\iota^*Q'\cong Q'^{-1}\otimes\omega_{F'}$, because
-$\mathcal{H}om(\nu_*Q',\omega_F)=\nu_*(Q'^{-1}\otimes\omega_{F'})$. By
-Lemma~\ref{lem:tangent} the fibre of $S_0$ over $F$ has dimension $\le g-\dim|N|^\varepsilon$.
-Since $\Phi$ is an equivalence, $(C,A)\mapsto(D_A,\hQ)$ is injective, and
-\[
-g=\dim S_0\le\dim Z+g-\dim|N|^\varepsilon\le g-1 .
-\]
+Let $T$ be a component, $B_0$ the closure of its image in $|N|^\varepsilon$, $t=(F,\hQ)$ a
+general point, $j=\dim\kappa$, and suppose $j\ge1$. By generic smoothness of $T\to B_0$ and
+Lemma~\ref{lem:tangent}(2), $\dim B_0=h-1-\dim\kappa^+$, so the fibre $T_F$ has dimension
+$e=g-h+1+\dim\kappa^+$. By Lemma~\ref{lem:tangent}(3), $T_F$ meets each $\Pic^0(F)$-orbit in
+dimension at most $g-h+1-\dim\kappa^-$, so it meets a family of orbits of dimension
+$\ge\dim\kappa^++\dim\kappa^-=j$. Each of these orbits has dimension $g-j$, so their union has
+dimension $\ge g$. But it consists of sheaves that are not locally free, and these form a
+proper closed subset of $\overline J(F)$, which is irreducible of dimension $g$ because $F$ is
+integral with planar singularities (Altman--Iarrobino--Kleiman, Rego).
 \end{proof}
 
-\section{What is open}
+\begin{cor}[conditional on \eqref{eq:G}]\label{cor:main}
+Suppose that, on every component $S_0$ of the family of theta-characteristics with $h^0\ge2$
+dominating the family of curves, \eqref{eq:G} holds at the general point. Then Claim~T holds:
+with the theorem of the thesis, the Petri map is injective on the generic $C$ for all line
+bundles with two sections, of every degree.
+\end{cor}
+\begin{proof}
+If Claim~T fails there is such an $S_0$, of dimension $g$. On the open set where \eqref{eq:G}
+holds, $\Phi$ maps $S_0$ injectively into $\mathrm{Fix}(\hat\sigma)$
+(Prop.~\ref{prop:fm}), onto a dense subset of a component $T$, since both have dimension $g$.
+For $(C,A)\in S_0$ the fibre of $\hQ$ at $0$ has dimension $h^0(A)\ge2$, so no point of $T$ is
+locally free at $0$, against Theorem~\ref{thm:free}.
+\end{proof}
+
+\begin{rem}
+As a check, Lemma~\ref{lem:tangent}(1) gives part of Lemma~\ref{lem:L} directly: if
+$F\in|N|^\varepsilon$ has a node at a half-period, then $\kappa^+\ne0$ there, so some invariant
+section of $\cO_F(F)$ does not vanish at it; hence not every member of $|N|^\varepsilon$ passes
+through that point.
+\end{rem}
+
+\section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{Hypothesis~\ref{hyp:N}.} At $\alpha=0$ it follows from
-  Remark~\ref{rem:cone} if $\mathrm{Sym}^2H^0(A)\to H^0(K_C)/U$ has rank $2$ for the general
-  point of $S_0$. If the rank is $\le1$ there is $s\in H^0(A)$ with $s^2\in U$, that is a curve
-  $\Gamma\in|\cO(C)|$, $\Gamma\ne C$, with $\Gamma\cdot C=2\,\mathrm{div}(s)$, and in fact a
-  pencil of curves $\Gamma_t$ cutting on $C$ the divisors $f^*(p_t+q_t)$ of a $g^1_2$ on the
-  target of $f=|A|\colon C\to\mathbb{P}^1$. This should be excluded for every $C$ of a
-  $g$-dimensional family, but I have not done it. At $\alpha\ne0$ nothing is known.
-  Alternatively, Hypothesis~\ref{hyp:N} can be replaced by a bound on the dimension of
-  $\hat\sigma$-fixed loci in compactified Jacobians at arbitrary planar singularities:
-  the local statement needed is that the fixed part of the local moduli of modules with
-  endomorphism ring $\cO'$ has dimension at most $\dim(\cO'/\cO)^-$.
-\item \textbf{Prop.~\ref{prop:fm}} and the identification $Y(\tau)=\partial W$ of
-  Remark~\ref{rem:wronskian} are sketches.
-\item \textbf{$r\ge2$.} Nothing comparable: the symmetry exists only for theta-characteristics,
-  and Prop.~\ref{prop:false} is an example with $r=2$. A natural test is whether Petri at
-  $d=g-1$, $r\ge2$, $\rho\ge0$ can fail on the generic curve only through theta-characteristics.
-\item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence
-  between points of $X$ and curves in $|\widehat L|$, symmetric curves and their multiplicities
-  at half-periods through quadratic forms; it was read only in part.
+\item \textbf{Hypothesis \eqref{eq:G}}, at the general point of a component $S_0$ as above.
+  If it fails then $\det\Phi\equiv0$ near $0$ and, by Remark~\ref{rem:cone},
+  $\mathrm{Sym}^2H^0(A)\to H^0(K_C)/U$ has rank $\le1$ for every $(C,A)\in S_0$. Equivalently:
+  $H^1(\cO_X)\subset H^1(\cO_C)$ meets the vertex of the rank-$3$ tangent cone of $\Theta$ at
+  $A$; or: there is a pencil of curves $\Gamma_t\in|\cO(C)|$ cutting on $C$ the divisors
+  $f^*(p_t+q_t)$, $f=|A|$, of a $g^1_2$ on $\mathbb{P}^1$. This needs $\dim U\ge2$, so
+  \eqref{eq:G} holds for $n=2$. For $n\ge3$ it is two conditions that would have to hold on a
+  $g$-dimensional family; I have no proof that they cannot. That \eqref{eq:G} can fail for
+  special sheaves with $\chi=0$ is, I believe, the reason for the hypothesis $\chi\neq0$ in
+  \cite{BL}.
+\item \textbf{Sketches}: Prop.~\ref{prop:fm}; the identification $Y(\tau)=\partial W$ of
+  Remark~\ref{rem:wronskian}; in Lemma~\ref{lem:tangent}(2), that $d\hat\pi$ is the transpose
+  of the infinitesimal action (standard for the Beauville--Mukai system, to be given a
+  reference); that $\hat\sigma$ is a regular involution of $\widehat M$.
+\item \textbf{$r\ge2$.} Nothing comparable: the symmetry exists only for
+  theta-characteristics, and Prop.~\ref{prop:false} is an example with $r=2$. A natural test
+  is whether Petri at $d=g-1$, $r\ge2$, $\rho\ge0$ can fail on the generic curve only through
+  theta-characteristics.
+\item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
+  symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
+  quadratic forms; it was read only in part.
 \end{enumerate}
 
 \begin{thebibliography}{KLM}
