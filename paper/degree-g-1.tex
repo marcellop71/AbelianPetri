@@ -64,8 +64,8 @@ literature.
 \item The general fixed sheaf is locally free (\S\ref{sec:count}, proved here from standard
   facts on compactified Jacobians). Together these give \textbf{the case $r=1$, $d=g-1$}, and
   more: the generic $C$ has no theta-characteristic with two or more sections
-  (Theorem~\ref{thm:T}). What separates this from a finished proof is listed in
-  \S\ref{sec:open}: three standard facts used without a full argument or reference.
+  (Theorem~\ref{thm:T}). What separates this from a finished proof is one quoted step, stated in
+  \S\ref{sec:open}(1), and the absence of any outside check.
 \item A complement, not used in the proof: the general symmetric curve on the dual surface is
   smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
@@ -169,8 +169,12 @@ $\mathcal{I}$ be its image, of rank $n-k$, and suppose $k\ge1$; $\mathcal{I}\ne0
 quotient of $\mathcal{V}$, $\mu(\mathcal{I})\ge-2$; as a subsheaf of $\Phi(\cO_Z)$,
 $\mu(\mathcal{I})\le0$. Since $\NS(\hX)=\mathbb{Z}\widehat H$ and $\widehat H^2=2n$,
 $c_1(\mathcal{I})=-c\widehat H$ with $0\le 2nc/(n-k)\le2$, so $c=0$. The saturation
-$\mathcal{S}$ of $\mathcal{I}$ in $\Phi(\cO_Z)$ then has degree $0$, so it is a homogeneous
-subbundle, $\mathcal{S}=\Phi(T')$ for a subsheaf $T'\subsetneq\cO_Z$. Applying the inverse
+$\mathcal{S}$ of $\mathcal{I}$ in $W=\Phi(\cO_Z)$ then has degree $0$, and it is a homogeneous
+subbundle with homogeneous quotient: $\mathcal{S}$ and $W/\mathcal{S}$ are torsion-free and
+semistable of slope $0$, so their stable factors are among those of $W$ up to codimension $2$,
+that is, of the form $P_x\otimes I_Y$; then $c_2(\mathcal{S})\ge0$, $c_2(W/\mathcal{S})\ge0$
+and their sum is $c_2(W)=0$, so every $Y$ is empty. Hence $\mathcal{S}=\Phi(T')$ for a
+subsheaf $T'\subsetneq\cO_Z$. Applying the inverse
 transform, $H\to\cO_Z$ factors through $T'$, so $H\to\cO_Z/T'\neq0$ is zero; but it is
 surjective.
 
@@ -178,33 +182,55 @@ For the second statement we may assume $h^0(A)>0$; let $Z\in|A|$, of length $g-1
 $0\to\cO_X(-C)\to I_Z\to i_*\cO_C(-Z)\to0$, tensored with $\cO(C)\otimes\alpha$, $\alpha\ne0$:
 $H^0(X,I_Z(C)\otimes\alpha)\cong H^0(C,K_C\otimes A^{-1}\otimes\alpha)$, of dimension
 $h^1(A_{-\alpha})=h^0(A_{-\alpha})$.
+
+The same holds for every stable sheaf $Q$ with Mukai vector $(0,H,0)$, that is, a rank-one
+torsion-free sheaf with $\chi=0$ on an integral curve $C$ of class $H$. Write
+$Q^D=\mathcal{E}xt^1(Q,\cO_X)=\mathcal{H}om(Q,\omega_C)$. If $h^0(Q\otimes\alpha_0)\neq0$, a
+section gives $\cO_C\otimes\alpha_0^{-1}\hookrightarrow Q$ with cokernel of length $n$, and
+dually $Q^D\hookrightarrow\cO_C(C)\otimes\alpha_0$ with cokernel of length $n$: so
+$Q^D=I_{Z/C}(C)\otimes\alpha_0$ for some $Z\subset C$ of length $n$, and as above
+$h^0(Q\otimes\beta^{-1})=h^1(Q^D\otimes\beta)=h^0(Q^D\otimes\beta)=h^0(X,I_Z(C)\otimes\alpha_0\beta)=0$
+for general $\beta$.
 \end{proof}
 In words: no $n$ points of $X$ lie on a curve of $|H'|$ for every $H'\equiv H$; equivalently,
 the theta divisor of $C$ contains no translate of $\Pic^0X$. The numerical argument is the one
 that fails for the tower at $\chi(E)=0$, applied where it does not fail: the slopes $-2$ and
 $0$ leave no room for a class between them.
 
-\begin{prop}[sketch]\label{prop:fm}
-Let $A$ be a line bundle of degree $g-1$ on $C$.
-Then $\Phi(i_*A)=\hQ[-1]$ with $\hQ$ a rank-one torsion-free sheaf on an integral curve
-$D=D_A\subset\hX$, whose class generates $\NS(\hX)$ and has self-intersection $2n$;
-$D=\{\alpha: h^0(A_\alpha)>0\}$ and $\dim\hQ\otimes k(\alpha)=h^1(A_\alpha)=h^0(A_\alpha)$. In
-particular $\hQ$ fails to be locally free exactly at the $\alpha$ with $h^0(A_\alpha)\ge2$, and
-$D$ is singular there.
-
-If moreover $A^2\cong K_C$, then $\hQ\cong\iota^*\mathcal{H}om(\hQ,\omega_D)$, where
-$\iota=-1$, and $D$ is symmetric: $\iota(D)=D$.
+\begin{prop}[proved here, from Mukai's theorems]\label{prop:fm}
+Let $M$ and $\widehat M$ be the moduli spaces of stable sheaves with Mukai vector $(0,H,0)$ on
+$X$ and $(0,\widehat H,0)$ on $\hX$.
+\begin{enumerate}[leftmargin=2em]
+\item For $Q\in M$, $\Phi(Q)=\hQ[-1]$ with $\hQ\in\widehat M$: a rank-one torsion-free sheaf on
+  an integral curve $D$ whose class generates $\NS(\hX)$. For $Q=i_*A$:
+  $D=D_A=\{\alpha: h^0(A_\alpha)>0\}$ and $\dim\hQ\otimes k(\alpha)=h^1(A_\alpha)=h^0(A_\alpha)$;
+  so $\hQ$ fails to be locally free exactly at the $\alpha$ with $h^0(A_\alpha)\ge2$, and $D$
+  is singular there.
+\item $Q\mapsto\hQ$ is an isomorphism $M\to\widehat M$.
+\item $\widehat{Q^D}\cong\iota^*(\hQ)^D$, where $(\ )^D=\mathcal{E}xt^1(\ ,\cO)$ and $\iota=-1$.
+  So $\delta(Q)=Q^D$ and $\hat\sigma(\hQ)=\iota^*\hQ^D$ are regular involutions of $M$ and
+  $\widehat M$, exchanged by $\Phi$. If $A^2\cong K_C$ then $\hQ\cong\iota^*\hQ^D$ and
+  $\iota(D)=D$.
+\end{enumerate}
 \end{prop}
-\begin{proof}[Sketch]
-$H^2(C,A_\alpha)=0$, $\chi=0$ and \eqref{eq:G} holds, so by base change $R^0\Phi$ is torsion-free of rank $0$,
-hence zero, $R^2\Phi=0$, and $R^1\Phi=\hQ$ has fibres $H^1(A_\alpha)$. Mukai's formula gives the
-class. $\hQ$ is pure because $\Phi$ is an equivalence and $i_*A$ is simple and has no
-subobject transforming to a sheaf of dimension $0$ (the transform of a zero-dimensional sheaf
-is a homogeneous bundle); integrality of $D$ follows from $\NS(\hX)=\mathbb{Z}$. For the last
-part: $R\mathcal{H}om(i_*A,\cO_X)=i_*(A^{-1}\otimes K_C)[-1]$, and $\Phi\circ\mathbb{D}\cong
-(\iota^*\circ\mathbb{D}\circ\Phi)[-2]$ (Mukai), with
-$\mathcal{E}xt^1(\hQ,\cO_{\hX})\cong\mathcal{H}om(\hQ,\omega_D)$. The Fitting ideal of $\hQ$
-equals that of $\mathcal{E}xt^1(\hQ,\cO)$, so $\iota(D)=D$.
+\begin{proof}
+(1) $H^2(Q\otimes\alpha)=0$ for all $\alpha$, so $R^2\Phi=0$ and, by base change in top degree,
+$R^1\Phi\otimes k(\alpha)=H^1(Q\otimes\alpha)$. By Lemma~\ref{lem:G}, $H^0(Q\otimes\alpha)=0$
+for general $\alpha$, so $R^0\Phi$ is a torsion-free sheaf of rank $0$: zero. Thus $Q$ is
+$\mathrm{WIT}_1$ and $\hQ=R^1\Phi$ is supported on $\{h^1(Q\otimes\alpha)>0\}$, a curve since
+$\chi=0$; Mukai's formula for the action on cohomology gives $c_1(\hQ)=\widehat H$,
+$\chi(\hQ)=0$. $\hQ$ is pure: a subsheaf $T$ of dimension $0$ is $\mathrm{IT}_0$ for the
+inverse transform $\widehat\Phi$, with $\widehat\Phi(T)$ a bundle, while
+$\widehat\Phi(\hQ)=Q[-1]$; so $\Hom(T,\hQ)=\Hom(\widehat\Phi T,Q[-1])=0$. A pure sheaf with
+$c_1$ primitive, on a surface with $\NS=\mathbb{Z}$, has integral support and rank one on it,
+and is stable.
+(2) The same on $\hX$ gives the inverse; both are induced by the equivalence on families.
+(3) Mukai's duality formula \cite[(3.8)]{Mu}: $\mathbb{D}\circ\Phi\cong
+(\iota^*\circ\Phi\circ\mathbb{D})[2]$, $\mathbb{D}=R\mathcal{H}om(\ ,\cO)$. For a pure sheaf of
+dimension one $\mathbb{D}(Q)=Q^D[-1]$, so the left side at $Q$ is
+$\mathbb{D}(\hQ[-1])=\hQ^D$ and the right side is $\iota^*\widehat{Q^D}$. $(\ )^D$ is a
+duality on pure sheaves of dimension one and preserves the Mukai vector. For $Q=i_*A$,
+$Q^D=i_*(A^{-1}\otimes K_C)$. The support of $\hQ^D$ is that of $\hQ$.
 \end{proof}
 
 \begin{rem}[the tower, seen on $\hX$]
@@ -212,6 +238,27 @@ With $Q=i_*(K_C\otimes A^{-1})$ and $\hQ$ its transform, the transform of $E_{C,
 $\mathfrak{m}_0\hQ$, so $\Hom(E,Q)=\Hom(\mathfrak{m}_0\hQ,\hQ)$; the tower of extensions of
 Prop.~3.15 of the thesis is the chain $\mathfrak{m}_0^k\hQ\subset\hQ$, which never stops. A
 second homomorphism is a rational function on $D$ with poles only at the singular point $0$.
+\end{rem}
+
+\begin{rem}[what $\hom(E,Q)\ge2$ means on $\hX$, in the expected case]\label{rem:Vm}
+Let $m=r+1$ and suppose $D$ has an ordinary $m$-fold point at $0$ and $\hQ=\nu_*L$, with
+$\nu\colon\widetilde D\to D$ the blow-up at $0$ and $L$ a line bundle; this is the case of
+largest dimension with $\dim\hQ\otimes k(0)=m$. Then $\mathfrak{m}_0\hQ=\nu_*L(-E)$, with $E$
+the $m$ points over $0$, and
+\[
+\hom(E_{C,A},Q)=h^0(\widetilde D,\cO(E))
+=1+\dim\ker\bigl(H^1(\cO(\mathcal{E}-\widetilde D))\to H^1(\cO(\mathcal{E}))\bigr)
+\]
+on the blow-up of $\hX$ at $0$, with exceptional curve $\mathcal{E}$. By Serre duality the
+kernel is dual to the cokernel of
+$H^1(\cO_{\hX})\to H^1(\hX,I_0^m\otimes\cO(D))$, the obstruction map for the family
+\[
+V_m=\{D'\equiv\widehat H:\ \mult_0D'\ge m\},\qquad\text{expected dimension } g-\tfrac{m(m+1)}2 .
+\]
+So $\hom(E,Q)=1$ if and only if $V_m$ is smooth of the expected dimension at $D$; with the
+Jacobian of $\widetilde D$, of dimension $g-m(m-1)/2$, this is the smoothness of the relative
+Brill--Noether locus in the expected dimension $2g-m^2$. (Sketch: the identifications are
+not checked in detail.)
 \end{rem}
 
 \begin{rem}[the tangent cone at the origin]\label{rem:cone}
@@ -306,7 +353,7 @@ Let $F\in|N|^\varepsilon$ and let $\pm$ denote the eigenspaces of $\iota$.
 \item $\dim H^0(\cO_F(F))^+=h-1=\dim H^1(\cO_F)^+$, and the Serre pairing
   $H^0(\omega_F)\times H^1(\cO_F)\to\mathbb{C}$, with $\omega_F=\cO_F(F)$, is $\iota$-invariant.
 \item For $t=(F,\hQ)\in\mathrm{Fix}(\hat\sigma)$:
-  $\ \mathrm{rank}\,\bigl(d\hat\pi|_{E_+}\bigr)=h-1-\dim\kappa^+$.
+  $\ \mathrm{rank}\,\bigl(d\hat\pi|_{E_+}\bigr)\le h-1-\dim\kappa^+$.
 \item The fixed points in the $\Pic^0(F)$-orbit of $\hQ$ form a set of dimension
   $g-h+1-\dim\kappa^-$.
 \end{enumerate}
@@ -319,7 +366,9 @@ $H^1(\cO_F(F))\cong H^2(\cO_{\hX})$, on which $\iota$ is trivial.
 (2) Under the symplectic form and Serre duality, $d\hat\pi\colon\Ext^1(\hQ,\hQ)\to
 H^0(\omega_F)$ is the transpose of the infinitesimal action $H^1(\cO_F)\to
 H^1(\mathcal{E}nd\,\hQ)\subset\Ext^1(\hQ,\hQ)$, whose kernel is $\kappa$; so
-$\mathrm{im}\,d\hat\pi=\mathrm{Ann}(\kappa)$. As $d\hat\pi$ is equivariant,
+$\mathrm{im}\,d\hat\pi=\mathrm{Ann}(\kappa)$. (This is the one step quoted and not proved
+here, see \S\ref{sec:open}; only the inclusion $\subset$, hence the inequality $\le$ in the
+statement, is used below.) As $d\hat\pi$ is equivariant,
 $d\hat\pi(E_+)=\mathrm{Ann}(\kappa)^+$, which by (1) is the annihilator of $\kappa^+$ in
 $H^0(\omega_F)^+$.
 (3) $\hat\sigma(\hQ\otimes L)=\hat\sigma(\hQ)\otimes\iota^*L^{-1}$, so $\hQ\otimes L$ is fixed
@@ -335,8 +384,8 @@ its support.
 \begin{proof}
 Let $T$ be a component, $B_0$ the closure of its image in $|N|^\varepsilon$, $t=(F,\hQ)$ a
 general point, $j=\dim\kappa$, and suppose $j\ge1$. By generic smoothness of $T\to B_0$ and
-Lemma~\ref{lem:tangent}(2), $\dim B_0=h-1-\dim\kappa^+$, so the fibre $T_F$ has dimension
-$e=g-h+1+\dim\kappa^+$. By Lemma~\ref{lem:tangent}(3), $T_F$ meets each $\Pic^0(F)$-orbit in
+Lemma~\ref{lem:tangent}(2), $\dim B_0\le h-1-\dim\kappa^+$, so the fibre $T_F$ has dimension
+$e\ge g-h+1+\dim\kappa^+$. By Lemma~\ref{lem:tangent}(3), $T_F$ meets each $\Pic^0(F)$-orbit in
 dimension at most $g-h+1-\dim\kappa^-$, so it meets a family of orbits of dimension
 $\ge\dim\kappa^++\dim\kappa^-=j$. Each of these orbits has dimension $g-j$, so their union has
 dimension $\ge g$. But it consists of sheaves that are not locally free, and these form a
@@ -368,22 +417,22 @@ through that point.
 \section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{Facts used in the case $r=1$ without a complete argument or a reference.}
-  (a) In Prop.~\ref{prop:fm}: the compatibility of $\Phi$ with duality and the description of
-  $\hQ$. (b) In Lemma~\ref{lem:tangent}(2): that $d\hat\pi$ is the transpose of the
-  infinitesimal action of $\Pic^0(F)$, standard for the Beauville--Mukai system. (c) That
-  $\hat\sigma$ is a regular antisymplectic involution of $\widehat M$, so that its fixed locus
-  is smooth of dimension $g$. (d) In Lemma~\ref{lem:G}: that a saturated subsheaf of degree
-  $0$ of a homogeneous bundle is homogeneous. None of these is in doubt, but the proof is not
-  complete until they are written or cited. The identification $Y(\tau)=\partial W$ of
-  Remark~\ref{rem:wronskian} is not used.
-\item \textbf{$r\ge2$, $d=g-1$.} The symmetry used here exists only for theta-characteristics,
-  and for $r\ge2$ a kernel of $\mu_0$ does not force $A^2\cong K_C$. On the dual side, the
-  expected component of $\{\dim\hQ(0)\ge r+1\}$ consists of curves with an ordinary
-  $(r+1)$-fold point at $0$ and sheaves pushed forward from the blow-up; there
-  $\hom(E,Q)=h^0(\widetilde F,\cO(\widetilde E))$, which is $1$ when a point of multiplicity
-  $r+1$ imposes independent conditions on the curves of the class. What is missing is a way to
-  use that $C$ is general: every $C$ sees every curve of the dual class as some $D_B$.
+\item \textbf{One quoted step in the case $r=1$.} In Lemma~\ref{lem:tangent}(2): for
+  $a\in H^1(\cO_F)$ and $e\in\Ext^1(\hQ,\hQ)$, the symplectic pairing of $a\cdot\mathrm{id}$
+  with $e$ equals the Serre pairing of $a$ with $d\hat\pi(e)\in H^0(\omega_F)$. It is the
+  computation that shows the support map is Lagrangian (Mukai, Donagi--Markman); I have not
+  located a statement covering non-locally-free sheaves on singular curves, which is the case
+  needed. Everything else in \S\S\ref{sec:fm}--\ref{sec:count} is now proved from cited
+  theorems. The identification $Y(\tau)=\partial W$ of Remark~\ref{rem:wronskian} is not used.
+\item \textbf{$r\ge2$, $d=g-1$.} By the argument of the thesis (Sard on the relative
+  Brill--Noether locus) it would suffice that the locus $\{\hom(E,Q)\ge2\}$ does not dominate
+  the family of curves. The symmetry used for $r=1$ exists only for theta-characteristics, and
+  for $r\ge2$ a kernel of $\mu_0$ does not force $A^2\cong K_C$. Remark~\ref{rem:Vm}
+  translates the condition: in the expected case it is that the family $V_{r+1}$ of curves
+  with an $(r+1)$-fold point at $0$ is obstructed at $D_A$. For this locus to dominate, the
+  obstructed part of $V_{r+1}$ must have dimension $\ge r(r+1)/2$; I can neither exclude this
+  nor produce it. What is missing is a way to use that $C$ is general: every $C$ sees every
+  curve of the dual class as some $D_B$, so the condition is on the sheaf, not on the curve.
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
@@ -398,6 +447,8 @@ through that point.
 \bibitem[HMM]{HMM} K.~Honigs, G.~McDonald, P.~McDonald, \emph{An approach to curves in abelian
   surfaces using Fourier--Mukai and quadratic forms},
   \href{https://arxiv.org/abs/2608.23779}{arXiv:2608.23779}.
+\bibitem[Mu]{Mu} S.~Mukai, \emph{Duality between $D(X)$ and $D(\hat X)$ with its application to
+  Picard sheaves}, Nagoya Math.\ J.\ 81 (1981), 153--175.
 \bibitem[Yo]{Yo} K.~Yoshioka, \emph{Moduli spaces of stable sheaves on abelian surfaces}, Math.\
   Ann.\ 321 (2001), 817--884, \href{https://arxiv.org/abs/math/0009001}{arXiv:math/0009001}.
 \bibitem[KLM]{KLM} A.~L.~Knutsen, M.~Lelli-Chiesa, G.~Mongardi, \emph{Severi varieties and
