@@ -57,8 +57,8 @@ theorem isZero_of_supp_le_zero_of_isZero_h0 {Y : Scheme.{0}} (g : Y ⟶ Spec (.o
 variable (X : Over (Spec (.of ℂ))) [GrpObj X] (L : X.left.Modules)
 variable [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L]
 
-/-- **`Hⁿ(X × X, M) = 0` for `n ≠ 2`** (Mumford §13, via the shear and `productSndPush`). Open
-here; infbertini. -/
+/-- **`Hⁿ(X × X, M) = 0` for `n ≠ 2`** (Mumford §13, via the shear and `productSndPush`).
+Proved: `KLVanish.globalVanishM`. -/
 def GlobalVanishM : Prop := ∀ n : ℕ, n ≠ 2 → hi (X ⊗ X) (mumfordBundle X L) n = 0
 
 /-- **Every `Rᵠ pr₁_* M` has zero-dimensional support** (support in the finite `K(L)`). For a

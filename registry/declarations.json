@@ -13266,9 +13266,9 @@
    "instOfNatAtLeastTwo",
    "AlgebraicGeometry.Scheme.toLocallyRingedSpace",
    "AlgebraicGeometry.Smooth"],
-  "stmt": "BDqfTKo8WYw4HQ6zMr41itcNQTQ47mKe3tv2QUfCTCAB",
+  "stmt": "EXdNQrYEPUgwf46NfdkGmeyZDeTrKsLCfcC2nsdvErod",
   "status": "proved",
-  "ref": "BDqfTKo8WYw4HQ6zMr41itcNQTQ47mKe3tv2QUfCTCAB",
+  "ref": "EXdNQrYEPUgwf46NfdkGmeyZDeTrKsLCfcC2nsdvErod",
   "pp_type":
   "∀ {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} [inst : AlgebraicGeometry.IsIntegral X.left]\n  [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.Smooth X.hom] (L : X.left.Modules)\n  [inst_3 : Stacks.Ample.IsInvertibleModule X.left L],\n  topologicalKrullDim ↥X.left = 2 → AbelianPetri.Bogo.StableReflexiveReduction X L",
   "name": "AbelianPetri.Bogo.stableReflexiveReduction",

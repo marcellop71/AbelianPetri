@@ -29,7 +29,7 @@ import StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionFullyFaithful.P
 2. `supp_cokernel_toDoubleDual_le_zero`: `F^∨∨/F` is supported in dimension `≤ 0` for a
    torsion-free coherent `F` on a smooth surface (regular local rings of dimension `≤ 1` are PIDs).
 3. `stableReflexiveReduction` (`StableReflexiveReduction` of the triage): for `F` μ_H-stable,
-   `F^∨∨` is locally free, μ_H-stable, with `λ(F^∨∨) ≤ λ(F)`.
+   `F^∨∨` is locally free, μ_H-stable, of the rank and degree of `F`, with `λ(F^∨∨) ≤ λ(F)`.
 4. `bogomolovSemistable_of_end`: `BogomolovSemistable` from `ChiEndFormula` and `EndCohomology`.
 -/
 
@@ -443,11 +443,15 @@ def DoubleDualCodimTwo : Prop :=
   ∀ F : X.left.Modules, F.IsCoherent → IsTorsionFree F →
     topologicalKrullDim (SheafOfModules.supp (cokernel (toDoubleDual F))) ≤ 0
 
-/-- As in the triage. -/
+/-- **Reduction to vector bundles**: for `F` μ_H-stable, the double dual `F^∨∨` is locally free
+and μ_H-stable, has the rank and the degree of `F`, and `λ(F^∨∨) ≤ λ(F)`. -/
 def StableReflexiveReduction : Prop :=
   ∀ F : X.left.Modules, IsMuStable X L F →
-    ∃ F' : X.left.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F' ∧
-      IsMuStable X L F' ∧ lam X L F' ≤ lam X L F
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} (dualSheaf (dualSheaf F)) ∧
+      IsMuStable X L (dualSheaf (dualSheaf F)) ∧
+      rk X (dualSheaf (dualSheaf F)) = rk X F ∧
+      degH X L (dualSheaf (dualSheaf F)) = degH X L F ∧
+      lam X L (dualSheaf (dualSheaf F)) ≤ lam X L F
 
 end
 
@@ -502,9 +506,9 @@ theorem stableReflexiveReduction_of [IsProper X.hom] [Smooth X.hom]
   have hchi := chi_add_of_shortExact (S := S) hS hFc hFvv hTc
   change chi X (dualSheaf (dualSheaf F)) = chi X F + chi X (cokernel η) at hchi
   have hdeg : degH X L (dualSheaf (dualSheaf F)) = degH X L F := by omega
-  refine ⟨dualSheaf (dualSheaf F), isFiniteLocallyFree_dualSheaf X hdim _ hFv,
+  refine ⟨isFiniteLocallyFree_dualSheaf X hdim _ hFv,
     ⟨hFvv, isTorsionFree_of_injective_toDual (𝟙 _) (fun U => Scheme.Modules.injective_app_of_mono (𝟙 _) U), by omega,
-      fun G j hG => ?_⟩, ?_⟩
+      fun G j hG => ?_⟩, hrk, hdeg, ?_⟩
   · -- stability of `F^∨∨`
     obtain ⟨hj, hGc, hG0, hGF⟩ := hG
     let c := cokernel.π η
@@ -589,7 +593,8 @@ variable {X L}
 theorem bogomolov_of_end (hχ : 0 < chi X L) (hR : StableReflexiveReduction X L)
     (hC : ChiEndFormula X L) (hE : EndCohomology X L) : Bogomolov X L := by
   intro F hF
-  obtain ⟨F', hlf, hst, hle⟩ := hR F hF
+  obtain ⟨hlf, hst, -, -, hle⟩ := hR F hF
+  set F' := dualSheaf (dualSheaf F)
   refine le_trans ?_ hle
   have h1 := hC F' hlf hst
   obtain ⟨h0, h2, hh1, hchi⟩ := hE F' hlf hst

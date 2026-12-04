@@ -134,7 +134,7 @@ theorem isZero_cohomology_of_baseVanishing {Y Z : Scheme.{0}} (f : Y ⟶ Z)
 `hⁿ(Y, F) = h⁰(Z, Rⁿ f_* F)`. Stacks proves the isomorphism of abelian groups
 (`nonempty_cohomology_iso_higherDirectImage_of_vanishing`; its vanishing consequence is
 `isZero_cohomology_of_baseVanishing` above); what is missing is that the edge map is `ℂ`-linear.
-Open. -/
+Proved: `lerayEdgeLinear`. -/
 def LerayEdgeLinear : Prop :=
   ∀ (Y Z : Scheme.{0}) (f : Y ⟶ Z) (g : Z ⟶ Spec (.of ℂ)) (F : Y.Modules),
     (∀ p q : ℕ, 0 < p → IsZero (cohomologyOverField ℂ g (RPush f q F) p)) →
@@ -326,12 +326,12 @@ omit [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
 theorem snd_left_comp : (snd X X).left ≫ X.hom = (X ⊗ X).hom := Over.w (snd X X)
 
 /-- **`Rᵠ pr₂_*(pr₁^* L ⊗ pr₂^* L^∨) = 0` for `q > 0`**: projection formula and flat base change
-give `Hᵠ(X, L) ⊗_ℂ L^∨`, and `Hᵠ(L) = 0` for `q > 0` (`L` ample). Open. -/
+give `Hᵠ(X, L) ⊗_ℂ L^∨`, and `Hᵠ(L) = 0` for `q > 0` (`L` ample). Proved: `productSndVanish_holds`. -/
 def ProductSndVanish : Prop :=
   ∀ q : ℕ, 0 < q → IsZero (RPush (snd X X).left q (productBundle X L))
 
 /-- **`pr₂_*(pr₁^* L ⊗ pr₂^* L^∨) ≅ H⁰(X, L) ⊗_ℂ L^∨`** (degree-0 projection formula and flat
-base change), read on cohomology. Open. -/
+base change), read on cohomology. Proved: `productSndPush_holds`. -/
 def ProductSndPush : Prop :=
   ∀ n : ℕ, hi X ((Scheme.Modules.pushforward (snd X X).left).obj (productBundle X L)) n =
     hi X L 0 * hi X (Stacks.Duality.dualModule L) n

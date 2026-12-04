@@ -102,8 +102,9 @@ $c_1(I)\cdot H = 0$, every map $I \to \mathcal O_X$ extends to $\mathcal O_X$.
 
 ## Stable sheaves: reduction to vector bundles
 
-On a smooth proper surface, for $F$ $\mu_H$-stable, there is a locally free $\mu_H$-stable
-$F'$ with $\lambda(F') \le \lambda(F)$. The docstrings take $F' = F^{\vee\vee}$.
+On a smooth proper surface, for $F$ $\mu_H$-stable, the double dual $F^{\vee\vee}$ is locally
+free and $\mu_H$-stable, has the rank and the degree of $F$, and
+$\lambda(F^{\vee\vee}) \le \lambda(F)$.
 
 - **Lean:** statement `AbelianPetri.Bogo.StableReflexiveReduction X L`, proved by
   `AbelianPetri.Bogo.stableReflexiveReduction`, `AbelianPetri/BogomolovProof.lean`. Status:
@@ -112,9 +113,6 @@ $F'$ with $\lambda(F') \le \lambda(F)$. The docstrings take $F' = F^{\vee\vee}$.
   `topologicalKrullDim X.left = 2`, `L` invertible. No ampleness is assumed.
 - **Gap:** $\lambda$ is `lam`, Mukai's $\lambda$ only when $\mathrm{NS} = \mathbb Z H$
   (see the [index](Catalogue)). The statement holds as written for `lam`.
-- **Gap:** the Lean statement records no relation between $F'$ and $F$ (neither
-  $F' = F^{\vee\vee}$ nor equal rank, though the proof constructs $F^{\vee\vee}$). As stated it
-  serves the proof of Bogomolov's inequality here and is too weak to be reused elsewhere.
 
 ---
 

@@ -192,7 +192,7 @@ def HomogeneousSquare : Prop :=
         pullbackPicardClass (snd Y Y).left N (hInv Y N)
 
 /-- **(c2)** On an abelian variety of positive dimension, an ample `N` has `N ⊗ (-1)^* N`
-nontrivial (it is ample, and `𝒪` is not). Open. -/
+nontrivial (it is ample, and `𝒪` is not). Proved: `noAmpleNegInverse`. -/
 def NoAmpleNegInverse : Prop :=
   ∀ (Y : Over (Spec (.of ℂ))) [GrpObj Y] [IsAbelianVariety ℂ Y], 0 < topologicalKrullDim Y.left →
     ∀ (N : Y.left.Modules) [Stacks.Ample.IsInvertibleModule Y.left N],
@@ -636,7 +636,7 @@ point `H0BaseChangeComplex` gives a chart `Spec A` and `d` with `H⁰(Q_B) = ker
 `h⁰ = 1` at every `ℂ`-point, so `KL.exists_span_kernelSplitting_of_constant` makes the kernel free
 of rank one over basic opens `D(f)`, universally; its generator is a section of `Q` over
 `p₂⁻¹ D(f)` which restricts to a generator on every fibre, hence generates `Q` there (Nakayama on
-the stalks). Open: that last step, and `A` reduced of finite type (an open of the variety `Y`). -/
+the stalks). Proved: `KLSeesaw.seesawOpen`. -/
 def SeesawOpen : Prop :=
   ∀ (Y : Over (Spec (.of ℂ))) [GrpObj Y] [IsAbelianVariety ℂ Y] (Q : (Y ⊗ Y).left.Modules)
     (hQ : Stacks.SheafOfModules.IsInvertible (Y ⊗ Y).left.presheaf (Y ⊗ Y).left.ringCatIsSheaf Q),

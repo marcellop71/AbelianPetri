@@ -500,7 +500,7 @@ def RqSuppFinite : Prop :=
   ∀ q : ℕ, ∃ T : Finset X.left, (∀ x ∈ T, IsClosed ({x} : Set X.left)) ∧
     SheafOfModules.supp (KL.RPush (fst X X).left q (KL.mumfordBundle X L)) ⊆ (T : Set X.left)
 
-/-- **`K(L)` is finite.** Open. -/
+/-- **`K(L)` is finite.** Proved in the setting of the theorem: `openKLFinite`. -/
 def KLFinite : Prop := (KL.kernelSet X L).Finite
 
 theorem globalVanishM (hdim : topologicalKrullDim X.left = 2)

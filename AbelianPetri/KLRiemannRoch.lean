@@ -37,10 +37,10 @@ noncomputable def productBundle : (X ⊗ X).left.Modules :=
   tens _ ((Scheme.Modules.pullback (fst X X).left).obj L)
     ((Scheme.Modules.pullback (snd X X).left).obj (Stacks.Duality.dualModule L))
 
-/-- **Shear invariance**: `χ(M) = χ(pr₁^* L ⊗ pr₂^* L^∨)`. Open. -/
+/-- **Shear invariance**: `χ(M) = χ(pr₁^* L ⊗ pr₂^* L^∨)`. Proved: `shearChi`. -/
 def ShearChi : Prop := chi (X ⊗ X) (mumfordBundle X L) = chi (X ⊗ X) (productBundle X L)
 
-/-- **Künneth**: `χ(pr₁^* L ⊗ pr₂^* L^∨) = χ(L) χ(L^∨)`. Open. -/
+/-- **Künneth**: `χ(pr₁^* L ⊗ pr₂^* L^∨) = χ(L) χ(L^∨)`. Proved: `chiProduct_holds`. -/
 def ChiProduct : Prop :=
   chi (X ⊗ X) (productBundle X L) = chi X L * chi X (Stacks.Duality.dualModule L)
 
