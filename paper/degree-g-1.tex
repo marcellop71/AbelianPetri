@@ -1,0 +1,335 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble.tex}
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{hyp}{Hypothesis}
+\renewcommand{\thehyp}{(\Alph{hyp})}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\hX}{\widehat{X}}
+\newcommand{\hQ}{\widehat{Q}}
+\newcommand{\mult}{\mathrm{mult}}
+\title{The excluded degree $d=g-1$:\\ a working note on the Petri property for curves on abelian surfaces}
+\author{Marcello Paris}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{notice}
+\textbf{Status: working note, not verified.} Nothing here is formalized in Lean and no
+mathematician has checked it. The arguments were worked out with Claude (Anthropic) in one
+session. Each statement is marked \emph{proved here} (a complete argument is given, from cited
+classical facts), \emph{sketch}, or \emph{open}. It is kept in the repository so that it can be
+read and corrected, not as a claim.
+\end{notice}
+
+\section{The question}
+
+Let $X$ be a complex abelian surface with $\NS(X)=\mathbb{Z}\,[H]$, $H$ ample, $H^2=2n$, $n\ge 2$,
+and let $C\subset X$ be a smooth curve algebraically equivalent to $H$, of genus $g=n+1$. The
+theorem of the thesis says that for the generic such $C$ the Petri map
+\[
+\mu_0\colon H^0(A)\otimes H^0(K_C\otimes A^{-1})\longrightarrow H^0(K_C)
+\]
+is injective for every line bundle $A$ with $h^0(A)=r+1$, $r\ge1$, of degree $d\neq g-1$. The
+question is whether $d=g-1$ can be included. The same restriction appears where the thesis is
+cited: as $\chi\neq 0$ in Bayer--Li \cite{BL} and as $d\ne p-1$ in
+Knutsen--Lelli-Chiesa--Mongardi \cite{KLM}. In \cite{KLM} the dimension statement
+($G^r_d(C)$ equidimensional of dimension $\rho$ for general $C$ on a general surface) is proved
+without the restriction, by degeneration; I have not found the Petri property at $d=g-1$ in the
+literature.
+
+\paragraph{Summary.}
+\begin{enumerate}[leftmargin=2em]
+\item The method of the thesis proves a statement about \emph{every} pair $(C,A)$, and that
+  statement is false at $d=g-1$ (\S\ref{sec:everywhere}). The descent on Bogomolov's inequality
+  cannot be repaired.
+\item For pencils ($r=1$) the case $d=g-1$ is equivalent to: \emph{the generic $C$ has no
+  theta-characteristic with exactly two sections} (\S\ref{sec:pencil}).
+\item Through the Fourier--Mukai transform, theta-characteristics on $C$ correspond to symmetric
+  curves on the dual surface, and sections to a singular point at the origin
+  (\S\ref{sec:fm}). The generic symmetric curve is smooth at every half-period where it is not
+  forced to pass (\S\ref{sec:kummer}, proved here).
+\item These give the case $r=1$, $d=g-1$ under one hypothesis on the singularities of the
+  dual curve (\S\ref{sec:count}). That hypothesis is the open point.
+\end{enumerate}
+
+\section{What the method proves, and why it stops}\label{sec:everywhere}
+
+Let $A$ be base-point-free with $h^0(A)=r+1$, $Q=i_*(K_C\otimes A^{-1})$, and let $E=E_{C,A}$
+be the Lazarsfeld--Mukai bundle, $0\to H^0(A)^\vee\otimes\cO_X\to E\to Q\to 0$. Applying
+$\Hom(-,Q)$:
+\begin{equation}\label{eq:Y}
+0\to \Hom(Q,Q)=\mathbb{C}\to\Hom(E,Q)\to H^0(A)\otimes H^0(K_C\otimes A^{-1})
+\xrightarrow{\;Y\;}\Ext^1_X(Q,Q),
+\end{equation}
+where $Y$ is the Yoneda product $H^0(Q)\otimes\Ext^1(Q,\cO_X)\to\Ext^1(Q,Q)$, using
+$\Ext^1(Q,\cO_X)=H^0(A)$. So $\hom(E,Q)=1+\dim\ker Y$ (this is Lemma~1.10 of the thesis).
+$\Ext^1_X(Q,Q)$ is the tangent space, of dimension $2g$, to the smooth moduli space $M$ of pairs
+(curve of class $H$, line bundle of degree $\deg Q$ on it); it is an extension of $H^0(N_C)=H^0(K_C)$ by
+$H^1(\cO_C)$, and the composite of $Y$ with the projection to $H^0(K_C)$ is $\mu_0$. By Serre
+duality on $X$ the image of $Y$ is the annihilator of the tangent space at $Q$ to the
+Brill--Noether locus $\mathcal{W}=\{h^0\ge r+1\}\subset M$. Hence
+\[
+\hom(E,Q)=1\iff Y\ \text{injective}\iff \mathcal{W}\ \text{is smooth at } Q
+\text{ of codimension } (r+1)(g-d+r).
+\]
+For $\chi(E)=g-1-d\neq 0$ the thesis proves $\hom(E,Q)=1$ for \emph{every} such $(C,A)$ with
+$E$ stable: a second homomorphism gives a tower of stable extensions $T'$ of $E$ by trivial
+bundles with $\lambda(T')=\lambda(T)-m'\chi(E)$, and Bogomolov's inequality stops it.
+Genericity of $C$ enters only afterwards.
+
+\begin{prop}[proved here, given \cite{KLM}]\label{prop:false}
+At $d=g-1$ the statement ``$\hom(E_{C,A},Q)=1$ for every smooth $C$ and every base-point-free
+$A$'' is false for $n=4$.
+\end{prop}
+\begin{proof}
+$\mathcal{W}$ is invariant under translations of $X$, so every component has dimension $\ge 2$.
+At $d=g-1$ its expected dimension is $2g-(r+1)^2$. By \cite[Thm.~1.4(ii)]{KLM} with $r=1$,
+$d=2$, $p=5$ ($\rho=-3=-r(r+2)$), a general $(1,4)$-polarized abelian surface contains smooth
+hyperelliptic curves $C$ of genus $5$ in $|L|$. Take $A=2g^1_2$: a base-point-free $g^2_4$, so
+$r=2$, $d=4=g-1$, and $2g-(r+1)^2=1<2$. So $\mathcal{W}$ is not smooth of the expected
+dimension at $(C,A)$, and $\ker Y\ne0$.
+\end{proof}
+Here $A$ is a theta-characteristic with three sections. The example does not contradict the
+theorem ($C$ is special, $\rho=-4$); it shows that at $\chi(E)=0$ no argument valid at every
+point can exist. In terms of the tower: at $\chi(E)=0$ the discriminant $\lambda$ does not
+decrease, and stable bundles with $c_1=H$, $\mathrm{ch}_2=0$ exist in every rank.
+
+\section{Pencils of degree $g-1$}\label{sec:pencil}
+
+\begin{prop}[proved here]\label{prop:theta}
+Let $C$ be a smooth curve of genus $g$ on which the Petri map is injective for all line bundles
+with two sections of degree $<g-1$. Then it is injective for all line bundles of degree $g-1$
+with two sections if and only if $C$ has no theta-characteristic $A$ ($A^2\cong K_C$) with
+$h^0(A)=2$.
+\end{prop}
+\begin{proof}
+Let $\deg A=g-1$, $h^0(A)=2$. If $A$ is base-point-free, the base-point-free pencil trick gives
+$\ker\mu_0\cong H^0(K_C\otimes A^{-2})$, a line bundle of degree $0$: nonzero iff $A^2\cong K_C$.
+If $A=A'(F)$ with $F>0$ the base divisor, then $H^0(A)=H^0(A')\cdot\sigma_F$ and
+$\mu_0(A)$ is the composite of $\mathrm{id}\otimes\sigma_F\colon H^0(A')\otimes H^0(K-A)\to
+H^0(A')\otimes H^0(K-A')$, injective, with $\mu_0(A')$, injective by hypothesis as $\deg A'<g-1$.
+In this case $A$ is not a theta-characteristic: $K=2A'+2F$ would give $\ker\mu_0(A')\cong
+H^0(K-2A')=H^0(2F)\neq0$.
+\end{proof}
+So for $r=1$ the missing case of the theorem is exactly:
+\begin{statement}
+\textbf{Claim T.} The generic smooth $C$ of class $H$ has no theta-characteristic with exactly
+two sections.
+\end{statement}
+\begin{rem}[the first-order criterion]\label{rem:wronskian}
+For a theta-characteristic $A$ with basis $s_1,s_2$, $\ker\mu_0$ is spanned by
+$\tau=s_1\otimes s_2-s_2\otimes s_1$ and $Y(\tau)\in H^1(\cO_C)$. Let $\eta_1,\eta_2\in H^0(K_C)$
+be the restrictions of the two $1$-forms of $X$; they have no common zero, and
+$0\to\cO_C\to K_C^{\oplus 2}\to K_C^2\to0$ gives $\partial\colon H^0(K_C^2)\to H^1(\cO_C)$, the
+transpose of the Kodaira--Spencer map of the family of curves in $X$. One expects
+$Y(\tau)=\partial(W)$ with $W=s_1ds_2-s_2ds_1$ the Wronskian (sketch: this is the classical
+description of the tangent space to the theta-null divisor), so that
+$Y(\tau)=0\iff W\in\eta_1H^0(K_C)+\eta_2H^0(K_C)$. I see no reason why this cannot happen on a
+special curve, so again the criterion alone does not decide Claim~T.
+\end{rem}
+
+\section{The dual picture}\label{sec:fm}
+
+Let $\hX=\Pic^0(X)$, $\mathcal{P}$ the Poincar\'e bundle, $\Phi=R\hat p_*(p^*(-)\otimes
+\mathcal{P})$. For $\alpha\in\hX$ write $A_\alpha=A\otimes\alpha|_C$.
+
+\begin{prop}[sketch]\label{prop:fm}
+Let $A$ be a line bundle of degree $g-1$ on $C$, and assume
+\begin{equation}\label{eq:G}
+h^0(C,A_\alpha)=0\quad\text{for general }\alpha\in\hX. \tag{G}
+\end{equation}
+Then $\Phi(i_*A)=\hQ[-1]$ with $\hQ$ a rank-one torsion-free sheaf on an integral curve
+$D=D_A\subset\hX$, whose class generates $\NS(\hX)$ and has self-intersection $2n$;
+$D=\{\alpha: h^0(A_\alpha)>0\}$ and $\dim\hQ\otimes k(\alpha)=h^1(A_\alpha)=h^0(A_\alpha)$. In
+particular $\hQ$ fails to be locally free exactly at the $\alpha$ with $h^0(A_\alpha)\ge2$, and
+$D$ is singular there.
+
+If moreover $A^2\cong K_C$, then $\hQ\cong\iota^*\mathcal{H}om(\hQ,\omega_D)$, where
+$\iota=-1$, and $D$ is symmetric: $\iota(D)=D$.
+\end{prop}
+\begin{proof}[Sketch]
+$H^2(C,A_\alpha)=0$ and $\chi=0$, so by base change $R^0\Phi$ is torsion-free of rank $0$,
+hence zero, $R^2\Phi=0$, and $R^1\Phi=\hQ$ has fibres $H^1(A_\alpha)$. Mukai's formula gives the
+class. $\hQ$ is pure because $\Phi$ is an equivalence and $i_*A$ is simple and has no
+subobject transforming to a sheaf of dimension $0$ (the transform of a zero-dimensional sheaf
+is a homogeneous bundle); integrality of $D$ follows from $\NS(\hX)=\mathbb{Z}$. For the last
+part: $R\mathcal{H}om(i_*A,\cO_X)=i_*(A^{-1}\otimes K_C)[-1]$, and $\Phi\circ\mathbb{D}\cong
+(\iota^*\circ\mathbb{D}\circ\Phi)[-2]$ (Mukai), with
+$\mathcal{E}xt^1(\hQ,\cO_{\hX})\cong\mathcal{H}om(\hQ,\omega_D)$. The Fitting ideal of $\hQ$
+equals that of $\mathcal{E}xt^1(\hQ,\cO)$, so $\iota(D)=D$.
+\end{proof}
+
+\begin{rem}[the tower, seen on $\hX$]
+With $Q=i_*(K_C\otimes A^{-1})$ and $\hQ$ its transform, the transform of $E_{C,A}$ is
+$\mathfrak{m}_0\hQ$, so $\Hom(E,Q)=\Hom(\mathfrak{m}_0\hQ,\hQ)$; the tower of extensions of
+Prop.~3.15 of the thesis is the chain $\mathfrak{m}_0^k\hQ\subset\hQ$, which never stops. A
+second homomorphism is a rational function on $D$ with poles only at the singular point $0$.
+\end{rem}
+
+\begin{rem}[the tangent cone at the origin]\label{rem:cone}
+Near $0$, $D$ is defined by $\det\Phi(\alpha)$ for a matrix $\Phi\colon H^0(A)\otimes\cO\to
+H^1(A)\otimes\cO$ vanishing at $0$, whose linear part is the cup product with
+$H^1(\cO_X)\subset H^1(\cO_C)$. For a theta-characteristic with two sections the term of degree
+$2$ of $\det\Phi$ is $v\mapsto\det P_v$, $P_v(s,t)=\langle v,st\rangle$. It vanishes
+identically iff
+\[
+\mathrm{rank}\bigl(\mathrm{Sym}^2H^0(A)\to H^0(K_C)/U\bigr)\le 1,\qquad
+U=\mathrm{im}\bigl(H^0(X,\cO(C))\to H^0(K_C)\bigr),
+\]
+because a linear space of degenerate binary quadratic forms has dimension $\le1$. So if this
+rank is $2$, then \eqref{eq:G} holds and $D_A$ has a double point at $0$.
+\end{rem}
+
+\section{Symmetric curves on the dual surface}\label{sec:kummer}
+
+Let $Y$ be an abelian surface with $\NS(Y)=\mathbb{Z}[N]$, $N$ symmetric of type $(1,n)$, with
+its normalized isomorphism $\iota^*N\cong N$, and $H^0(N)=H^0(N)^+\oplus H^0(N)^-$. For a
+half-period $y\in Y[2]$ let $q(y)=\pm1$ be the sign with which $\iota$ acts on the fibre
+$N(y)$. A section in $H^0(N)^\varepsilon$ has even multiplicity at $y$ if
+$q(y)=\varepsilon$ and odd multiplicity if $q(y)=-\varepsilon$ \cite[4.7]{BiL}. Put
+$b^0_y=0$ in the first case and $b^0_y=1$ in the second.
+
+\begin{lem}[proved here, from classical facts]\label{lem:L}
+If $H^0(N)^\varepsilon\neq0$, the general curve $F\in|N|^\varepsilon$ has
+$\mult_yF=b^0_y$ for every $y\in Y[2]$. In particular it is smooth at every half-period, and
+does not pass through those with $q(y)=\varepsilon$.
+\end{lem}
+\begin{proof}
+Let $\sigma\colon\widetilde Y\to Y$ be the blow-up of $Y[2]$, with exceptional curves
+$\widetilde E_y$, $\pi\colon\widetilde Y\to K$ the quotient by $\iota$ (the Kummer K3 surface),
+$D_y=\pi(\widetilde E_y)$. Every $F\in|N|$ is integral, since $[N]$ generates $\NS(Y)$. Let
+$b_y$ be the multiplicity at $y$ of the general $F\in|N|^\varepsilon$, so $b_y\ge b^0_y$ with
+the same parity, and let $\overline F\subset K$ be the image of the strict transform of $F$:
+an integral curve with $\pi^*\overline F=\sigma^*F-\sum_yb_y\widetilde E_y$, so
+\[
+\overline F^{\,2}=\tfrac12\Bigl(2n-\sum_yb_y^2\Bigr).
+\]
+The eigenspace $H^0(N)^\varepsilon$ is $H^0(K,M^\varepsilon)$ for a line bundle with
+$\pi^*M^\varepsilon=\sigma^*N-\sum_yb^0_y\widetilde E_y$ \cite[Prop.~1.1]{Bauer}; a symmetric
+$F'$ corresponds to $\overline{F'}+\sum_y\tfrac12(\mult_yF'-b^0_y)D_y$. Since every member has
+$\mult_y\ge b_y$, the divisor $\sum_y\frac12(b_y-b^0_y)D_y$ is fixed in $|M^\varepsilon|$, and
+$h^0(\cO_K(\overline F))=h^0(M^\varepsilon)=\dim H^0(N)^\varepsilon$. For an integral curve
+$\Gamma$ on a K3 surface, $h^1(\cO(\Gamma))=h^0(\cO_\Gamma)-1=0$ and $h^2=0$, so
+$h^0(\cO(\Gamma))=\Gamma^2/2+2$. Therefore
+\[
+\dim H^0(N)^\varepsilon=\tfrac14\Bigl(2n-\sum_yb_y^2\Bigr)+2 .
+\]
+On the other hand the classical dimension formulas \cite[4.6.6, Exercise 6.10(10)]{BiL} read,
+in all cases,
+\[
+\dim H^0(N)^\varepsilon=\tfrac14\bigl(2n-\#\{y:q(y)=-\varepsilon\}\bigr)+2
+=\tfrac14\Bigl(2n-\sum_y(b^0_y)^2\Bigr)+2
+\]
+($n$ odd: $\frac{n+1}2$ with $6$ points, $\frac{n-1}2$ with $10$; $n$ even: $\frac n2+1$ with
+$4$, $\frac n2-1$ with $12$, $\frac n2$ with $8$). Hence $\sum b_y^2=\sum(b^0_y)^2$ and
+$b_y=b^0_y$.
+\end{proof}
+The argument is that of \cite{Bauer}, who treats the powers $N=L_0^d$, $d\ge2$; for the
+primitive bundle the integrality of all members replaces Reider's theorem, and no restriction
+on $n$ is needed.
+
+\section{The count}\label{sec:count}
+
+Let $M$ be the moduli space of sheaves $i_*B$ with $C$ integral of class $H$ and $B$ torsion-free
+of rank one with $\chi(B)=0$: smooth, symplectic, of dimension $2g$. The involution
+$\sigma\colon B\mapsto\mathcal{H}om(B,\omega_C)$ is antisymplectic, and its fixed locus
+$\mathrm{Fix}(\sigma)$ is smooth of pure dimension $g$; over smooth curves it is the family
+$S$ of theta-characteristics. By Prop.~\ref{prop:fm}, $\Phi$ carries it to
+$\mathrm{Fix}(\hat\sigma)\subset\widehat M$, $\hat\sigma(\hQ)=\iota^*\mathcal{H}om(\hQ,\omega_D)$,
+which maps by the support map to the symmetric curves, a disjoint union of the eigensystems
+$|N|^\varepsilon$ of the $16$ symmetric $N$ of the class.
+
+\begin{lem}[proved here]\label{lem:tangent}
+Let $F\in|N|^\varepsilon$. Then $\dim H^1(\cO_F)^-=g-\dim|N|^\varepsilon$, where $^-$ is the
+$(-1)$-eigenspace of $\iota^*$. If $F'\to F$ is an $\iota$-equivariant partial normalization,
+the line bundles $Q'$ on $F'$ with $\iota^*Q'\cong Q'^{-1}\otimes\omega_{F'}$ form a finite
+union of torsors under a group of dimension $\dim H^1(\cO_{F'})^-\le g-\dim|N|^\varepsilon$.
+\end{lem}
+\begin{proof}
+$H^1(\cO_F)$ is dual to $H^0(\omega_F)=H^0(\cO_F(F))$, equivariantly since the $2$-form of $Y$
+is $\iota$-invariant. From $0\to\cO_Y\to N\to\cO_F(F)\to0$ and the fact that $\iota$ acts by $-1$
+on $H^1(\cO_Y)$, the invariant part of $H^0(\cO_F(F))$ is $H^0(N)^\varepsilon/\langle s\rangle$,
+the tangent space of $|N|^\varepsilon$ at $F$. For the second statement, two solutions differ
+by $L'\in\Pic^0(F')$ with $\iota^*L'\cong L'^{-1}$, a group with tangent space $H^1(\cO_{F'})^-$,
+and $H^1(\cO_F)\to H^1(\cO_{F'})$ is surjective and equivariant.
+\end{proof}
+
+\begin{hyp}\label{hyp:N}
+Suppose Claim~T fails, and let $S_0$ be a component of the family of theta-characteristics on
+which $h^0\ge2$. Then for the general $(C,A)\in S_0$, \eqref{eq:G} holds and the curve $D_A$ has
+a \emph{double point} at each $\alpha$ where $h^0(A_\alpha)\ge2$.
+\end{hyp}
+
+\begin{thm}[conditional on Hypothesis~\ref{hyp:N}]\label{thm:main}
+Claim~T holds. Hence, with the theorem of the thesis, the Petri map is injective on the generic
+$C$ for all line bundles with two sections, of every degree.
+\end{thm}
+\begin{proof}
+Suppose not, and take $S_0$ as in Hypothesis~\ref{hyp:N}; $\dim S_0=g$. For general
+$(C,A)\in S_0$ the transform $\hQ$ is a sheaf on the symmetric integral curve $D_A$, which
+lies in one eigensystem $|N|^\varepsilon$, the same along $S_0$. As $h^0(A)\ge2$, $\hQ$ is not
+locally free at $0$, so $D_A$ is singular at $0$. By Lemma~\ref{lem:L} the curves of
+$|N|^\varepsilon$ singular at $0$ form a proper closed subset $Z$, so $\dim Z\le
+\dim|N|^\varepsilon-1$.
+
+Fix $F=D_A$ general in the image. At a double point every torsion-free module of rank one is
+invertible over its endomorphism ring, and the overrings form a finite chain (Bass). So by
+Hypothesis~\ref{hyp:N}, $\hQ=\nu_*Q'$ for a line bundle $Q'$ on a partial normalization
+$\nu\colon F'\to F$ at double points, of which there are finitely many, and the condition
+$\hat\sigma(\hQ)\cong\hQ$ reads $\iota^*Q'\cong Q'^{-1}\otimes\omega_{F'}$, because
+$\mathcal{H}om(\nu_*Q',\omega_F)=\nu_*(Q'^{-1}\otimes\omega_{F'})$. By
+Lemma~\ref{lem:tangent} the fibre of $S_0$ over $F$ has dimension $\le g-\dim|N|^\varepsilon$.
+Since $\Phi$ is an equivalence, $(C,A)\mapsto(D_A,\hQ)$ is injective, and
+\[
+g=\dim S_0\le\dim Z+g-\dim|N|^\varepsilon\le g-1 .
+\]
+\end{proof}
+
+\section{What is open}
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Hypothesis~\ref{hyp:N}.} At $\alpha=0$ it follows from
+  Remark~\ref{rem:cone} if $\mathrm{Sym}^2H^0(A)\to H^0(K_C)/U$ has rank $2$ for the general
+  point of $S_0$. If the rank is $\le1$ there is $s\in H^0(A)$ with $s^2\in U$, that is a curve
+  $\Gamma\in|\cO(C)|$, $\Gamma\ne C$, with $\Gamma\cdot C=2\,\mathrm{div}(s)$, and in fact a
+  pencil of curves $\Gamma_t$ cutting on $C$ the divisors $f^*(p_t+q_t)$ of a $g^1_2$ on the
+  target of $f=|A|\colon C\to\mathbb{P}^1$. This should be excluded for every $C$ of a
+  $g$-dimensional family, but I have not done it. At $\alpha\ne0$ nothing is known.
+  Alternatively, Hypothesis~\ref{hyp:N} can be replaced by a bound on the dimension of
+  $\hat\sigma$-fixed loci in compactified Jacobians at arbitrary planar singularities:
+  the local statement needed is that the fixed part of the local moduli of modules with
+  endomorphism ring $\cO'$ has dimension at most $\dim(\cO'/\cO)^-$.
+\item \textbf{Prop.~\ref{prop:fm}} and the identification $Y(\tau)=\partial W$ of
+  Remark~\ref{rem:wronskian} are sketches.
+\item \textbf{$r\ge2$.} Nothing comparable: the symmetry exists only for theta-characteristics,
+  and Prop.~\ref{prop:false} is an example with $r=2$. A natural test is whether Petri at
+  $d=g-1$, $r\ge2$, $\rho\ge0$ can fail on the generic curve only through theta-characteristics.
+\item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence
+  between points of $X$ and curves in $|\widehat L|$, symmetric curves and their multiplicities
+  at half-periods through quadratic forms; it was read only in part.
+\end{enumerate}
+
+\begin{thebibliography}{KLM}
+\bibitem[Ba]{Bauer} Th.~Bauer, \emph{Projective images of Kummer surfaces}, Math.\ Ann.\ 299
+  (1994), 155--170.
+\bibitem[BiL]{BiL} Ch.~Birkenhake, H.~Lange, \emph{Complex abelian varieties}, 2nd ed., Springer.
+\bibitem[BL]{BL} A.~Bayer, C.~Li, \emph{Brill--Noether theory for curves on generic abelian
+  surfaces}, \href{https://arxiv.org/abs/1704.03546}{arXiv:1704.03546}.
+\bibitem[HMM]{HMM} K.~Honigs, G.~McDonald, P.~McDonald, \emph{An approach to curves in abelian
+  surfaces using Fourier--Mukai and quadratic forms},
+  \href{https://arxiv.org/abs/2608.23779}{arXiv:2608.23779}.
+\bibitem[KLM]{KLM} A.~L.~Knutsen, M.~Lelli-Chiesa, G.~Mongardi, \emph{Severi varieties and
+  Brill--Noether theory of curves on abelian surfaces}, J.\ reine angew.\ Math.\ 749 (2019),
+  161--200, \href{https://arxiv.org/abs/1503.04465}{arXiv:1503.04465}.
+\end{thebibliography}
+\end{document}

@@ -150,6 +150,10 @@ Points to agree with:
     (`exists_isCanonicalDivisor`, `CanonicalExists.lean`, from the dualizing sheaf), so the
     condition is not empty.
 14. **Part 2 excludes d = g − 1,** written `d ≠ n` since g = n + 1, as in the thesis.
+    The method stops there for a structural reason (χ(E) = 0: Bogomolov gives no descent), and the
+    statement it proves at every point is false at d = g − 1. A working note,
+    [paper/degree-g-1.pdf](../paper/degree-g-1.pdf), explains this and reduces the case of pencils
+    to one open hypothesis; it is unverified.
 
 ## Curves known to be smooth by a proof
 
