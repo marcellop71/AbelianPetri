@@ -72,6 +72,15 @@ Pinned in `lakefile.toml`; all public.
 Stacks, MMP and Mordell require the same Mathlib and Stacks commits, so Lake
 resolves a single copy of each.
 
+## How it was made
+
+The Lean code was written by [Claude](https://www.anthropic.com/claude) (Anthropic), working as a
+small swarm of agents directed by the author: about one day of work for the proof, some 50,000
+lines of Lean in 156 files on top of the libraries below. The author chose the statement and the
+route through the thesis; the agents wrote the definitions and the proofs, and also the audit of
+the definitions in [paper/guide.pdf](paper/guide.pdf). No mathematician other than the author has
+reviewed the statement yet; that guide is written to make such a review possible.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE). Copyright (c) 2026 Marcello Paris.
