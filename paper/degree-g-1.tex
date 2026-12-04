@@ -338,9 +338,12 @@ $(0,\widehat H,0)$: pure sheaves $\hQ$ of rank one on integral curves $F$ of the
 class, with $\chi=0$. It is smooth and symplectic of dimension $2g$; the support map
 $\hat\pi\colon\widehat M\to\widehat{\mathbb{B}}$ to the $g$-dimensional family of curves is a
 Lagrangian fibration with fibres the compactified Jacobians $\overline J(F)$. The involution
-$\hat\sigma(\hQ)=\iota^*\mathcal{H}om(\hQ,\omega_F)$ is antisymplectic (it is the transform of
-$B\mapsto\mathcal{H}om(B,\omega_C)$, which acts by $-1$ on $H^1(\cO_C)$ and by $+1$ on
-$H^0(N_C)$), so $\mathrm{Fix}(\hat\sigma)$ is smooth of pure dimension $g$, with tangent space
+$\hat\sigma(\hQ)=\iota^*\mathcal{H}om(\hQ,\omega_F)$ is antisymplectic: the symplectic form is $\omega(e,e')=\mathrm{tr}(e\circ e')$, and
+$\hat\sigma$ is induced by the contravariant functor $\iota^*\mathbb{D}$, which reverses
+Yoneda products and commutes with the trace, so
+$\omega(\hat\sigma e,\hat\sigma e')=\mathrm{tr}(e'\circ e)=-\mathrm{tr}(e\circ e')$. (The
+moduli space has several holomorphic $2$-forms, so the sign cannot be read off from the
+action on one Lagrangian fibre alone.) So $\mathrm{Fix}(\hat\sigma)$ is smooth of pure dimension $g$, with tangent space
 $E_+=\Ext^1(\hQ,\hQ)^{\hat\sigma}$. It lies over the symmetric curves, the disjoint union of
 the eigensystems $|N|^\varepsilon$ of the $16$ symmetric $N$ of the class. Put
 $h=\dim H^0(N)^\varepsilon$.
@@ -491,6 +494,32 @@ dimension (Lemma~1.10 and \S3 of the thesis, which do not use $d\neq g-1$). By g
 smoothness of $\mathcal{T}\to\mathbb{B}$, as in the thesis, the points of $\mathcal{T}$ where
 $\mu_0$ is not injective do not dominate the family of curves.
 \end{proof}
+
+\begin{rem}[the general shape of the question]\label{rem:general}
+For any $A$, let $\cO'=\mathcal{E}nd(\hQ)$ and $D'=\mathrm{Spec}\,\cO'\to D_A$, a partial
+normalization. A homomorphism $\mathfrak{m}_0\hQ\to\hQ$ is multiplication by a rational
+function $f$ with $f\mathfrak{m}_0\subset\cO'$, so
+\[
+\Hom(E_{C,A},Q)=H^0\bigl(D',\mathcal{H}om(\mathfrak{m}_0\cO',\cO')\bigr):
+\]
+it depends on $\hQ$ only through $D'$. By the residue pairing, $\hom(E,Q)=1$ as soon as the
+global sections of $\omega_{D'}=\mathfrak{c}'\otimes\cO_D(D)$, $\mathfrak{c}'$ the conductor of
+$\cO'$, generate it at $0$ as an $\cO_D$-module. These sections are the curves of the class
+of $D$ lying in $\mathfrak{c}'$, together with the two $1$-forms of $\hX$. Two consequences.
+(a) For $m=2$ and $D_A$ with an ordinary node at $0$ the two $1$-forms already suffice
+(they do not both vanish along either branch, and the branches have different tangents), so
+$\hom(E,Q)=1$ with no condition on $n$. (b) Prop.~\ref{prop:tame} uses only that the curves
+with a point of multiplicity $m-1$ at $0$ generate $\mathfrak{m}_0^{m-1}/\mathfrak{m}_0^m$
+modulo the derivatives of the equation of $D$; what is needed in general is the same for the
+ideal $\mathfrak{c}'$, which for a non-ordinary point involves infinitely near points.
+\end{rem}
+
+\begin{rem}[a count, heuristic]
+If the strata of pairs $(D,\hQ)$ have the dimensions one expects, the pairs with
+$\mult_0D_A=m+1>h^0(A)$ (the first case of $\delta_A\equiv0$) form a locus of dimension
+$2g-m^2-2m$, which can dominate the $g$-dimensional family of curves only if $\rho\ge2m$. I
+have not proved the dimension statement.
+\end{rem}
 
 When $\rho=g-(r+1)^2\ge0$, that is $n\ge r^2+2r$, the numerical condition holds for all
 $r\ge3$, and for $r=2$ except $n=8$ ($g=9$, $\rho=0$), where $\pi^*D-4\mathcal{E}$ is nef of
