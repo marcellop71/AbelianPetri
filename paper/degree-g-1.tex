@@ -57,10 +57,15 @@ literature.
 \item Through the Fourier--Mukai transform, theta-characteristics on $C$ correspond to
   sheaves on symmetric curves of the dual surface, fixed by an antisymplectic involution, and
   two sections correspond to the sheaf not being locally free at the origin (\S\ref{sec:fm}).
+\item The transform is always a sheaf: $h^0(C,A\otimes\alpha)=0$ for general
+  $\alpha\in\Pic^0X$, for every line bundle $A$ of degree $g-1$ on every $C$
+  (Lemma~\ref{lem:G}, proved here). At $\chi=0$ this is not covered by Yoshioka's theorem
+  \cite{Yo}, which assumes $\chi\ne0$.
 \item The general fixed sheaf is locally free (\S\ref{sec:count}, proved here from standard
-  facts on compactified Jacobians). This gives the case $r=1$, $d=g-1$ under one hypothesis,
-  \eqref{eq:G}: that $A\otimes\alpha$ has no sections for general $\alpha\in\Pic^0X$. It holds
-  for $n=2$; in general it is the open point (\S\ref{sec:open}).
+  facts on compactified Jacobians). Together these give \textbf{the case $r=1$, $d=g-1$}, and
+  more: the generic $C$ has no theta-characteristic with two or more sections
+  (Theorem~\ref{thm:T}). What separates this from a finished proof is listed in
+  \S\ref{sec:open}: three standard facts used without a full argument or reference.
 \item A complement, not used in the proof: the general symmetric curve on the dual surface is
   smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
@@ -146,11 +151,41 @@ special curve, so again the criterion alone does not decide Claim~T.
 Let $\hX=\Pic^0(X)$, $\mathcal{P}$ the Poincar\'e bundle, $\Phi=R\hat p_*(p^*(-)\otimes
 \mathcal{P})$. For $\alpha\in\hX$ write $A_\alpha=A\otimes\alpha|_C$.
 
-\begin{prop}[sketch]\label{prop:fm}
-Let $A$ be a line bundle of degree $g-1$ on $C$, and assume
+\begin{lem}[proved here]\label{lem:G}
+Let $Z\subset X$ be a zero-dimensional subscheme of length $n=h^0(H)$. Then
+$h^0(X,I_Z\otimes H\otimes\alpha)=0$ for general $\alpha\in\hX$. Consequently, for every curve
+$C$ of class $H$ and every line bundle $A$ of degree $g-1$ on $C$,
 \begin{equation}\label{eq:G}
 h^0(C,A_\alpha)=0\quad\text{for general }\alpha\in\hX. \tag{G}
 \end{equation}
+\end{lem}
+\begin{proof}
+$H$ and $\cO_Z$ satisfy $\mathrm{IT}_0$. $\mathcal{V}=\Phi(H)$ is a simple semi-homogeneous
+bundle of rank $n$ with $c_1=-\widehat H$, hence $\mu$-semistable of slope $-2$ with respect to
+$\widehat H$ (Mukai); $\Phi(\cO_Z)$ is a homogeneous bundle of rank $n$, semistable of slope
+$0$. The transform of $H\to\cO_Z$ is $ev\colon\mathcal{V}\to\Phi(\cO_Z)$, fibrewise the
+evaluation $H^0(H\otimes\alpha)\to H^0(\cO_Z)$, and the claim is that $ev$ is injective. Let
+$\mathcal{I}$ be its image, of rank $n-k$, and suppose $k\ge1$; $\mathcal{I}\ne0$. As a
+quotient of $\mathcal{V}$, $\mu(\mathcal{I})\ge-2$; as a subsheaf of $\Phi(\cO_Z)$,
+$\mu(\mathcal{I})\le0$. Since $\NS(\hX)=\mathbb{Z}\widehat H$ and $\widehat H^2=2n$,
+$c_1(\mathcal{I})=-c\widehat H$ with $0\le 2nc/(n-k)\le2$, so $c=0$. The saturation
+$\mathcal{S}$ of $\mathcal{I}$ in $\Phi(\cO_Z)$ then has degree $0$, so it is a homogeneous
+subbundle, $\mathcal{S}=\Phi(T')$ for a subsheaf $T'\subsetneq\cO_Z$. Applying the inverse
+transform, $H\to\cO_Z$ factors through $T'$, so $H\to\cO_Z/T'\neq0$ is zero; but it is
+surjective.
+
+For the second statement we may assume $h^0(A)>0$; let $Z\in|A|$, of length $g-1=n$. From
+$0\to\cO_X(-C)\to I_Z\to i_*\cO_C(-Z)\to0$, tensored with $\cO(C)\otimes\alpha$, $\alpha\ne0$:
+$H^0(X,I_Z(C)\otimes\alpha)\cong H^0(C,K_C\otimes A^{-1}\otimes\alpha)$, of dimension
+$h^1(A_{-\alpha})=h^0(A_{-\alpha})$.
+\end{proof}
+In words: no $n$ points of $X$ lie on a curve of $|H'|$ for every $H'\equiv H$; equivalently,
+the theta divisor of $C$ contains no translate of $\Pic^0X$. The numerical argument is the one
+that fails for the tower at $\chi(E)=0$, applied where it does not fail: the slopes $-2$ and
+$0$ leave no room for a class between them.
+
+\begin{prop}[sketch]\label{prop:fm}
+Let $A$ be a line bundle of degree $g-1$ on $C$.
 Then $\Phi(i_*A)=\hQ[-1]$ with $\hQ$ a rank-one torsion-free sheaf on an integral curve
 $D=D_A\subset\hX$, whose class generates $\NS(\hX)$ and has self-intersection $2n$;
 $D=\{\alpha: h^0(A_\alpha)>0\}$ and $\dim\hQ\otimes k(\alpha)=h^1(A_\alpha)=h^0(A_\alpha)$. In
@@ -161,7 +196,7 @@ If moreover $A^2\cong K_C$, then $\hQ\cong\iota^*\mathcal{H}om(\hQ,\omega_D)$, w
 $\iota=-1$, and $D$ is symmetric: $\iota(D)=D$.
 \end{prop}
 \begin{proof}[Sketch]
-$H^2(C,A_\alpha)=0$ and $\chi=0$, so by base change $R^0\Phi$ is torsion-free of rank $0$,
+$H^2(C,A_\alpha)=0$, $\chi=0$ and \eqref{eq:G} holds, so by base change $R^0\Phi$ is torsion-free of rank $0$,
 hence zero, $R^2\Phi=0$, and $R^1\Phi=\hQ$ has fibres $H^1(A_\alpha)$. Mukai's formula gives the
 class. $\hQ$ is pure because $\Phi$ is an equivalence and $i_*A$ is simple and has no
 subobject transforming to a sheaf of dimension $0$ (the transform of a zero-dimensional sheaf
@@ -190,7 +225,7 @@ identically iff
 U=\mathrm{im}\bigl(H^0(X,\cO(C))\to H^0(K_C)\bigr),
 \]
 because a linear space of degenerate binary quadratic forms has dimension $\le1$. So if this
-rank is $2$, then \eqref{eq:G} holds and $D_A$ has a double point at $0$.
+rank is $2$, then $D_A$ has a double point at $0$; since \eqref{eq:G} always holds, the rank is $2$ exactly when $\mult_0D_A=2$.
 \end{rem}
 
 \section{Symmetric curves on the dual surface}\label{sec:kummer}
@@ -309,18 +344,18 @@ proper closed subset of $\overline J(F)$, which is irreducible of dimension $g$ 
 integral with planar singularities (Altman--Iarrobino--Kleiman, Rego).
 \end{proof}
 
-\begin{cor}[conditional on \eqref{eq:G}]\label{cor:main}
-Suppose that, on every component $S_0$ of the family of theta-characteristics with $h^0\ge2$
-dominating the family of curves, \eqref{eq:G} holds at the general point. Then Claim~T holds:
-with the theorem of the thesis, the Petri map is injective on the generic $C$ for all line
-bundles with two sections, of every degree.
-\end{cor}
+\begin{thm}[proved here, modulo \S\ref{sec:open}(1)]\label{thm:T}
+The generic smooth curve $C$ of class $H$ has no theta-characteristic with two or more
+sections. In particular Claim~T holds, and with the theorem of the thesis the Petri map is
+injective on the generic $C$ for all line bundles with two sections, \emph{of every degree}.
+\end{thm}
 \begin{proof}
-If Claim~T fails there is such an $S_0$, of dimension $g$. On the open set where \eqref{eq:G}
-holds, $\Phi$ maps $S_0$ injectively into $\mathrm{Fix}(\hat\sigma)$
-(Prop.~\ref{prop:fm}), onto a dense subset of a component $T$, since both have dimension $g$.
-For $(C,A)\in S_0$ the fibre of $\hQ$ at $0$ has dimension $h^0(A)\ge2$, so no point of $T$ is
-locally free at $0$, against Theorem~\ref{thm:free}.
+Otherwise there is a component $S_0$ of the family of theta-characteristics, of dimension $g$,
+on which $h^0\ge2$. By Lemma~\ref{lem:G} and Prop.~\ref{prop:fm}, $\Phi$ maps $S_0$ injectively
+into $\mathrm{Fix}(\hat\sigma)$, onto a dense subset of a component $T$, since both have
+dimension $g$. For $(C,A)\in S_0$ the fibre of $\hQ$ at $0$ has dimension $h^0(A)\ge2$, so no
+point of $T$ is locally free at $0$, against Theorem~\ref{thm:free}. The last statement is
+Prop.~\ref{prop:theta}.
 \end{proof}
 
 \begin{rem}
@@ -333,24 +368,22 @@ through that point.
 \section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{Hypothesis \eqref{eq:G}}, at the general point of a component $S_0$ as above.
-  If it fails then $\det\Phi\equiv0$ near $0$ and, by Remark~\ref{rem:cone},
-  $\mathrm{Sym}^2H^0(A)\to H^0(K_C)/U$ has rank $\le1$ for every $(C,A)\in S_0$. Equivalently:
-  $H^1(\cO_X)\subset H^1(\cO_C)$ meets the vertex of the rank-$3$ tangent cone of $\Theta$ at
-  $A$; or: there is a pencil of curves $\Gamma_t\in|\cO(C)|$ cutting on $C$ the divisors
-  $f^*(p_t+q_t)$, $f=|A|$, of a $g^1_2$ on $\mathbb{P}^1$. This needs $\dim U\ge2$, so
-  \eqref{eq:G} holds for $n=2$. For $n\ge3$ it is two conditions that would have to hold on a
-  $g$-dimensional family; I have no proof that they cannot. That \eqref{eq:G} can fail for
-  special sheaves with $\chi=0$ is, I believe, the reason for the hypothesis $\chi\neq0$ in
-  \cite{BL}.
-\item \textbf{Sketches}: Prop.~\ref{prop:fm}; the identification $Y(\tau)=\partial W$ of
-  Remark~\ref{rem:wronskian}; in Lemma~\ref{lem:tangent}(2), that $d\hat\pi$ is the transpose
-  of the infinitesimal action (standard for the Beauville--Mukai system, to be given a
-  reference); that $\hat\sigma$ is a regular involution of $\widehat M$.
-\item \textbf{$r\ge2$.} Nothing comparable: the symmetry exists only for
-  theta-characteristics, and Prop.~\ref{prop:false} is an example with $r=2$. A natural test
-  is whether Petri at $d=g-1$, $r\ge2$, $\rho\ge0$ can fail on the generic curve only through
-  theta-characteristics.
+\item \textbf{Facts used in the case $r=1$ without a complete argument or a reference.}
+  (a) In Prop.~\ref{prop:fm}: the compatibility of $\Phi$ with duality and the description of
+  $\hQ$. (b) In Lemma~\ref{lem:tangent}(2): that $d\hat\pi$ is the transpose of the
+  infinitesimal action of $\Pic^0(F)$, standard for the Beauville--Mukai system. (c) That
+  $\hat\sigma$ is a regular antisymplectic involution of $\widehat M$, so that its fixed locus
+  is smooth of dimension $g$. (d) In Lemma~\ref{lem:G}: that a saturated subsheaf of degree
+  $0$ of a homogeneous bundle is homogeneous. None of these is in doubt, but the proof is not
+  complete until they are written or cited. The identification $Y(\tau)=\partial W$ of
+  Remark~\ref{rem:wronskian} is not used.
+\item \textbf{$r\ge2$, $d=g-1$.} The symmetry used here exists only for theta-characteristics,
+  and for $r\ge2$ a kernel of $\mu_0$ does not force $A^2\cong K_C$. On the dual side, the
+  expected component of $\{\dim\hQ(0)\ge r+1\}$ consists of curves with an ordinary
+  $(r+1)$-fold point at $0$ and sheaves pushed forward from the blow-up; there
+  $\hom(E,Q)=h^0(\widetilde F,\cO(\widetilde E))$, which is $1$ when a point of multiplicity
+  $r+1$ imposes independent conditions on the curves of the class. What is missing is a way to
+  use that $C$ is general: every $C$ sees every curve of the dual class as some $D_B$.
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
@@ -365,6 +398,8 @@ through that point.
 \bibitem[HMM]{HMM} K.~Honigs, G.~McDonald, P.~McDonald, \emph{An approach to curves in abelian
   surfaces using Fourier--Mukai and quadratic forms},
   \href{https://arxiv.org/abs/2608.23779}{arXiv:2608.23779}.
+\bibitem[Yo]{Yo} K.~Yoshioka, \emph{Moduli spaces of stable sheaves on abelian surfaces}, Math.\
+  Ann.\ 321 (2001), 817--884, \href{https://arxiv.org/abs/math/0009001}{arXiv:math/0009001}.
 \bibitem[KLM]{KLM} A.~L.~Knutsen, M.~Lelli-Chiesa, G.~Mongardi, \emph{Severi varieties and
   Brill--Noether theory of curves on abelian surfaces}, J.\ reine angew.\ Math.\ 749 (2019),
   161--200, \href{https://arxiv.org/abs/1503.04465}{arXiv:1503.04465}.
