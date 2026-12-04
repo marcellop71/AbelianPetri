@@ -143,8 +143,8 @@ theorem nonempty_topDimIntegralSubscheme {Y : Scheme.{0}} (F : Y.Modules)
   let Zc : TopologicalSpace.Closeds Y := ⟨Z, hZcl⟩
   let I := Scheme.IdealSheafData.vanishingIdeal Zc
   have hsupp : (I.support : Set Y) = Z := Scheme.IdealSheafData.coe_support_vanishingIdeal Zc
-  refine ⟨⟨I, Stacks.AlgebraicGeometry.IrreducibleDevissage.isIntegral_subscheme_vanishingIdeal_of_isIrreducible
-    Zc hZirr, hsupp ▸ hZsub, ?_⟩⟩
+  open Stacks.AlgebraicGeometry.IrreducibleDevissage in
+  refine ⟨⟨I, isIntegral_subscheme_vanishingIdeal_of_isIrreducible Zc hZirr, hsupp ▸ hZsub, ?_⟩⟩
   rw [← AlgebraicGeometry.topologicalKrullDim_support_eq I, hsupp, hZ1, h1]
 
 
@@ -309,7 +309,8 @@ theorem hartogs_trivial (hA : HartogsUnit X L) {I : X.left.Modules}
     · simp [h₂]
 
 /-- The coimage of a nonzero `p : G → 𝒪` has rank `1`. -/
-theorem rk_coimage_eq_one [IsLocallyNoetherian X.left] (hU : UnitTorsionFree X) {G : X.left.Modules} (hG : G.IsCoherent)
+theorem rk_coimage_eq_one [IsLocallyNoetherian X.left] (hU : UnitTorsionFree X) {G : X.left.Modules}
+    (hG : G.IsCoherent)
     (p : G ⟶ structureModule X.left) (hp : p ≠ 0) : rk X (Abelian.coimage p) = 1 := by
   have hOc := Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X.left
   have hK : (kernel p).IsCoherent := @SheafOfModules.kernel_isCoherent _ _ _ _ _ hG hOc p
@@ -439,7 +440,10 @@ theorem flatInTrivial_strong [IsProper X.hom] [IsLocallyNoetherian X.left]
           biprod.mapIso (trivialSheafSuccIso X.left k).symm (Iso.refl T), ?_, by omega⟩
       simp only [Iso.trans_hom, Category.assoc]
       rw [reassoc_of% hιe]
-      simp [Biprod.unipotentUpper]
+      simp only [biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom, biprod.associator_inv,
+        Biprod.unipotentUpper_hom, biprod.map_snd, Category.comp_id, Biprod.ofComponents_snd,
+        Preadditive.comp_neg, Preadditive.comp_add, biprod.lift_fst_assoc, biprod.lift_snd,
+        biprod.map_fst_assoc, Category.id_comp, biprod.map_snd_assoc, biprod.lift_snd_assoc]
       rw [hψ, neg_add_cancel]
 
 

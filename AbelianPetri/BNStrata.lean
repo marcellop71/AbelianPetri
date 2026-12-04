@@ -264,7 +264,7 @@ theorem finrank_ker_eq_iff {A : Type} [CommRing A] {a b : ℕ} (d : Matrix (Fin 
   · intro h
     refine ⟨h.ge, ?_⟩
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have := h2.2 hc
     omega
   · rintro ⟨h1, y, hy, hne⟩
@@ -353,17 +353,18 @@ theorem finrank_h0_iso {C Y : Scheme.{0}} (fC : C ⟶ Spec (.of ℂ)) [CompactSp
   have H : IsPullback e.hom (e.hom ≫ fC) fC (𝟙 _) := IsPullback.of_horiz_isIso ⟨by simp⟩
   rw [finrank_h0, finrank_h0]
   obtain ⟨E, -⟩ := exists_linearEquiv_sections_baseChange H F
-  letI := baseAlgebra (𝟙 (Spec (.of ℂ)))
-  letI := baseModule fC F ⊤
-  letI := baseModule (e.hom ≫ fC) ((Scheme.Modules.pullback e.hom).obj F) ⊤
-  letI : Field Γ(Spec (.of ℂ), ⊤) := isField_ΓSpecℂ.toField
+  let := baseAlgebra (𝟙 (Spec (.of ℂ)))
+  let := baseModule fC F ⊤
+  let := baseModule (e.hom ≫ fC) ((Scheme.Modules.pullback e.hom).obj F) ⊤
+  let : Field Γ(Spec (.of ℂ), ⊤) := isField_ΓSpecℂ.toField
   exact E.finrank_eq.symm.trans Module.finrank_baseChange
 
 /-- `H^n` of isomorphic modules. -/
 noncomputable def cohMapIso {Y : Scheme.{0}} (f : Y ⟶ Spec (.of ℂ)) {A B : Y.Modules} (M : A ≅ B)
     (k : ℕ) : cohomologyOverField ℂ f A k ≅ cohomologyOverField ℂ f B k :=
   (ModuleCat.restrictScalars _).mapIso
-    (((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op (⊤ : Y.Opens))).rightDerived k).mapIso M)
+    (((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op (⊤ : Y.Opens))).rightDerived k).mapIso
+        M)
 
 theorem evalPt_affStr (c : Fin n → ℂ) : evalPt c ≫ affStr n = 𝟙 _ := by
   rw [evalPt, affStr, ← Spec.map_comp, ← Spec.map_id]
@@ -416,17 +417,17 @@ theorem zeroScheme_comb_eq_comap [Stacks.Ample.IsInvertibleModule X.left L]
     (b : Fin n → Γ(L, ⊤)) (c : Fin n → ℂ) :
     Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c) =
       (univCurve b).comap (gMap X c) := by
-  haveI hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
+  have hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible X.left.presheaf _ L)
-  haveI i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
+  have i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
       (pullback X.hom (affStr n)).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
-  haveI i2 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
+  have i2 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n)) ⋙
         Scheme.Modules.pullback (gMap X c)).obj L) :=
     isInvertible_pullbackObj (gMap X c) _
-  haveI i3 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
+  have i3 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
       ((Scheme.Modules.pullback (gMap X c ≫ pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
   have e1 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (gMap X c)
@@ -488,14 +489,15 @@ theorem fibreH0EqH0 [Stacks.Ample.IsInvertibleModule X.left L] : FibreH0EqH0 X L
   have hs : e.inv ≫ curveOf X L (comb X L b c) = pullback.snd (pullback.snd (univQ b) p) w :=
     S2.isoPullback_inv_snd
   have hf : e.inv ≫ jW = pullback.fst (pullback.snd (univQ b) p) w := S2.isoPullback_inv_fst
-  haveI hA : Stacks.Ample.IsInvertibleModule _ (lineBundle L (comb X L b c) D) :=
+  have hA : Stacks.Ample.IsInvertibleModule _ (lineBundle L (comb X L b c) D) :=
     (Stacks.Picard.picardRepresentative _
       (divisorClass (curveOf X L (comb X L b c)) D)).property.toAlgebraicGeometry
-  haveI : (lineBundle L (comb X L b c) D).IsQuasicoherent :=
+  have : (lineBundle L (comb X L b c) D).IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
-  haveI : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme :=
+  have : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L
+      (comb X L b c)).subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (curveOf X L (comb X L b c))
-  haveI : QuasiSeparatedSpace
+  have : QuasiSeparatedSpace
       (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme :=
     quasiSeparatedSpace_of_quasiSeparated (curveOf X L (comb X L b c))
   let M : (Scheme.Modules.pullback (pullback.fst (pullback.snd (univQ b) p) w)).obj 𝒜 ≅
@@ -540,7 +542,7 @@ noncomputable def bnCut_of {b : Fin n → Γ(L, ⊤)} {r d : ℕ} (A : PicardAtl
   proper := MorphismProperty.of_isPullback (P := @IsProper) (isPullback_atlasLift A.p Λ.Z) A.proper
   flat := MorphismProperty.of_isPullback (P := @Flat) (isPullback_atlasLift A.p Λ.Z) A.flat
   inv := by
-    haveI := A.inv
+    have := A.inv
     exact Stacks.InvertiblePullback.isInvertibleModule_schemeModulesPullback _ _
   h0fibre := by
     intro w hw
@@ -614,7 +616,8 @@ noncomputable abbrev pieceMap {A : Type} [CommRing A] (I : Ideal A) (g : A) :
 
 theorem pieceMap_finiteType {A : Type} [CommRing A] (I : Ideal A) (g : A) :
     (pieceMap I g).FiniteType := by
-  refine RingHom.FiniteType.comp ?_ (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective)
+  refine RingHom.FiniteType.comp ?_ (RingHom.FiniteType.of_surjective _
+      Ideal.Quotient.mk_surjective)
   refine RingHom.FiniteType.comp
     (RingHom.FiniteType.of_surjective _ Ideal.Quotient.mk_surjective) ?_
   rw [RingHom.finiteType_algebraMap]
@@ -660,7 +663,7 @@ theorem realize_of_locallyConstructible {W₀ : Scheme.{0}} (s₀ : W₀ ⟶ Spe
       IsReduced W ∧ (∀ w : Spec (.of ℂ) ⟶ W, w ≫ Z ≫ s₀ = 𝟙 _ → Pr (w ≫ Z)) ∧
       (∀ w₀ : Spec (.of ℂ) ⟶ W₀, w₀ ≫ s₀ = 𝟙 _ → Pr w₀ → ∃ w, w ≫ Z = w₀) := by
   classical
-  haveI : CompactSpace W₀ := (quasiCompact_iff_compactSpace s₀).1 inferInstance
+  have : CompactSpace W₀ := (quasiCompact_iff_compactSpace s₀).1 inferInstance
   choose A instA U instU hxU κ instκ I g hiff using h
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x => Set.range (U x).base)
     (fun x => (U x).isOpenEmbedding.isOpen_range) (fun y _ => Set.mem_iUnion.2 ⟨y, hxU y⟩)
@@ -670,22 +673,22 @@ theorem realize_of_locallyConstructible {W₀ : Scheme.{0}} (s₀ : W₀ ⟶ Spe
     CommRingCat.ofHom (pieceMap (I i.1 i.2) (g i.1 i.2))
   let f : ∀ i : ι, Spec (R i) ⟶ W₀ := fun i => Spec.map (π i) ≫ U i.1
   have hf : ∀ i, LocallyOfFiniteType (f i ≫ s₀) := fun i => by
-    haveI : LocallyOfFiniteType (Spec.map (π i)) :=
+    have : LocallyOfFiniteType (Spec.map (π i)) :=
       (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
         (pieceMap_finiteType (I i.1 i.2) (g i.1 i.2))
-    haveI : LocallyOfFiniteType (U i.1) := inferInstance
+    have : LocallyOfFiniteType (U i.1) := inferInstance
     infer_instance
   have hft : LocallyOfFiniteType (Sigma.desc f ≫ s₀) := by
     have : Sigma.desc f ≫ s₀ = Sigma.desc fun i => f i ≫ s₀ := by
       ext i
       simp
     rw [this]
-    haveI : IsZariskiLocalAtSource @LocallyOfFiniteType :=
+    have : IsZariskiLocalAtSource @LocallyOfFiniteType :=
       HasRingHomProperty.instIsZariskiLocalAtSource
     exact IsZariskiLocalAtSource.sigmaDesc hf
-  haveI : IsAffine (∐ fun i => Spec (R i)) := IsAffine.of_isIso (sigmaSpec R)
-  haveI : ∀ i, _root_.IsReduced (R i) := fun i => pieceRing_isReduced _ _
-  haveI : IsReduced (∐ fun i => Spec (R i)) := isReduced_of_isOpenImmersion (sigmaSpec R)
+  have : IsAffine (∐ fun i => Spec (R i)) := IsAffine.of_isIso (sigmaSpec R)
+  have : ∀ i, _root_.IsReduced (R i) := fun i => pieceRing_isReduced _ _
+  have : IsReduced (∐ fun i => Spec (R i)) := isReduced_of_isOpenImmersion (sigmaSpec R)
   refine ⟨∐ fun i => Spec (R i), Sigma.desc f, hft,
     (quasiCompact_iff_compactSpace _).2 inferInstance, inferInstance, ?_, ?_⟩
   · intro w hw
@@ -694,7 +697,7 @@ theorem realize_of_locallyConstructible {W₀ : Scheme.{0}} (s₀ : W₀ ⟶ Spe
     have hρ : Spec.map ρ = w' := Spec.map_preimage w'
     have hwZ : (w' ≫ Sigma.ι (fun i => Spec (R i)) i) ≫ Sigma.desc f =
         Spec.map (CommRingCat.ofHom (ρ.hom.comp (pieceMap (I i.1 i.2) (g i.1 i.2)))) ≫ U i.1 := by
-      rw [Category.assoc, Sigma.ι_desc, ← hρ]
+      rw [Category.assoc, Sigma.ι_comp_desc, ← hρ]
       change Spec.map ρ ≫ Spec.map (π i) ≫ U i.1 = _
       rw [← Category.assoc, ← Spec.map_comp]
       rfl
@@ -713,7 +716,7 @@ theorem realize_of_locallyConstructible {W₀ : Scheme.{0}} (s₀ : W₀ ⟶ Spe
     let i : ι := ⟨⟨x, hx⟩, k⟩
     obtain ⟨ρ, hρ⟩ := pieceMap_lift (I x k) (g x k) φ hk1 hk2
     refine ⟨Spec.map (CommRingCat.ofHom ρ) ≫ Sigma.ι (fun i => Spec (R i)) i, ?_⟩
-    rw [Category.assoc, Sigma.ι_desc]
+    rw [Category.assoc, Sigma.ι_comp_desc]
     change Spec.map (CommRingCat.ofHom ρ) ≫ Spec.map (π i) ≫ U x = _
     rw [← Category.assoc, ← Spec.map_comp, ← hρ]
     rfl
@@ -730,7 +733,7 @@ theorem exists_minor_ne_iff {A : Type} [CommRing A] {a b : ℕ} (d : Matrix (Fin
   constructor
   · rintro ⟨y, hy, hne⟩
     by_contra hc
-    push_neg at hc
+    push Not at hc
     apply hne
     have hle : _root_.minorIdeal d k ≤ RingHom.ker φ := by
       refine Ideal.span_le.2 ?_
@@ -766,11 +769,11 @@ theorem failingLocallyConstructible {b : Fin n → Γ(L, ⊤)} {r d : ℕ} (A : 
     Realize.LocallyConstructibleC A.s
       (fun w₀ => ∃ c, w₀ ≫ A.p = evalPt c ∧ FailingAt X L n r d A.p A.𝒜 c w₀) := by
   intro x
-  haveI := A.ft
-  haveI := A.proper
-  haveI := A.flat
-  haveI := A.inv
-  haveI : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
+  have := A.ft
+  have := A.proper
+  have := A.flat
+  have := A.inv
+  have : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
   obtain ⟨A', _, U, _, hx, a, b', dm, hdet⟩ :=
     h0Locus_determinantal A.W _ (pullback.snd (univQ b) A.p) A.𝒜 x
   obtain ⟨κ, _, I, g, hrel⟩ := hS b r d A A' U
@@ -814,8 +817,8 @@ theorem evalPt_injective {c c' : Fin n → ℂ} (h : evalPt c = evalPt c') : c =
 theorem nonempty_bnLocus {b : Fin n → Γ(L, ⊤)} {r d : ℕ} (A : PicardAtlas X L n b d)
     (hF : FibreH0EqH0 X L n) (hS : FailingConstructibleOnStratum X L n) :
     Nonempty (BNLocus A r) := by
-  haveI := A.ft
-  haveI := A.qc
+  have := A.ft
+  have := A.qc
   obtain ⟨W, Z, hft, hqc, hred, hpts, honto⟩ :=
     Realize.realize_of_locallyConstructible A.s _ (failingLocallyConstructible (r := r) A hF hS)
   exact ⟨{ W := W, Z := Z, ft := hft, qc := hqc, red := hred
@@ -1084,7 +1087,7 @@ theorem divDeg_add_divOf (D : ClosedPoint C →₀ ℤ) {f : C.functionField} (h
 omit [IsAlgClosed Ω] in
 theorem isBasePointFree_add_divOf_iff (D : ClosedPoint C →₀ ℤ) {f : C.functionField}
     (hf : f ≠ 0) : IsBasePointFree g (D + divOf g hf) ↔ IsBasePointFree g D := by
-  letI := ffAlg g
+  let := ffAlg g
   have : IsIntegral C := inferInstance
   constructor
   · intro h x
@@ -1107,7 +1110,7 @@ omit [IsAlgClosed Ω] in
 theorem petriMap_add_divOf_injective_iff (D K : ClosedPoint C →₀ ℤ) {f : C.functionField}
     (hf : f ≠ 0) :
     Function.Injective (petriMap g (D + divOf g hf) K) ↔ Function.Injective (petriMap g D K) := by
-  letI := ffAlg g
+  let := ffAlg g
   let α := mulRREquiv hf (rrSpace g (D + divOf g hf)) (rrSpace g D)
     (mem_rrSpace_add_divOf_iff g hf)
   have hK : ∀ a, a ∈ rrSpace g (K - D) ↔ f * a ∈ rrSpace g (K - (D + divOf g hf)) := by
@@ -1236,11 +1239,15 @@ variable [Stacks.Ample.IsInvertibleModule X.left L] (t : Γ(L, ⊤))
   [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
   [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] [IsProper (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem isInvertible_lineBundle
     (D : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ) :
     Stacks.Ample.IsInvertibleModule _ (lineBundle L t D) :=
   (Stacks.Picard.picardRepresentative _ _).property
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] [IsProper (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem cls_lineBundle
     (D : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ) :
     haveI := isInvertible_lineBundle t D
@@ -1271,10 +1278,10 @@ theorem fibreIs_twist [Stacks.Ample.IsInvertibleModule X.left L] {b : Fin n → 
     Sard.FibreIs X L n p (twistFamily b p 𝒜 hA) c w D := by
   intro jW h1 h2
   have e := h jW h1 h2
-  haveI := hA
-  haveI := isInvertible_twistFamily b p 𝒜 hA
-  haveI := isInvertible_lineBundle (comb X L b c) D
-  haveI : Stacks.Ample.IsInvertibleModule _
+  have := hA
+  have := isInvertible_twistFamily b p 𝒜 hA
+  have := isInvertible_lineBundle (comb X L b c) D
+  have : Stacks.Ample.IsInvertibleModule _
       ((Scheme.Modules.pullback jW).obj (twistFamily b p 𝒜 hA)) := isInvertible_pullbackObj _ _
   refine nonempty_iso_of_cls_eq ?_
   have h2' : jW ≫ famToX b p =
@@ -1322,7 +1329,8 @@ structure DivisorAtlas (b : Fin n → Γ(L, ⊤)) (e : ℕ) where
   onto : ∀ c, IsSmoothCurveOfGenus X L (comb X L b c) (n + 1) →
     ∀ [IsProper (curveOf X L (comb X L b c))] [Smooth (curveOf X L (comb X L b c))]
       [IsCurve ℂ (curveOf X L (comb X L b c))]
-      (I : (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.IdealSheafData)
+      (I : (Stacks.RegularSectionSequence.zeroScheme X.left L
+          (comb X L b c)).subscheme.IdealSheafData)
       [Stacks.Divisors.IsEffectiveCartierDivisor I],
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (I.subschemeι ≫ curveOf X L (comb X L b c)) e →
@@ -1402,14 +1410,14 @@ noncomputable def picardAtlas_of_divisorAtlas [Stacks.Ample.IsInvertibleModule X
     let M := Stacks.Picard.picardRepresentative
       (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.toRingedSpace
       (divisorClass (curveOf X L (comb X L b c)) (D + K))
-    haveI hM : AlgebraicGeometry.SheafOfModules.IsInvertible
+    have hM : AlgebraicGeometry.SheafOfModules.IsInvertible
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.presheaf
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.ringCatSheaf.2
         M.obj := M.property
-    haveI : IsIntegral
+    have : IsIntegral
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme :=
       inferInstance
-    haveI : IsIso ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ (curveOf X L (comb X L b c)).appTop) :=
+    have : IsIso ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ (curveOf X L (comb X L b c)).appTop) :=
       isIso_globalSections_of_isAlgClosed ℂ (curveOf X L (comb X L b c))
     have hdegM : invertibleCurveDegree ℂ (curveOf X L (comb X L b c))
         (topologicalKrullDim_le_one (curveOf X L (comb X L b c))) M.obj = ((d + m : ℕ) : ℤ) :=
@@ -1501,9 +1509,9 @@ open Stacks.Hilbert HilbPoints in
 theorem relativeDivisorClass : RelativeDivisorClass := by
   intro Y S f _ _ hf e
   let X : Over S := Over.mk f
-  haveI : SmoothOfRelativeDimension 1 X.hom := inferInstanceAs (SmoothOfRelativeDimension 1 f)
-  haveI : IsSeparated X.hom := inferInstanceAs (IsSeparated f)
-  haveI : IsProper X.hom := inferInstanceAs (IsProper f)
+  have : SmoothOfRelativeDimension 1 X.hom := inferInstanceAs (SmoothOfRelativeDimension 1 f)
+  have : IsSeparated X.hom := inferInstanceAs (IsSeparated f)
+  have : IsProper X.hom := inferInstanceAs (IsProper f)
   let Hs : Over S := Curve.scheme X hf e
   let rep : RepresentsHilbertFunctorOfRank X Hs e := Curve.represents X hf e
   have hprop : IsProper Hs.hom := Curve.isProper_scheme X hf e
@@ -1537,7 +1545,7 @@ theorem relativeDivisorClass : RelativeDivisorClass := by
   have hdimP : topologicalKrullDim ↥(pullback f t : Scheme.{0}) ≤ 1 := by
     rw [← IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso θ).isHomeomorph]
     exact hdimC
-  haveI : IsProper (pullback.snd f t) := inferInstance
+  have : IsProper (pullback.snd f t) := inferInstance
   constructor
   · intro w hw
     let wO : T ⟶ Hs := Over.homMk w hw
@@ -1551,7 +1559,7 @@ theorem relativeDivisorClass : RelativeDivisorClass := by
       (pullback.snd f t) _ hdimP (rep.family wO).ideal hE e hrk
     exact h1.trans (((congrArg _ ((rep.family wO).picardClass_eq hE)).trans h2))
   · intro I _ hI
-    haveI := hI
+    have := hI
     have hrk : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         ((I.comap θ.inv).subschemeι ≫ pullback.snd f t) e :=
       isFiniteLocallyFreeOfRank_comap_of_iso θ hθ2 I e
@@ -1561,8 +1569,8 @@ theorem relativeDivisorClass : RelativeDivisorClass := by
     refine ⟨wO.left, Over.w wO, fun k hk1 hk2 => ?_⟩
     rw [key wO k hk1 hk2, hZ]
     have hZe := Z.isEffectiveCartierDivisor_ideal
-    haveI : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap θ.inv) := hZe
-    haveI : Stacks.Divisors.IsPullbackDefined θ.hom (I.comap θ.inv) := by
+    have : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap θ.inv) := hZe
+    have : Stacks.Divisors.IsPullbackDefined θ.hom (I.comap θ.inv) := by
       change Stacks.Divisors.IsEffectiveCartierDivisor ((I.comap θ.inv).comap θ.hom)
       rw [comap_inv_comap_hom]
       infer_instance
@@ -1571,7 +1579,8 @@ theorem relativeDivisorClass : RelativeDivisorClass := by
       (Stacks.Divisors.picardClass_congr (comap_inv_comap_hom θ I))
 
 variable (X L n) in
-/-- **The smooth locus of the linear system** (existence PROVED below, `openSmoothLocus`): an open `U ⊆ 𝔸ⁿ` over which the
+/-- **The smooth locus of the linear system** (existence PROVED below, `openSmoothLocus`): an open
+`U ⊆ 𝔸ⁿ` over which the
 universal curve is smooth of relative dimension one, with finite sets of points of a fibre in an
 affine open (the family is projective), and whose `ℂ`-points are exactly the smooth curves of
 genus `n + 1`. (`U` is the complement of the image of the non-smooth locus of the proper map
@@ -1640,7 +1649,7 @@ theorem zeroScheme_congr_id [Stacks.Ample.IsInvertibleModule X.left L] (k : X.le
         (∑ i, scalars X (c i) • pullbackGlobalSections k L (b i)) =
       Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c) := by
   subst hk
-  haveI hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
+  have hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible X.left.presheaf _ L)
   have e4 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (𝟙 X.left) L (comb X L b c)
   rw [Scheme.IdealSheafData.comap_id] at e4
@@ -1658,17 +1667,17 @@ theorem curve_eq_comap [Stacks.Ample.IsInvertibleModule X.left L] (b : Fin n →
     (c : Fin n → ℂ) :
     Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c) =
       (univCurve b).comap (gMap X c) := by
-  haveI hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
+  have hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible X.left.presheaf _ L)
-  haveI i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
+  have i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
       (pullback X.hom (affStr n)).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
-  haveI i2 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
+  have i2 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n)) ⋙
         Scheme.Modules.pullback (gMap X c)).obj L) :=
     isInvertible_pullbackObj (gMap X c) _
-  haveI i3 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
+  have i3 : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property
       ((Scheme.Modules.pullback (gMap X c ≫ pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
   have e1 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (gMap X c)
@@ -1720,11 +1729,11 @@ the Hilbert scheme of points of the universal curve over the smooth locus, with 
 theorem nonempty_divisorAtlas [IsProper X.hom] {b : Fin n → Γ(L, ⊤)}
     (hR : RelativeDivisorClass) (SL : SmoothLocus X L n b) (hF : UniversalCurveFibre X L n b)
     (e : ℕ) : Nonempty (DivisorAtlas X L n b e) := by
-  haveI := SL.smooth
-  haveI : Smooth (pullback.snd (univQ b) SL.U.ι) :=
+  have := SL.smooth
+  have : Smooth (pullback.snd (univQ b) SL.U.ι) :=
     SmoothOfRelativeDimension.smooth 1 (pullback.snd (univQ b) SL.U.ι)
-  haveI : IsProper (univQ b) := inferInstance
-  haveI : IsProper (pullback.snd (univQ b) SL.U.ι) := inferInstance
+  have : IsProper (univQ b) := inferInstance
+  have : IsProper (pullback.snd (univQ b) SL.U.ι) := inferInstance
   obtain ⟨H, h, hh, 𝔡, hpts⟩ := hR (pullback.snd (univQ b) SL.U.ι) SL.affine e
   let φ := pullbackLeftPullbackSndIso (univQ b) SL.U.ι h
   have hsnd : pullback.snd (univQ b) (h ≫ SL.U.ι) =
@@ -1940,7 +1949,8 @@ theorem good_of_flat {D S C : Scheme.{0}} (f : D ⟶ S) [LocallyOfFinitePresenta
     have := hsm i3
     have : SmoothOfRelativeDimension d (pullback.snd i3 j ≫ g) :=
       (smoothOfRelativeDimension_isStableUnderBaseChange d).of_isPullback (key i3) hd
-    have h := (fiberDimensionAt_eq_of_smoothOfRelativeDimension (pullback.snd i3 j ≫ g) d z).symm.trans
+    have h := (fiberDimensionAt_eq_of_smoothOfRelativeDimension (pullback.snd i3 j ≫ g) d
+        z).symm.trans
       (fiberDimensionAt_eq_of_smoothOfRelativeDimension (pullback.snd i3 j ≫ g) (0 + 1) z)
     exact_mod_cast h
   refine ⟨i3.opensRange, ⟨(⟨x2, hx2⟩ : R), rfl⟩, ?_⟩
@@ -1986,7 +1996,8 @@ variable {X : Over (Spec (.of ℂ))} {L : X.left.Modules} {n : ℕ}
 
 variable (X L n) in
 /-- **The universal curve is flat over `𝔸ⁿ` near every point over a nonzero section** (PROVED below,
-`univFlatAt`: `univCurve b ⊂ X × 𝔸ⁿ` is cut out by one equation, which restricts to the nonzero section
+`univFlatAt`: `univCurve b ⊂ X × 𝔸ⁿ` is cut out by one equation, which restricts to the nonzero
+section
 `comb b c` on the integral fibre `X` — a relative effective Cartier divisor, Tag 062Y). -/
 def UnivFlatAt (b : Fin n → Γ(L, ⊤)) : Prop :=
   ∀ c : Fin n → ℂ, comb X L b c ≠ 0 → ∀ (x : (univCurve b).subscheme) (p : Spec (.of ℂ)),
@@ -2005,18 +2016,18 @@ theorem affine_univ [Stacks.Ample.IsInvertibleModule X.left L]
   have sq : IsPullback (q ∣_ V) ((q ⁻¹ᵁ V).ι ≫ p) (V.ι ≫ U.ι) (univQ b) :=
     ((isPullback_morphismRestrict q V).flip.paste_horiz
       (IsPullback.of_hasPullback (univQ b) U.ι)).flip
-  haveI : IsAffine V.toScheme := hV
-  haveI : IsAffineHom (V.ι ≫ U.ι) := inferInstance
-  haveI : IsAffineHom ((q ⁻¹ᵁ V).ι ≫ p) :=
+  have : IsAffine V.toScheme := hV
+  have : IsAffineHom (V.ι ≫ U.ι) := inferInstance
+  have : IsAffineHom ((q ⁻¹ᵁ V).ι ≫ p) :=
     MorphismProperty.of_isPullback (P := @IsAffineHom) sq inferInstance
   let α : (q ⁻¹ᵁ V).toScheme ⟶ X.left :=
     ((q ⁻¹ᵁ V).ι ≫ p) ≫ (univCurve b).subschemeι ≫ pullback.fst X.hom (affStr n)
-  haveI : IsAffineHom (affStr n) := inferInstance
-  haveI : IsAffineHom (pullback.fst X.hom (affStr n)) :=
+  have : IsAffineHom (affStr n) := inferInstance
+  have : IsAffineHom (pullback.fst X.hom (affStr n)) :=
     MorphismProperty.of_isPullback (P := @IsAffineHom)
       (IsPullback.of_hasPullback X.hom (affStr n)).flip inferInstance
-  haveI : IsAffineHom ((univCurve b).subschemeι ≫ pullback.fst X.hom (affStr n)) := inferInstance
-  haveI : IsAffineHom α := by dsimp only [α]; infer_instance
+  have : IsAffineHom ((univCurve b).subschemeι ≫ pullback.fst X.hom (affStr n)) := inferInstance
+  have : IsAffineHom α := by dsimp only [α]; infer_instance
   obtain ⟨A, hA, hEA⟩ :=
     Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_of_ample L hamp
       (hE.image (fun x => α x))
@@ -2048,11 +2059,11 @@ theorem nonempty_smoothLocus [IsIntegral X.left] [IsProper X.hom]
     (b : Fin n → Γ(L, ⊤)) (hb : IsCoordBasis X L b) (hAdj : Adjunction X L n)
     (h0 : ¬ IsSmoothCurveOfGenus X L 0 (n + 1)) (hFl : UnivFlatAt X L n b) :
     Nonempty (SmoothLocus X L n b) := by
-  haveI : IsProper (univQ b) := inferInstance
+  have : IsProper (univQ b) := inferInstance
   have hK : IsClosed (Set.range (evalPt (0 : Fin n → ℂ))) := by
-    haveI : IsProper (evalPt (0 : Fin n → ℂ) ≫ affStr n) := by
+    have : IsProper (evalPt (0 : Fin n → ℂ) ≫ affStr n) := by
       rw [evalPt_affStr]; infer_instance
-    haveI : IsProper (evalPt (0 : Fin n → ℂ)) := IsProper.of_comp _ (affStr n)
+    have : IsProper (evalPt (0 : Fin n → ℂ)) := IsProper.of_comp _ (affStr n)
     exact (evalPt (0 : Fin n → ℂ)).isClosedMap.isClosed_range
   obtain ⟨U, hU, hmem⟩ := SmoothGen.exists_open (univQ b) _ hK
   refine ⟨⟨U, hU, affine_univ hamp b U, fun c => ?_⟩⟩
@@ -2107,7 +2118,7 @@ theorem exists_iso_residue {S : Scheme.{0}} (t : Spec (.of ℂ) ⟶ S) (r : S �
     (hr : t ≫ r = 𝟙 _) (p : Spec (.of ℂ)) :
     ∃ e : Spec (.of ℂ) ≅ Spec (S.residueField (t p)),
       e.hom ≫ S.fromSpecResidueField (t p) = t := by
-  haveI := isIso_fromSpecResidueField_of_field ℂ p
+  have := isIso_fromSpecResidueField_of_field ℂ p
   let e0 : Spec (.of ℂ) ⟶ Spec (S.residueField (t p)) :=
     inv ((Spec (.of ℂ)).fromSpecResidueField p) ≫ Spec.map (t.residueFieldMap p)
   have he0 : e0 ≫ S.fromSpecResidueField (t p) = t := by
@@ -2123,8 +2134,8 @@ theorem exists_iso_residue {S : Scheme.{0}} (t : Spec (.of ℂ) ⟶ S) (r : S �
   have hbij : Function.Bijective ε.hom := ⟨ε.hom.injective, fun z => ⟨ρ.hom z, by
     have := congrArg (fun φ : CommRingCat.of ℂ ⟶ CommRingCat.of ℂ => φ.hom z) hρε
     simpa using this⟩⟩
-  haveI : IsIso ε := (ConcreteCategory.isIso_iff_bijective ε).mpr hbij
-  haveI : IsIso e0 := by
+  have : IsIso ε := (ConcreteCategory.isIso_iff_bijective ε).mpr hbij
+  have : IsIso e0 := by
     rw [← Spec.map_preimage e0]
     infer_instance
   exact ⟨asIso e0, he0⟩
@@ -2139,11 +2150,11 @@ theorem univFlatAt [IsIntegral X.left] [Flat X.hom] [LocallyOfFinitePresentation
   intro c hne x p hx
   let pr : pullback X.hom (affStr n) ⟶ affSp n := pullback.snd X.hom (affStr n)
   let Z := univCurve b
-  haveI : Flat pr := MorphismProperty.of_isPullback (P := @Flat)
+  have : Flat pr := MorphismProperty.of_isPullback (P := @Flat)
     (IsPullback.of_hasPullback X.hom (affStr n)) inferInstance
-  haveI : LocallyOfFinitePresentation pr := MorphismProperty.of_isPullback
+  have : LocallyOfFinitePresentation pr := MorphismProperty.of_isPullback
     (P := @LocallyOfFinitePresentation) (IsPullback.of_hasPullback X.hom (affStr n)) inferInstance
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
       (pullback X.hom (affStr n)).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj (pullback.fst X.hom (affStr n)) L
@@ -2191,9 +2202,9 @@ end Sard
 /-- **The smooth locus of `|L|`, on every setting** (proved). -/
 theorem openSmoothLocus : OpenSmoothLocus := by
   intro X _ _ hdim L _ hamp n hn hh0 hNS b hb
-  haveI : IsProper X.hom := inferInstance
-  haveI : Smooth X.hom := smooth_hom X
-  haveI : Flat X.hom := inferInstance
+  have : IsProper X.hom := inferInstance
+  have : Smooth X.hom := smooth_hom X
+  have : Flat X.hom := inferInstance
   have hχ : chi X L = n := by rw [chi_eq_h0 X hdim L hamp, hh0]
   have hAdj := adjunction_of X hdim L hamp n (chiStructureZero X hdim L hamp) hχ
   exact Sard.nonempty_smoothLocus (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple _ _ hamp)

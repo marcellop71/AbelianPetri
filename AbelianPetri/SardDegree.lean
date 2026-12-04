@@ -35,8 +35,8 @@ theorem divDeg_single (P : ClosedPoint C) (k : ℤ) : divDeg (Finsupp.single P k
 /-- A nonzero element of `L(D)` forces `deg D ≥ 0`. -/
 theorem divDeg_nonneg_of_mem {D : ClosedPoint C →₀ ℤ} {φ : C.functionField}
     (hφ : letI := ffAlg f; φ ∈ rrSpace f D) (h0 : φ ≠ 0) : 0 ≤ divDeg D := by
-  letI := ffAlg f
-  haveI : IsIntegral C := inferInstance
+  let := ffAlg f
+  have : IsIntegral C := inferInstance
   rcases hφ with h | h
   · exact absurd h h0
   have hdeg : divDeg (divOf f h0) = 0 := degree_divOf f h0
@@ -52,9 +52,9 @@ theorem divDeg_nonneg_of_mem {D : ClosedPoint C →₀ ℤ} {φ : C.functionFiel
 theorem finrank_eq_zero_of_divDeg_neg {D : ClosedPoint C →₀ ℤ} (hD : divDeg D < 0) :
     letI := ffAlg f
     Module.finrank ℂ (rrSpace f D) = 0 := by
-  letI := ffAlg f
-  haveI : IsIntegral C := inferInstance
-  haveI : FiniteDimensional ℂ (rrSpace f D) := rrSpaceFinite f D
+  let := ffAlg f
+  have : IsIntegral C := inferInstance
+  have : FiniteDimensional ℂ (rrSpace f D) := rrSpaceFinite f D
   by_contra hne
   obtain ⟨⟨φ, hφ⟩, hφ0⟩ := (Module.finrank_pos_iff_exists_ne_zero).1 (Nat.pos_of_ne_zero hne)
   have : φ ≠ 0 := fun h => hφ0 (Subtype.ext h)
@@ -66,10 +66,10 @@ theorem finrank_le_sub_single (D : ClosedPoint C →₀ ℤ) (P : ClosedPoint C)
     letI := ffAlg f
     Module.finrank ℂ (rrSpace f D) ≤ Module.finrank ℂ (rrSpace f (D - Finsupp.single P 1)) + 1 := by
   classical
-  letI := ffAlg f
-  haveI : IsIntegral C := inferInstance
-  haveI : FiniteDimensional ℂ (rrSpace f D) := rrSpaceFinite f D
-  haveI : FiniteDimensional ℂ (rrSpace f (D - Finsupp.single P 1)) := rrSpaceFinite f _
+  let := ffAlg f
+  have : IsIntegral C := inferInstance
+  have : FiniteDimensional ℂ (rrSpace f D) := rrSpaceFinite f D
+  have : FiniteDimensional ℂ (rrSpace f (D - Finsupp.single P 1)) := rrSpaceFinite f _
   by_cases hall : rrSpace f D ≤ rrSpace f (D - Finsupp.single P 1)
   · exact (Submodule.finrank_mono hall).trans (Nat.le_succ _)
   obtain ⟨g, hg, hg'⟩ := Set.not_subset.1 hall
@@ -145,7 +145,7 @@ theorem finrank_le_sub_single_nat (D : ClosedPoint C →₀ ℤ) (P : ClosedPoin
     letI := ffAlg f
     Module.finrank ℂ (rrSpace f D) ≤
       Module.finrank ℂ (rrSpace f (D - Finsupp.single P (k : ℤ))) + k := by
-  letI := ffAlg f
+  let := ffAlg f
   induction k with
   | zero =>
     have h0 : D - Finsupp.single P ((0 : ℕ) : ℤ) = D := by simp
@@ -161,15 +161,15 @@ theorem finrank_le_sub_single_nat (D : ClosedPoint C →₀ ℤ) (P : ClosedPoin
 /-- **`DegreeBound`, proved.** -/
 theorem degreeBound : DegreeBound := by
   intro C f _ _ _ _ D h1
-  letI := ffAlg f
-  haveI : IsIntegral C := inferInstance
+  let := ffAlg f
+  have : IsIntegral C := inferInstance
   have hh : AbelianPetri.h0 f D = Module.finrank ℂ (rrSpace f D) := rfl
   obtain ⟨x, hx⟩ := (Stacks.EtaleCohomology.infinite_closedPoints_of_isCurve f).nonempty
   let P : ClosedPoint C := ⟨x, hx⟩
   by_cases hneg : divDeg D < 0
   · have := finrank_eq_zero_of_divDeg_neg f hneg
     omega
-  push_neg at hneg
+  push Not at hneg
   have hk := finrank_le_sub_single_nat f D P ((divDeg D).toNat + 1)
   have hdeg : divDeg (D - Finsupp.single P (((divDeg D).toNat + 1 : ℕ) : ℤ)) < 0 := by
     rw [divDeg_sub, divDeg_single]

@@ -21,7 +21,8 @@ noncomputable local instance twisttModulesMonoidal (X : Scheme.{0}) :
     MonoidalCategory X.Modules :=
   Stacks.SheafOfModules.sheafTensorMonoidal X.sheaf.obj X.ringCatSheaf.property
 
-noncomputable local instance twisttModulesSymmetric (X : Scheme.{0}) : SymmetricCategory X.Modules :=
+noncomputable local instance twisttModulesSymmetric (X : Scheme.{0}) :
+    SymmetricCategory X.Modules :=
   Stacks.SheafOfModules.sheafTensorSymmetric X.sheaf.obj X.ringCatSheaf.property
 
 namespace AbelianPetri
@@ -67,15 +68,18 @@ variable (L) (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)
   [Flat (curveOf X L t)]
 
 omit [GrpObj X] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
-  [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN [Flat (curveOf X L t)] in
+  [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN [Flat (curveOf X L t)]
+  [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- A map `𝒪_C → N_C` is `uMap` of its value at `1`. -/
 theorem uMap_of_top (ψ : 𝟙_ _ ⟶ normalBundle L t) (w : Γ(normalBundle L t, ⊤))
     (hψ : ψ.app ⊤ (one1 _) = w) :
     ψ = uMap L t
       ((cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom w) := by
-  letI : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+  let : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
     modulesLinear ℂ (Over.mk (curveOf X L t))
-  apply (CurveDuality.unitHomCohomologyZeroLinearEquiv ℂ (curveOf X L t) (normalBundle L t)).injective
+  apply
+      (CurveDuality.unitHomCohomologyZeroLinearEquiv ℂ (curveOf X L t) (normalBundle L t)).injective
   rw [uMap, LinearEquiv.apply_symm_apply]
   apply (R2.h0Equiv (curveOf X L t) (normalBundle L t)).injective
   rw [PullTw.h0Equiv_zeroLinearIso_inv]
@@ -86,7 +90,11 @@ theorem uMap_of_top (ψ : 𝟙_ _ ⟶ normalBundle L t) (w : Γ(normalBundle L t
     exact LinearEquiv.apply_symm_apply _ _
   exact (key _).trans hψ
 
-/-- **On `C[ε]`:** `g^*t· = restriction ≫ j_*(v·) ≫ projMap⁻¹ ≫ (ε-inclusion) ▷ M`, with `v ↦ nTrans ξ`. -/
+omit [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN [Flat (curveOf X L t)]
+  [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
+/-- **On `C[ε]`:** `g^*t· = restriction ≫ j_*(v·) ≫ projMap⁻¹ ≫ (ε-inclusion) ▷ M`, with `v ↦ nTrans
+ξ`. -/
 theorem zlevel (ξ : TangentVector X) (Aε : (pullback (curveOf X L t) dualStructure).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (pullback (curveOf X L t) dualStructure).sheaf.obj
@@ -108,18 +116,18 @@ theorem zlevel (ξ : TangentVector X) (Aε : (pullback (curveOf X L t) dualStruc
           inv (projMap (closedC L t) (transBundle L t ξ)
             ((Scheme.Modules.pullback (closedC L t)).obj Aε)) ≫ mu ▷ _ := by
   obtain ⟨⟨hz1, h1⟩, hepi, ⟨hz2, h2⟩⟩ := epsExact L t ξ
-  haveI := hepi
+  have := hepi
   obtain ⟨iota, hι, -, -⟩ := exists_eps_factor _ _ hz1 h1 hz2 h2
   obtain ⟨v, hu, hv⟩ := nTrans_spec L t (epsExact L t) ξ
   have hv' := hv iota hι
   let c' : 𝟙_ _ ⟶ (Scheme.Modules.pullback (closedC L t)).obj (transBundle L t ξ) :=
     homOfTop _ v
   have hc'1 : c'.app ⊤ (one1 _) = v := homOfTop_top _ v
-  haveI : Epi (Aε ◁ unitC L t ξ) := epi_whiskerLeft Aε (unitC L t ξ)
+  have : Epi (Aε ◁ unitC L t ξ) := epi_whiskerLeft Aε (unitC L t ξ)
   refine ⟨c', ?_, ?_⟩
   · rw [hu]
     apply uMap_of_top
-    show ((phi (closedC L t) (transMap L t ξ) (curveι L t) (closedC_transMap L t ξ) L).hom).app ⊤
+    change ((phi (closedC L t) (transMap L t ξ) (curveι L t) (closedC_transMap L t ξ) L).hom).app ⊤
       (c'.app ⊤ (one1 _)) = _
     rw [hc'1]
     rfl
@@ -131,24 +139,30 @@ theorem zlevel (ξ : TangentVector X) (Aε : (pullback (curveOf X L t) dualStruc
         (nu (closedC L t) ≫ c') ≫ iota =
         inv (nu (transMap L t ξ)) ≫ (Scheme.Modules.pullback (transMap L t ξ)).map a := by
       apply hom_ext_top
-      show iota.app ⊤ ((((Scheme.Modules.pullbackPushforwardAdjunction (closedC L t)).homEquiv _ _)
+      change iota.app ⊤
+          ((((Scheme.Modules.pullbackPushforwardAdjunction (closedC L t)).homEquiv _ _)
         (nu (closedC L t) ≫ c')).app ⊤ (one1 _)) =
-        (inv (nu (transMap L t ξ)) ≫ (Scheme.Modules.pullback (transMap L t ξ)).map a).app ⊤ (one1 _)
+        (inv (nu (transMap L t ξ)) ≫ (Scheme.Modules.pullback (transMap L t ξ)).map
+            a).app ⊤ (one1 _)
       rw [homEquiv_nu_top, hc'1, hv', bridge, ha]
     rw [← hc]
     exact key
 
 omit [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN
-  [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+  [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+  [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem ι_fst (ξ : TangentVector X) :
     (translationDeform L t ξ).ι ≫ pullback.fst X.hom dualStructure = transMap L t ξ :=
   Category.assoc _ _ _
 
 omit [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN
-  [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+  [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+  [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem gε_eq (ξ : TangentVector X) :
     gε (translationDeform L t ξ) = pullback.snd (curveOf X L t) dualStructure := by
-  show (curveEps L t ≫ ξ.translate) ≫ pullback.snd X.hom dualStructure = _
+  change (curveEps L t ≫ ξ.translate) ≫ pullback.snd X.hom dualStructure = _
   rw [Category.assoc, shear_snd, curveEps, pullback.lift_snd]
 
 /-- `pr_* ι_* ≅ g_*` for the translation. -/
@@ -157,11 +171,12 @@ noncomputable abbrev lam (ξ : TangentVector X) :
   Scheme.Modules.pushforwardComp (translationDeform L t ξ).ι (pullback.fst X.hom dualStructure) ≪≫
     Scheme.Modules.pushforwardCongr (ι_fst L t ξ)
 
+omit [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN in
 /-- **`TranslationTwist`, proved.** -/
 theorem translationTwist (ξ : TangentVector X) : TransEps.TranslationTwist L t D ξ := by
   intro σ hσ (Aε : (pullback (curveOf X L t) dualStructure).Modules) _
     (e : (Scheme.Modules.pullback (closedC L t)).obj Aε ≅ lineBundle L t D) hA
-  haveI hAi : AlgebraicGeometry.SheafOfModules.IsInvertible
+  have hAi : AlgebraicGeometry.SheafOfModules.IsInvertible
       (pullback (curveOf X L t) dualStructure).sheaf.obj
       (pullback (curveOf X L t) dualStructure).ringCatSheaf.property Aε := hA
   let a : 𝟙_ X.left.Modules ⟶ L := L.unitHomEquiv.symm σ
@@ -180,14 +195,14 @@ theorem translationTwist (ξ : TangentVector X) : TransEps.TranslationTwist L t 
       (congrArg (fun c => globalSmul c Aε) hbase))
     exact (Category.assoc _ _ _).trans
       (congrArg (π1 (gε (translationDeform L t ξ)) Aε ≫ ·) (Iso.hom_inv_id_assoc _ _))
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (pullback (curveOf X L t) dualStructure).sheaf.obj
       (pullback (curveOf X L t) dualStructure).ringCatSheaf.property (transBundle L t ξ) :=
     isInvertible_pullbackObj (transMap L t ξ) L
-  haveI : IsIso (projMap (closedC L t) (transBundle L t ξ)
+  have : IsIso (projMap (closedC L t) (transBundle L t ξ)
       ((Scheme.Modules.pullback (closedC L t)).obj Aε)) := ProjFormula.isIso_projMap _ _ _
-  haveI : IsIso (projMap (transMap L t ξ) L Aε) := ProjFormula.isIso_projMap _ _ _
-  haveI : IsIso (projMap (curveι L t) L (lineBundle L t D)) := ProjFormula.isIso_projMap _ _ _
+  have : IsIso (projMap (transMap L t ξ) L Aε) := ProjFormula.isIso_projMap _ _ _
+  have : IsIso (projMap (curveι L t) L (lineBundle L t D)) := ProjFormula.isIso_projMap _ _ _
   let D' := (Scheme.Modules.pushforward (curveι L t)).map
       ((ρ_ (lineBundle L t D)).inv ≫ lineBundle L t D ◁ uMap L t (nTrans L t ξ)) ≫
     inv (projMap (curveι L t) L (lineBundle L t D))
@@ -230,7 +245,7 @@ theorem translationTwist (ξ : TangentVector X) : TransEps.TranslationTwist L t 
     have hn : (Scheme.Modules.pushforward (transMap L t ξ)).map mu ≫ lm.inv.app Aε =
         lm.inv.app _ ≫ (F (translationDeform L t ξ)).map mu := lm.inv.naturality mu
     refine (congrArg (· ≫ (F (translationDeform L t ξ)).map mu) (congrArg Iso.inv hcX)).trans ?_
-    show (((Scheme.Modules.pushforward (curveι L t)).map e.inv ≫ κ.inv.app A1) ≫ lm.inv.app _) ≫
+    change (((Scheme.Modules.pushforward (curveι L t)).map e.inv ≫ κ.inv.app A1) ≫ lm.inv.app _) ≫
       (F (translationDeform L t ξ)).map mu = _
     refine Eq.trans ?_ (congrArg (((Scheme.Modules.pushforward (curveι L t)).map e.inv ≫
       κ.inv.app A1) ≫ ·) hn.symm |>.trans ?_)

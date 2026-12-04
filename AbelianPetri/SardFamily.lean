@@ -19,7 +19,8 @@ import StacksFrontier.AlgebraicGeometry.FiniteLocallyFreeRank.ShortExact
 import StacksFrontier.AlgebraicGeometry.Divisors.Meromorphic.Denominators
 import Mathlib.RingTheory.Flat.Localization
 
-/-! # The universal curve along a tangent vector, `0 → A → A_ε → A → 0`, and the Brill–Noether strata -/
+/-! # The universal curve along a tangent vector, `0 → A → A_ε → A → 0`, and the Brill–Noether
+strata -/
 
 /-!
 # `UniversalCurveBaseChange`
@@ -138,18 +139,18 @@ theorem zeroScheme_congr_fst (k : pullback X.hom dualStructure ⟶ X.left)
 /-- **`V(t + ε u) = h^{-1} 𝒞`.** -/
 theorem linZ_eq_comap [Stacks.Ample.IsInvertibleModule X.left L] (b : Fin n → Γ(L, ⊤))
     (c u : Fin n → ℂ) : linZ b c u = (univCurve b).comap (hMap X c u) := by
-  haveI hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
+  have hL : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible X.left.presheaf _ L)
-  haveI i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
+  have i1 : SheafOfModules.IsInvertible (pullback X.hom (affStr n)).sheaf.obj
       (pullback X.hom (affStr n)).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
-  haveI i2 : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have i2 : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst X.hom (affStr n)) ⋙
         Scheme.Modules.pullback (hMap X c u)).obj L) :=
     isInvertible_pullbackObj (hMap X c u) _
-  haveI i3 : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have i3 : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property
       ((Scheme.Modules.pullback (hMap X c u ≫ pullback.fst X.hom (affStr n))).obj L) :=
     isInvertible_pullbackObj _ L
@@ -265,7 +266,7 @@ theorem flat_stalk' {X : Scheme.{0}} (N : X.Modules)
 theorem flat_sections_of_isInvertible' {X : Scheme.{0}} (N : X.Modules)
     [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
     (U : X.affineOpens) : Module.Flat Γ(X, U.1) Γ(N, U.1) := by
-  haveI hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := X.Opens)
+  have hfree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (C := X.Opens)
       (J := Opens.grothendieckTopology X) N 1 :=
     (Stacks.InvertibleRankOneScheme.stacksIsInvertible_iff_isFiniteLocallyFreeOfRank_one X N).mp
       inferInstance
@@ -363,7 +364,7 @@ theorem ker_eps_smul {M : Type} [AddCommGroup M] [Module (DualNumber ℂ) M]
       LinearMap.lsmul (DualNumber ℂ) M (DualNumber.eps : DualNumber ℂ) ∘ₗ e.toLinearMap :=
     TensorProduct.ext' fun r m => by
       simp only [LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearEquiv.coe_coe,
-        TensorProduct.lid_tmul, LinearMap.lsmul_apply]
+        LinearMap.lsmul_apply]
       change (r * DualNumber.eps) • m = DualNumber.eps • r • m
       rw [mul_smul, smul_comm]
   have he : ∀ t, e (f.rTensor M t) = (DualNumber.eps : DualNumber ℂ) • e t :=
@@ -406,10 +407,12 @@ noncomputable abbrev Jε : Z.IdealSheafData := baseIdealSheaf (DualNumber ℂ) e
 noncomputable abbrev quo1 : Z.Modules := idealPowerQuotient (Jε g) 1 G
 
 /-- `A → A / ε A`. -/
-noncomputable abbrev π1 : G ⟶ quo1 g G := cokernel.π (C := Z.Modules) (idealPowerMultiple (Jε g) 1 G).ι
+noncomputable abbrev π1 : G ⟶ quo1 g G :=
+  cokernel.π (C := Z.Modules) (idealPowerMultiple (Jε g) 1 G).ι
 
 /-- `ℂ[ε] → Γ(Z, 𝒪)`. -/
-noncomputable abbrev baseTop : DualNumber ℂ →+* Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv ≫ g.appTop).hom
+noncomputable abbrev baseTop : DualNumber ℂ →+* Γ(Z, ⊤) :=
+  ((Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv ≫ g.appTop).hom
 
 theorem restrictTop_baseTop (a : DualNumber ℂ) (U : Z.Opens) :
     AlgebraicGeometry.restrictTop (baseTop g a) U = baseSectionHom (DualNumber ℂ) g U a := rfl
@@ -441,7 +444,6 @@ noncomputable def mulMap : quo1 g G ⟶ G :=
     (AlgebraicGeometry.globalSmul (baseTop g DualNumber.eps) G) (by
       refine Stacks.Coherent.idealPowerMultiple_ι_comp_eq_zero_of_app_smul _ _ _
         fun U b hb y => ?_
-      change (AlgebraicGeometry.globalSmul (baseTop g DualNumber.eps) G).app U.1 (b • y) = 0
       rw [AlgebraicGeometry.globalSmul_app, restrictTop_baseTop, smul_smul]
       rw [baseIdealSheaf_ideal_eq_map, pow_one] at hb
       have hm : baseSectionHom (DualNumber ℂ) g U.1 DualNumber.eps * b ∈
@@ -451,7 +453,9 @@ noncomputable def mulMap : quo1 g G ⟶ G :=
       rw [epsIdeal_sq, Ideal.map_bot, Ideal.mem_bot] at hm
       rw [hm, zero_smul])
 
-theorem π1_mulMap : π1 g G ≫ mulMap g G = AlgebraicGeometry.globalSmul (baseTop g DualNumber.eps) G :=
+omit [SheafOfModules.IsQuasicoherent G] in
+theorem π1_mulMap : π1 g G ≫ mulMap g G = AlgebraicGeometry.globalSmul
+    (baseTop g DualNumber.eps) G :=
   cokernel.π_desc _ _ _
 
 theorem mulMap_π1 : mulMap g G ≫ π1 g G = 0 := by
@@ -459,7 +463,8 @@ theorem mulMap_π1 : mulMap g G ≫ π1 g G = 0 := by
   rw [← Category.assoc, π1_mulMap, comp_zero]
   refine hom_ext_affine _ _ fun U => ?_
   ext y
-  change (π1 g G).app U.1 ((AlgebraicGeometry.globalSmul (baseTop g DualNumber.eps) G).app U.1 y) = 0
+  change (π1 g G).app U.1
+      ((AlgebraicGeometry.globalSmul (baseTop g DualNumber.eps) G).app U.1 y) = 0
   rw [AlgebraicGeometry.globalSmul_app, restrictTop_baseTop, π1_app_eq_zero_iff]
   exact ⟨y, rfl⟩
 
@@ -468,20 +473,21 @@ noncomputable def mulK : quo1 g G ⟶ kernel (C := Z.Modules) (π1 g G) :=
   kernel.lift (C := Z.Modules) _ (mulMap g G) (mulMap_π1 g G)
 
 /-- **On `Z` flat over `ℂ[ε]`, `ε · : A / ε A → ε A` is an isomorphism** (`A` invertible). -/
-theorem isIso_mulK [Flat g] [Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property G] :
+theorem isIso_mulK [Flat g]
+    [Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property G] :
     IsIso (mulK g G) := by
   refine Stacks.Algebraization.isIso_of_affine_sections_bijective _ fun U => ?_
   change Function.Bijective ((mulK g G).app U.1)
   let A := Γ(Z, U.1)
   let φU := baseSectionHom (DualNumber ℂ) g U.1
-  letI : Algebra (DualNumber ℂ) A := φU.toAlgebra
-  letI : Module (DualNumber ℂ) Γ(G, U.1) := Module.compHom Γ(G, U.1) φU
-  haveI : IsScalarTower (DualNumber ℂ) A Γ(G, U.1) := ⟨fun a b m => by
+  let : Algebra (DualNumber ℂ) A := φU.toAlgebra
+  let : Module (DualNumber ℂ) Γ(G, U.1) := Module.compHom Γ(G, U.1) φU
+  have : IsScalarTower (DualNumber ℂ) A Γ(G, U.1) := ⟨fun a b m => by
     change (φU a * b) • m = φU a • b • m
     rw [mul_smul]⟩
-  haveI : Module.Flat (DualNumber ℂ) A := flat_baseSectionHom' g U
-  haveI : Module.Flat A Γ(G, U.1) := flat_sections_of_isInvertible' G U
-  haveI : Module.Flat (DualNumber ℂ) Γ(G, U.1) := Module.Flat.trans (DualNumber ℂ) A Γ(G, U.1)
+  have : Module.Flat (DualNumber ℂ) A := flat_baseSectionHom' g U
+  have : Module.Flat A Γ(G, U.1) := flat_sections_of_isInvertible' G U
+  have : Module.Flat (DualNumber ℂ) Γ(G, U.1) := Module.Flat.trans (DualNumber ℂ) A Γ(G, U.1)
   have hι : Function.Injective ((kernel.ι (C := Z.Modules) (π1 g G)).app U.1) :=
     Stacks.Algebraization.app_injective_of_mono _ inferInstance U.1
   have hval : ∀ y : Γ(G, U.1), (kernel.ι (C := Z.Modules) (π1 g G)).app U.1
@@ -509,18 +515,20 @@ open EpsSeq InfBN in
 /-- **`EpsSequence`.** -/
 theorem epsSequence : EpsSequence := by
   intro X L t v Aε hA
-  haveI : Aε.IsQuasicoherent :=
+  have : Aε.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule Aε
-  haveI : Stacks.SheafOfModules.IsInvertible v.Z.presheaf v.Z.ringCatSheaf.property Aε := hA
-  haveI := v.flat
+  have : Stacks.SheafOfModules.IsInvertible v.Z.presheaf v.Z.ringCatSheaf.property Aε := hA
+  have := v.flat
   obtain ⟨hj, hker⟩ := ker_eq_baseIdealSheaf' (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom
     (fun z => ⟨TrivSqZeroExt.inl z, rfl⟩) (v.ι ≫ pullback.snd X.hom dualStructure) v.j
     (curveOf X L t) v.isPullback
-  haveI := hj
-  haveI := isIso_mulK (v.ι ≫ pullback.snd X.hom dualStructure) Aε
+  have := hj
+  have := isIso_mulK (v.ι ≫ pullback.snd X.hom dualStructure) Aε
   have e1 := idealQuotientPushforwardIso
     (baseIdealSheaf (DualNumber ℂ) epsIdeal (v.ι ≫ pullback.snd X.hom dualStructure)) 1 Aε v.j hker
-  refine ⟨ShortComplex.mk (kernel.ι (C := v.Z.Modules) (π1 (v.ι ≫ pullback.snd X.hom dualStructure) Aε))
+  refine
+      ⟨ShortComplex.mk
+          (kernel.ι (C := v.Z.Modules) (π1 (v.ι ≫ pullback.snd X.hom dualStructure) Aε))
     (π1 (v.ι ≫ pullback.snd X.hom dualStructure) Aε) (kernel.condition _),
     { exact := ShortComplex.exact_kernel (C := v.Z.Modules) _
       mono_f := equalizer.ι_mono (C := v.Z.Modules)
@@ -543,7 +551,8 @@ end AbelianPetri
   finite type over `ℂ` and an invertible module with constant `h⁰ = m` on the `ℂ`-fibres has
   `h⁰ ≥ 2m` on the restriction to every `Spec ℂ[ε] → W` (Grauert, [Stacks, Tag 0BDN]-type
   semicontinuity: `π_* 𝒜` locally free of rank `m` commuting with base change).
-* (iii) the lifting-of-directions clause, proved here (`pieceUniversal_of`): along `ξ' : Spec ℂ[ε] → W`
+* (iii) the lifting-of-directions clause, proved here (`pieceUniversal_of`): along `ξ' : Spec ℂ[ε] →
+  W`
   over `dualPt c u`, `𝒞_W ×_W Spec ℂ[ε] ≅ 𝒞 ×_{𝔸ⁿ, dualPt c u} Spec ℂ[ε]` (pasting), and the
   restriction of `𝒜` is the required extension (`extendsAtLeastAt_of_iso`).
 -/
@@ -616,6 +625,8 @@ def ExistsBNStratumFamily : Prop :=
   ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
     Nonempty (BNStratumFamily X L n b r d)
 
+-- the unused hypothesis is part of the statement, which is not changed
+set_option linter.unusedVariables false in
 /-- **The lifting-of-directions clause**: a tangent `ξ'` of the stratum over `dualPt c u` gives the
 extension on `𝒞 ×_{𝔸ⁿ, dualPt c u} Spec ℂ[ε]`. -/
 theorem extendsAtLeastAt_of_family (hG : GrauertDualNumbers) {b : Fin n → Γ(L, ⊤)} {r d : ℕ}
@@ -639,11 +650,11 @@ theorem extendsAtLeastAt_of_family (hG : GrauertDualNumbers) {b : Fin n → Γ(L
     (hξp : ξ' ≫ F.p = dualPt c u) :
     ExtendsAtLeastAt L (comb X L b c) (pullback (univQ b) (dualPt c u))
       (univToXeps b (dualPt c u) (dualPt_affStr c u)) D := by
-  haveI := F.ft
-  haveI := F.red
-  haveI := F.proper
-  haveI := F.flat
-  haveI := F.inv
+  have := F.ft
+  have := F.red
+  have := F.proper
+  have := F.flat
+  have := F.inv
   set qW := pullback.snd (univQ b) F.p
   set P' := pullback qW ξ'
   set f' : P' ⟶ (univCurve b).subscheme := pullback.fst qW ξ' ≫ pullback.fst (univQ b) F.p
@@ -686,7 +697,8 @@ theorem extendsAtLeastAt_of_family (hG : GrauertDualNumbers) {b : Fin n → Γ(L
         pullback.snd qW ξ' ≫ dualStructure := by
       rw [pullback.condition, ← Category.assoc, Category.assoc e.hom, hι2, he2]
     rw [hstr]
-    exact hG F.W F.s (pullback (univQ b) F.p) qW F.𝒜 (h0 (curveOf X L (comb X L b c)) D) (fun w' hw' => (F.h0fibre w' hw').trans hD.symm) ξ'
+    exact hG F.W F.s (pullback (univQ b) F.p) qW F.𝒜 (h0 (curveOf X L (comb X L b c)) D)
+        (fun w' hw' => (F.h0fibre w' hw').trans hD.symm) ξ'
       (by rw [← F.hover, ← Category.assoc, hξp, dualPt_affStr])
 
 /-- **A stratum with a family is a piece over the universal curve** (given Grauert). -/

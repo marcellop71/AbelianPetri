@@ -102,7 +102,7 @@ theorem isEffectiveCartierDivisor_comap {Y : Scheme.{0}} [IsLocallyNoetherian Y]
       Module.length (Y.presheaf.stalk x) (Y.presheaf.stalk x ⧸ IdealSheafData.stalk (C ⊔ D) x)
         ≠ ⊤) :
     Stacks.Divisors.IsEffectiveCartierDivisor (D.comap C.subschemeι) := by
-  haveI : IsLocallyNoetherian C.subscheme := isLocallyNoetherian_of_isClosedImmersion C.subschemeι
+  have : IsLocallyNoetherian C.subscheme := isLocallyNoetherian_of_isClosedImmersion C.subschemeι
   refine isEffectiveCartierDivisor_of_stalk_regular_principal _ fun y hy => ?_
   obtain ⟨g₁, hg₁⟩ := exists_stalk_eq_span C hC (C.subschemeι y)
   obtain ⟨g₂, hg₂⟩ := exists_stalk_eq_span D hD (C.subschemeι y)
@@ -112,7 +112,7 @@ theorem isEffectiveCartierDivisor_comap {Y : Scheme.{0}} [IsLocallyNoetherian Y]
     rw [← C.range_subschemeι]; exact ⟨y, rfl⟩
   have hxm : C.subschemeι y ∈ ((C ⊔ D).support : Set Y) := by
     rw [Scheme.IdealSheafData.support_sup]; exact ⟨hyC, hyD⟩
-  haveI := hufd (C.subschemeι y)
+  have := hufd (C.subschemeι y)
   have hprime : ∀ q : Ideal (Y.presheaf.stalk (C.subschemeι y)), q.IsPrime → g₁ ∈ q → g₂ ∈ q →
       q = IsLocalRing.maximalIdeal _ := by
     intro q hq h1 h2
@@ -149,7 +149,8 @@ theorem intersectionNumber_comap_eq_sup {Y : Scheme.{0}} (f : Y ⟶ Spec (.of �
       intersectionNumber ℂ f (C ⊔ D).subschemeι 0 hd' L0 := by
   have hker : ((D.comap C.subschemeι).subschemeι ≫ C.subschemeι).ker = C ⊔ D :=
     Scheme.IdealSheafData.map_comap_subschemeι C D
-  rw [intersectionNumber_zero_eq_finrank_globalSections, intersectionNumber_zero_eq_finrank_globalSections]
+  rw [intersectionNumber_zero_eq_finrank_globalSections,
+      intersectionNumber_zero_eq_finrank_globalSections]
   have hiso := finrank_globalSections_eq_of_iso ℂ
     (((D.comap C.subschemeι).subschemeι ≫ C.subschemeι).imageι ≫ f)
     (asIso ((D.comap C.subschemeι).subschemeι ≫ C.subschemeι).toImage)
@@ -186,7 +187,7 @@ theorem length_ne_top [IsProper X.hom] (Z : X.left.IdealSheafData)
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have hZcoh : (Stacks.Ample.unitModule Z.subscheme).IsCoherent :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit ℂ (Z.subschemeι ≫ X.hom)
-  haveI hFcoh : (structSheaf Z).IsCoherent :=
+  have hFcoh : (structSheaf Z).IsCoherent :=
     isCoherent_pushforward_of_isClosedImmersion Z.subschemeι (Stacks.Ample.unitModule Z.subscheme)
   have hsupp : SheafOfModules.supp (structSheaf Z) = (Z.support : Set X.left) := by
     rw [Stacks.Chow.supp_pushforwardStructureSheaf, Z.range_subschemeι]
@@ -204,7 +205,7 @@ theorem curveCut_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot �
     (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L]
     (hd : topologicalKrullDim X.left ≤ ((2 : ℕ) : WithBot ℕ∞)) : Koszul.CurveCut L hd := by
   intro s₁ s₂ hs₁ hs₂ hcl
-  haveI : Smooth X.hom := smooth_hom X
+  have : Smooth X.hom := smooth_hom X
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have hC := Koszul.isEffectiveCartierDivisor_zeroScheme L s₁ hs₁
   have hD := Koszul.isEffectiveCartierDivisor_zeroScheme L s₂ hs₂
@@ -217,10 +218,10 @@ theorem curveCut_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot �
         rw [ringKrullDim_stalk_eq_coheight, coheight_eq_two_of_isClosed hdim hx]; rfl)
       (fun x hx => length_ne_top _ hcl x hx)
   -- `𝒪_C(D ∩ C) ≅ L|_C`
-  haveI hLs : Stacks.SheafOfModules.IsInvertible X.left.presheaf
+  have hLs : Stacks.SheafOfModules.IsInvertible X.left.presheaf
       (structureSheafRing X.left.toRingedSpace).property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2 (instInv L)
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (zeroScheme X.left L s₁).subscheme.sheaf.obj
       (zeroScheme X.left L s₁).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (zeroScheme X.left L s₁).subschemeι).obj L) :=
@@ -240,10 +241,10 @@ theorem curveCut_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot �
     (by rw [hev, hpb]; exact hE)
   obtain ⟨e, -⟩ := (existsUnique_invertibleSheafIso_zeroScheme _ _ _ hreg).exists
   rw [hev, hpb] at e
-  haveI := hE
+  have := hE
   rw [intersectionNumber_congr_immersion ℂ X.hom (Category.comp_id _)]
   refine (intersectionNumber_eq_of_isEffectiveCartierDivisor' ℂ X.hom _ 0 _ _ _ e.symm).trans ?_
-  haveI : ∀ t : Fin 0, SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2
+  have : ∀ t : Fin 0, SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2
       ((fun t : Fin 0 => (fun t : Fin 1 => ![L, L] t.succ) t.succ) t) := fun t => t.elim0
   rw [intersectionNumber_comap_eq_sup X.hom _ _ _ (ZeroDim.dim_le_zero _ hcl)]
   exact (ZeroDim.chi_eq_intersectionNumber_zero _ _ _).symm

@@ -110,8 +110,7 @@ theorem flat_relation {P : Type*} [AddCommGroup P] [Module (DoubleDualNumber ℂ
       TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inr, TrivSqZeroExt.snd_zero] at this
     have h1 := congrArg Prod.fst this
     have h2 := congrArg Prod.snd this
-    simp at h1 h2
-    exact ⟨h1, h2⟩
+    exact ⟨by simpa using h1, by simpa using h2⟩
   refine ⟨k, a 0, a 1, y, fun j => (hfst j).1, fun j => (hfst j).2, ?_, ?_⟩
   · simpa using hx 0
   · simpa using hx 1
@@ -172,7 +171,7 @@ instance : IsClosedImmersion (closedC2 L t) :=
     (closedC2 L t) (curveOf X L t) (isPullback2 L t)).1
 
 instance qc2 : QuasiCompact (closedC2 L t) := by
-  haveI : IsAffineHom (closedC2 L t) := inferInstance
+  have : IsAffineHom (closedC2 L t) := inferInstance
   exact quasiCompact_iff_forall_isAffineOpen.mpr fun _ hU => (hU.preimage (closedC2 L t)).isCompact
 
 omit [GrpObj X] [LocallyOfFiniteType X.hom] in
@@ -200,7 +199,7 @@ noncomputable abbrev epsAt2 (v : ℂ × ℂ) (U : (pullback (curveOf X L t) ddSt
 omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem eps2_mem_ker (v : ℂ × ℂ) (U : (pullback (curveOf X L t) ddStructure).Opens) :
     epsAt2 L t v U ∈ RingHom.ker ((closedC2 L t).toLRSHom.c.app (Opposite.op U)).hom := by
-  show ((closedC2 L t).toLRSHom.c.app (Opposite.op U)).hom (epsAt2 L t v U) = 0
+  change ((closedC2 L t).toLRSHom.c.app (Opposite.op U)).hom (epsAt2 L t v U) = 0
   have h := congrArg (fun φ => φ.hom (eps2 L t v))
     ((closedC2 L t).toLRSHom.c.naturality (TopologicalSpace.Opens.leTop U).op)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
@@ -213,13 +212,14 @@ theorem epsAt2_mul (v w : ℂ × ℂ) (U : (pullback (curveOf X L t) ddStructure
     epsAt2 L t v U * epsAt2 L t w U = 0 := by
   have : eps2 L t v * eps2 L t w = 0 := by
     rw [eps2, eps2, ← map_mul, ← map_mul, TrivSqZeroExt.inr_mul_inr, map_zero, map_zero]
-  show ((pullback (curveOf X L t) ddStructure).presheaf.map
+  change ((pullback (curveOf X L t) ddStructure).presheaf.map
       (TopologicalSpace.Opens.leTop U).op).hom (eps2 L t v) *
     ((pullback (curveOf X L t) ddStructure).presheaf.map
       (TopologicalSpace.Opens.leTop U).op).hom (eps2 L t w) = 0
   rw [← map_mul, this, map_zero]
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- instance search for this declaration exceeds the default budget
 omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 /-- **The kernel of `𝒪_{C[ε₁,ε₂]} → j_* 𝒪_C` is `(ε₁, ε₂)` on affine opens.** -/
 theorem kerEps2 (V : (pullback (curveOf X L t) ddStructure).affineOpens)
@@ -238,7 +238,8 @@ theorem kerEps2 (V : (pullback (curveOf X L t) ddStructure).affineOpens)
   have hmem : a ∈ (closedC2 L t).ker.ideal V := by rw [h1]; exact ha
   rw [h2, ker_fst, Ideal.map_span, Set.image_pair] at hmem
   obtain ⟨b₁, b₂, hb⟩ := Ideal.mem_span_pair.mp hmem
-  exact ⟨b₁, b₂, hb.symm.trans (by rw [mul_comm (epsAt2 L t (1, 0) V.1), mul_comm (epsAt2 L t (0, 1) V.1)]; rfl)⟩
+  exact ⟨b₁, b₂, hb.symm.trans
+    (by rw [mul_comm (epsAt2 L t (1, 0) V.1), mul_comm (epsAt2 L t (0, 1) V.1)]; rfl)⟩
 
 omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem eps2_zero_of_ann (F : (pullback (curveOf X L t) ddStructure).Modules)
@@ -260,6 +261,7 @@ theorem inv_hom_app' {Y : Scheme.{0}} {F G : Y.Modules} (e : F ≅ G) (U : Y.Ope
   have := congrArg (fun f => f.app U y) e.hom_inv_id
   exact this
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 /-- `ε_v · ε_w = 0` on any module. -/
 theorem smul2_comp (v w : ℂ × ℂ) (F : (pullback (curveOf X L t) ddStructure).Modules) :
     (Stacks.RegularSequence.globalSmulCenter _ (eps2 L t v)).app F ≫
@@ -272,9 +274,11 @@ theorem smul2_comp (v w : ℂ × ℂ) (F : (pullback (curveOf X L t) ddStructure
   have h0 : εw * εv = 0 := epsAt2_mul L t w v U
   rw [h0, zero_smul]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 /-- **Flatness on sections**: on an affine `V`, `ε₁ m + ε₂ m' = 0` gives `r m = r m' = 0` for the
 restriction `r` to `C`. -/
-theorem restr_zero_of_rel [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+theorem restr_zero_of_rel
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
     (G : pullback (curveOf X L t) ddStructure ⟶ X.left)
     (V : (pullback (curveOf X L t) ddStructure).affineOpens)
     (m m' : Γ((Scheme.Modules.pullback G).obj L, V.1))
@@ -283,9 +287,9 @@ theorem restr_zero_of_rel [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.r
         ((Scheme.Modules.pullback G).obj L)).app V.1 m = 0 ∧
       ((Scheme.Modules.pullbackPushforwardAdjunction (closedC2 L t)).unit.app
         ((Scheme.Modules.pullback G).obj L)).app V.1 m' = 0 := by
-  haveI : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
+  have : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
     inferInstanceAs (SheafOfModules.IsInvertible X.left.sheaf.obj _ L)
-  haveI : Stacks.SheafOfModules.IsInvertible (pullback (curveOf X L t) ddStructure).presheaf
+  have : Stacks.SheafOfModules.IsInvertible (pullback (curveOf X L t) ddStructure).presheaf
       (pullback (curveOf X L t) ddStructure).ringCatSheaf.property
       ((Scheme.Modules.pullback G).obj L) :=
     Stacks.RingedSpace.modulePullback_isInvertible G.toLRSHom.toShHom L
@@ -297,16 +301,16 @@ theorem restr_zero_of_rel [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.r
       ((Scheme.Modules.pullback (closedC2 L t)).obj M))).mp ⟨_, ⟨Iso.refl _⟩⟩
   let φV := Stacks.Coherent.baseSectionHom (DoubleDualNumber ℂ)
     (pullback.snd (curveOf X L t) ddStructure) V.1
-  letI : Module (DoubleDualNumber ℂ) Γ(M, V.1) := Module.compHom Γ(M, V.1) φV
-  letI : Algebra (DoubleDualNumber ℂ) Γ(Y, V.1) := φV.toAlgebra
-  haveI : IsScalarTower (DoubleDualNumber ℂ) Γ(Y, V.1) Γ(M, V.1) :=
+  let : Module (DoubleDualNumber ℂ) Γ(M, V.1) := Module.compHom Γ(M, V.1) φV
+  let : Algebra (DoubleDualNumber ℂ) Γ(Y, V.1) := φV.toAlgebra
+  have : IsScalarTower (DoubleDualNumber ℂ) Γ(Y, V.1) Γ(M, V.1) :=
     ⟨fun x y m => by
       change (φV x * y) • m = φV x • y • m
       rw [mul_smul]⟩
-  haveI : Module.Flat (DoubleDualNumber ℂ) Γ(Y, V.1) :=
+  have : Module.Flat (DoubleDualNumber ℂ) Γ(Y, V.1) :=
     Sard.EpsSeq.flat_baseSectionHom' (pullback.snd (curveOf X L t) ddStructure) V
-  haveI : Module.Flat Γ(Y, V.1) Γ(M, V.1) := Sard.EpsSeq.flat_sections_of_isInvertible' M V
-  haveI : Module.Flat (DoubleDualNumber ℂ) Γ(M, V.1) :=
+  have : Module.Flat Γ(Y, V.1) Γ(M, V.1) := Sard.EpsSeq.flat_sections_of_isInvertible' M V
+  have : Module.Flat (DoubleDualNumber ℂ) Γ(M, V.1) :=
     Module.Flat.trans (DoubleDualNumber ℂ) Γ(Y, V.1) Γ(M, V.1)
   have h' : ε₁ • m + ε₂ • m' = 0 := h
   obtain ⟨k, a, b, y, ha, hb, rfl, rfl⟩ := flat_relation m m' h'
@@ -331,6 +335,9 @@ theorem restr_zero_of_rel [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.r
     exact hz _ (hb j) _
 
 set_option maxHeartbeats 1600000 in
+-- the elaboration of this proof is long
+omit [GrpObj X] in
+omit [LocallyOfFiniteType X.hom] in
 /-- **`TwoParamDecomp`, for invertible `L`** (the two-variable `EpsExact`). -/
 theorem twoParamDecomp
     [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] :
@@ -374,11 +381,11 @@ theorem twoParamDecomp
     erw [hres]
     have hker : (pullback (curveOf X L t) ddStructure).ringCatSheaf.obj.map (homOfLE hVU).op a ∈
         RingHom.ker ((closedC2 L t).toLRSHom.c.app (Opposite.op V.1)).hom := by
-      show ((closedC2 L t).toLRSHom.c.app (Opposite.op V.1)).hom _ = 0
+      change ((closedC2 L t).toLRSHom.c.app (Opposite.op V.1)).hom _ = 0
       have ha' : ((closedC2 L t).toLRSHom.c.app (Opposite.op U)).hom a = 0 := ha
       refine (congrArg (fun φ => φ.hom a)
         ((closedC2 L t).toLRSHom.c.naturality (homOfLE hVU).op)).trans ?_
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+      simp only [CommRingCat.hom_comp]
       exact (congrArg (CommRingCat.Hom.hom _) ha').trans (map_zero _)
     obtain ⟨b₁, b₂, hb⟩ := kerEps2 L t V _ hker
     rw [hb, add_smul, mul_smul, mul_smul]
@@ -387,7 +394,8 @@ theorem twoParamDecomp
       congrArg (fun f => f.val.app (Opposite.op V.1) (b₁ • m')) (hQ _ (Or.inl rfl))
     have h2 : epsAt2 L t (0, 1) V.1 • (b₂ • m') = 0 :=
       congrArg (fun f => f.val.app (Opposite.op V.1) (b₂ • m')) (hQ _ (Or.inr rfl))
-    (rw [h1, h2, add_zero]) <;> rfl
+    rw [h1, h2, add_zero]
+    rfl
   have : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction (closedC2 L t)).unit.app
       (cokernel E)) :=
     (Stacks.Tag08KS.isIso_unit_app_iff_of_isClosedImmersion (closedC2 L t) _).mpr hannQ
@@ -427,10 +435,10 @@ theorem twoParamDecomp
     constructor
     · refine Scheme.Modules.hom_ext _ _ fun U => ?_
       ext z
-      exact (key U z).1.trans (by first | rfl | simp [AddCommGrpCat.hom_zero])
+      exact (key U z).1.trans (by rfl)
     · refine Scheme.Modules.hom_ext _ _ fun U => ?_
       ext z
-      exact (key U z).2.trans (by first | rfl | simp [AddCommGrpCat.hom_zero])
+      exact (key U z).2.trans (by rfl)
   obtain ⟨iota₁, iota₂, hι₁, hι₂, hlift⟩ := exists_eps2_factor e₁ e₂ r hf hex
     (smul2_comp L t _ _ M) (smul2_comp L t _ _ M) (smul2_comp L t _ _ M) (smul2_comp L t _ _ M)
     (fun a b h => (hT a b h).1) (fun a b h => (hT a b h).2)
@@ -456,8 +464,10 @@ theorem twoParamDecomp
   refine Eq.trans ?_
     ((congrArg (fun f => f.val.app (Opposite.op ⊤) (oneTop _)) hk).trans (homOfTop_top _ σ))
   exact congrArg₂ (· + ·)
-    (congrArg (fun x => iota₁.app ⊤ x) (inv_hom_app' (Nat.phiIso (closedC2 L t) G (curveι L t) hG L) ⊤ _))
-    (congrArg (fun x => iota₂.app ⊤ x) (inv_hom_app' (Nat.phiIso (closedC2 L t) G (curveι L t) hG L) ⊤ _))
+    (congrArg (fun x => iota₁.app ⊤ x)
+      (inv_hom_app' (Nat.phiIso (closedC2 L t) G (curveι L t) hG L) ⊤ _))
+    (congrArg (fun x => iota₂.app ⊤ x)
+      (inv_hom_app' (Nat.phiIso (closedC2 L t) G (curveι L t) hG L) ⊤ _))
 
 /-- **`NTransAdd`, unconditionally for invertible `L`.** -/
 theorem nTransAdd [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] :

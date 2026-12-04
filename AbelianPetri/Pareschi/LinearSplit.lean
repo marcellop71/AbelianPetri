@@ -39,10 +39,12 @@ variable (L) (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)
     (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
     (normalBundle L t)]
 
+omit [GrpObj X] hN in
 /-- **`LinearEpsModule`, proved.** -/
 theorem linearEpsModule : LinearEpsModule L t D s :=
   EpsLinear.linearEpsModule D projMapMono s
 
+omit [GrpObj X] hN in
 /-- **`LinearEpsSplit`, proved.** -/
 theorem linearEpsSplit : LinearEpsSplit L t D s :=
   linearEpsSplit_of L t D s (fun s' => PullTw.pullbackTwist t s') (linearEpsModule L t D s)

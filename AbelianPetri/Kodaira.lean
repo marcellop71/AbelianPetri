@@ -35,12 +35,12 @@ theorem finrank_cohomology_eq_zero_of_pos (hdim : topologicalKrullDim X.left = 2
   have hsmooth : Smooth X.hom := smooth_hom X
   have S := Faltings.finrank_cohomologyOverField_eq_finrank_cohomologyOverField_canonical_twist
     ℂ X.hom L i
-  rw [if_pos (by omega), Int.toNat_natCast] at S
+  rw [ite_eq_left (by omega), Int.toNat_natCast] at S
   rw [S]
   by_cases h2 : 0 ≤ 2 - (i : ℤ)
   swap
-  · rw [if_neg h2]
-  rw [if_pos h2]
+  · rw [ite_eq_right h2]
+  rw [ite_eq_left h2]
   obtain ⟨eK⟩ := canonical_iso_unit X hdim
   let e : twistedSheaf (Scheme.Modules.exteriorPower X.hom.relativeDifferentials 2)
       (fun _ : Fin 1 => L) (fun _ => -1) ≅ invL X L :=

@@ -102,11 +102,14 @@ theorem rho_of_star (S : ShortComplex Y.Modules)
     (hφ : τ ≫ φ' ▷ L = (S.g ≫ eA.hom) ≫ D') :
     (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map τ ≫
         (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ≫
-        (((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
+        (((Scheme.Modules.pullbackPushforwardAdjunction
+            (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
           φ') ▷ _ =
       ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
         (S.g ≫ eA.hom) ≫ (ρ_ A).inv ≫ A ◁ u := by
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).injective
+  apply
+      ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv
+          _ _).injective
   rw [homEquiv_twist, Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply, hD,
     reassoc_of% hφ, Category.assoc]
 

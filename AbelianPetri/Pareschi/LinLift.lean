@@ -112,7 +112,7 @@ theorem h0_surjective_of_extends (hE : EpsSequence) {X : Over (Spec (.of ℂ))}
   obtain ⟨S, hS, ⟨e2⟩, ⟨e1⟩, ⟨e3⟩⟩ := hE X L t v Aε hA
   refine ⟨S, hS, ⟨e2⟩, ⟨e3⟩, ?_⟩
   set g := v.ι ≫ pullback.fst X.hom dualStructure ≫ X.hom
-  haveI := isClosedImmersion_j v
+  have := isClosedImmersion_j v
   have hcurve : v.j ≫ g = curveOf X L t := by
     simp only [g, curveOf]
     rw [← v.compat]
@@ -128,7 +128,7 @@ theorem h0_surjective_of_extends (hE : EpsSequence) {X : Over (Spec (.of ℂ))}
     exact ⟨i1 ≪≫ i2.symm⟩
   obtain ⟨c1⟩ := eC _ e1
   obtain ⟨c3⟩ := eC _ e3
-  haveI : Stacks.SheafOfModules.IsInvertible
+  have : Stacks.SheafOfModules.IsInvertible
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (lineBundle L t D) :=
@@ -139,9 +139,9 @@ theorem h0_surjective_of_extends (hE : EpsSequence) {X : Over (Spec (.of ℂ))}
       (cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0) :=
     cohomologyFiniteDimensionalOverFieldOn ℂ (curveOf X L t) _ hcoh 0
   have hh0 := lineBundleH0 X L t D
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₃ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₃ 0) :=
     Module.Finite.equiv c3.toLinearEquiv.symm
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₁ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₁ 0) :=
     Module.Finite.equiv c1.toLinearEquiv.symm
   have d1 : Module.finrank ℂ (cohomologyOverField ℂ g S.X₁ 0) = h0 (curveOf X L t) D := by
     rw [c1.toLinearEquiv.finrank_eq, hh0]
@@ -155,7 +155,7 @@ theorem h0_surjective_of_extends (hE : EpsSequence) {X : Over (Spec (.of ℂ))}
     have : Subsingleton (cohomologyOverField ℂ g S.X₃ 0) :=
       Module.finrank_zero_iff.1 (d3.trans hh)
     exact ⟨0, Subsingleton.elim _ _⟩
-  · haveI : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₂ 0) :=
+  · have : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₂ 0) :=
       Module.finite_of_finrank_pos (by rw [d2]; omega)
     have hrn := LinearMap.finrank_range_add_finrank_ker (cohomologyOverFieldMap ℂ g S.g 0).hom
     have hker : LinearMap.ker (cohomologyOverFieldMap ℂ g S.g 0).hom =
@@ -187,6 +187,8 @@ variable (L) (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)
 def TranslationCover (nT : TangentVector X → H0N L t) : Prop :=
   ∀ ξ, ExtendsWithSections (translationDeform L t ξ) D → CoverFor L t D K s (nT ξ)
 
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] [Flat X.hom]
+    [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] in
 theorem translationLift_of_cover (nT : TangentVector X → H0N L t)
     (h : TranslationCover L t D K s nT) : TranslationLift L t D K s nT :=
   fun ξ hext => liftsFor_of_cover L t D K s _ (h ξ hext)

@@ -47,7 +47,7 @@ isomorphism, for every morphism of schemes `h` and every `B`. -/
 theorem isIso_projMap
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible W.sheaf.obj W.ringCatSheaf.property L]
     (B : Z.Modules) : IsIso (projMap h L B) := by
-  haveI : Stacks.SheafOfModules.IsInvertible W.toRingedSpace.sheaf.obj
+  have : Stacks.SheafOfModules.IsInvertible W.toRingedSpace.sheaf.obj
       (Stacks.RingedSpace.structureRingSheaf W.toRingedSpace).property L := hL
   rw [projMap_eq]
   exact Stacks.ProjectionFormula.isIso_projectionFormulaMap h.toLRSHom.toShHom B L

@@ -45,7 +45,7 @@ theorem curve_step {Z : Scheme.{0}} (g : Z ⟶ Spec (.of ℂ)) [IsProper g] [IsI
     chiOn g (tens Z E I) - (r : ℤ) * chiOn g I = chiOn g (tens Z (det E r) I) - chiOn g I := by
   have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower_self E r
   by_cases h1 : topologicalKrullDim Z = 1
-  · haveI : IsCurve ℂ g := isCurve_of_topologicalKrullDim_eq_one ℂ g h1
+  · have : IsCurve ℂ g := isCurve_of_topologicalKrullDim_eq_one ℂ g h1
     obtain ⟨_, e1⟩ :=
       exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add_of_isCurve ℂ g E r I
     obtain ⟨_, e2⟩ :=
@@ -94,7 +94,8 @@ theorem dim_le_one_of_range_ne {Y Z : Scheme.{0}} [IsIntegral Y] (hdim : topolog
     (by rw [hdim]; decide)
   rw [hdim] at hlt
   have hind : Topology.IsInducing (Set.rangeFactorization i.base) :=
-    (Topology.IsInducing.subtypeVal.of_comp_iff).1 (IsClosedImmersion.isClosedEmbedding i).isInducing
+    (Topology.IsInducing.subtypeVal.of_comp_iff).1
+        (IsClosedImmersion.isClosedEmbedding i).isInducing
   have hle := hind.topologicalKrullDim_le
   have h2 : topologicalKrullDim (Set.range i.base) ≤ 1 := le_one_of_lt_two hlt
   exact hle.trans h2
@@ -144,7 +145,8 @@ theorem rk_eq_zero_of_supp (G : X.left.Modules) (Z : Set X.left) (hZ : IsClosed 
 
 /-- **The test objects on curves and points**: for `Z ⊊ X` integral closed and `I` coherent on
 `Z`, `χ(F ⊗ i_*I) - r χ(i_*I) = χ(⋀ʳF ⊗ i_*I) - χ(i_*I)`. -/
-theorem push_step [IsProper X.hom] (hdim : topologicalKrullDim X.left = 2) (F : X.left.Modules) (r : ℕ)
+theorem push_step [IsProper X.hom] (hdim : topologicalKrullDim X.left = 2)
+    (F : X.left.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{0, 0, 0} F r] {Z : Scheme.{0}} (i : Z ⟶ X.left)
     [IsClosedImmersion i] [IsIntegral Z] (hne : Set.range i.base ≠ Set.univ)
     (I : Z.Modules) (hI : I.IsCoherent) :
@@ -237,8 +239,9 @@ theorem detCore [IsProper X.hom] (hdim : topologicalKrullDim X.left = 2) (F : X.
     · intro a ha s
       have ha0 : a = 0 := (Submodule.mem_bot _).mp (maximalIdeal_stalk_eq_bot' _ hξ ▸ ha)
       rw [ha0, zero_smul]
-    · letI : Module (X.left.presheaf.stalk (genericPoint X.left))
-          ((Scheme.Modules.presheaf (SheafOfModules.unit X.left.ringCatSheaf)).stalk (genericPoint X.left)) :=
+    · let : Module (X.left.presheaf.stalk (genericPoint X.left))
+          ((Scheme.Modules.presheaf (SheafOfModules.unit X.left.ringCatSheaf)).stalk
+              (genericPoint X.left)) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.left.presheaf) (SheafOfModules.unit X.left.ringCatSheaf).val (genericPoint X.left)
       have : IsSimpleModule (X.left.presheaf.stalk (genericPoint X.left))
@@ -248,7 +251,8 @@ theorem detCore [IsProper X.hom] (hdim : topologicalKrullDim X.left = 2) (F : X.
         (Module.length_eq_one _ _)
     · have u : ∀ E : X.left.Modules,
           chi X (tens X.left E (SheafOfModules.unit X.left.ringCatSheaf)) = chi X E := fun E =>
-        chi_congr X (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso X.left.toRingedSpace E)
+        chi_congr X (AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso
+            X.left.toRingedSpace E)
       simp only [defect, u, rk_unit]
       push_cast
       ring

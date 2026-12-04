@@ -166,7 +166,8 @@ theorem _root_.AbelianPetri.Generically.true {P : Γ(L, ⊤) → Prop} (h : Gene
   Generically.mono (fun _ _ => trivial) h
 
 /-- **Finite conjunctions.** `h0` supplies the basis when the family is empty. -/
-theorem _root_.AbelianPetri.Generically.forall_finite {ι : Type*} [Finite ι] {P : ι → Γ(L, ⊤) → Prop}
+theorem _root_.AbelianPetri.Generically.forall_finite {ι : Type*} [Finite ι]
+    {P : ι → Γ(L, ⊤) → Prop}
     (h0 : Generically X L n (fun _ => True)) (h : ∀ j, Generically X L n (P j)) :
     Generically X L n (fun t => ∀ j, P j t) := by
   classical
@@ -201,7 +202,8 @@ theorem _root_.AbelianPetri.Generically.ne_zero {P : Γ(L, ⊤) → Prop} (hn : 
   exact ⟨fun h0 => h1 (hb.2 c h0), hP c h2⟩
 
 /-- **Generic conditions are not vacuous**: some nonzero section satisfies `P`. -/
-theorem _root_.AbelianPetri.Generically.exists {P : Γ(L, ⊤) → Prop} (hn : 1 ≤ n) (h : Generically X L n P) :
+theorem _root_.AbelianPetri.Generically.exists {P : Γ(L, ⊤) → Prop} (hn : 1 ≤ n)
+    (h : Generically X L n P) :
     ∃ t, t ≠ 0 ∧ P t := by
   obtain ⟨b, Q, hb, hQ, hP⟩ := (generically_iff _).1 (Generically.ne_zero hn h)
   by_contra hne
@@ -357,7 +359,8 @@ noncomputable def h0EquivGlobalSections :
   (cohomologyOverFieldZeroIsoSections ℂ X.hom L).toLinearEquiv
 
 /-- **The complete linear system `|L|` as a Stacks family of divisors.** -/
-noncomputable abbrev sectionsFamily [FiniteDimensional ℂ (Stacks.Bertini.globalSections ℂ X.hom L)] :
+noncomputable abbrev sectionsFamily
+    [FiniteDimensional ℂ (Stacks.Bertini.globalSections ℂ X.hom L)] :
     Stacks.Bertini.FamilyDivisors.{0, 0} :=
   letI : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.left.sheaf.obj
       X.left.ringCatSheaf.property L :=
@@ -422,7 +425,7 @@ theorem genericSmoothMember_of_forGeneral {n : ℕ} (hn : 1 ≤ n)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
     (h : have := finiteDimensional_globalSections hn hh0; ForGeneralSmooth (X := X) (L := L)) :
     GenericSmoothMember X L n := by
-  haveI := finiteDimensional_globalSections hn hh0
+  have := finiteDimensional_globalSections hn hh0
   have hr : Module.finrank ℂ (Stacks.Bertini.globalSections ℂ X.hom L) = n :=
     finrank_globalSections hh0
   subst hr
@@ -469,11 +472,11 @@ theorem genericSmoothCurve_of_isImmersive [GrpObj X] [IsAbelianVariety ℂ X]
     (himm : have := finiteDimensional_globalSections hn hh0;
       (sectionsFamily X L).IsImmersive b ((sectionsFamily X L).generatesBy_basis hgen b)) :
     Generically X L n (fun t => IsSmoothCurveOfGenus X L t (n + 1)) := by
-  haveI := finiteDimensional_globalSections hn hh0
+  have := finiteDimensional_globalSections hn hh0
   refine genericSmoothCurve_of_genericSmoothMember X hdim L hamp n hn hh0 ?_
   refine genericSmoothMember_of_forGeneral hn hh0 ?_
-  haveI : Smooth (sectionsFamily X L).toBase := smooth_hom X
-  haveI : IsAlgClosed (sectionsFamily X L).k := Complex.isAlgClosed
+  have : Smooth (sectionsFamily X L).toBase := smooth_hom X
+  have : IsAlgClosed (sectionsFamily X L).k := Complex.isAlgClosed
   exact (sectionsFamily X L).forGeneral_smooth_specializedDivisor_of_generates_pointwise_of_basis'
     hgen b himm
 
@@ -536,10 +539,11 @@ abbrev ULQ := MvPolynomial ι A ⧸ Ideal.span {Algebra.universalLinearForm f}
 
 /-- Its presentation with one relation. -/
 noncomputable def ulPres : Algebra.Presentation A (ULQ f) ι PUnit.{u+1} :=
-  (Algebra.Presentation.naive (v := fun _ : PUnit.{u+1} => Algebra.universalLinearForm f)).ofAlgEquiv
+  (Algebra.Presentation.naive
+    (v := fun _ : PUnit.{u + 1} => Algebra.universalLinearForm f)).ofAlgEquiv
     (Ideal.quotientEquivAlgOfEq A (by rw [Set.range_const]))
 
-theorem ulPres_relation (i : PUnit.{u+1}) :
+theorem ulPres_relation (i : PUnit.{u + 1}) :
     (ulPres f).relation i = Algebra.universalLinearForm f := by
   simp [ulPres, Algebra.Presentation.ofAlgEquiv_relation]
 
@@ -567,6 +571,7 @@ def unitEmb (j : ι) : PUnit.{u+1} ↪ ι := ⟨fun _ => j, fun _ _ _ => rfl⟩
 noncomputable def ulPre (j : ι) : Algebra.PreSubmersivePresentation A (ULQ f) ι PUnit.{u+1} :=
   Algebra.PreSubmersivePresentation.mk (ulPres f) (unitEmb j) (unitEmb j).injective
 
+omit [DecidableEq ι] in
 theorem ulPre_jacobian (j : ι) : (ulPre f j).jacobian = algebraMap A (ULQ f) (f j) := by
   classical
   rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, Matrix.det_unique,
@@ -579,6 +584,7 @@ theorem ulPre_jacobian (j : ι) : (ulPre f j).jacobian = algebraMap A (ULQ f) (f
   simp [Algebra.universalLinearForm, Pi.single_apply]
   rfl
 
+omit [DecidableEq ι] in
 /-- **`A[x]/(∑ fᵢxᵢ)` is smooth over `A`** when the `fᵢ` generate the unit ideal. -/
 theorem smooth_ulq (hf : Ideal.span (Set.range f) = ⊤) : Algebra.Smooth A (ULQ f) := by
   refine RingHom.smooth_algebraMap.mp (smooth_of_family_jacobians_span (fun j => ulPre f j) ?_)
@@ -602,20 +608,20 @@ theorem exists_smooth_away_of_isRegularRing {P T : Type u} [CommRing P] [IsDomai
   let M := Algebra.algebraMapSubmonoid T (nonZeroDivisors P)
   let F := FractionRing P
   let R := Localization M
-  letI : Algebra F R := localizationAlgebra (Rₘ := F) (Sₘ := R) (nonZeroDivisors P) T
-  haveI : IsScalarTower P F R := IsScalarTower.of_algebraMap_eq fun x => by
+  let : Algebra F R := localizationAlgebra (Rₘ := F) (Sₘ := R) (nonZeroDivisors P) T
+  have : IsScalarTower P F R := IsScalarTower.of_algebraMap_eq fun x => by
     rw [IsScalarTower.algebraMap_apply P T R x]
     exact (IsLocalization.map_eq (S := F) (Q := R) (T := M)
       (g := algebraMap P T) _ x).symm
-  haveI : Algebra.IsPushout P T F R :=
+  have : Algebra.IsPushout P T F R :=
     Algebra.isPushout_of_isLocalization (nonZeroDivisors P) F T R
-  haveI : IsRegularRing R := IsRegularRing.of_isLocalization M R
-  haveI : Algebra.FinitePresentation F R := by
-    haveI : Algebra.IsPushout P F T R := Algebra.IsPushout.symm inferInstance
+  have : IsRegularRing R := IsRegularRing.of_isLocalization M R
+  have : Algebra.FinitePresentation F R := by
+    have : Algebra.IsPushout P F T R := Algebra.IsPushout.symm inferInstance
     exact Algebra.FinitePresentation.equiv (R := F)
       (A := TensorProduct P F T) (B := R)
       (Algebra.IsPushout.equiv P F T R)
-  haveI : Algebra.Smooth F R := Stacks.RingTheory.SmoothDescent.smooth_of_isRegularRing F R
+  have : Algebra.Smooth F R := Stacks.RingTheory.SmoothDescent.smooth_of_isRegularRing F R
   have hloc : Algebra.smoothLocus F R = Set.univ :=
     Algebra.smoothLocus_eq_univ_iff.2 inferInstance
   have hcomap := Algebra.smoothLocus_comap_of_isPushout P T F R
@@ -626,7 +632,7 @@ theorem exists_smooth_away_of_isRegularRing {P T : Type u} [CommRing P] [IsDomai
     have hmem : (⟨Ideal.map (algebraMap T R) Q, hQ'⟩ : PrimeSpectrum R) ∈
         Algebra.smoothLocus F R := by rw [hloc]; trivial
     rw [← hcomap] at hmem
-    have heq := IsLocalization.comap_map_of_isPrime_disjoint M R hQ hd
+    have heq := IsLocalization.under_map_of_isPrime_disjoint M R hQ hd
     have hpt : (⟨Q, hQ⟩ : PrimeSpectrum T) =
         PrimeSpectrum.comap (algebraMap T R) ⟨_, hQ'⟩ := PrimeSpectrum.ext heq.symm
     rw [hpt]
@@ -649,15 +655,18 @@ theorem exists_smooth_away_of_isRegularRing {P T : Type u} [CommRing P] [IsDomai
   rw [hI] at hc
   exact hQ (hc htI)
 
+set_option linter.unusedDecidableInType false in
 /-- `A[x]/(∑ fᵢxᵢ)` is regular when `A` is smooth over a field and the `fᵢ` generate `A`. -/
 theorem isRegularRing_ulq {k : Type u} [Field k] {A : Type u} [CommRing A] [Algebra k A]
     [Algebra.Smooth k A] {ι : Type u} [Fintype ι] [DecidableEq ι] (f : ι → A)
     (hf : Ideal.span (Set.range f) = ⊤) : IsRegularRing (ULQ f) := by
-  haveI : Algebra.Smooth A (ULQ f) := smooth_ulq f hf
-  haveI : Algebra.Smooth k (ULQ f) := Algebra.Smooth.comp k A (ULQ f)
+  have : Algebra.Smooth A (ULQ f) := smooth_ulq f hf
+  have : Algebra.Smooth k (ULQ f) := Algebra.Smooth.comp k A (ULQ f)
   exact Algebra.isRegularRing_of_smooth k (ULQ f)
 
+set_option linter.unusedDecidableInType false in
 set_option synthInstance.maxHeartbeats 400000 in
+-- instance search through the quotient of the polynomial algebra is long
 /-- **Lemma G (ring level, characteristic `0`).** For `A` smooth over a field `k` of
 characteristic `0` and `f` generating the unit ideal, `k[x] → A[x]/(∑ fᵢxᵢ)` is smooth at every
 prime avoiding some nonzero `s ∈ k[x]`. -/
@@ -668,21 +677,21 @@ theorem exists_smooth_away {k : Type u} [Field k] [CharZero k] {A : Type u} [Com
       ((Ideal.Quotient.mk _).comp (MvPolynomial.map (algebraMap k A))) s ∉ Q.asIdeal →
         Q ∈ @Algebra.smoothLocus _ _ _ _
           ((Ideal.Quotient.mk _).comp (MvPolynomial.map (algebraMap k A))).toAlgebra := by
-  letI : Algebra (MvPolynomial ι k) (ULQ f) :=
+  let : Algebra (MvPolynomial ι k) (ULQ f) :=
     ((Ideal.Quotient.mk _).comp (MvPolynomial.map (algebraMap k A))).toAlgebra
-  haveI : Algebra.Smooth A (ULQ f) := smooth_ulq f hf
-  haveI : Algebra.Smooth k (ULQ f) := Algebra.Smooth.comp k A (ULQ f)
-  haveI : IsRegularRing (ULQ f) := Algebra.isRegularRing_of_smooth k (ULQ f)
-  haveI : IsScalarTower k (MvPolynomial ι k) (ULQ f) :=
+  have : Algebra.Smooth A (ULQ f) := smooth_ulq f hf
+  have : Algebra.Smooth k (ULQ f) := Algebra.Smooth.comp k A (ULQ f)
+  have : IsRegularRing (ULQ f) := Algebra.isRegularRing_of_smooth k (ULQ f)
+  have : IsScalarTower k (MvPolynomial ι k) (ULQ f) :=
     IsScalarTower.of_algebraMap_eq (R := k) (S := MvPolynomial ι k) (A := ULQ f) fun x => by
       change _ = Ideal.Quotient.mk _ (MvPolynomial.map _ (MvPolynomial.C x))
       rw [MvPolynomial.map_C]
       rfl
-  haveI : Algebra.FiniteType (MvPolynomial ι k) (ULQ f) :=
+  have : Algebra.FiniteType (MvPolynomial ι k) (ULQ f) :=
     Algebra.FiniteType.of_restrictScalars_finiteType k _ _
-  haveI : Algebra.FinitePresentation (MvPolynomial ι k) (ULQ f) :=
+  have : Algebra.FinitePresentation (MvPolynomial ι k) (ULQ f) :=
     Algebra.FinitePresentation.of_finiteType.1 inferInstance
-  haveI : CharZero (FractionRing (MvPolynomial ι k)) :=
+  have : CharZero (FractionRing (MvPolynomial ι k)) :=
     charZero_of_injective_ringHom (IsFractionRing.injective (MvPolynomial ι k) _)
   exact exists_smooth_away_of_isRegularRing
 
@@ -704,7 +713,8 @@ theorem smooth_chartRingHom [Smooth D.toBase] (U : D.X.Opens) [IsAffine U.toSche
   rw [hcomp]
   have h1 : (((U.ι ≫ D.toBase).appTop).hom).Smooth :=
     HasRingHomProperty.appTop @Smooth (U.ι ≫ D.toBase) inferInstance
-  exact RingHom.Smooth.comp (RingHom.Smooth.of_bijective (f := ((Scheme.ΓSpecIso (.of D.k)).inv).hom)
+  exact RingHom.Smooth.comp (RingHom.Smooth.of_bijective
+    (f := ((Scheme.ΓSpecIso (.of D.k)).inv).hom)
     (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of D.k)).inv)) h1
 
 /-- On a chart, a base-point-free system has chart equations generating the unit ideal. -/
@@ -734,8 +744,8 @@ theorem span_chartEquationIndex (hbpf : D.commonZeroSet = ∅) (c : D.Chart) :
 /-- The ring of `H_univ` over a chart is regular. -/
 theorem isRegularRing_chart [Smooth D.toBase] (hbpf : D.commonZeroSet = ∅) (c : D.Chart) :
     IsRegularRing Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) := by
-  letI : Algebra D.k Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
-  haveI : Algebra.Smooth D.k Γ(c.U.toScheme, ⊤) :=
+  let : Algebra D.k Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
+  have : Algebra.Smooth D.k Γ(c.U.toScheme, ⊤) :=
     RingHom.smooth_algebraMap.1 (smooth_chartRingHom D c.U)
   classical
   have h : IsRegularRing (MvPolynomial D.basisIndex Γ(c.U.toScheme, ⊤) ⧸
@@ -751,14 +761,14 @@ theorem exists_basicOpen_subset_smoothLocus [Smooth D.toBase] [CharZero D.k] [Co
     ∃ d : Γ(D.parameterBase, ⊤), d ≠ 0 ∧
       (D.universalFamilyMap ⁻¹ᵁ D.parameterBase.basicOpen d : Set D.universalDivisorScheme) ⊆
         D.universalFamilyMap.smoothLocus := by
-  haveI := D.locallyOfFinitePresentation_universalFamilyMap
-  haveI : IsDomain Γ(D.parameterBase, ⊤) :=
+  have := D.locallyOfFinitePresentation_universalFamilyMap
+  have : IsDomain Γ(D.parameterBase, ⊤) :=
     Function.Injective.isDomain D.parameterBaseΓEquiv.symm.toRingHom
       D.parameterBaseΓEquiv.symm.injective
-  haveI : CharZero Γ(D.parameterBase, ⊤) :=
+  have : CharZero Γ(D.parameterBase, ⊤) :=
     charZero_of_injective_ringHom (f := D.parameterBaseΓEquiv.toRingHom)
       D.parameterBaseΓEquiv.injective
-  haveI : CharZero (FractionRing Γ(D.parameterBase, ⊤)) :=
+  have : CharZero (FractionRing Γ(D.parameterBase, ⊤)) :=
     charZero_of_injective_ringHom (IsFractionRing.injective Γ(D.parameterBase, ⊤) _)
   have hs : ∀ c : D.Chart, ∃ s : Γ(D.parameterBase, ⊤), s ≠ 0 ∧
       ∀ (z : D.universalDivisorScheme) (hz : z ∈ D.chartDivisorOpen c.U),
@@ -766,13 +776,13 @@ theorem exists_basicOpen_subset_smoothLocus [Smooth D.toBase] [CharZero D.k] [Co
           z ∈ D.universalFamilyMap.smoothLocus := by
     intro c
     have hV := D.isAffineOpen_chartDivisorOpen c.U
-    letI : Algebra Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
+    let : Algebra Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
       (D.universalFamilyMap.appLE ⊤ (D.chartDivisorOpen c.U) le_top).hom.toAlgebra
-    haveI : Algebra.FinitePresentation Γ(D.parameterBase, ⊤)
+    have : Algebra.FinitePresentation Γ(D.parameterBase, ⊤)
         Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
       HasRingHomProperty.appLE @LocallyOfFinitePresentation D.universalFamilyMap inferInstance
         ⟨⊤, isAffineOpen_top _⟩ ⟨_, hV⟩ le_top
-    haveI := isRegularRing_chart D hbpf c
+    have := isRegularRing_chart D hbpf c
     obtain ⟨s, hs0, hs⟩ := exists_smooth_away_of_isRegularRing (P := Γ(D.parameterBase, ⊤))
       (T := Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U))
     refine ⟨s, hs0, fun z hz hzs => ?_⟩
@@ -788,7 +798,8 @@ theorem exists_basicOpen_subset_smoothLocus [Smooth D.toBase] [CharZero D.k] [Co
         (algebraMap Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s) :=
       (Scheme.Hom.mem_preimage _).2 (by rw [hV.fromSpec_primeIdealOf]; exact h1)
     have h2 := (congrArg (hV.primeIdealOf ⟨z, hz⟩ ∈ ·) (hV.fromSpec_preimage_basicOpen
-      (algebraMap Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s))).mp h3
+      (algebraMap Γ(D.parameterBase, ⊤)
+        Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s))).mp h3
     exact h2 hmem
   classical
   choose s hs0 hs using hs
@@ -822,9 +833,9 @@ theorem forGeneral_smooth_of_charZero [Smooth D.toBase] [CharZero D.k] [CompactS
           Smooth ((D.specializedDivisor K a).subschemeι ≫ D.baseChangeToSpec K)) := by
   obtain ⟨d, hd0, hd⟩ :=
     exists_basicOpen_subset_smoothLocus D (D.commonZeroSet_eq_empty_of_generates hgen)
-  haveI := D.locallyOfFinitePresentation_universalFamilyMap
+  have := D.locallyOfFinitePresentation_universalFamilyMap
   refine D.smooth_specializedDivisor_forGeneral _ ?_ hd
-  haveI := D.isIntegral_parameterBase
+  have := D.isIntegral_parameterBase
   rw [Set.nonempty_iff_ne_empty]
   intro h
   have hbot : D.parameterBase.basicOpen d = ⊥ :=
@@ -850,11 +861,11 @@ theorem genericSmoothCurve_of_generates [GrpObj X] [IsAbelianVariety ℂ X]
     {n : ℕ} (hn : 1 ≤ n) (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
     (hgen : have := finiteDimensional_globalSections hn hh0; (sectionsFamily X L).Generates) :
     Generically X L n (fun t => IsSmoothCurveOfGenus X L t (n + 1)) := by
-  haveI := finiteDimensional_globalSections hn hh0
+  have := finiteDimensional_globalSections hn hh0
   refine genericSmoothCurve_of_genericSmoothMember X hdim L hamp n hn hh0 ?_
   refine genericSmoothMember_of_forGeneral hn hh0 ?_
-  haveI : Smooth (sectionsFamily X L).toBase := smooth_hom X
-  haveI : CompactSpace (sectionsFamily X L).X :=
+  have : Smooth (sectionsFamily X L).toBase := smooth_hom X
+  have : CompactSpace (sectionsFamily X L).X :=
     QuasiCompact.compactSpace_of_compactSpace X.hom
   exact CharZeroBertini.forGeneral_smooth_of_charZero (sectionsFamily X L) hgen
 
@@ -887,7 +898,7 @@ theorem smoothGenerically_of_bertiniInput (X : Over (Spec (.of ℂ))) [GrpObj X]
   rcases Nat.lt_or_ge n 3 with h2 | h3
   · exact h.2 (by omega)
   · have hn1 : 1 ≤ n := by omega
-    haveI := GenericAlg.finiteDimensional_globalSections hn1 hh0
+    have := GenericAlg.finiteDimensional_globalSections hn1 hh0
     exact GenericAlg.genericSmoothCurve_of_generates hdim hamp hn1 hh0 (h.1 h3)
 
 /-- The 4 named statements left, Bertini reduced to base-point-freeness for `n ≥ 3`. -/

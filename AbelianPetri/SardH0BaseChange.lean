@@ -143,7 +143,8 @@ theorem finrank_h0_eps {Z : Scheme.{0}} (g : Z ⟶ Spec (.of (DualNumber ℂ))) 
           exact F.map_smul (algebraMap ℂ (DualNumber ℂ) c) x
         apply Subtype.ext
         funext k
-        cases k <;> (simp only [T, Sum.elim_inl, Sum.elim_inr]; erw [h1]; simp [TrivSqZeroExt.algebraMap_eq_inl]) }
+        cases k <;> (simp only [T, Sum.elim_inl, Sum.elim_inr]; erw [h1]
+                     simp [TrivSqZeroExt.algebraMap_eq_inl]) }
   have hinj : Function.Injective L := by
     intro x y hxy
     apply (ConcreteCategory.bijective_of_isIso i.hom).1
@@ -166,7 +167,7 @@ theorem finrank_h0_eps {Z : Scheme.{0}} (g : Z ⟶ Spec (.of (DualNumber ℂ))) 
     obtain ⟨x, hx⟩ := (ConcreteCategory.bijective_of_isIso i.hom).2 ⟨v, hmem⟩
     refine ⟨x, Subtype.ext ?_⟩
     have hx' : F x = ⟨v, hmem⟩ := hx
-    show Sum.elim (fun j => ((F x).1 j).fst) (fun j => ((F x).1 j).snd) = w.1
+    change Sum.elim (fun j => ((F x).1 j).fst) (fun j => ((F x).1 j).snd) = w.1
     rw [hx']
     exact hv
   exact (LinearEquiv.ofBijective L ⟨hinj, hsurj⟩).finrank_eq
@@ -185,7 +186,7 @@ open InfBN
 /-- **`H0TwoTermComplex` from `H0BaseChangeComplex`.** -/
 theorem h0TwoTermComplex_of (h : H0BaseChangeComplex) : H0TwoTermComplex := by
   intro W _ s _ P q _ _ 𝒜 _ ξ' hξ
-  haveI : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian s
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian s
   let p0 : PrimeSpectrum (DualNumber ℂ) := ⟨EpsSeq.epsIdeal,
     (RingHom.ker_isMaximal_of_surjective _ fun z => ⟨TrivSqZeroExt.inl z, rfl⟩).isPrime⟩
   obtain ⟨A, _, U, _, hx, a, b, d, hiso⟩ := h W P q 𝒜 (ξ'.base p0)
@@ -196,7 +197,7 @@ theorem h0TwoTermComplex_of (h : H0BaseChangeComplex) : H0TwoTermComplex := by
   let ξ'' := IsOpenImmersion.lift U ξ' hrange
   have hξ'' : ξ'' ≫ U = ξ' := IsOpenImmersion.lift_fac U ξ' hrange
   let σ : CommRingCat.of ℂ ⟶ CommRingCat.of A := Spec.preimage (U ≫ s)
-  letI : Algebra ℂ A := σ.hom.toAlgebra
+  let : Algebra ℂ A := σ.hom.toAlgebra
   have hUs : U ≫ s = Spec.map (CommRingCat.ofHom (algebraMap ℂ A)) :=
     (Spec.map_preimage (U ≫ s)).symm
   let ψr : CommRingCat.of A ⟶ CommRingCat.of (DualNumber ℂ) := Spec.preimage ξ''
@@ -207,7 +208,7 @@ theorem h0TwoTermComplex_of (h : H0BaseChangeComplex) : H0TwoTermComplex := by
   let ψ : A →ₐ[ℂ] DualNumber ℂ :=
     { ψr.hom with commutes' := fun c => congrArg (fun f => CommRingCat.Hom.hom f c) hcomm }
   have hred : _root_.IsReduced A := by
-    haveI : IsReduced (Spec (.of A)) := isReduced_of_isOpenImmersion U
+    have : IsReduced (Spec (.of A)) := isReduced_of_isOpenImmersion U
     exact (affine_isReduced_iff (.of A)).1 this
   have hft : Algebra.FiniteType ℂ A := by
     have h1 : LocallyOfFiniteType (U ≫ s) := inferInstance

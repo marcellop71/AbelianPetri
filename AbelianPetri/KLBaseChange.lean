@@ -141,9 +141,11 @@ theorem mumfordBaseChange : MumfordBaseChange X L := by
   have hz : IsZero (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule (X.hom ≫ s) G) := by
     rw [DerivedCategory.isZero_iff_forall_isZero_homology]
     intro n
-    refine IsZero.of_iso ?_ (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.homologyDerivedPushforwardSingleIso
+    refine IsZero.of_iso ?_
+        (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.homologyDerivedPushforwardSingleIso
       (X.hom ≫ s).toLRSHom.toShHom n G)
-    exact Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
+    open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
+    exact isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
       (X.hom ≫ s) n G (hGH n)
   have hst := isZero_derivedStalkFunctor_obj_of_isZero_derivedPullback _ hperf x (hz.of_iso φ)
   have hmod : IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor X.left x).obj
@@ -238,14 +240,16 @@ theorem isZero_RPush_of_two_lt (q : ℕ) (hq : 2 < q) :
   have hzs : z ∈ _root_.SheafOfModules.supp F :=
     (SheafOfModules.isClosed_supp F).closure_subset_iff.mpr (Set.singleton_subset_iff.2 hy) hz
   obtain ⟨a, rfl⟩ := exists_pointOf X z hzc
-  have hfib : topologicalKrullDim ((fst X X).left.fiber (pointOf X a)) ≤ ((2 : ℕ) : WithBot ℕ∞) := by
+  have hfib : topologicalKrullDim ((fst X X).left.fiber (pointOf X a)) ≤
+      ((2 : ℕ) : WithBot ℕ∞) := by
     have e := (isPullback_residue a).isoPullback
     change topologicalKrullDim (Limits.pullback (fst X X).left
       (X.left.fromSpecResidueField (pointOf X a)) : Scheme) ≤ _
     rw [← IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph, hdim]
     rfl
   exact (Stacks.AlgebraicGeometry.TopDegreeBaseChange.notMem_supp_iff_isZero_stalk F _).2
-    (Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_stalk_rightDerivedPlus_of_topologicalKrullDim_fiber_le
+    (open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
+      isZero_stalk_rightDerivedPlus_of_topologicalKrullDim_fiber_le
       (fst X X).left (pointOf X a) 2 hfib _ (q : ℤ) (by exact_mod_cast hq)) hzs
 
 include hdim hamp in

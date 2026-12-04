@@ -59,10 +59,10 @@ theorem formallyUnramified_of_isReduced_of_finite (A : Type) [CommRing A] [Algeb
     rw [Algebra.FormallyEtale.iff_of_equiv ((IsArtinianRing.equivPi A).restrictScalars ℂ),
       Algebra.FormallyEtale.pi_iff]
     intro I
-    haveI := I.isMaximal
-    letI : Field (A ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
-    haveI : Algebra.IsAlgebraic ℂ (A ⧸ I.asIdeal) := Algebra.IsIntegral.isAlgebraic
-    haveI : Algebra.IsSeparable ℂ (A ⧸ I.asIdeal) := Algebra.IsAlgebraic.isSeparable_of_perfectField
+    have := I.isMaximal
+    let : Field (A ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
+    have : Algebra.IsAlgebraic ℂ (A ⧸ I.asIdeal) := Algebra.IsIntegral.isAlgebraic
+    have : Algebra.IsSeparable ℂ (A ⧸ I.asIdeal) := Algebra.IsAlgebraic.isSeparable_of_perfectField
     exact Algebra.FormallyEtale.of_isSeparable ℂ _
   infer_instance
 
@@ -75,8 +75,8 @@ theorem formallyUnramified_of_isReduced_of_isFinite (K : Over (Spec (.of ℂ))) 
   have hfin : RingHom.Finite (K.hom.appTop).hom :=
     K.hom.finite_appTop
   rw [← RingHom.finite_respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (.of ℂ)).inv] at hfin
-  letI := ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ K.hom.appTop).hom.toAlgebra
-  haveI : Module.Finite ℂ Γ(K.left, ⊤) := hfin
+  let := ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ K.hom.appTop).hom.toAlgebra
+  have : Module.Finite ℂ Γ(K.left, ⊤) := hfin
   exact formallyUnramified_of_isReduced_of_finite Γ(K.left, ⊤)
 
 /-- **A `ℂ[ε]`-point of a reduced scheme finite over `ℂ` is constant**: it is the composite of
@@ -96,7 +96,7 @@ variable {X : Over (Spec (.of ℂ))} [GrpObj X] [LocallyOfFiniteType X.hom]
 dotted arrow of Stacks 0B2B (`zero_apply`). -/
 theorem tangentVector_eq_zero_of_const (ξ : TangentVector X)
     (h : ξ.ξ = dualStructure ≫ η[X].left) : ξ = 0 := by
-  letI := (dottedStr X).addCommGroup
+  let := (dottedStr X).addCommGroup
   apply (tangentEquiv X).injective
   have h0 : (tangentEquiv X) 0 = 0 := (tangentEquiv X).apply_symm_apply 0
   rw [h0]
@@ -128,8 +128,8 @@ theorem tangentKernelZeroPic_of_kernelGroupScheme [Stacks.Ample.IsInvertibleModu
   obtain ⟨K, _, _, iv, hι, hfac⟩ := h
   intro ξ hξ
   obtain ⟨ξ', hξ'⟩ := hfac ξ hξ
-  haveI : GrpObj (Over.mk K.hom) := inferInstanceAs (GrpObj K)
-  haveI : IsReduced K.left := isReduced_of_groupScheme_of_charZero ℂ K.left K.hom
+  have : GrpObj (Over.mk K.hom) := inferInstanceAs (GrpObj K)
+  have : IsReduced K.left := isReduced_of_groupScheme_of_charZero ℂ K.left K.hom
   have hg : ξ' ≫ K.hom = dualStructure := by rw [← hι, ← Category.assoc, hξ', ξ.overC]
   have hc := eq_const_of_isReduced_of_isFinite K ξ' hg
   apply tangentVector_eq_zero_of_const
@@ -148,6 +148,7 @@ def KernelClosedSubgroup [Stacks.Ample.IsInvertibleModule X.left L] : Prop :=
     ∀ ξ : TangentVector X, dPhiPic L ξ = 0 →
       ∃ ξ' : Spec (.of (DualNumber ℂ)) ⟶ K.left, ξ' ≫ iv = ξ.ξ
 
+omit [LocallyOfFiniteType X.hom] in
 /-- `K` proper (closed in the proper `X`) of dimension `≤ 0` is finite over `ℂ`
 (`isFinite_of_isProper_of_topologicalKrullDim_le_zero`). -/
 theorem kernelGroupScheme_of_closedSubgroup [IsProper X.hom]
@@ -157,6 +158,7 @@ theorem kernelGroupScheme_of_closedSubgroup [IsProper X.hom]
   have : IsProper K.hom := hcomp ▸ inferInstance
   exact ⟨K, hG, isFinite_of_isProper_of_topologicalKrullDim_le_zero K.hom hdim, iv, hcomp, hfac⟩
 
+set_option linter.overlappingInstances false in
 /-- **`TangentKernelZeroPic` from `K(L)` as a closed subgroup scheme of dimension `≤ 0`.** -/
 theorem tangentKernelZeroPic_of_closedSubgroup [IsProper X.hom]
     [Stacks.Ample.IsInvertibleModule X.left L] (h : KernelClosedSubgroup L) :
@@ -176,7 +178,7 @@ def KerPoint {T : Over (Spec (.of ℂ))} (a : T ⟶ X) : Prop :=
   Stacks.SheafOfModules.pullbackPicardClass (snd T X * (fst T X ≫ a)).left L (hInv X L) =
     Stacks.SheafOfModules.pullbackPicardClass (snd T X).left L (hInv X L)
 
-omit [LocallyOfFiniteType X.hom] in
+omit [LocallyOfFiniteType X.hom] [GrpObj X] in
 /-- Pulling a class equality back along `σ`. -/
 theorem picardClass_congr_comp {T W : Over (Spec (.of ℂ))} (σ : W ⟶ T ⊗ X)
     {f g : T ⊗ X ⟶ X}
@@ -240,6 +242,7 @@ instance : IsFinite (dualOver).hom := by
 /-- `ξ` as a morphism over `ℂ`. -/
 noncomputable abbrev tangentOver (ξ : TangentVector X) : dualOver ⟶ X := Over.homMk ξ.ξ ξ.overC
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`dφ_L(ξ) = 0` makes `ξ` a `ℂ[ε]`-point of `K(L)`**: pull the equality on `X[ε]` back along
 `Spec ℂ[ε] × X ≅ X[ε]`. -/
 theorem kerPoint_of_dPhiPic (ξ : TangentVector X)
@@ -264,6 +267,7 @@ theorem kerPoint_of_dPhiPic (ξ : TangentVector X)
   rw [hs]
   exact h
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`KernelLocus` gives the kernel group scheme**: `Z` is a closed subgroup scheme of `X` by the
 factorization criterion (Stacks 0G8L, `isClosedSubgroupScheme_iff_factor`), since `1`, products
 and inverses of `K(L)`-points are `K(L)`-points (`kerPoint_one`, `kerPoint_mul`, `kerPoint_inv`)
@@ -297,6 +301,7 @@ theorem kernelGroupScheme_of_kernelLocus [IsProper X.hom]
       rw [← Hom.inv_def]; exact kerPoint_inv L hZ)
     exact ⟨y, hy⟩
 
+set_option linter.overlappingInstances false in
 /-- **`TangentKernelZeroPic` from `KernelLocus`** (Cartier, Stacks 047N, at the end). -/
 theorem tangentKernelZeroPic_of_kernelLocus [IsProper X.hom]
     (h : KernelLocus L) : TangentKernelZeroPic L :=
@@ -436,7 +441,7 @@ theorem left_eq_dualClosedPoint (p : 𝟙_ (Over (Spec (.of ℂ))) ⟶ dualOver)
   rw [← TrivSqZeroExt.inl_fst_add_inr_snd_eq x, map_add, hinl, hinr, add_zero]
   simp
 
-omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [Stacks.Ample.IsInvertibleModule X.left L] [LocallyOfFiniteType X.hom] in
 theorem atOrigin_tangentOver (ξ : TangentVector X) : AtOrigin (tangentOver ξ) := fun p => by
   rw [← eta_eq_one]
   ext1
@@ -456,6 +461,7 @@ def KernelLocusOrigin : Prop :=
     ∀ (T : Over (Spec (.of ℂ))) (_ : IsFinite T.hom) (x : T ⟶ X), KerPoint L x → AtOrigin x →
       ∃ y : T ⟶ Z, y ≫ iv = x
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`KernelLocusOrigin` gives the kernel group scheme** (the germ of `K(L)` at `0`), through the
 copied factorization criterion. -/
 theorem kernelGroupScheme_of_kernelLocusOrigin (h : KernelLocusOrigin L) :
@@ -475,7 +481,7 @@ theorem kernelGroupScheme_of_kernelLocusOrigin (h : KernelLocusOrigin L) :
   obtain ⟨i, hi⟩ := hrep Z hfin (iv ≫ ι[X])
     (by rw [← Hom.inv_def]; exact kerPoint_inv L hZ)
     (by rw [← Hom.inv_def]; exact atOrigin_inv hZ0)
-  letI : GrpObj Z := grpObjOfFactors (Grp.mk X) Z iv e m i he hm hi
+  let : GrpObj Z := grpObjOfFactors (Grp.mk X) Z iv e m i he hm hi
   refine ⟨Z, this, hfin, iv.left, Over.w iv, fun ξ hξ => ?_⟩
   obtain ⟨y, hy⟩ := hrep dualOver inferInstance (tangentOver ξ) (kerPoint_of_dPhiPic L ξ hξ)
     (atOrigin_tangentOver ξ)
@@ -555,7 +561,7 @@ def OriginModel : Prop :=
       (∀ p : B →ₐ[ℂ] ℂ, p.comp ψ = ψ0) →
         (KerPoint L (chartPoint j hj ψ) ↔ ∀ a ∈ I, ψ a = 0)
 
-omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [Stacks.Ample.IsInvertibleModule X.left L] [LocallyOfFiniteType X.hom] in
 theorem atOrigin_chartPoint {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing B] [Algebra ℂ B]
     (j : Spec (.of A) ⟶ X.left) (hj : j ≫ X.hom = Spec.map (CommRingCat.ofHom (algebraMap ℂ A)))
     (ψ0 : A →ₐ[ℂ] ℂ) (h0 : Spec.map (CommRingCat.ofHom (ψ0 : A →+* ℂ)) ≫ j = η[X].left)
@@ -569,6 +575,7 @@ theorem atOrigin_chartPoint {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing 
     rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`KernelLocusOrigin` from the chart model**: `Z = Spec (A ⧸ I)`; a finite `T`-point at the
 origin is `Spec ψ ≫ j` (`T ≅ Spec Γ(T)`, all points of `T` go to `0 ∈ j(Spec A)`), and factors
 through `Z` by P3. -/
@@ -586,15 +593,15 @@ theorem kernelLocusOrigin_of_originModel (h : OriginModel L) : KernelLocusOrigin
           ((Ideal.Quotient.mkₐ ℂ I : A →ₐ[ℂ] A ⧸ I) : A →+* A ⧸ I))) :=
         IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
       infer_instance
-    haveI : Mono iv.left := this
+    have : Mono iv.left := this
     exact Over.mono_of_mono_left iv
   · change IsFinite (Spec.map _)
     rw [IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.2 hfinI
   · intro T hT x hx hx0
-    haveI : IsAffine T.left := isAffine_of_isAffineHom T.hom
+    have : IsAffine T.left := isAffine_of_isAffineHom T.hom
     let B := Γ(T.left, ⊤)
-    letI : Algebra ℂ B := ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ T.hom.appTop).hom.toAlgebra
+    let : Algebra ℂ B := ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ T.hom.appTop).hom.toAlgebra
     have hfinB : Module.Finite ℂ B := by
       have hfin : RingHom.Finite (T.hom.appTop).hom := T.hom.finite_appTop
       rw [← RingHom.finite_respectsIso.cancel_left_isIso (Scheme.ΓSpecIso (.of ℂ)).inv] at hfin
@@ -605,11 +612,11 @@ theorem kernelLocusOrigin_of_originModel (h : OriginModel L) : KernelLocusOrigin
     let eT : specOver B ≅ T := Over.isoMk T.left.isoSpec.symm hT
     let x' := eT.hom ≫ x
     have hx'0 : AtOrigin x' := atOrigin_comp _ hx0
-    haveI : IsArtinianRing B := isArtinian_of_tower ℂ inferInstance
-    haveI : Algebra.FiniteType ℂ B := inferInstance
+    have : IsArtinianRing B := isArtinian_of_tower ℂ inferInstance
+    have : Algebra.FiniteType ℂ B := inferInstance
     have hrange : Set.range x'.left.base ⊆ Set.range j.base := by
       rintro _ ⟨t, rfl⟩
-      haveI : t.asIdeal.IsMaximal := IsArtinianRing.isMaximal_of_isPrime t.asIdeal
+      have : t.asIdeal.IsMaximal := IsArtinianRing.isMaximal_of_isPrime t.asIdeal
       obtain ⟨p, hp⟩ := KLSeesaw.exists_algHom_of_isMaximal t.asIdeal
       have hker : RingHom.ker (p : B →+* ℂ) = t.asIdeal :=
         (Ideal.IsMaximal.eq_of_le inferInstance (RingHom.ker_ne_top _)
@@ -666,6 +673,7 @@ theorem tangentKernelZeroPic_of_originModel (h : OriginModel L) : TangentKernelZ
 
 /-! ### pieces of `OriginModel` -/
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **(a) `KerPoint` is an isomorphism of pullbacks** (`picardClass_eq_iff`, scheme spelling via
 `ProjectiveBundleQuotients.pullbackIso`). -/
 theorem kerPoint_iff {T : Over (Spec (.of ℂ))} (x : T ⟶ X) :
@@ -742,6 +750,7 @@ noncomputable def pullbackDualTensorIso {Y : Scheme.{0}} (f : Y ⟶ X.left) :
     (Scheme.Modules.pullback f).mapIso (dualTensorSelfIso X.left L (isFiniteLocallyFree_L L)) ≪≫
     Stacks.AlgebraicGeometry.ProjTwistMono.pullbackObjUnitIso f
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 /-- **Triviality criterion**: for `f, g : Y → X`, `f^* L ≅ g^* L` iff `f^* L ⊗ g^* L^∨ ≅ 𝒪`. -/
 theorem nonempty_iso_iff_tens {Y : Scheme.{0}} (f g : Y ⟶ X.left) :
     Nonempty ((Scheme.Modules.pullback f).obj L ≅ (Scheme.Modules.pullback g).obj L) ↔
@@ -749,17 +758,20 @@ theorem nonempty_iso_iff_tens {Y : Scheme.{0}} (f g : Y ⟶ X.left) :
         ((Scheme.Modules.pullback g).obj (Stacks.Duality.dualModule L)) ≅
           SheafOfModules.unit Y.ringCatSheaf) := by
   have e1 := pullbackDualTensorIso L g
-  haveI : Stacks.Ample.IsInvertibleModule Y ((Scheme.Modules.pullback g).obj L) :=
+  have : Stacks.Ample.IsInvertibleModule Y ((Scheme.Modules.pullback g).obj L) :=
     isInvertible_pullbackObj g L
-  have : (@MonoidalCategory.tensorRight _ _ (monY Y) ((Scheme.Modules.pullback g).obj L)).IsEquivalence :=
+  have : (@MonoidalCategory.tensorRight _ _ (monY Y)
+      ((Scheme.Modules.pullback g).obj L)).IsEquivalence :=
     Stacks.SheafOfModules.Invertible.tensorRightFunctor_isEquivalence Y.presheaf
       Y.ringCatSheaf.property _
   constructor
   · rintro ⟨e⟩
-    exact ⟨@tensorUnitOfIso _ _ (monY Y) _ _ _ e (@swapTensorUnit _ _ (monY Y) _ _ inferInstance inferInstance e1)⟩
+    exact ⟨@tensorUnitOfIso _ _ (monY Y) _ _ _ e
+        (@swapTensorUnit _ _ (monY Y) _ _ inferInstance inferInstance e1)⟩
   · rintro ⟨e2⟩
     exact ⟨@isoOfTensorUnit _ _ (monY Y) _ _ _ e1 e2⟩
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **(a') `KerPoint` as triviality of `(snd·(fst≫x))^* L ⊗ snd^* L^∨`.** -/
 theorem kerPoint_iff_tens {T : Over (Spec (.of ℂ))} (x : T ⟶ X) :
     KerPoint L x ↔ Nonempty (tens (T ⊗ X).left
@@ -798,6 +810,7 @@ noncomputable def pullbackFamilyQIso {T : Over (Spec (.of ℂ))} (x : T ⟶ X) :
         ⟨(T ⊗ X).left.toRingedSpace.presheaf, (T ⊗ X).left.toRingedSpace.IsSheaf⟩).obj _).mapIso
         (KLSeesaw.pbIso _ _ _ (whisker_comp_snd x) _)
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`KerPoint x` iff `(x × 𝟙)^* Q` is trivial.** -/
 theorem kerPoint_iff_familyQ {T : Over (Spec (.of ℂ))} (x : T ⟶ X) :
     KerPoint L x ↔ Nonempty ((Scheme.Modules.pullback (lift (fst T X ≫ x) (snd T X)).left).obj
@@ -833,6 +846,7 @@ noncomputable abbrev familyQAt {A B : Type} [CommRing A] [Algebra ℂ A] [CommRi
 noncomputable abbrev unitAt (B : Type) [CommRing B] [Algebra ℂ B] : (specOver B ⊗ X).left.Modules :=
   SheafOfModules.unit (specOver B ⊗ X).left.ringCatSheaf
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **(d)**: if `Γ(Q_B) ≅ ker ψ(D)` and `Γ(𝒪_{Spec B × X}) ≅ B` (as `B`-modules: the kernel
 models of `Q` and of `𝒪`), a `K(L)`-point `ψ` kills the column `D`. -/
 theorem column_zero_of_kerPoint {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing B]
@@ -851,7 +865,7 @@ theorem column_zero_of_kerPoint {A B : Type} [CommRing A] [Algebra ℂ A] [CommR
   simpa using this i
 
 
-omit [LocallyOfFiniteType X.hom] [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [GrpObj X] [LocallyOfFiniteType X.hom] [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- **`Spec B × X` is the base change of the chart family** `pullback p₁ Uv → Spec A₀` along
 `φ : A₀ → B`, when `x = Spec φ ≫ Uv`. -/
 theorem isPullback_chartFamily {A0 B : Type} [CommRing A0] [CommRing B] [Algebra ℂ B]
@@ -883,7 +897,8 @@ theorem kernelModelMin_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q]
           {f' : X' ⟶ Spec (.of B)} {g' : X' ⟶ pullback q U}
           (_ : IsPullback g' f' (pullback.snd q U) (Spec.map (CommRingCat.ofHom φ))),
           letI := Stacks.Cech.sectionsModule f'
-            ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F)) ⊤
+            ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F))
+                ⊤
           LinearMap.ker (Matrix.mulVecLin (D.map φ)) ≃ₗ[B]
             Γ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F),
               ⊤)),
@@ -896,7 +911,8 @@ theorem kernelModelMin_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q]
         ((Scheme.Modules.pullbackComp g'' g').hom.app
             ((Scheme.Modules.pullback (pullback.fst q U)).obj F)).app ⊤
             (AlgebraicGeometry.pullbackSectionHom g''
-              ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F))
+              ((Scheme.Modules.pullback g').obj
+                  ((Scheme.Modules.pullback (pullback.fst q U)).obj F))
               ⊤ ⊤ (by simp) (Φ φ hg hsq v)) =
           Φ (ψ.comp φ) (hg.map ψ)
             (Stacks.Cech.isPullback_comp_specMap φ ψ (pullback.snd q U) f' f'' g' g'' hsq hsq')
@@ -919,7 +935,7 @@ theorem kernelModelMin_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q]
   have : SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F0 :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F0 1
   have hflat := VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree f F0
-  haveI := y.isPrime
+  have := y.isPrime
   obtain ⟨g, hg, r, β, D, hD, Φ, hnat⟩ :=
     Stacks.AlgebraicGeometry.ProperFlatGlobalSections.exists_away_kernelModel f F0 hflat
       y.asIdeal
@@ -1010,12 +1026,12 @@ theorem exists_sep {A : Type} [CommRing A] [Algebra ℂ A] (φ0 : A →ₐ[ℂ] 
 /-- A finite type `ℂ`-algebra with at most one `ℂ`-point is finite over `ℂ`. -/
 theorem finite_of_unique_point {R : Type} [CommRing R] [Algebra ℂ R] [Algebra.FiniteType ℂ R]
     (h : ∀ φ ψ : R →ₐ[ℂ] ℂ, φ = ψ) : Module.Finite ℂ R := by
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℂ R
-  haveI : IsJacobsonRing R := isJacobsonRing_of_finiteType (A := ℂ)
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℂ R
+  have : IsJacobsonRing R := isJacobsonRing_of_finiteType (A := ℂ)
   have hmax : ∀ J1 J2 : Ideal R, J1.IsMaximal → J2.IsMaximal → J1 = J2 := by
     intro J1 J2 h1 h2
-    haveI := h1
-    haveI := h2
+    have := h1
+    have := h2
     obtain ⟨φ1, hφ1⟩ := KLSeesaw.exists_algHom_of_isMaximal J1
     obtain ⟨φ2, hφ2⟩ := KLSeesaw.exists_algHom_of_isMaximal J2
     have e1 : J1 = RingHom.ker (φ1 : R →+* ℂ) :=
@@ -1023,14 +1039,14 @@ theorem finite_of_unique_point {R : Type} [CommRing R] [Algebra ℂ R] [Algebra.
     have e2 : J2 = RingHom.ker (φ2 : R →+* ℂ) :=
       h2.eq_of_le (RingHom.ker_ne_top _) fun x hx => hφ2 x hx
     rw [e1, e2, h φ1 φ2]
-  haveI : Ring.KrullDimLE 0 R := Ring.KrullDimLE.mk₀ fun P hP => by
+  have : Ring.KrullDimLE 0 R := Ring.KrullDimLE.mk₀ fun P hP => by
     obtain ⟨M, hM, hPM⟩ := Ideal.exists_le_maximal P hP.ne_top
     have hj : P.jacobson = P := IsJacobsonRing.out inferInstance hP.isRadical
     have hMP : M ≤ P := by
       rw [← hj]
       exact le_sInf fun J hJ => (hmax M J hM hJ.2).le
     exact (le_antisymm hPM hMP) ▸ hM
-  haveI : IsArtinianRing R := isArtinianRing_iff_krullDimLE_zero.2 inferInstance
+  have : IsArtinianRing R := isArtinianRing_iff_krullDimLE_zero.2 inferInstance
   exact Module.finite_of_isArtinianRing ℂ R
 
 /-! ### Squares -/
@@ -1148,15 +1164,18 @@ theorem familyQ_invertible : Stacks.Ample.IsInvertibleModule (X ⊗ X).left (fam
     (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one _ (familyQ L)).2 h1
   exact (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ (familyQ L)).1 hst
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **A pullback of `Q` through a `K(L)`-point is trivial.** -/
 theorem trivial_of_factor {T : Over (Spec (.of ℂ))} (x : T ⟶ X) (hx : KerPoint L x)
     {W : Scheme.{0}} (σ : W ⟶ (T ⊗ X).left) (k : W ⟶ (X ⊗ X).left)
     (h : σ ≫ (lift (fst T X ≫ x) (snd T X)).left = k) :
-    Nonempty ((Scheme.Modules.pullback k).obj (familyQ L) ≅ SheafOfModules.unit W.ringCatSheaf) := by
+    Nonempty ((Scheme.Modules.pullback k).obj (familyQ L) ≅
+        SheafOfModules.unit W.ringCatSheaf) := by
   obtain ⟨e⟩ := (kerPoint_iff_familyQ L x).1 hx
   exact ⟨(KLSeesaw.pbIso σ _ k h (familyQ L)).symm ≪≫ (Scheme.Modules.pullback σ).mapIso e ≪≫
     Stacks.AlgebraicGeometry.ProjTwistMono.pullbackObjUnitIso σ⟩
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **The fibre of `Q` over the origin is trivial.** -/
 theorem trivial_originFibre :
     Nonempty ((Scheme.Modules.pullback (lift (toUnit X ≫ η[X]) (𝟙 X)).left).obj (familyQ L) ≅
@@ -1191,6 +1210,7 @@ variable {A0 : Type} [CommRing A0] [Algebra ℂ A0] (Uv : Spec (.of A0) ⟶ X.le
   (g : A0) {r β : ℕ} (D : Matrix (Fin β) (Fin r) A0)
   (Φ : ModelMap (fst X X).left (familyQ L) Uv g D)
 
+omit [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
 include Φ in
 /-- **The kernel model at a `ℂ`-point of the chart**: `ker φ(D) ≃ Γ(X, Q_a)`. -/
 theorem fibre_model (φ : A0 →ₐ[ℂ] ℂ) (hφ : φ g ≠ 0) :
@@ -1206,12 +1226,13 @@ theorem fibre_model (φ : A0 →ₐ[ℂ] ℂ) (hφ : φ g ≠ 0) :
       (KLSeesaw.pbIso _ (pullback.fst (fst X X).left Uv) _ (pullback.lift_fst _ _ _) (familyQ L)))⟩
 
 include Φ in
+omit [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- A column killed at a `ℂ`-point of `D(g)` gives a nonzero section of the fibre of `Q`. -/
 theorem exists_section_of_column (hr : r ≠ 0) (φ : A0 →ₐ[ℂ] ℂ) (hφ : φ g ≠ 0)
     (hD : ∀ i j, φ (D i j) = 0) :
     ∃ s : Γ((Scheme.Modules.pullback (lift (toUnit X ≫ chartPt X Uv hU φ) (𝟙 X)).left).obj
         (familyQ L), ⊤), s ≠ 0 := by
-  letI := Stacks.Cech.sectionsModule X.hom
+  let := Stacks.Cech.sectionsModule X.hom
       ((Scheme.Modules.pullback (lift (toUnit X ≫ chartPt X Uv hU φ) (𝟙 X)).left).obj
         (familyQ L)) ⊤
   obtain ⟨E⟩ := fibre_model L Uv hU g D @Φ φ hφ
@@ -1239,15 +1260,15 @@ include h0 hU Φ in
 theorem rank_ne_zero (hg0 : φ0 g ≠ 0) : r ≠ 0 := by
   rintro rfl
   have hfield : IsField Γ(X.left, ⊤) := isField_of_universallyClosed ℂ X.hom
-  letI := Stacks.Cech.sectionsModule X.hom (SheafOfModules.unit X.left.ringCatSheaf) ⊤
-  letI := Stacks.Cech.sectionsModule X.hom
+  let := Stacks.Cech.sectionsModule X.hom (SheafOfModules.unit X.left.ringCatSheaf) ⊤
+  let := Stacks.Cech.sectionsModule X.hom
       ((Scheme.Modules.pullback (lift (toUnit X ≫ chartPt X Uv hU φ0) (𝟙 X)).left).obj
         (familyQ L)) ⊤
   obtain ⟨E⟩ := fibre_model L Uv hU g D @Φ φ0 hg0
   obtain ⟨tr⟩ := trivial_originFibre L
   rw [← chartPt_origin Uv hU φ0 h0] at tr
   let E0 := E.trans (KLSeesaw.sectionsEquivOfIso X.hom tr)
-  haveI : Nontrivial Γ(SheafOfModules.unit X.left.ringCatSheaf, ⊤) := hfield.nontrivial
+  have : Nontrivial Γ(SheafOfModules.unit X.left.ringCatSheaf, ⊤) := hfield.nontrivial
   obtain ⟨a, b, hab⟩ := exists_pair_ne Γ(SheafOfModules.unit X.left.ringCatSheaf, ⊤)
   apply hab
   apply E0.symm.injective
@@ -1320,6 +1341,7 @@ variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X]
 variable (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L]
 
 set_option maxHeartbeats 800000 in
+-- the elaboration of this proof is long
 /-- **(c)**: for `B` finite over `ℂ` and `ψ : A₀ → B` concentrated at the origin with
 `ψ(D) = 0`, the section of `Q_B` attached to `(1, …, 1) ∈ ker ψ(D)` vanishes nowhere (on the
 fibre over each point of `Spec B`, a copy of `X`, it is a nonzero section of `𝒪_X`), so `Q_B` is
@@ -1352,17 +1374,17 @@ theorem kerPoint_of_model {A0 : Type} [CommRing A0] [Algebra ℂ A0] (Uv : Spec 
     simp [Matrix.mulVec, dotProduct, hD]⟩
   let N := (Scheme.Modules.pullback g1).obj F0
   let s : Γ(N, ⊤) := Φ (ψ : A0 →+* B) hg hsq1 v
-  haveI := familyQ_invertible L
+  have := familyQ_invertible L
   have hF0inv := Cube.isInvertible_pullback (pullback.fst (fst X X).left Uv) (familyQ L)
   have hNinv := Cube.isInvertible_pullback g1 F0
   have : Stacks.Ample.IsInvertibleModule (specOver B ⊗ X).left N := hNinv
-  haveI : IsArtinianRing B := isArtinian_of_tower ℂ inferInstance
-  letI := Stacks.Cech.sectionsModule X.hom (SheafOfModules.unit X.left.ringCatSheaf) ⊤
+  have : IsArtinianRing B := isArtinian_of_tower ℂ inferInstance
+  let := Stacks.Cech.sectionsModule X.hom (SheafOfModules.unit X.left.ringCatSheaf) ⊤
   obtain ⟨tr⟩ := trivial_originFibre L
   have hall : ∀ y, y ∈ Stacks.Ample.nonvanishingLocus N s := by
     intro y
-    haveI : (f1.base y).asIdeal.IsPrime := (f1.base y).isPrime
-    haveI hmmax : (f1.base y).asIdeal.IsMaximal :=
+    have : (f1.base y).asIdeal.IsPrime := (f1.base y).isPrime
+    have hmmax : (f1.base y).asIdeal.IsMaximal :=
       IsArtinianRing.isMaximal_of_isPrime (f1.base y).asIdeal
     obtain ⟨p, hp⟩ := KLSeesaw.exists_algHom_of_isMaximal (f1.base y).asIdeal
     have hkerp : RingHom.ker (p : B →+* ℂ) = (f1.base y).asIdeal :=
@@ -1433,6 +1455,7 @@ theorem kerPoint_of_model {A0 : Type} [CommRing A0] [Algebra ℂ A0] (Uv : Spec 
     ⟨(KLSeesaw.pbIso g1 (pullback.fst (fst X X).left Uv) _ hg1 (familyQ L)).symm ≪≫ eN⟩
 
 set_option maxHeartbeats 800000 in
+-- the elaboration of this proof is long
 /-- **The chart at the origin with its kernel model**: an affine chart `Uv : Spec A₀ → X` at `0`,
 `g` with `g(0) ≠ 0`, a matrix `D` over `A₀` vanishing at `0`, such that a `ℂ`-point of `D(g)`
 killing `D` has a fibre of `Q` with a nonzero section, and a finite `B`-point of `D(g)`
@@ -1458,7 +1481,7 @@ theorem exists_originChart :
   have : IsNoetherianRing Γ(X.left, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let Uv : Spec (.of Γ(X.left, V)) ⟶ X.left := hV.fromSpec
   let ι0 : ℂ →+* Γ(X.left, V) := (Spec.preimage (Uv ≫ X.hom)).hom
-  letI : Algebra ℂ Γ(X.left, V) := ι0.toAlgebra
+  let : Algebra ℂ Γ(X.left, V) := ι0.toAlgebra
   have hUι : Uv ≫ X.hom = Spec.map (CommRingCat.ofHom (algebraMap ℂ Γ(X.left, V))) :=
     (Spec.map_preimage _).symm
   have hft : Algebra.FiniteType ℂ Γ(X.left, V) := by
@@ -1486,7 +1509,7 @@ theorem exists_originChart :
     change Ideal.comap (φ0 : Γ(X.left, V) →+* ℂ) ⊥ = _
     rw [RingHom.ker_eq_comap_bot]
   -- the kernel model of `Q` at `y₀`
-  haveI := familyQ_invertible L
+  have := familyQ_invertible L
   obtain ⟨g, hg, r, β, D, hD, Φ, hnat⟩ := exists_modelMap (fst X X).left (familyQ L) Uv y0
   have hg0 : φ0 g ≠ 0 := fun h => hg (hy0 ▸ RingHom.mem_ker.2 h)
   have hD0 : ∀ i j, φ0 (D i j) = 0 := fun i j => by
@@ -1552,7 +1575,7 @@ theorem mem_kernelSet_of_section
   have h0 := KLVanish.hi_fibreBundle_eq_zero hdim L hamp hNS a hk 0
   obtain ⟨e⟩ := KLVanish.mumfordFibreIso X L a
   rw [← familyQ_eq_mumford L] at e
-  haveI := KLVanish.isInvertibleModule_fibreBundle L a
+  have := KLVanish.isInvertibleModule_fibreBundle L a
   have hcoh : (KLVanish.fibreBundle L a).IsCoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible X.left _
   have hsub := subsingleton_sections_of_hi (KLVanish.fibreBundle L a) hcoh h0
@@ -1561,6 +1584,7 @@ theorem mem_kernelSet_of_section
   exact Subsingleton.elim _ _
 
 set_option maxHeartbeats 800000 in
+-- the elaboration of this proof is long
 /-- **`OriginModel L`** for an ample `L` on an abelian surface with `NS = ℤ L`, given that `K(L)`
 is finite: the chart is `D(g₁ g₃)` in an affine chart at `0`, `g₁` from the kernel model of `Q`,
 `g₃` vanishing on the finitely many points of `K(L) ∖ {0}` of the chart, `I` the entries of `D`. -/
@@ -1650,7 +1674,7 @@ theorem originModel_of_finite
     change Spec.map _ ≫ Spec.map _ ≫ Uv = Spec.map _ ≫ Uv
     rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     rfl
-  · haveI : Algebra.FiniteType ℂ (A ⧸ I) :=
+  · have : Algebra.FiniteType ℂ (A ⧸ I) :=
       Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℂ I) (Ideal.Quotient.mkₐ_surjective ℂ I)
     refine finite_of_unique_point fun φ ψ => ?_
     have h1 := huniq (φ.comp (Ideal.Quotient.mkₐ ℂ I)) fun a ha => by

@@ -86,7 +86,7 @@ theorem chi_dual_eq (F : X.left.Modules)
   have S' : ∀ i : ℕ, i ≤ 2 → hi X F i = hi X (Stacks.Duality.dualModule F) (2 - i) := by
     intro i hi'
     have h := S i
-    rw [if_pos (by omega), if_pos (by omega), Int.toNat_natCast,
+    rw [ite_eq_left (by omega), ite_eq_left (by omega), Int.toNat_natCast,
       show (2 - (i : ℤ)).toNat = 2 - i by omega] at h
     exact h
   rw [chi_eq_of_hi_eq_zero X F, chi_eq_of_hi_eq_zero X]
@@ -94,11 +94,12 @@ theorem chi_dual_eq (F : X.left.Modules)
     ring
   · intro n hn
     have h := S (2 - n)
-    rw [if_neg (by omega), if_pos (by omega), show (2 - (2 - (n : ℤ))).toNat = n by omega] at h
+    rw [ite_eq_right (by omega), ite_eq_left (by omega), show (2 - (2 - (n : ℤ))).toNat = n
+        by omega] at h
     exact h.symm
   · intro n hn
     have h := S n
-    rw [if_pos (by omega), if_neg (by omega), Int.toNat_natCast] at h
+    rw [ite_eq_left (by omega), ite_eq_right (by omega), Int.toNat_natCast] at h
     exact h
 
 omit [GrpObj X] [IsAbelianVariety ℂ X] in

@@ -423,12 +423,12 @@ theorem rank_fibreOf_eq (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (p : (𝟙_ (O
     Module.rank ℂ (fibreOf X G (a.left p)) =
       Module.finrank ℂ (globalSectionsOverField ℂ (𝟙_ (Over (Spec (.of ℂ)))).hom
         ((Scheme.Modules.pullback a.left).obj G)) := by
-  letI := fibreOfC X G (a.left p)
+  let := fibreOfC X G (a.left p)
   let P := (𝟙_ (Over (Spec (.of ℂ)))).left
   let N := (Scheme.Modules.pullback a.left).obj G
   let A := X.left.presheaf.stalk (a.left p)
   let K := P.presheaf.stalk p
-  letI alg : Algebra A K := (a.left.stalkMap p).hom.toAlgebra
+  let alg : Algebra A K := (a.left.stalkMap p).hom.toAlgebra
   have hsurj : Function.Surjective (Algebra.ofId A K) := stalkMap_surjective X a p
   have hI : RingHom.ker (Algebra.ofId A K) = IsLocalRing.maximalIdeal A := ker_stalkMap X a p
   let E1 := Scheme.Modules.pullbackStalkEquiv a.left G p
@@ -436,7 +436,7 @@ theorem rank_fibreOf_eq (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (p : (𝟙_ (O
       (LinearEquiv.refl A ((Scheme.Modules.presheaf G).stalk (a.left p)))).trans
     ((TensorProduct.quotTensorEquivQuotSMul _ (RingHom.ker (Algebra.ofId A K))).trans
       (Submodule.quotEquivOfEq _ _ (by rw [hI])))
-  letI : Module ℂ ((Scheme.Modules.presheaf N).stalk p) :=
+  let : Module ℂ ((Scheme.Modules.presheaf N).stalk p) :=
     Module.compHom _ ((P.presheaf.Γgerm p).hom.comp scalPt)
   let ψ := E1.toAddEquiv.trans E2.toAddEquiv
   let Φ : (Scheme.Modules.presheaf N).stalk p ≃ₗ[ℂ] fibreOf X G (a.left p) :=
@@ -456,7 +456,7 @@ theorem rank_fibreOf_eq (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (p : (𝟙_ (O
         erw [E1.map_smul]
         rw [algebraMap_smul]
         exact E2.map_smul _ _ }
-  letI : Module ℂ Γ(N, ⊤) := Module.compHom _ scalPt
+  let : Module ℂ Γ(N, ⊤) := Module.compHom _ scalPt
   let gm : Γ(N, ⊤) →ₗ[ℂ] (Scheme.Modules.presheaf N).stalk p :=
     { toFun := fun s => (Scheme.Modules.presheaf N).germ ⊤ p trivial s
       map_add' := fun s t => map_add _ s t
@@ -475,7 +475,8 @@ theorem rank_fibreOf_eq (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (p : (𝟙_ (O
     intro s t hst
     have hs : Subsingleton P := (inferInstance : Subsingleton (PrimeSpectrum ℂ))
     obtain ⟨W, hW, iU, iV, e⟩ :=
-      TopCat.Presheaf.germ_eq (Scheme.Modules.presheaf N) (U := ⊤) (V := ⊤) p trivial trivial s t hst
+      TopCat.Presheaf.germ_eq (Scheme.Modules.presheaf N) (U := ⊤) (V := ⊤) p trivial
+          trivial s t hst
     obtain rfl : W = ⊤ := by
       ext q
       simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
@@ -486,7 +487,8 @@ theorem rank_fibreOf_eq (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (p : (𝟙_ (O
     rw [h1, h2] at e
     simpa using e
   have hfd : FiniteDimensional ℂ Γ(N, ⊤) := ‹_›
-  calc Module.rank ℂ (fibreOf X G (a.left p)) = Module.rank ℂ ((Scheme.Modules.presheaf N).stalk p) :=
+  calc Module.rank ℂ (fibreOf X G (a.left p)) =
+      Module.rank ℂ ((Scheme.Modules.presheaf N).stalk p) :=
         Φ.symm.rank_eq
     _ = Module.rank ℂ Γ(N, ⊤) := (LinearEquiv.ofBijective gm ⟨hγi, hγ⟩).rank_eq.symm
     _ = Module.finrank ℂ Γ(N, ⊤) := (Module.finrank_eq_rank ℂ _).symm
@@ -585,7 +587,7 @@ theorem finrank_pullback_RPush (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
         hi X ((Scheme.Modules.pullback (KLVanish.fibreSection X a).left).obj F) 2 := by
   let G := (Scheme.Modules.pullback (KLVanish.fibreSection X a).left).obj F
   let g := (𝟙_ (Over (Spec (.of ℂ)))).hom
-  haveI : IsProper g := show IsProper (𝟙 (Spec (.of ℂ))) from inferInstance
+  have : IsProper g := show IsProper (𝟙 (Spec (.of ℂ))) from inferInstance
   have hRc : ∀ q : ℕ, (RPush X.hom q G).IsCoherent := fun q =>
     ProperCoherenceWitness.higherDirectImageIsCoherent _ _ _ inferInstance inferInstance _ hG q
   let e := topBaseChangeIso X hdim a F
@@ -593,7 +595,7 @@ theorem finrank_pullback_RPush (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
   let e' : globalSectionsOverField ℂ g N ≅ cohomologyOverField ℂ g (RPush X.hom 2 G) 0 :=
     (cohomologyOverFieldZeroIso ℂ g N).symm ≪≫ cohomologyOverFieldIso ℂ g e 0
   have := hRc 2
-  haveI := finiteDimensional_cohomologyOverField_of_isProper ℂ g (RPush X.hom 2 G) 0
+  have := finiteDimensional_cohomologyOverField_of_isProper ℂ g (RPush X.hom 2 G) 0
   refine ⟨LinearEquiv.finiteDimensional e'.toLinearEquiv.symm, ?_⟩
   rw [e'.toLinearEquiv.finrank_eq]
   have hsupp : ∀ q : ℕ, topologicalKrullDim (_root_.SheafOfModules.supp (RPush X.hom q G)) ≤ 0 :=
@@ -665,7 +667,7 @@ theorem fiberCyclic_of_topBaseChange (hsub : MumfordRTwoSuppSub X L)
     (htop : MumfordTopBaseChange X L) : MumfordRTwoFiberCyclic X L := by
   intro x hx
   obtain ⟨a, ha, p, rfl⟩ := hsub x hx
-  letI := stalkFibreC X L (a.left p)
+  let := stalkFibreC X L (a.left p)
   have hr : Module.rank ℂ (stalkFibre X L (a.left p)) ≤ 1 := by
     have := htop a p
     rw [hi_fibre_two_of_mem X L hdim hamp a ha, Nat.cast_one] at this
@@ -691,14 +693,15 @@ include hdim in
 /-- **`MumfordTopBaseChange` holds** (Stacks 0EX3 (c) along `pr₁`, Stacks 0098 at the stalk). -/
 theorem mumfordTopBaseChange : MumfordTopBaseChange X L := by
   intro a p
-  letI := stalkFibreC X L (a.left p)
+  let := stalkFibreC X L (a.left p)
   have hM : (mumfordBundle X L).IsCoherent := mumfordBundle_isCoherent X L
   have := (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     (mumfordBundle X L)).1
   have := mumfordBundle_rank_one X L
   have := isFiniteLocallyFreeOfRank_pullback (KLVanish.fibreSection X a).left (mumfordBundle X L) 1
   have hG : ((Scheme.Modules.pullback (KLVanish.fibreSection X a).left).obj
-      (mumfordBundle X L)).IsCoherent := AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank _ 1
+      (mumfordBundle X L)).IsCoherent :=
+          AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank _ 1
   obtain ⟨hfd, hfr⟩ := Chart.finrank_pullback_RPush X hdim a (mumfordBundle X L) hG
   have h := Chart.rank_fibreOf_le X a p (R2 X L)
   rw [hfr] at h
@@ -709,14 +712,15 @@ include hdim hamp in
 `H²(X, 𝒪_X) ≠ 0` (top-degree base change), so its stalk is nonzero. -/
 theorem mumfordRTwoSuppSuper : MumfordRTwoSuppSuper X L := by
   intro a ha p
-  letI := stalkFibreC X L (a.left p)
+  let := stalkFibreC X L (a.left p)
   have hM : (mumfordBundle X L).IsCoherent := mumfordBundle_isCoherent X L
   have := (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     (mumfordBundle X L)).1
   have := mumfordBundle_rank_one X L
   have := isFiniteLocallyFreeOfRank_pullback (KLVanish.fibreSection X a).left (mumfordBundle X L) 1
   have hG : ((Scheme.Modules.pullback (KLVanish.fibreSection X a).left).obj
-      (mumfordBundle X L)).IsCoherent := AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank _ 1
+      (mumfordBundle X L)).IsCoherent :=
+          AlgebraicGeometry.isCoherent_of_isFiniteLocallyFreeOfRank _ 1
   obtain ⟨hfd, hfr⟩ := Chart.finrank_pullback_RPush X hdim a (mumfordBundle X L) hG
   have h := Chart.rank_fibreOf_eq X a p (R2 X L)
   rw [hfr, hi_fibre_two_of_mem X L hdim hamp a ha, Nat.cast_one] at h

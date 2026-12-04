@@ -33,15 +33,17 @@ section Dual
 variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X]
   (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left P]
 
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- `invL P` is invertible, in the scheme spelling. -/
 theorem isInvertibleModule_invL : Stacks.Ample.IsInvertibleModule X.left (invL X P) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2 inferInstance
 
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- `[P⁻¹] = -[P]`. -/
 theorem cls_invL :
     haveI := isInvertibleModule_invL P
     cls (invL X P) = -cls P := by
-  haveI := isInvertibleModule_invL P
+  have := isInvertibleModule_invL P
   have hT : Stacks.Ample.IsInvertibleModule X.left (tens X.left (invL X P) P) :=
     Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ _
   have h := Stacks.SheafOfModules.picardClass_tensorSheaf X.left.presheaf
@@ -85,7 +87,8 @@ theorem cls_eq_zero_of_isEmpty (P : X.left.Modules) [Stacks.Ample.IsInvertibleMo
     (Stacks.SheafOfModules.sectionsOfTop P s) (by rw [hev]; exact hs)
   rw [hev, hsupp, Set.compl_empty] at hnv
   have hiso := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ P _ hnv
-  exact (Stacks.SheafOfModules.picardClass_eq_zero_iff _ _ _ _).2 ⟨(asIso (P.unitHomEquiv.symm (Stacks.SheafOfModules.sectionsOfTop P s))).symm⟩
+  exact (Stacks.SheafOfModules.picardClass_eq_zero_iff _ _ _ _).2
+    ⟨(asIso (P.unitHomEquiv.symm (Stacks.SheafOfModules.sectionsOfTop P s))).symm⟩
 
 include hdim hamp hNS in
 /-- **`h⁰(P) = 0`**: a nonzero section of `P ∈ Pic⁰`, `P ≄ 𝒪`, would cut out a curve `D` with
@@ -95,7 +98,7 @@ theorem section_eq_zero (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.
   by_contra hs
   rcases isEmpty_or_nonempty (zeroScheme X.left P s).subscheme with he | hne'
   · exact hne (cls_eq_zero_of_isEmpty P s hs he)
-  haveI := Koszul.isEffectiveCartierDivisor_zeroScheme P s hs
+  have := Koszul.isEffectiveCartierDivisor_zeroScheme P s hs
   have h1 := dim_zeroScheme hdim P s hs
   have hpos := intersectionNumber_pos ℂ X.hom (zeroScheme X.left P s).subschemeι 1 h1
     (fun t : Fin 1 => ![P, L] t.succ) (fun j => by fin_cases j; exact hamp)
@@ -133,7 +136,7 @@ theorem hi_duality (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left 
   have := smoothOfRelativeDimension_two X hdim2
   have S := Faltings.finrank_cohomologyOverField_eq_finrank_cohomologyOverField_canonical_twist
     ℂ X.hom P i
-  rw [if_pos (by omega), Int.toNat_natCast] at S
+  rw [ite_eq_left (by omega), Int.toNat_natCast] at S
   unfold hi
   rw [S]
   obtain ⟨eK⟩ := canonical_iso_unit X hdim2
@@ -176,7 +179,7 @@ include hdim hamp in
 theorem chi_picZero (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left P]
     (hp : cls P ∈ Faltings.picZero ℂ X) : chi X P = 0 := by
   have hdim2 : topologicalKrullDim X.left = 2 := hdim
-  haveI := isInvertibleModule_invL P
+  have := isInvertibleModule_invL P
   have hχ : chi X (SheafOfModules.unit X.left.ringCatSheaf) = 0 :=
     chiStructureZero X hdim2 L hamp
   have hβ : β X hdim.le (cls P) (cls (invL X P)) = 0 := by
@@ -193,14 +196,14 @@ include hdim hamp hNS in
 /-- **Mumford §8 (vii)**: `Hⁱ(X, P) = 0` for every `i`, for `P ∈ Pic⁰(X)` nontrivial. -/
 theorem hi_eq_zero (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left P]
     (hp : cls P ∈ Faltings.picZero ℂ X) (hne : cls P ≠ 0) (i : ℕ) : hi X P i = 0 := by
-  haveI := isInvertibleModule_invL P
+  have := isInvertibleModule_invL P
   have h0 := hi_zero hdim L hamp hNS P hp hne
   have h2 : hi X P 2 = 0 := by
-    rw [hi_duality hdim L hamp P 2, if_pos le_rfl]
+    rw [hi_duality hdim L hamp P 2, ite_eq_left le_rfl]
     exact hi_zero hdim L hamp hNS (invL X P)
       (by rw [cls_invL]; exact neg_mem hp) (by rw [cls_invL]; exact neg_ne_zero.2 hne)
   have h3 : ∀ n, 3 ≤ n → hi X P n = 0 := fun n hn => by
-    rw [hi_duality hdim L hamp P n, if_neg (by omega)]
+    rw [hi_duality hdim L hamp P n, ite_eq_right (by omega)]
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have : IsProper X.hom := inferInstance
   have hPc : P.IsCoherent :=
@@ -258,7 +261,8 @@ theorem phi_mem_picZero (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     rw [Hom.mul_def, lift_fst_snd, Category.id_comp]
   have ht : ∀ {B : Over (Spec (.of ℂ))} (g : B ⟶ X), g * (toUnit B ≫ a) = g ≫ translate X a := by
     intro B g
-    rw [translate, MonObj.comp_mul, Category.comp_id, ← Category.assoc, toUnit_unique (g ≫ toUnit X)]
+    rw [translate, MonObj.comp_mul, Category.comp_id, ← Category.assoc,
+      toUnit_unique (g ≫ toUnit X)]
   rw [ht, ht, ht, hμ] at h
   simp only [Over.comp_left] at h
   change Stacks.Picard.schemePullbackClassHom μ[X].left (KL.phi X L a) =
@@ -290,21 +294,23 @@ variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X]
 noncomputable abbrev fibreBundle (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) : X.left.Modules :=
   tens X.left ((Scheme.Modules.pullback (translate X a).left).obj L) (invL X L)
 
+omit [IsAbelianVariety ℂ X] in
 theorem isInvertibleModule_fibreBundle (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     Stacks.Ample.IsInvertibleModule X.left (fibreBundle L a) := by
-  haveI := isInvertibleModule_invL L
-  haveI : Stacks.Ample.IsInvertibleModule X.left
+  have := isInvertibleModule_invL L
+  have : Stacks.Ample.IsInvertibleModule X.left
       ((Scheme.Modules.pullback (translate X a).left).obj L) := isInvertible_pullbackObj _ L
   exact Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ _
 
+omit [IsAbelianVariety ℂ X] in
 /-- `[t_a^* L ⊗ L⁻¹] = φ_L(a)`. -/
 theorem cls_fibreBundle (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     haveI := isInvertibleModule_fibreBundle L a
     cls (fibreBundle L a) = KL.phi X L a := by
-  haveI := isInvertibleModule_invL L
-  haveI : Stacks.Ample.IsInvertibleModule X.left
+  have := isInvertibleModule_invL L
+  have : Stacks.Ample.IsInvertibleModule X.left
       ((Scheme.Modules.pullback (translate X a).left).obj L) := isInvertible_pullbackObj _ L
-  haveI := isInvertibleModule_fibreBundle L a
+  have := isInvertibleModule_fibreBundle L a
   have h := Stacks.SheafOfModules.picardClass_tensorSheaf X.left.presheaf
     (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace)
     ((Scheme.Modules.pullback (translate X a).left).obj L) (invL X L)
@@ -320,7 +326,7 @@ include hdim hamp hNS in
 `Hⁱ(X, t_a^* L ⊗ L⁻¹) = 0` for every `i` when `a ∉ K(L)`. -/
 theorem hi_fibreBundle_eq_zero (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (ha : a ∉ KL.kernelSet X L)
     (i : ℕ) : hi X (fibreBundle L a) i = 0 := by
-  haveI := isInvertibleModule_fibreBundle L a
+  have := isInvertibleModule_fibreBundle L a
   refine hi_eq_zero hdim L hamp hNS (fibreBundle L a) ?_ ?_ i
   · rw [cls_fibreBundle]; exact phi_mem_picZero L a
   · rw [cls_fibreBundle]; exact fun h => ha ((KL.mem_kernelSet_iff X L a).2 h)
@@ -358,7 +364,8 @@ the fibre over `κ(p) = ℂ` identified with `(a,𝟙)^*M` on `X` (cohomology ac
 and `D(g) ⊆ V` back to the stalk of `Rᵠ pr₁_* M` at `a`. -/
 def MumfordBaseChange : Prop :=
   ∀ a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X,
-    (∀ i, hi X ((Scheme.Modules.pullback (fibreSection X a).left).obj (KL.mumfordBundle X L)) i = 0) →
+    (∀ i, hi X ((Scheme.Modules.pullback (fibreSection X a).left).obj
+      (KL.mumfordBundle X L)) i = 0) →
       ∀ q : ℕ, pointOf X a ∉ SheafOfModules.supp (KL.RPush (fst X X).left q (KL.mumfordBundle X L))
 
 /-- **The fibre of `M = μ^*L ⊗ pr₂^*L^∨` over `a`** is `t_a^*L ⊗ L⁻¹` (pullback commutes with `⊗`,
@@ -377,6 +384,7 @@ theorem fibreSection_mu (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
   rw [← Over.comp_left, KL.mu_eq, MonObj.comp_mul, lift_fst, lift_snd, translate, mul_comm]
 
 omit [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [GrpObj X] in
 theorem fibreSection_snd (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     (fibreSection X a).left ≫ (snd X X).left = 𝟙 X.left := by
   rw [← Over.comp_left, lift_snd, Over.id_left]
@@ -446,7 +454,7 @@ theorem hi_productBundle (n : ℕ) :
   have hLf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} L :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{0, 0, 0} L 1
   have hd := finrank_dual_eq X L hamp hdim L hLf 0
-  simp only [le_refl, if_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
+  simp only [le_refl, ite_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
   have hd' : hi X (Stacks.Duality.dualModule L) 2 = hi X L 0 := hd.symm
   have h := KL.leray_row_zero (snd X X).left X.hom (KL.productBundle X L)
     (KL.productSndVanish_holds X L hdim hamp) n
@@ -457,7 +465,7 @@ theorem hi_productBundle (n : ℕ) :
   rw [KL.productSndPush_holds X L hdim hamp n]
   by_cases h2 : n = 2
   · subst h2; simp [hd']
-  · rw [if_neg h2, KL.hi_dual_eq_zero X L hdim hamp n h2, mul_zero]
+  · rw [ite_eq_right h2, KL.hi_dual_eq_zero X L hdim hamp n h2, mul_zero]
 
 omit [IsAbelianVariety ℂ X] in
 /-- Cohomology dimensions are invariant under pullback by an automorphism over `ℂ`. -/
@@ -505,7 +513,7 @@ def KLFinite : Prop := (KL.kernelSet X L).Finite
 
 theorem globalVanishM (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) : GlobalVanishM X L := fun n hn => by
-  rw [hi_mumfordBundle X L hdim hamp n, if_neg hn]
+  rw [hi_mumfordBundle X L hdim hamp n, ite_eq_right hn]
 
 omit [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- A closed point is a `ℂ`-point (Nullstellensatz). -/
@@ -515,6 +523,7 @@ theorem exists_pointOf (x : X.left) (hx : IsClosed ({x} : Set X.left)) :
     pointOfClosedPoint_apply X.hom x hx _⟩
 
 omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- A `ℂ`-point is a closed point. -/
 theorem isClosed_pointOf (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     IsClosed ({pointOf X a} : Set X.left) := by
@@ -530,6 +539,7 @@ theorem isClosed_pointOf (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     exact congrArg a.left.base (hs z _)
 
 omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- A set contained in a finite set of closed points has dimension `≤ 0`. -/
 theorem topologicalKrullDim_le_zero_of_subset {Z : Set X.left} (T : Finset X.left)
     (hT : ∀ x ∈ T, IsClosed ({x} : Set X.left)) (hZ : Z ⊆ (T : Set X.left)) :
@@ -578,6 +588,8 @@ theorem rqSuppFinite (hbc : MumfordBaseChange X L) (hfin : KLFinite X L) : RqSup
         (JacobsonSpace.closure_inter_closedPoints_eq_closure hZ.isLocallyClosed).symm
     _ ⊆ T := hTcl.closure_subset_iff.2 hcp
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [IsAbelianVariety ℂ X] in
 /-- `MumfordRTwoSuppDim` (and the same in every degree) from `RqSuppFinite`. -/
 theorem suppDim_of_rqSuppFinite (h : RqSuppFinite X L) (q : ℕ) :
     topologicalKrullDim
@@ -585,6 +597,8 @@ theorem suppDim_of_rqSuppFinite (h : RqSuppFinite X L) (q : ℕ) :
   obtain ⟨T, hT, hs⟩ := h q
   exact topologicalKrullDim_le_zero_of_subset X T hT hs
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [IsAbelianVariety ℂ X] in
 theorem mumfordRTwoSuppDim_of_rqSuppFinite (h : RqSuppFinite X L) : KL.MumfordRTwoSuppDim X L :=
   suppDim_of_rqSuppFinite L h 2
 
@@ -609,7 +623,8 @@ variable {A : Type} [CommRing A] {X : Scheme.{0}} (f : X ⟶ Spec (.of A)) (F : 
 theorem subsingleton_sections_of_rightDerived_zero {Y : Scheme.{0}} (G : Y.Modules)
     (h : Subsingleton (((AlgebraicGeometry.moduleGlobalSections Y).rightDerived 0).obj G)) :
     Subsingleton Γ(G, ⊤) :=
-  ((AlgebraicGeometry.moduleGlobalSections Y).rightDerivedZeroIsoSelf.app G).symm.toLinearEquiv.toEquiv.subsingleton
+  ((AlgebraicGeometry.moduleGlobalSections Y).rightDerivedZeroIsoSelf.app
+    G).symm.toLinearEquiv.toEquiv.subsingleton
 
 /-- **Cohomology and base change, vanishing in every degree.** If the fibre over `p` has no
 cohomology at all, then over some `D(g) ∋ p` every higher direct image vanishes. -/
@@ -641,12 +656,12 @@ theorem exists_away_isZero [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
   have hn : n = 0 := by
     by_contra hn
     have k : Fin n := ⟨0, by omega⟩
-    letI := Stacks.Cech.sectionsModule fp ((Scheme.Modules.pullback gp).obj F) (gp ⁻¹ᵁ ⊤)
+    let := Stacks.Cech.sectionsModule fp ((Scheme.Modules.pullback gp).obj F) (gp ⁻¹ᵁ ⊤)
     have hb := b.ne_zero k
     exact hb (@Subsingleton.elim _ h0' _ _)
   subst hn
   obtain ⟨hpos, -, ⟨b'⟩⟩ := H (RingHom.id _) (X' := X') (f' := f') (g' := g') (by simpa using hsq')
-  letI := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g').obj F) (g' ⁻¹ᵁ ⊤)
+  let := Stacks.Cech.sectionsModule f' ((Scheme.Modules.pullback g').obj F) (g' ⁻¹ᵁ ⊤)
   have hΓ : Subsingleton Γ((Scheme.Modules.pullback g').obj F, g' ⁻¹ᵁ ⊤) :=
     b'.repr.toEquiv.subsingleton
   have hΓ' : Subsingleton Γ((Scheme.Modules.pullback g').obj F, ⊤) := by
@@ -662,7 +677,8 @@ theorem exists_away_isZero [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
     · exact (ModuleCat.isZero_iff_subsingleton.2 hΓ').of_iso
         ((AlgebraicGeometry.moduleGlobalSections X').rightDerivedZeroIsoSelf.app _)
     · exact ModuleCat.isZero_iff_subsingleton.2 (hpos i hi)
-  exact Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
+  open Stacks.AlgebraicGeometry.TopDegreeBaseChange in
+  exact isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
     f' (i : ℤ) _ (hi.of_iso ((Stacks.DerivedIndexing.rightDerivedIso _ i).app _).symm)
 
 end

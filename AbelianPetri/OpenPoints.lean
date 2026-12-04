@@ -64,8 +64,9 @@ and `n`. Here each is closed off over the setting of `MainTheorem` (an abelian s
 with `h⁰(L) = n ≥ 2` and `Pic X = ℤ[L] + Pic⁰ X`), so that it is a single `Prop` with a content
 address, published as a CA open point (`Registry.lean`). `openLMGeneration` proves one of them;
 `openChiStructureZero_of_h1` reduces `ChiStructureZero` to `H1StructureTwo` (`h¹(𝒪_X) ≥ 2`), and
-`openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints` (`MainReduction.lean`) states the
-theorem as conditional on the open points left (`OpenKLStalkReduced`, `OpenBNStratumPoincare`,
+`openH1StructureTwo`, `openChiStructureZero` prove both; `mainTheorem_of_openPoints`
+(`MainReduction.lean`) states the theorem as conditional on the open points left
+(`OpenKLStalkReduced`, `OpenBNStratumPoincare`,
 `OpenPareschi18Split`); the earlier forms (`mainTheorem_of_openPoints_*`) stay as records of
 each reduction.
 -/
@@ -604,11 +605,13 @@ theorem mainTheorem_of_openPoints_length (hc : OpenTwistFamily)
     (hp : OpenPareschi18Explicit) : MainTheorem :=
   mainTheorem_of_openPoints_orderChi hc hlen (openKLOrderChiLower_of_kunneth_le hk hl) hA hP hT hp
 
+set_option linter.unusedVariables false in
 /-- The Koszul identity `χ(𝒪_{C₁ ∩ C₂}) = L·L`, closed over the setting. -/
 def OpenKoszulIdentity : Prop :=
   OnEverySetting fun X _ _ L _ _ => ∀ hd, LengthBoundProof.KoszulIdentity L hd
 /-- Lengths on a `0`-dimensional subscheme sum to at most `χ`, closed over the setting. -/
 def OpenZeroDimLength : Prop := OnEverySetting fun X _ _ _ _ _ => LengthBoundProof.ZeroDimLength X
+set_option linter.unusedVariables false in
 /-- The stalk of `C₁ ∩ C₂` is `A_P/(f₁, f₂)`, at length one, closed over the setting. -/
 def OpenLocalLengthOne : Prop :=
   OnEverySetting fun X _ _ L _ _ => LengthBoundProof.LocalLengthOne L
@@ -662,11 +665,13 @@ theorem mainTheorem_of_openPoints_koszul (hc : OpenTwistFamily) (hk : OpenKoszul
     (openLinearIsDirection_of hF hU) (openExistsPiecesWithTangents_of hE hB) trivialH0_proved
     (openPareschi18Explicit_of_split hp)
 
+set_option linter.unusedVariables false in
 /-- `(L · C₁) = χ(𝒪_{C₁ ∩ C₂})` on the curve `C₁`, closed over the setting. -/
 def OpenCurveCut : Prop := OnEverySetting fun X _ _ L _ _ => ∀ hd, Koszul.CurveCut L hd
 
 /-- **`OpenZeroDimLength` is proved.** -/
-theorem openZeroDimLength : OpenZeroDimLength := fun _ _ _ _ _ _ _ _ _ _ _ => ZeroDim.zeroDimLength_of
+theorem openZeroDimLength : OpenZeroDimLength :=
+  fun _ _ _ _ _ _ _ _ _ _ _ => ZeroDim.zeroDimLength_of
 
 /-- **`OpenLocalLengthOne` is proved.** -/
 theorem openLocalLengthOne : OpenLocalLengthOne :=
@@ -839,7 +844,8 @@ theorem openKLChiKernelLe_of_global (hg : OpenKLGlobalVanishM) (hs : OpenKLRqSup
     (h0 : OpenKLMumfordRTwoH0Le) : OpenKLChiKernelLe :=
   openKLChiKernelLe_of_mumford
     (fun X _ _ hdim L _ hamp n hn hh0 hNS =>
-      KL.mumfordVanish_of_global X L (hg X hdim L hamp n hn hh0 hNS) (hs X hdim L hamp n hn hh0 hNS))
+      KL.mumfordVanish_of_global X L (hg X hdim L hamp n hn hh0 hNS)
+        (hs X hdim L hamp n hn hh0 hNS))
     (fun X _ _ hdim L _ hamp n hn hh0 hNS =>
       KL.mumfordRTwoSuppDim_of_rqSuppFinite X L (hs X hdim L hamp n hn hh0 hNS))
     h0
@@ -860,7 +866,8 @@ def OpenKLFinite : Prop := OnEverySetting fun X _ _ L _ _ => KLVanish.KLFinite X
 theorem openKLRqSuppFinite_of (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFinite) :
     OpenKLRqSuppFinite := fun X _ _ hdim L _ hamp n hn hh0 hNS q =>
   KLVanish.suppDim_of_rqSuppFinite L
-    (KLVanish.rqSuppFinite L hdim hamp hNS (hbc X hdim L hamp n hn hh0 hNS) (hfin X hdim L hamp n hn hh0 hNS)) q
+    (KLVanish.rqSuppFinite L hdim hamp hNS (hbc X hdim L hamp n hn hh0 hNS)
+      (hfin X hdim L hamp n hn hh0 hNS)) q
 
 /-- **`OpenKLChiKernelLe` from base change along `pr₁`, `K(L)` finite and length `≤ 1`.** -/
 theorem openKLChiKernelLe_of_bc (hbc : OpenKLMumfordBaseChange) (hfin : OpenKLFinite)
@@ -911,7 +918,8 @@ that is not every `ℂ`-point is impossible. Its closure has a one-dimensional c
 through `0` with `D + D = D`; then `D ∩ (D + y) = ∅` for `y ∉ D`, so `D² = D·(D + y) = 0`, while
 `[D] = m[L]` mod `Pic⁰` with `m ≥ 1` gives `D² = m² L² > 0`. Open. -/
 def OpenKLCurveCase : Prop :=
-  OnEverySetting fun X _ _ L _ _ => (KL.kernelSet X L).Infinite → KL.kernelSet X L ≠ Set.univ → False
+  OnEverySetting fun X _ _ L _ _ =>
+    (KL.kernelSet X L).Infinite → KL.kernelSet X L ≠ Set.univ → False
 
 /-- **`OpenKLFinite` from the descent half of the seesaw and the curve case.** If `K(L)` is every
 `ℂ`-point, `L` is homogeneous, which `(c)` at `Y = X` forbids. -/
@@ -942,15 +950,17 @@ def OpenKLClosed : Prop :=
 
 open ExceptionalCurveContraction DegDiv LengthBoundProof BasePointsClosedProof in
 /-- **An irreducible curve of `K(L)` is isotropic** (named, true; the geometric core of
-`OpenKLIsotropicCurve`): for `K(L)` not every point, an irreducible closed `C ⊊ X` with infinitely many `ℂ`-points, all in
-`K(L)`, yields `c` with `(L · c) ≠ 0` and `c² = 0`. Mathematics: `C` is a curve (dimension `2`,
-`C ≠ X`, `C` infinite); translating so `0 ∈ C`, the subgroup `K(L)` gives `C + C = C` on closed
+`OpenKLIsotropicCurve`): for `K(L)` not every point, an irreducible closed `C ⊊ X` with infinitely
+many `ℂ`-points, all in `K(L)`, yields `c` with `(L · c) ≠ 0` and `c² = 0`. Mathematics: `C` is a
+curve (dimension `2`, `C ≠ X`, `C` infinite); translating so `0 ∈ C`, the subgroup `K(L)` gives
+`C + C = C` on closed
 points; the class `c = [𝒪(C)]` exists by Stacks' `picardEquivWeilDivisorClassGroupOfForall…`
 (`Pic ≅ Cl` on factorial local rings; regular local rings are factorial, Stacks
 `RingTheory/RegularLocalRing/UniqueFactorization`); for `y ∉ C`, `C ∩ (C + y) = ∅` so
 `c² = c · t_y^* c = 0` (`t_y^* c - c ∈ Pic⁰`, `β_picZero`), and `(L · c) = deg L|_C > 0`. -/
 def OpenKLCurveIsotropic : Prop :=
-  OnEverySetting fun X _ _ L _ _ => KL.kernelSet X L ≠ Set.univ → ∀ C : Set X.left, IsClosed C → IsIrreducible C →
+  OnEverySetting fun X _ _ L _ _ => KL.kernelSet X L ≠ Set.univ →
+    ∀ C : Set X.left, IsClosed C → IsIrreducible C →
     C ≠ Set.univ → {a | KLVanish.pointOf X a ∈ C}.Infinite →
     (∀ a, KLVanish.pointOf X a ∈ C → a ∈ KL.kernelSet X L) →
     ∀ hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot ℕ∞),
@@ -974,7 +984,7 @@ theorem openKLIsotropicCurve_of (hcl : OpenKLClosed) (hcur : OpenKLCurveIsotropi
   refine hcur X hdim L hamp n hn hh0 hNS hu C hCc hCi ?_ ?_ ?_
   · obtain ⟨a, ha⟩ : ∃ a, a ∉ KL.kernelSet X L := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hu (Set.eq_univ_of_forall h)
     intro hC
     exact ha ((hZK a).2 (hCZ (hC ▸ Set.mem_univ _)))
@@ -1004,7 +1014,7 @@ theorem openKLCurveIsotropic_of (hcar : KL.CurveSection) (htr : KL.TranslateSect
   obtain ⟨P, _, s, hs, hsC⟩ := hcar X hdim' C hCc hCi hCne hCi'
   obtain ⟨a, ha⟩ : ∃ a, a ∉ KL.kernelSet X L := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hu (Set.eq_univ_of_forall h)
   obtain ⟨P', _, s', hs', hcls, hsupp⟩ := htr X P s hs a
   have h0 : β X hdim'.le (cls P) (cls P') = 0 :=
@@ -1042,7 +1052,7 @@ theorem openKLCurveIsotropic : OpenKLCurveIsotropic :=
   openKLCurveIsotropic_of_prime KL.curvePrimeDivisor
 
 /-- **`OpenKLClosed` is proved**: `K(L)` is the set of `ℂ`-points of `supp R² pr₁_* M`. -/
-theorem openKLClosed : OpenKLClosed := fun X _ _ hdim L _ hamp _ _ _ hNS =>
+theorem openKLClosed : OpenKLClosed := fun _X _ _ hdim L _ hamp _ _ _ hNS =>
   KLBaseChange.klClosed L hdim hamp hNS
 
 /-- **`K(L)` finite from the seesaw's local half.** -/

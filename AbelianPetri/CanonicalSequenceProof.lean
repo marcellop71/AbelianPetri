@@ -23,8 +23,6 @@ import StacksFrontier.AlgebraicGeometry.Modules.DualBiproduct
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-set_option synthInstance.maxHeartbeats 200000
-
 /-- The tensor product sheaf as a monoidal structure (as in `CanonicalMapProof.lean`). -/
 noncomputable local instance canseqModulesMonoidal (X : Scheme.{0}) :
     MonoidalCategory X.Modules :=
@@ -65,14 +63,15 @@ theorem sum_freeπ0_ιFree {h : ℕ} :
   refine Sigma.hom_ext _ _ fun k' => ?_
   refine (Preadditive.comp_sum _ _ _).trans ?_
   refine Eq.trans ?_ (Category.comp_id _).symm
-  refine (Finset.sum_eq_single k' (fun b _ hb => ?_) (fun h' => absurd (Finset.mem_univ k') h')).trans ?_
+  refine (Finset.sum_eq_single k' (fun b _ hb => ?_)
+      (fun h' => absurd (Finset.mem_univ k') h')).trans ?_
   · refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (· ≫ SheafOfModules.ιFree b) (Sigma.ι_desc _ k')).trans ?_
-    rw [if_neg (fun h' => hb h'.symm)]
+    refine (congrArg (· ≫ SheafOfModules.ιFree b) (Sigma.ι_comp_desc _ k')).trans ?_
+    rw [ite_eq_right (fun h' => hb h'.symm)]
     exact zero_comp
   · refine (Category.assoc _ _ _).symm.trans ?_
-    refine (congrArg (· ≫ SheafOfModules.ιFree k') (Sigma.ι_desc _ k')).trans ?_
-    rw [if_pos rfl]
+    refine (congrArg (· ≫ SheafOfModules.ιFree k') (Sigma.ι_comp_desc _ k')).trans ?_
+    rw [ite_eq_left rfl]
     exact Category.id_comp _
 
 /-- The coordinate projections of `𝒪_X^h`, at the `X.Modules` spelling. -/
@@ -156,7 +155,8 @@ theorem exists_smul_mem_kernel [IsIntegral X] {h : ℕ} {P M : X.Modules}
     ((unitStalkEquiv X x).apply_symm_apply _).symm
   have hv : v = ∑ k, c k • e k := by
     calc v = stalkHom (𝟙 (trivialSheaf X h)) x v := (LinearMap.congr_fun (stalkHom_id _ x) v).symm
-      _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶ trivialSheaf X h) x v :=
+      _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶ trivialSheaf X h) x
+          v :=
           congrArg (fun f => stalkHom f x v) (sum_freeπ_ιFree (X := X) (h := h)).symm
       _ = ∑ k : Fin h, stalkHom (freeπ (X := X) k ≫ freeι k) x v :=
           (LinearMap.congr_fun (stalkHom_sum _ _ x) v).trans (LinearMap.sum_apply _ _ _)

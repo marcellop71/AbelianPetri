@@ -213,15 +213,15 @@ theorem ιB_πB (j k : Fin h) : ιB h B j ≫ πB h B k = if j = k then 𝟙 _ e
   have e2 := ιF_πF (Y := Y) h j k
   rw [e1]
   split_ifs with hjk
-  · rw [if_pos hjk] at e2
+  · rw [ite_eq_left hjk] at e2
     erw [e2, (tensorLeft B).map_id, Category.id_comp, Iso.inv_hom_id]
-  · rw [if_neg hjk] at e2
+  · rw [ite_eq_right hjk] at e2
     erw [e2, (tensorLeft B).map_zero, zero_comp, comp_zero]
 
 theorem sum_πB_ιB : ∑ j, πB h B j ≫ ιB h B j = 𝟙 _ := by
   have : ∀ j, πB h B j ≫ ιB h B j = (tensorLeft B).map (πF h j ≫ ιF h j) :=
     fun j => by
-      simp only [πB, ιB, Category.assoc]
+      simp only [πB, ιB]
       exact (congrArg (fun φ => B ◁ πF h j ≫ φ) (Iso.hom_inv_id_assoc _ _)).trans
         ((tensorLeft B).map_comp _ _).symm
   simp only [this]
@@ -244,9 +244,9 @@ noncomputable def theta :
     funext k
     simp only [map_sum]
     rw [Finset.sum_eq_single k]
-    · rw [← gammaMap_comp, ιB_πB, if_pos rfl, gammaMap_id]
+    · rw [← gammaMap_comp, ιB_πB, ite_eq_left rfl, gammaMap_id]
     · intro j _ hjk
-      rw [← gammaMap_comp, ιB_πB, if_neg hjk, gammaMap_zero]
+      rw [← gammaMap_comp, ιB_πB, ite_eq_right hjk, gammaMap_zero]
     · intro hk; exact absurd (Finset.mem_univ k) hk
   right_inv x := by
     simp only
@@ -310,7 +310,7 @@ noncomputable def kerWhiskerEquiv (h : ℕ) (B A : C.Modules)
     congr 1
     rw [Module.Basis.equivFun_symm_apply]
     simp only [Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     exact Module.Basis.mk_apply _ _ _
   kerEquivOfComm _ _ ((theta h B g).symm ≪≫ₗ P) (LinearEquiv.refl _ _) (fun x => by
     obtain ⟨b, rfl⟩ := (theta h B g).surjective x
@@ -319,6 +319,7 @@ noncomputable def kerWhiskerEquiv (h : ℕ) (B A : C.Modules)
     rfl)
 
 set_option synthInstance.maxHeartbeats 400000 in
+-- the instance search in the elaboration of this theorem is long
 set_option maxHeartbeats 1000000 in
 open Stacks.Zeta in
 /-- `ker (Γ(𝒪(K - D)) ⊗ Γ(𝒪(D)) → Γ(𝒪(K - D) ⊗ 𝒪(D))) ≃ ker μ₀(C, D)`. -/
@@ -330,7 +331,7 @@ theorem nonempty_ker_equiv_ker_petriMap_swap (D K : ClosedPoint C →₀ ℤ)
         (RRBridge.rep g (K - D)) (RRBridge.rep g D) σ τ) :
     letI := ffAlg g
     Nonempty (LinearMap.ker m ≃ₗ[Ω] LinearMap.ker (petriMap g D K)) := by
-  letI := ffAlg g
+  let := ffAlg g
   obtain ⟨sM, hsM, fM, hfM, hD⟩ := RRBridge.exists_frame g D
   obtain ⟨sN, hsN, fN, hfN, hD'⟩ := RRBridge.exists_frame g (K - D)
   have h := RRBridge.ker_eq_comap_ker_mul g (RRBridge.rep g (K - D)) (RRBridge.rep g D)
@@ -464,8 +465,8 @@ theorem linearIndependent_of_hi_lmDual_eq_zero [Nontrivial Γ(X.left, ⊤)] (M :
   have hk : gammaMap X.hom (πF h k) x = c k • one := by
     change gammaMap X.hom (πF h k) (∑ j, c j • gammaMap X.hom (ιF h j) one) = _
     rw [map_sum, Finset.sum_eq_single k]
-    · rw [map_smul, hπ, if_pos rfl]
-    · intro j _ hjk; rw [map_smul, hπ, if_neg hjk, smul_zero]
+    · rw [map_smul, hπ, ite_eq_left rfl]
+    · intro j _ hjk; rw [map_smul, hπ, ite_eq_right hjk, smul_zero]
     · intro hk'; exact absurd (Finset.mem_univ k) hk'
   have h0 : c k • one = 0 := hk.symm.trans (by rw [hx0, map_zero])
   exact (smul_eq_zero.mp h0).resolve_right (one_ne_zero (α := Γ(X.left, ⊤)))
@@ -580,7 +581,7 @@ theorem nonempty_h0_costrSeq_X₃_equiv (hs : IsLMData L t D s)
     letI := ffAlg (curveOf X L t)
     Nonempty (cohomologyOverField ℂ (curveOf X L t) (costrSeq L t D K s).X₃ 0 ≃ₗ[ℂ]
       LinearMap.ker (petriMap (curveOf X L t) D K)) := by
-  letI := ffAlg (curveOf X L t)
+  let := ffAlg (curveOf X L t)
   have : FiniteDimensional ℂ (GammaΩ (curveOf X L t) (lineBundle L t D)) :=
     finiteDimensional_gamma_rep (curveOf X L t) D
   have hcard : Fintype.card (Fin (h0 (curveOf X L t) D)) =

@@ -45,7 +45,7 @@ theorem unitHom_symm_naturality {Y : Scheme.{0}} (f : Y ⟶ Spec (.of ℂ)) {M N
     letI : Linear ℂ Y.Modules := modulesLinear ℂ (Over.mk f)
     (unitHomCohomologyZeroLinearEquiv ℂ f N).symm ((cohomologyOverFieldMap ℂ f α 0).hom u) =
       (unitHomCohomologyZeroLinearEquiv ℂ f M).symm u ≫ α := by
-  letI : Linear ℂ Y.Modules := modulesLinear ℂ (Over.mk f)
+  let : Linear ℂ Y.Modules := modulesLinear ℂ (Over.mk f)
   obtain ⟨φ, rfl⟩ := (unitHomCohomologyZeroLinearEquiv ℂ f M).surjective u
   rw [LinearEquiv.symm_apply_apply]
   apply (unitHomCohomologyZeroLinearEquiv ℂ f N).injective
@@ -77,14 +77,15 @@ def CurveDualizingNatural : Prop :=
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (curveOf X L t))
     (IsCurve.topologicalKrullDim_eq_one (f := curveOf X L t))
 
+omit [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- **`NuCup` from the naturality of duality.** -/
 theorem nuCup_of (hN : (normalBundle L t).IsQuasicoherent) (h : CurveDualizingNatural L t) :
     NuCup L t := by
-  letI : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
+  let : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (curveOf X L t)
-  letI : QuasiSeparatedSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
+  let : QuasiSeparatedSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
     quasiSeparatedSpace_of_quasiSeparated (curveOf X L t)
-  letI : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+  let : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
     modulesLinear ℂ (Over.mk (curveOf X L t))
   intro α u η hη
   have hpush := isQuasicoherent_homology_derivedPushforward_of_qcqs (curveOf X L t)
@@ -104,6 +105,7 @@ theorem nuCup_of (hN : (normalBundle L t).IsQuasicoherent) (h : CurveDualizingNa
   refine h'.trans ?_
   rw [hη, map_zero]
 
+omit [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- The same, with `N` invertible (the setting of `linearVanishing_of`). -/
 theorem nuCup_of_invertible
     [AlgebraicGeometry.SheafOfModules.IsInvertible

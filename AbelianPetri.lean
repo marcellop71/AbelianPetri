@@ -153,3 +153,4 @@ import AbelianPetri.Petri.KernelMul
 import AbelianPetri.Petri.Complement
 import AbelianPetri.Petri.ComplementWire
 import AbelianPetri.Petri.MainProof
+import AbelianPetri.Sanity

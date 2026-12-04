@@ -45,12 +45,14 @@ theorem genericPoint_notMem_supp_cokernel {X C : Scheme.{0}} (i : C ⟶ X) [IsCl
     {Q : X.Modules} (ι : Q ⟶ (Scheme.Modules.pushforward i).obj A) [Mono ι] (hQ : ¬ IsZero Q) :
     i (genericPoint C) ∉ SheafOfModules.supp (cokernel ι) := by
   let := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule A
-  have hι0 : ι ≠ 0 := fun h => hQ (by subst h; exact IsZero.of_mono_zero Q ((Scheme.Modules.pushforward i).obj A))
+  have hι0 : ι ≠ 0 := fun h => hQ (by
+    subst h; exact IsZero.of_mono_zero Q ((Scheme.Modules.pushforward i).obj A))
   obtain ⟨U, q, hq⟩ := exists_app_ne_zero ι hι0
   have hU : (i ⁻¹ᵁ U) ≠ ⊥ := fun h => hq (eq_zero_of_eq_bot A h _)
   have hηU : genericPoint C ∈ i ⁻¹ᵁ U :=
     ((genericPoint_spec C).mem_open_set_iff (i ⁻¹ᵁ U).isOpen).mpr
-      (by rw [Set.univ_inter, Set.nonempty_iff_ne_empty]; exact fun h => hU (SetLike.coe_injective h))
+      (by rw [Set.univ_inter, Set.nonempty_iff_ne_empty]
+          exact fun h => hU (SetLike.coe_injective h))
   have hiU : i (genericPoint C) ∈ U := hηU
   have hind : Topology.IsInducing i := i.isClosedEmbedding.isInducing
   let N := (Scheme.Modules.pushforward i).obj A
@@ -84,7 +86,8 @@ theorem genericPoint_notMem_supp_cokernel {X C : Scheme.{0}} (i : C ⟶ X) [IsCl
 /-- **The support of `i_* A / Q` is zero-dimensional** for a nonzero `Q ⊆ i_* A`, `i : C → X` a
 closed immersion of an integral Noetherian scheme of dimension `1` and `A` invertible on `C`. -/
 theorem topologicalKrullDim_supp_cokernel_le_zero {X C : Scheme.{0}} (i : C ⟶ X)
-    [IsClosedImmersion i] [IsIntegral C] [IsLocallyNoetherian C] [TopologicalSpace.NoetherianSpace C]
+    [IsClosedImmersion i] [IsIntegral C] [IsLocallyNoetherian C]
+    [TopologicalSpace.NoetherianSpace C]
     (hdimC : topologicalKrullDim C ≤ 1) (A : C.Modules) [Stacks.Ample.IsInvertibleModule C A]
     {Q : X.Modules} (ι : Q ⟶ (Scheme.Modules.pushforward i).obj A) [Mono ι] (hQ : ¬ IsZero Q)
     (hcl : IsClosed (SheafOfModules.supp (cokernel ι))) :

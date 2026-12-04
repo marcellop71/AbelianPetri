@@ -20,7 +20,7 @@ theorem exists_lift_unit {Z : Scheme.{0}} (g : Z ⟶ Spec (.of ℂ)) {M Q : Z.Mo
     (p : M ⟶ Q) (hp : Function.Surjective (cohomologyOverFieldMap ℂ g p 0).hom)
     (ψ : (SheafOfModules.unit Z.ringCatSheaf) ⟶ Q) :
     ∃ φ : (SheafOfModules.unit Z.ringCatSheaf) ⟶ M, φ ≫ p = ψ := by
-  letI : Linear ℂ Z.Modules := modulesLinear ℂ (Over.mk g)
+  let : Linear ℂ Z.Modules := modulesLinear ℂ (Over.mk g)
   obtain ⟨a, ha⟩ := hp (unitHomCohomologyZeroLinearEquiv ℂ g Q ψ)
   refine ⟨(unitHomCohomologyZeroLinearEquiv ℂ g M).symm a,
     (NuNat.unitHom_symm_naturality g p a).symm.trans ?_⟩

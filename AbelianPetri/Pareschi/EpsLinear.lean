@@ -40,6 +40,7 @@ variable {X : Over (Spec (.of ℂ))} [GrpObj X] {L : X.left.Modules}
   [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left]
   {t : Γ(L, ⊤)}
 
+omit [GrpObj X] in
 /-- **`t = -ε s'` on `Pε`**, before identifying the ends. -/
 theorem rel0 (hPM : ProjMapMono) (ht : t ≠ 0) (s' : Γ(L, ⊤)) (σ σ' : L.sections)
     (hσ : σ.eval (op ⊤) = t) (hσ' : σ'.eval (op ⊤) = s')
@@ -50,7 +51,7 @@ theorem rel0 (hPM : ProjMapMono) (ht : t ≠ 0) (s' : Γ(L, ⊤)) (σ σ' : L.se
         AbelianPetri.Tor.tw L σ' ((F (linearDeform ht s')).obj Aε)) := by
   let fst := pullback.fst X.hom dualStructure
   let L' := Sard.epsBundle X L
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible (Xeps X).sheaf.obj
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible (Xeps X).sheaf.obj
       (Xeps X).ringCatSheaf.property L' := isInvertible_pullbackObj fst L
   let B := (Scheme.Modules.pushforward (linearDeform ht s').ι).obj Aε
   let at' : 𝟙_ X.left.Modules ⟶ L := L.unitHomEquiv.symm σ
@@ -77,7 +78,7 @@ theorem rel0 (hPM : ProjMapMono) (ht : t ≠ 0) (s' : Γ(L, ⊤)) (σ σ' : L.se
   have h0' : (ρ_ B).inv ≫ B ◁ ae = 0 := by rw [← hsa]; exact h0
   have hdec : (ρ_ B).inv ≫ B ◁ ae = ((ρ_ B).inv ≫ B ◁ bt) +
       globalSmul (epsX X) B ≫ ((ρ_ B).inv ≫ B ◁ bs) := by
-    show (ρ_ B).inv ≫ B ◁ (bt + bs ≫ globalSmul (epsX X) L') = _
+    change (ρ_ B).inv ≫ B ◁ (bt + bs ≫ globalSmul (epsX X) L') = _
     rw [whiskerLeft_add, MonoidalCategory.whiskerLeft_comp B bs (globalSmul (epsX X) L'),
       whiskerLeft_globalSmul,
       Preadditive.comp_add, ← Category.assoc ((ρ_ B).inv) (B ◁ bs), comp_globalSmul]
@@ -100,7 +101,7 @@ theorem rel0 (hPM : ProjMapMono) (ht : t ≠ 0) (s' : Γ(L, ⊤)) (σ σ' : L.se
   rw [hdec, Functor.map_add, Functor.map_zero, hTt,
     Functor.map_comp (Scheme.Modules.pushforward fst) (globalSmul (epsX X) B), hTs, hE,
     ← Category.assoc, ← Preadditive.add_comp] at h1
-  haveI := hPM fst L B
+  have := hPM fst L B
   have h2 := (cancel_mono (projMap fst L B)).1 (h1.trans (zero_comp).symm)
   exact eq_neg_of_add_eq_zero_left h2
 
@@ -112,6 +113,8 @@ variable [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curve
     (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
     (normalBundle L t)]
 
+omit [GrpObj X] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+    [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN in
 /-- **The relation after identifying the ends**, for any first-order deformation. -/
 theorem relation_of (v : EmbeddedFirstOrder X L t) (Aε : v.Z.Modules) [Aε.IsQuasicoherent]
     (e : (Scheme.Modules.pullback v.j).obj Aε ≅ lineBundle L t D) (σ σ' : L.sections)
@@ -133,16 +136,17 @@ theorem relation_of (v : EmbeddedFirstOrder X L t) (Aε : v.Z.Modules) [Aε.IsQu
     ← Category.assoc (AbelianPetri.Tor.tw L σ' _) (k ▷ L), AbelianPetri.Tor.tw_naturality L σ' k]
   simp only [k, Category.assoc]
 
+omit [GrpObj X] hN in
 theorem linearEpsModule (hPM : ProjMapMono)
     (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections) :
     LinearEpsModule L t D s := by
   intro ht s' hext σ σ' hσ hσ'
   obtain ⟨Aε, hA, ⟨e⟩, hrank⟩ := hext
-  haveI : Aε.IsQuasicoherent :=
+  have : Aε.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule Aε
-  haveI : Stacks.SheafOfModules.IsInvertible (linearDeform ht s').Z.presheaf
+  have : Stacks.SheafOfModules.IsInvertible (linearDeform ht s').Z.presheaf
       (linearDeform ht s').Z.ringCatSheaf.property Aε := hA
-  haveI : Flat (gε (linearDeform ht s')) := (linearDeform ht s').flat
+  have : Flat (gε (linearDeform ht s')) := (linearDeform ht s').flat
   obtain ⟨hm, hex⟩ := mono_exact (linearDeform ht s') Aε D e
   obtain ⟨sε, hsε⟩ := Plumb.exists_lift_free X.hom (qX (linearDeform ht s') Aε D e)
     (surjective_h0_qX (linearDeform ht s') Aε D e hA hrank) (evSeq L t D s).g

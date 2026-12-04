@@ -196,7 +196,7 @@ theorem isBasePointFree_iff_nonvanishing {C : Scheme.{0}} (g : C ⟶ Spec (.of �
   have hL : Stacks.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
       (divisorSheaf g D) :=
     (Stacks.Picard.picardRepresentative C.toRingedSpace (divisorClass g D)).property
-  haveI : Stacks.Ample.IsInvertibleModule C (divisorSheaf g D) := hL.toAlgebraicGeometry
+  have : Stacks.Ample.IsInvertibleModule C (divisorSheaf g D) := hL.toAlgebraicGeometry
   rw [isBasePointFree_iff_generated]
   exact forall_congr' fun y => exists_congr fun τ => (mem_nonvanishingLocus_iff_span _ τ y).symm
 
@@ -278,7 +278,8 @@ theorem bpfAt_iff_fibre [Stacks.Ample.IsInvertibleModule X.left L] {b : Fin n �
       ∀ x : ↥(pullback (pullback.snd (univQ b) A.p) w),
         ∃ τ : Γ((Scheme.Modules.pullback (pullback.fst (pullback.snd (univQ b) A.p) w)).obj A.𝒜, ⊤),
           x ∈ Stacks.Ample.nonvanishingLocus
-            ((Scheme.Modules.pullback (pullback.fst (pullback.snd (univQ b) A.p) w)).obj A.𝒜) τ := by
+            ((Scheme.Modules.pullback
+              (pullback.fst (pullback.snd (univQ b) A.p) w)).obj A.𝒜) τ := by
   constructor
   · rintro ⟨i1, i2, i3, i4, D, hF, hD⟩
     exact (isBasePointFree_iff_fibre A.p A.𝒜 c w hw D hF).1 hD
@@ -304,7 +305,7 @@ namespace ClosedCut
 theorem spec_map_base_eq {A : Type} [CommRing A] (φ : A →+* ℂ) (x : Spec (.of ℂ)) :
     (Spec.map (CommRingCat.ofHom φ)).base x = (⟨RingHom.ker φ, RingHom.ker_isPrime φ⟩ :
       PrimeSpectrum A) := by
-  haveI : x.asIdeal.IsPrime := x.isPrime
+  have : x.asIdeal.IsPrime := x.isPrime
   have hx : x.asIdeal = ⊥ := Ideal.eq_bot_of_prime _
   apply PrimeSpectrum.ext
   change Ideal.comap φ x.asIdeal = RingHom.ker φ
@@ -342,7 +343,7 @@ theorem chartForm_of_closedCut {W : Scheme.{0}} {A : Type} [CommRing A] [IsNoeth
   · intro H
     have h1 := H x0
     rw [key, hle] at h1
-    push_neg at h1
+    push Not at h1
     obtain ⟨k, hk⟩ := h1
     exact ⟨k, fun y hy => by rw [Submodule.mem_bot] at hy; rw [hy, map_zero], hk⟩
   · rintro ⟨k, -, hk⟩ x hx
@@ -383,8 +384,8 @@ theorem chartForm_of_closedCut' {W : Scheme.{0}} {A : Type} [CommRing A]
 theorem isNoetherianRing_of_openImmersion {W : Scheme.{0}} (s : W ⟶ Spec (.of ℂ))
     [LocallyOfFiniteType s] {A : Type} [CommRing A] (U : Spec (.of A) ⟶ W) [IsOpenImmersion U] :
     IsNoetherianRing A := by
-  haveI : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian s
-  haveI : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_of_isOpenImmersion U
+  have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian s
+  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_of_isOpenImmersion U
   exact isLocallyNoetherian_Spec.1 this
 
 end ClosedCut
@@ -412,8 +413,8 @@ def BPFClosedCut : Prop :=
 theorem bpfOpenOnStratum_of (hZ : BPFClosedCut X L n) : BPFOpenOnStratum X L n := by
   intro b r d A A' _ U _
   obtain ⟨Z, hZc, hZ⟩ := hZ b r d A
-  haveI := A.ft
-  haveI := isNoetherianRing_of_openImmersion A.s U
+  have := A.ft
+  have := isNoetherianRing_of_openImmersion A.s U
   obtain ⟨κ, hκ, I, g, hiff⟩ := chartForm_of_closedCut U
     (fun w => w ≫ A.s = 𝟙 _ ∧
       Module.finrank ℂ (cohomologyOverField ℂ (pullback.snd (pullback.snd (univQ b) A.p) w)
@@ -486,7 +487,7 @@ theorem schur_eq {R : Type u} [CommRing R] {a β k : ℕ} (D : Matrix (Fin β) (
     (i : Fin β) (c : Fin a) :
     D i c = ∑ l, D i (σ l) * ((D.submatrix ρ σ)⁻¹ *ᵥ fun l' => D (ρ l') c) l := by
   set M := D.submatrix ρ σ
-  letI : Invertible M := M.invertibleOfIsUnitDet hM
+  let : Invertible M := M.invertibleOfIsUnitDet hM
   let Ncol : Matrix (Fin k) (Fin 1) R := fun l _ => D (ρ l) c
   let P : Matrix (Fin 1) (Fin k) R := fun _ l => D i (σ l)
   let Q : Matrix (Fin 1) (Fin 1) R := fun _ _ => D i c
@@ -528,22 +529,22 @@ theorem kernel_free {R : Type u} [CommRing R] {a β k : ℕ} (D : Matrix (Fin β
   have hvτ : ∀ j j', vv j (τ j') = if j = j' then 1 else 0 := by
     intro j j'
     simp only [vv]
-    rw [Finset.sum_eq_zero fun l _ => if_neg (hτσ j' l), sub_zero]
+    rw [Finset.sum_eq_zero fun l _ => ite_eq_right (hτσ j' l), sub_zero]
     by_cases h : j = j'
     · subst h; simp
-    · rw [if_neg h, if_neg]
+    · rw [ite_eq_right h, ite_eq_right]
       intro h'
       exact h (hbij.1 (show Sum.elim σ τ (Sum.inr j) = Sum.elim σ τ (Sum.inr j') from h'.symm)
         |> Sum.inr_injective)
   have hvσ : ∀ j l, vv j (σ l) = - x j l := by
     intro j l
     simp only [vv]
-    rw [if_neg (fun h => hτσ j l h.symm), zero_sub]
+    rw [ite_eq_right (fun h => hτσ j l h.symm), zero_sub]
     congr 1
     rw [Finset.sum_eq_single l]
     · simp
     · intro l' _ hl'
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hl' (hσ h).symm
     · simp
@@ -552,9 +553,9 @@ theorem kernel_free {R : Type u} [CommRing R] {a β k : ℕ} (D : Matrix (Fin β
     funext i
     rw [Pi.zero_apply, mulVec, dotProduct, sum_split σ τ hbij]
     simp_rw [hvσ, hvτ]
-    rw [Finset.sum_eq_single j (fun j' _ h => by rw [if_neg (Ne.symm h), mul_zero])
+    rw [Finset.sum_eq_single j (fun j' _ h => by rw [ite_eq_right (Ne.symm h), mul_zero])
       (by simp)]
-    rw [if_pos rfl, mul_one, schur_eq D ρ σ hM hz i (τ j)]
+    rw [ite_eq_left rfl, mul_one, schur_eq D ρ σ hM hz i (τ j)]
     simp only [mul_neg, Finset.sum_neg_distrib]
     abel
   refine ⟨τ, vv, fun {B} _ φ => ⟨fun j => ?_, fun j j' => ?_, fun w hw => ?_⟩⟩
@@ -566,8 +567,8 @@ theorem kernel_free {R : Type u} [CommRing R] {a β k : ℕ} (D : Matrix (Fin β
       intro j'
       rw [hu, Pi.sub_apply, Finset.sum_apply]
       simp only [Pi.smul_apply, Function.comp_apply, smul_eq_mul, hvτ]
-      rw [Finset.sum_eq_single j' (fun j _ h => by rw [if_neg h, map_zero, mul_zero])
-        (by simp), if_pos rfl, map_one, mul_one, sub_self]
+      rw [Finset.sum_eq_single j' (fun j _ h => by rw [ite_eq_right h, map_zero, mul_zero])
+        (by simp), ite_eq_left rfl, map_one, mul_one, sub_self]
     have hDu : D.map φ *ᵥ u = 0 := by
       have h1 : ∀ j, D.map φ *ᵥ (w (τ j) • (φ ∘ vv j)) = 0 := by
         intro j
@@ -611,7 +612,8 @@ theorem kernelModel_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q] (F
           {f' : X' ⟶ Spec (.of B)} {g' : X' ⟶ pullback q U}
           (_ : IsPullback g' f' (pullback.snd q U) (Spec.map (CommRingCat.ofHom φ))),
           letI := Stacks.Cech.sectionsModule f'
-            ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F)) ⊤
+            ((Scheme.Modules.pullback g').obj
+              ((Scheme.Modules.pullback (pullback.fst q U)).obj F)) ⊤
           LinearMap.ker (Matrix.mulVecLin (D.map φ)) ≃ₗ[B]
             Γ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F),
               ⊤)),
@@ -624,7 +626,8 @@ theorem kernelModel_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q] (F
         ((Scheme.Modules.pullbackComp g'' g').hom.app
             ((Scheme.Modules.pullback (pullback.fst q U)).obj F)).app ⊤
             (AlgebraicGeometry.pullbackSectionHom g''
-              ((Scheme.Modules.pullback g').obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F))
+              ((Scheme.Modules.pullback g').obj
+                ((Scheme.Modules.pullback (pullback.fst q U)).obj F))
               ⊤ ⊤ (by simp) (Φ φ hg hsq v)) =
           Φ (ψ.comp φ) (hg.map ψ)
             (Stacks.Cech.isPullback_comp_specMap φ ψ (pullback.snd q U) f' f'' g' g'' hsq hsq')
@@ -647,7 +650,7 @@ theorem kernelModel_at {S P : Scheme.{0}} (q : P ⟶ S) [IsProper q] [Flat q] (F
   have : SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F0 :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree F0 1
   have hflat := VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree f F0
-  haveI := y.isPrime
+  have := y.isPrime
   obtain ⟨g, hg, r, β, D, -, Φ, hnat⟩ :=
     Stacks.AlgebraicGeometry.ProperFlatGlobalSections.exists_away_kernelModel f F0 hflat
       y.asIdeal
@@ -662,13 +665,14 @@ noncomputable def kerBasis {B : Type*} [CommRing B] {a β m : ℕ} (D : Matrix (
     (hτ : ∀ j j', e j (τ j') = if j = j' then 1 else 0)
     (hspan : ∀ w : Fin a → B, D *ᵥ w = 0 → w = ∑ j, w (τ j) • e j) :
     Module.Basis (Fin m) B (LinearMap.ker D.mulVecLin) :=
-  Module.Basis.mk (v := fun j => ⟨e j, by rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]; exact hker j⟩)
+  Module.Basis.mk
+    (v := fun j => ⟨e j, by rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]; exact hker j⟩)
     (by
       rw [Fintype.linearIndependent_iff]
       intro c hc j'
       have h := congrArg (fun w : LinearMap.ker D.mulVecLin => (w : Fin a → B) (τ j')) hc
       simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
-        smul_eq_mul, hτ, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+        smul_eq_mul, hτ, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
         Submodule.coe_zero, Pi.zero_apply] at h
       exact h)
     (by
@@ -757,7 +761,6 @@ theorem baseRingHom_top {A : CommRingCat.{0}} {Y : Scheme.{0}} (f : Y ⟶ Spec A
     Stacks.Cech.baseRingHom (A := A) f ⊤ = (Scheme.ΓSpecIso A).inv ≫ f.appTop := by
   simp only [Stacks.Cech.baseRingHom, Stacks.Cech.globalRingHom]
   first
-  | rfl
   | (simp [Scheme.ΓSpecIso_inv]; done)
   | (simp; congr 1)
 
@@ -871,7 +874,7 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
         (pullback.snd q (Spec.map (CommRingCat.ofHom φ) ≫ U) ≫ Spec.map (CommRingCat.ofHom φ))
         (by rw [pullback.condition, Category.assoc])
     have S1 : IsPullback g1 _ _ _ := isPullback_lift q U φ
-    letI := Stacks.Cech.sectionsModule (pullback.snd q (Spec.map (CommRingCat.ofHom φ) ≫ U))
+    let := Stacks.Cech.sectionsModule (pullback.snd q (Spec.map (CommRingCat.ofHom φ) ≫ U))
       ((Scheme.Modules.pullback g1).obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F)) ⊤
     have e1 := Φ φ hu S1
     let I : (Scheme.Modules.pullback g1).obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F)
@@ -897,7 +900,7 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
   obtain ⟨ρ, σ, hdet⟩ : ∃ (ρ : Fin k → Fin β) (σ : Fin k → Fin a),
       φw (D.submatrix ρ σ).det ≠ 0 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply hy0ne
     have hle : minorIdeal D k ≤ RingHom.ker φw :=
       Ideal.span_le.2 (by rintro _ ⟨f, g', rfl⟩; exact RingHom.mem_ker.2 (hcon f g'))
@@ -919,10 +922,10 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
     (fR ≫ Spec.map (CommRingCat.ofHom π)) (by rw [pullback.condition, Category.assoc])
   have SR : IsPullback gR fR (pullback.snd q U) (Spec.map (CommRingCat.ofHom π)) :=
     isPullback_lift q U π
-  haveI : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback (pullback.fst q U)).obj F) :=
+  have : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback (pullback.fst q U)).obj F) :=
     isInvertible_pullbackObj _ _
   let N := (Scheme.Modules.pullback gR).obj ((Scheme.Modules.pullback (pullback.fst q U)).obj F)
-  haveI : Stacks.Ample.IsInvertibleModule _ N := isInvertible_pullbackObj _ _
+  have : Stacks.Ample.IsInvertibleModule _ N := isInvertible_pullbackObj _ _
   have hmem : ∀ j, vv j ∈ LinearMap.ker (Matrix.mulVecLin (D.map π)) := fun j => by
     rw [LinearMap.mem_ker, Matrix.mulVecLin_apply]; exact (hvv (RingHom.id _)).1 j
   let e : Fin (a - k) → Γ(N, ⊤) := fun j => Φ π hπg SR ⟨vv j, hmem j⟩
@@ -938,7 +941,8 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
     intro ψ
     let t := Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom π) ≫ U
     let g2 := pullback.lift (pullback.fst q t)
-      (pullback.snd q t ≫ Spec.map (CommRingCat.ofHom ψ)) (by rw [pullback.condition, Category.assoc])
+      (pullback.snd q t ≫ Spec.map (CommRingCat.ofHom ψ))
+      (by rw [pullback.condition, Category.assoc])
     have S2 : IsPullback g2 (pullback.snd q t) fR (Spec.map (CommRingCat.ofHom ψ)) :=
       isPullback_lift q (Spec.map (CommRingCat.ofHom π) ≫ U) ψ
     have hcomp : (g2 ≫ gR) ≫ pullback.fst q U = pullback.fst q t := by
@@ -960,7 +964,7 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
       have Sc := Stacks.Cech.isPullback_comp_specMap π ψ (pullback.snd q U) fR
         (pullback.snd q t) gR g2 SR S2
       have hu : IsUnit ((ψ.comp π) g) := hπg.map ψ
-      letI := Stacks.Cech.sectionsModule (pullback.snd q t)
+      let := Stacks.Cech.sectionsModule (pullback.snd q t)
         ((Scheme.Modules.pullback (g2 ≫ gR)).obj
           ((Scheme.Modules.pullback (pullback.fst q U)).obj F)) ⊤
       let Φc := Φ (ψ.comp π) hu Sc
@@ -1009,7 +1013,7 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
         rw [← Scheme.Hom.comp_apply, S2.w, Scheme.Hom.comp_apply]⟩
       obtain ⟨j, hj⟩ : ∃ j, g2 x ∈ Stacks.Ample.nonvanishingLocus N (e j) := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         exact hz (Set.mem_iInter.2 hcon)
       let E : (Scheme.Modules.pullback g2).obj N ≅
           (Scheme.Modules.pullback (pullback.fst q t)).obj F :=
@@ -1040,7 +1044,7 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
     rw [← hψw, hspec]
     simpa only [Set.mem_preimage, Scheme.Hom.comp_apply] using hx
   · refine ⟨_, ?_, (Scheme.Hom.comp_apply _ _ x).symm⟩
-    show h ∉ ((Spec.map (CommRingCat.ofHom φw)) x).asIdeal
+    change h ∉ ((Spec.map (CommRingCat.ofHom φw)) x).asIdeal
     rw [spec_map_base_eq]
     exact fun hm => hhw (RingHom.mem_ker.1 hm)
   · rintro w' hst' ⟨x', hx'V, p, hp, hpx⟩
@@ -1059,7 +1063,8 @@ theorem fibreNV_locally_open {S P : Scheme.{0}} [IsLocallyNoetherian S] (q : P �
     rw [← hψ', hspec] at hx'V ⊢
     apply (key ψ').2
     intro x
-    have hx : (Spec.map (CommRingCat.ofHom ψ')) x ∈ (fun z => U ((Spec.map (CommRingCat.ofHom π)) z)) ⁻¹' V' := by
+    have hx : (Spec.map (CommRingCat.ofHom ψ')) x ∈
+        (fun z => U ((Spec.map (CommRingCat.ofHom π)) z)) ⁻¹' V' := by
       rw [Subsingleton.elim x x']
       simpa only [Set.mem_preimage, Scheme.Hom.comp_apply] using hx'V
     rw [hV'] at hx
@@ -1075,11 +1080,11 @@ variable {X : Over (Spec (.of ℂ))} {L : X.left.Modules} {n : ℕ}
 set, the closure of the failing stratum points. -/
 theorem bpfClosedCut [Stacks.Ample.IsInvertibleModule X.left L] : BPFClosedCut X L n := by
   intro b r d A
-  haveI := A.ft
-  haveI := A.proper
-  haveI := A.flat
-  haveI := A.inv
-  haveI : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
+  have := A.ft
+  have := A.proper
+  have := A.flat
+  have := A.inv
+  have : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
   have hpr : ∀ w : Spec (.of ℂ) ⟶ A.W, w ≫ A.s = 𝟙 _ →
       ((∃ c, w ≫ A.p = evalPt c ∧ BPFAt X L n A.p A.𝒜 c w) ↔
         FibreNV (pullback.snd (univQ b) A.p) A.𝒜 w) := by

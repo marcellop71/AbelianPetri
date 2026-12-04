@@ -5,6 +5,13 @@ Authors: Marcello Paris
 -/
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+/-!
+# Pushforward along three composable morphisms
+
+`pushforward_three`: the two identifications `p_* ι_* j_* N ≅ i_* N` built from
+`Scheme.Modules.pushforwardComp` and `Scheme.Modules.pushforwardCongr` agree.
+-/
+
 open AlgebraicGeometry CategoryTheory
 
 namespace AbelianPetri
@@ -24,7 +31,11 @@ theorem pushforward_three {C Z X' W : Scheme.{0}} (j : C ⟶ Z) (ι : Z ⟶ X') 
   subst h1
   subst h2
   ext U x
-  simp
+  simp only [Scheme.Modules.pushforward_obj_obj, Scheme.Hom.comp_base,
+    TopologicalSpace.Opens.map_comp_obj, Functor.comp_obj, Scheme.Modules.Hom.comp_app,
+    Scheme.Modules.pushforward_map_app, Scheme.Modules.pushforwardComp_hom_app_app,
+    Scheme.Modules.pushforwardCongr_hom_app_app, Category.id_comp, Category.assoc,
+    Scheme.Modules.pushforward_obj_presheaf_map, AddCommGrpCat.hom_comp]
   have key : ∀ {a b c : C.Opensᵒᵖ} (f : a ⟶ c) (u : a ⟶ b) (w : b ⟶ c),
       N.presheaf.map f = N.presheaf.map u ≫ N.presheaf.map w := fun f u w =>
     (congrArg N.presheaf.map (Subsingleton.elim _ _)).trans (N.presheaf.map_comp _ _)

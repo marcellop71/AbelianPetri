@@ -144,7 +144,8 @@ end Surface
 every smooth `C ∈ |L|` has genus `g = n + 1`). Then
 
 1. on every smooth `C ∈ |L|` (the zero scheme of a *nonzero* section: the zero section cuts
-   out all of `X`, which is smooth but not a curve), if `ρ(g, r, d) < -r(r + 2)` there is no line bundle `A` with
+   out all of `X`, which is smooth but not a curve), if `ρ(g, r, d) < -r(r + 2)` there is no line
+   bundle `A` with
    `h⁰(C, A) = r + 1` and `deg A = d` (Corollario 2.2);
 2. on the generic `C ∈ |L|`, which is smooth, for `d ≠ g - 1` the Petri map `μ₀(C, A)` is
    injective for every line bundle `A` with `h⁰(C, A) = r + 1` and `deg A = d`

@@ -40,7 +40,8 @@ theorem mainTheorem_of_openPoints_strata (hred : OpenKLStalkReduced) (hS : OpenB
   mainTheorem_of_openPoints_split hred hS (openPareschi18Split_of_vanishing hV)
 
 /-- The theorem conditional on 3 open points, `KLStalkReduced` among them. -/
-theorem mainTheorem_of_openPoints_klStalk (hred : OpenKLStalkReduced) (hP : OpenPetriClosedOnStratum)
+theorem mainTheorem_of_openPoints_klStalk (hred : OpenKLStalkReduced)
+    (hP : OpenPetriClosedOnStratum)
     (hV : OpenPareschi18Vanishing) : MainTheorem :=
   mainTheorem_of_openPoints_strata hred (openBNStratumPoincare_of_petri hP) hV
 

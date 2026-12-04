@@ -18,8 +18,6 @@ and `φ̃_k = μ_k^∨ ≫ π`, where `coker σ^∨ ≅ i_*i^*L` (`nonempty_coke
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.SheafOfModules.SheafHomStalk
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace CanSeq
 namespace TwistFam
@@ -74,7 +72,7 @@ theorem oneDualHom_ev1 (X : Scheme.{0}) : oneDualHom X ≫ ev1 X = 𝟙 _ := by
   exact ev1_oneDual X
 
 instance (X : Scheme.{0}) : Epi (ev1 X) := by
-  haveI : IsSplitEpi (ev1 X) := IsSplitEpi.mk' ⟨oneDualHom X, oneDualHom_ev1 X⟩
+  have : IsSplitEpi (ev1 X) := IsSplitEpi.mk' ⟨oneDualHom X, oneDualHom_ev1 X⟩
   infer_instance
 
 /-- **`dualMap σ` is multiplication by `t`**: `σ^∨ = ev₁ ≫ (t·) ≫ (L → L^∨∨)`. -/
@@ -87,12 +85,14 @@ theorem dualMap_sig (sL : L.sections) :
       ((ev1 X).app U l)))
   have h1 := Scheme.Modules.unitHomEquiv_symm_app_apply L sL U ((ev1 X).app U l)
   erw [h1, Scheme.Modules.map_smul, evalAt_smul_right]
-  have hr : L.presheaf.map W.hom.op (L.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (sL.eval (op ⊤))) =
+  have hr : L.presheaf.map W.hom.op (L.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op
+      (sL.eval (op ⊤))) =
       L.presheaf.map (homOfLE (le_top : W.left ≤ ⊤)).op (sL.eval (op ⊤)) := by
     erw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
   erw [hr]
-  set r : Γ(X, W.left) := evalAt L y (L.presheaf.map (homOfLE (le_top : W.left ≤ ⊤)).op (sL.eval (op ⊤)))
+  set r : Γ(X, W.left) := evalAt L y (L.presheaf.map (homOfLE (le_top : W.left ≤ ⊤)).op
+      (sL.eval (op ⊤)))
   have hl : (ev1 X).app U l = evalAt (structureModule X) l (oneU X U) := by
     change evalAt (structureModule X) l ((structureModule X).presheaf.map
       (homOfLE (le_top : U ≤ ⊤)).op (oneU X ⊤)) = _
@@ -155,8 +155,8 @@ theorem nonempty_cokernel_dualMap_sig_iso
         (Stacks.RegularSectionSequence.zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj
         ((Scheme.Modules.pullback
           (Stacks.RegularSectionSequence.zeroScheme X L (sL.eval (op ⊤))).subschemeι).obj L)) := by
-  haveI : IsIso (toDoubleDual L) := isIso_toDoubleDual_of_isInvertible L
-  haveI : Mono (L.unitHomEquiv.symm sL) := hs
+  have : IsIso (toDoubleDual L) := isIso_toDoubleDual_of_isInvertible L
+  have : Mono (L.unitHomEquiv.symm sL) := hs
   obtain ⟨w0, hS⟩ := Stacks.Tag0C6KSectionIdeal.shortExact_zeroScheme X L sL
   exact ⟨cokernelIsoOfEq (dualMap_sig L sL) ≪≫ cokernelEpiComp (ev1 X) _ ≪≫
     cokernelCompIsIso _ _ ≪≫ (cokernelIsCokernel _).coconePointUniqueUpToIso hS.gIsCokernel⟩
@@ -188,7 +188,8 @@ theorem stalk_decomp {h : ℕ} (x : X) (v : modStalk (trivialSheaf X h) x) :
   have hc : ∀ k, stalkHom (freeπ k) x v = coordK x k v • oneGerm X x := fun k =>
     ((unitStalkEquiv X x).apply_symm_apply _).symm
   calc v = stalkHom (𝟙 (trivialSheaf X h)) x v := (LinearMap.congr_fun (stalkHom_id _ x) v).symm
-    _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶ trivialSheaf X h) x v :=
+    _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶
+        trivialSheaf X h) x v :=
         congrArg (fun f => stalkHom f x v) (sum_freeπ_ιFree (X := X) (h := h)).symm
     _ = ∑ k : Fin h, stalkHom (freeπ (X := X) k ≫ freeι k) x v :=
         (LinearMap.congr_fun (stalkHom_sum _ _ x) v).trans (LinearMap.sum_apply _ _ _)
@@ -352,14 +353,16 @@ theorem twistFamily_of_stalkTwistRelation (X : Over (Spec (.of ℂ))) [GrpObj X]
   have hρ : ∀ g : structureModule X.left ⟶ pushedLineBundle L (sL.eval (op ⊤)) D, σ ≫ g = 0 :=
     fun g => sig_comp_eq_zero L _ _ g
   -- finiteness
-  have hLc : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X.left L
+  have hLc : L.IsCoherent :=
+    Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X.left L
   have : L.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent L
   have hMc : (dualSheaf L).IsCoherent :=
     @Stacks.AlgebraicGeometry.ReflexiveEquivalence.isCoherent_dualSheaf _ _ _ hLc
   have : (dualSheaf L).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
   have hUc : (structureModule X.left).IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have : (structureModule X.left).IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent _
+  have : (structureModule X.left).IsFinitePresentation :=
+      _root_.isFinitePresentation_of_isCoherent _
   have hAc := pushedCoherent X L (sL.eval (op ⊤)) D
   have hTc := trivialSheaf_isCoherent X.left (h0 (curveOf X L (sL.eval (op ⊤))) D)
   have : (trivialSheaf X.left (h0 (curveOf X L (sL.eval (op ⊤))) D)).IsFinitePresentation :=
@@ -381,7 +384,8 @@ theorem twistFamily_of_stalkTwistRelation (X : Over (Spec (.of ℂ))) [GrpObj X]
       rw [Category.assoc, cokernel.condition, comp_zero]
     exact (Category.assoc (dualSheafFreeIso X.left (Fin _)).inv (dualMap (kernel.ι ev))
       (φt k)).trans ((congrArg _ h1).trans comp_zero)
-  let φbar : Fin (h0 (curveOf X L (sL.eval (op ⊤))) D) → (cokernel (lmIota _ s) ⟶ cokernel (dualMap σ)) :=
+  let φbar : Fin (h0 (curveOf X L (sL.eval (op ⊤))) D) →
+      (cokernel (lmIota _ s) ⟶ cokernel (dualMap σ)) :=
     fun k => cokernel.desc (lmIota _ s) (φt k) (hkill k)
   let ψk := fun k => eN.hom ≫ φbar k ≫ eP.hom
   let φ := fun k => (Stacks.ClosedImmersion.fullyFaithfulPushforward i).preimage (ψk k)

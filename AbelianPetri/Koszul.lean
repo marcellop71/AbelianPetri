@@ -54,7 +54,7 @@ theorem selfIntersection_eq_curve (hd : topologicalKrullDim X.left ≤ ((2 : ℕ
       intersectionNumber ℂ X.hom ((zeroScheme X.left L s).subschemeι ≫ 𝟙 X.left) 1
         (topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor_of_isProper ℂ X.hom
           (𝟙 X.left) 1 hd (zeroScheme X.left L s)) (fun t : Fin 1 => ![L, L] t.succ) := by
-  haveI := isEffectiveCartierDivisor_zeroScheme L s hs
+  have := isEffectiveCartierDivisor_zeroScheme L s hs
   exact intersectionNumber_eq_of_isEffectiveCartierDivisor' ℂ X.hom (𝟙 X.left) 1 hd ![L, L]
     (zeroScheme X.left L s) (nonempty_iso_zeroScheme L s hs).some
 

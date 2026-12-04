@@ -35,12 +35,15 @@ theorem h0Equiv_zeroLinearIso_inv {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ)) (F
   rw [R2.h0Equiv_apply]
   exact (cohomologyOverFieldZeroLinearIso ℂ g F).inv_hom_id_apply x
 
+omit [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem uMap_normalOfLinear (s' : Γ(L, ⊤)) (σ' : L.sections) (hσ' : σ'.eval (op ⊤) = s') :
     inv (nu (curveι L t)) ≫ (Scheme.Modules.pullback (curveι L t)).map (L.unitHomEquiv.symm σ') =
       uMap L t (normalOfLinear L t s') := by
-  letI : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+  let : Linear ℂ (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
     modulesLinear ℂ (Over.mk (curveOf X L t))
-  apply (CurveDuality.unitHomCohomologyZeroLinearEquiv ℂ (curveOf X L t) (normalBundle L t)).injective
+  apply (CurveDuality.unitHomCohomologyZeroLinearEquiv ℂ (curveOf X L t)
+    (normalBundle L t)).injective
   rw [uMap, LinearEquiv.apply_symm_apply, normalOfLinear]
   apply (R2.h0Equiv (curveOf X L t) (normalBundle L t)).injective
   rw [h0Equiv_zeroLinearIso_inv]
@@ -63,6 +66,10 @@ variable [GrpObj X] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCat
     (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
     (normalBundle L t)]
 
+omit [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+  [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
+  [GrpObj X] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+  [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN in
 /-- **`PullbackTwist`, proved.** -/
 theorem pullbackTwist (s' : Γ(L, ⊤)) : PullbackTwist L t s' := by
   intro σ' hσ' M

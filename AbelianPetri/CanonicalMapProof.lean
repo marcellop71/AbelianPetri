@@ -47,12 +47,15 @@ theorem picardClass_eq_of_dualizing (M : C.Modules)
   have hdim1 : topologicalKrullDim C = 1 := IsCurve.topologicalKrullDim_eq_one (f := g)
   have : IsIso ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ g.appTop) := isIso_globalSections_of_isAlgClosed ℂ g
   have hωag : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
-      (Stacks.Duality.dualizingSheafOverField g) := isInvertible_dualizingSheafOverField_of_isCurve g
+      (Stacks.Duality.dualizingSheafOverField g) :=
+        isInvertible_dualizingSheafOverField_of_isCurve g
   have hMag : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2 M :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ M).1 hM
   have hMinv : Stacks.Ample.IsInvertibleModule C M := hM
-  have hMq : M.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule M
-  have hMc : M.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ M
+  have hMq : M.IsQuasicoherent :=
+    Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule M
+  have hMc : M.IsCoherent :=
+    Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ M
   -- a nonzero map `M → ω`
   obtain ⟨e, -⟩ := Stacks.Duality.exists_natural_addEquiv_hom_dualizingSheafOverField g hdim1.le
   have hnt : Nontrivial (cohomologyOverField ℂ g M 1) := by
@@ -62,7 +65,7 @@ theorem picardClass_eq_of_dualizing (M : C.Modules)
   obtain ⟨v, hv⟩ := exists_ne (0 : cohomologyOverField ℂ g M 1)
   obtain ⟨ψ, hψ⟩ : ∃ ψ : Module.Dual ℂ (cohomologyOverField ℂ g M 1), ψ v ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hv ((Module.forall_dual_apply_eq_zero_iff ℂ v).1 h)
   let φ : M ⟶ Stacks.Duality.dualizingSheafOverField g := (e M hMq).symm ψ
   have hφ : φ ≠ 0 := by
@@ -107,7 +110,8 @@ theorem picardClass_eq_divisorClass_of_isCanonical (M : C.Modules)
     Stacks.SheafOfModules.picardClass C.sheaf.obj C.ringCatSheaf.property M hM =
       divisorClass g K := by
   have hωag : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
-      (Stacks.Duality.dualizingSheafOverField g) := isInvertible_dualizingSheafOverField_of_isCurve g
+      (Stacks.Duality.dualizingSheafOverField g) :=
+        isInvertible_dualizingSheafOverField_of_isCurve g
   have hω : Stacks.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField g) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).2 hωag
@@ -188,7 +192,8 @@ theorem restriction_numericallyCanonical (hdim : topologicalKrullDim X.left = 2)
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2 M :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ M).1 hM
-  have hMc : M.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ M
+  have hMc : M.IsCoherent :=
+    Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ M
   have hpush : ((Scheme.Modules.pushforward (curveι L t)).obj M).IsCoherent :=
     @ProperCoherenceWitness.isCoherent_pushforward _ _ (curveι L t) _ _ M hMc
   have hLc : L.IsCoherent :=
@@ -326,6 +331,8 @@ theorem canonicalMap_of_nonzero (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelia
   exact ⟨φ, prop_3_1 X L n hdiv hχpos hE hK hBog hImg t hg D K hKc s hD hs φ hφ, hφ⟩
 
 
+-- the unused hypothesis is part of the statement, which is not changed
+set_option linter.unusedVariables false in
 /-- A positive `h⁰(C, B ⊗ i^*D')`, `D' ≅ E^∨`, gives a nonzero `E ⟶ i_* B`. -/
 theorem exists_ne_zero_of_finrank_pos {C Y : Scheme.{0}} (i : C ⟶ Y) (p : Y ⟶ Spec (.of ℂ))
     [IsProper (i ≫ p)] [IsLocallyNoetherian C] (E D' : Y.Modules)
@@ -341,12 +348,12 @@ theorem exists_ne_zero_of_finrank_pos {C Y : Scheme.{0}} (i : C ⟶ Y) (p : Y �
     (Scheme.Modules.pullback i).mapIso e ≪≫ Stacks.FundamentalGroup.pullbackDualSheafIso i _ hE
   rw [finrank_cohomologyOverField_eq_of_iso ℂ (i ≫ p)
     (((Stacks.SheafOfModules.Tensor.sheafTensor _).obj B).mapIso f)] at hpos
-  letI := Scheme.Modules.linearOverBase p
+  let := Scheme.Modules.linearOverBase p
   let eqv := h0TwistLinearEquiv i p E hE B
   have hpos' : 0 < Module.finrank ℂ (E ⟶ (Scheme.Modules.pushforward i).obj B) := by
     rw [← eqv.finrank_eq]; exact hpos
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have : Subsingleton (E ⟶ (Scheme.Modules.pushforward i).obj B) :=
     ⟨fun a b => (hne a).trans (hne b).symm⟩
   rw [Module.finrank_zero_of_subsingleton] at hpos'
@@ -532,7 +539,8 @@ theorem canonicalNonzero_of_quotient (X : Over (Spec (.of ℂ))) [GrpObj X]
   have hBcl : Stacks.SheafOfModules.picardClass _ _ B.obj hB =
       divisorClass (curveOf X L t) (K - D) :=
     Stacks.Picard.classOf_picardRepresentative _ _
-  obtain ⟨e⟩ := (Stacks.SheafOfModules.picardClass_eq_iff _ _ N B.obj hN hB).1 (hNcl.trans hBcl.symm)
+  obtain ⟨e⟩ :=
+    (Stacks.SheafOfModules.picardClass_eq_iff _ _ N B.obj hN hB).1 (hNcl.trans hBcl.symm)
   let Bm : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules := B.obj
   let e' : N ≅ Bm := e
   let adj := Scheme.Modules.pullbackPushforwardAdjunction (curveι L t)

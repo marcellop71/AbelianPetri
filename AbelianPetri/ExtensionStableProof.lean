@@ -25,7 +25,8 @@ proof there needs distinct summands, holds for summands all `𝒪_X`. `SurfaceBa
   restricting to the second projection, then `F ≅ B ⊞ ker r`, `0 → A → ker r → E → 0` is short
   exact, and a splitting of the smaller sequence gives one of the original.
 * `ExtSplit.isIso_of_ne_zero`: `End(𝒪_X) = Γ(X, 𝒪_X) = ℂ` is a field (`X` proper integral over ℂ).
-* `ExtSplit.exists_coord`: a nonzero `𝒪^m → 𝒪` is invertible on a summand `𝒪` of `𝒪^m ≅ 𝒪^{m-1} ⊞ 𝒪`.
+* `ExtSplit.exists_coord`: a nonzero `𝒪^m → 𝒪` is invertible on a summand `𝒪` of
+  `𝒪^m ≅ 𝒪^{m-1} ⊞ 𝒪`.
 * `TriagePlan.extSplitOff : ExtSplitOff X`, by strong induction on `m`.
 * `TriagePlan.extensionStable_of` (with the extra hypothesis `hamp`, needed for
   `c₁(E_{C,A})·H = 2χ(L)`): `ExtensionStable` from `LMStability`, `ExtSplitOff`,
@@ -49,9 +50,9 @@ theorem exists_iso_snd [Preadditive C] [HasBinaryBiproducts C] {P A B : C} (σ :
     { hom := biprod.lift biprod.fst (σ.inv ≫ q)
       inv := biprod.lift biprod.fst (biprod.snd - biprod.fst ≫ c)
       hom_inv_id := by
-        ext <;> simp [hQ, Preadditive.comp_sub, Preadditive.sub_comp]
+        ext <;> simp [hQ, Preadditive.comp_sub]
       inv_hom_id := by
-        ext <;> simp [hQ, Preadditive.comp_sub, Preadditive.sub_comp] }
+        ext <;> simp [hQ] }
   exact ⟨σ ≪≫ τ, by simp [τ]⟩
 
 /-- **The splitting step**: if `f : P → F` (with `P ≅ A ⊞ B`) is followed by `r : F → B`
@@ -108,12 +109,12 @@ theorem splitStep [Abelian C] {P A B F E : C} (f : P ⟶ F) (g : F ⟶ E) (w : f
     apply biprod.hom_ext'
     · apply biprod.hom_ext
       · simp [hu]
-      · simp only [biprod.inl_desc_assoc, biprod.lift_snd, Category.assoc, biprod.inl_snd]
+      · simp only [biprod.inl_desc_assoc, biprod.lift_snd, Category.assoc]
         apply (cancel_mono (kernel.ι r)).1
         rw [Category.assoc, he]; simp [Preadditive.comp_sub, reassoc_of% hu]
     · apply biprod.hom_ext
       · simp
-      · simp only [biprod.inr_desc_assoc, biprod.lift_snd, Category.assoc, biprod.inr_snd]
+      · simp only [biprod.inr_desc_assoc, biprod.lift_snd, Category.assoc]
         apply (cancel_mono (kernel.ι r)).1
         rw [Category.assoc, he]; simp [Preadditive.comp_sub]
   · intro hne
@@ -167,7 +168,8 @@ theorem isIso_of_ne_zero (φ : structureModule X.left ⟶ structureModule X.left
   have hc : ∀ a b : structureModule X.left ⟶ structureModule X.left,
       ((a ≫ b).val.app (op ⊤)).hom one = (b.val.app (op ⊤)).hom ((a.val.app (op ⊤)).hom one) :=
     fun _ _ => rfl
-  have hid : (SheafOfModules.Hom.val (𝟙 (structureModule X.left)) |>.app (op ⊤)).hom one = one := rfl
+  have hid :
+      (SheafOfModules.Hom.val (𝟙 (structureModule X.left)) |>.app (op ⊤)).hom one = one := rfl
   refine ⟨ψ, unit_hom_ext _ _ ?_, unit_hom_ext _ _ ?_⟩
   · rw [hc, hid]
     refine (unit_app_eq_smul ψ α).trans ?_
@@ -183,7 +185,8 @@ theorem isIso_of_ne_zero (φ : structureModule X.left ⟶ structureModule X.left
 /-- **A nonzero `q : 𝒪^m → 𝒪` has an invertible coordinate**: `m = m' + 1` and
 `𝒪^m ≅ 𝒪^{m'} ⊞ 𝒪` with `q` invertible on the second summand. -/
 theorem exists_coord : ∀ (m : ℕ) (q : trivialSheaf X.left m ⟶ structureModule X.left), q ≠ 0 →
-    ∃ m', m = m' + 1 ∧ ∃ θ : trivialSheaf X.left m ≅ trivialSheaf X.left m' ⊞ structureModule X.left,
+    ∃ m', m = m' + 1 ∧
+      ∃ θ : trivialSheaf X.left m ≅ trivialSheaf X.left m' ⊞ structureModule X.left,
       IsIso (biprod.inr ≫ θ.inv ≫ q)
   | 0, q, hq => (hq ((isZero_trivialSheaf_zero _).eq_of_src _ _)).elim
   | k + 1, q, hq => by

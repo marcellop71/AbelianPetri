@@ -41,7 +41,8 @@ variable {X : Over (Spec (.of ℂ))} (L : X.left.Modules) (t : Γ(L, ⊤))
   [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
 
 /-- `ω_C = H^{-1}(f^× 𝒪_{Spec ℂ})`, the relative dualizing module of the curve (Stacks 0AWI). -/
-noncomputable def omegaC : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+noncomputable def omegaC :
+    (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
   letI : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (curveOf X L t)
   letI : QuasiSeparatedSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
@@ -51,7 +52,8 @@ noncomputable def omegaC : (Stacks.RegularSectionSequence.zeroScheme X.left L t)
     (DerivedPushforward.derivedStructureSheaf (Spec (.of ℂ)))
 
 /-- `N_C = i^*L`, the normal bundle of `C_t ⊂ X`. -/
-noncomputable abbrev normalBundle : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+noncomputable abbrev normalBundle :
+    (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
   (Scheme.Modules.pullback (curveι L t)).obj L
 
 /-- **Serre duality on `C_t`**: `H⁰(C, ω_C) ≃ₗ[ℂ] H¹(C, 𝒪_C)^∨`, with `H¹` in the project's
@@ -75,6 +77,7 @@ noncomputable def nu (α : normalBundle L t ≅ omegaC L t) :
       Module.Dual ℂ (cohomologyOverField ℂ (curveOf X L t) (structureModule _) 1) :=
   (cohomologyOverFieldIso ℂ (curveOf X L t) α 0).toLinearEquiv.trans (serreC L t)
 
+omit [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- **Ingredient (b): the normal sections separate `H¹(C, 𝒪_C)`.** -/
 theorem nu_separates (α : normalBundle L t ≅ omegaC L t)
     (η : cohomologyOverField ℂ (curveOf X L t) (structureModule _) 1) (hη : η ≠ 0) :
@@ -82,7 +85,7 @@ theorem nu_separates (α : normalBundle L t ≅ omegaC L t)
   obtain ⟨φ, hφ⟩ : ∃ φ : Module.Dual ℂ
       (cohomologyOverField ℂ (curveOf X L t) (structureModule _) 1), φ η ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hη ((Module.forall_dual_apply_eq_zero_iff ℂ η).1 h)
   exact ⟨(nu L t α).symm φ, by rwa [LinearEquiv.apply_symm_apply]⟩
 

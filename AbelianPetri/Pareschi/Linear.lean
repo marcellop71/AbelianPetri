@@ -39,7 +39,8 @@ namespace Linear
 open Stacks.Zeta Costr InfBN Delta
 
 theorem cohomologyOverFieldIso_hom {Y : Scheme.{0}} (f : Y ⟶ Spec (.of ℂ)) {F G : Y.Modules}
-    (e : F ≅ G) (n : ℕ) : (cohomologyOverFieldIso ℂ f e n).hom = cohomologyOverFieldMap ℂ f e.hom n := by
+    (e : F ≅ G) (n : ℕ) : (cohomologyOverFieldIso ℂ f e n).hom =
+        cohomologyOverFieldMap ℂ f e.hom n := by
   unfold cohomologyOverFieldIso cohomologyOverFieldMap
   rfl
 
@@ -212,6 +213,8 @@ theorem linearVanishing_of [IsProper X.hom] (hs : IsLMData L t D s)
 def TranslationLift (nT : TangentVector X → H0N L t) : Prop :=
   ∀ ξ, ExtendsWithSections (translationDeform L t ξ) D → LiftsFor L t D K s (nT ξ)
 
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] [Flat X.hom]
+    [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] in
 theorem translationVanishing_of [IsProper X.hom] (hs : IsLMData L t D s)
     (e₁ : (costrSeq L t D K s).X₁ ≅ structureModule _) (hcup : NuCup L t)
     (nT : TangentVector X → H0N L t) (hlift : TranslationLift L t D K s nT)
@@ -246,6 +249,7 @@ def LiftsAll (nT : ∀ t : Γ(L, ⊤), TangentVector X → H0N L t) : Prop :=
 variable {X L}
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 /-- **`Pareschi18Vanishing` with the thesis's Costruzione and the canonical `δ`**, from
 `KerRestrictClass` (Lemma 1.6), `NormalIsCanonical` (`α`) and `LiftsAll` (the two clauses). -/
 theorem pareschi18Vanishing_of [IsAbelianVariety ℂ X] [IsProper X.hom]
@@ -258,7 +262,7 @@ theorem pareschi18Vanishing_of [IsAbelianVariety ℂ X] [IsProper X.hom]
   intro t _ _ _ _ D K hK _ _ _ s hs
   have : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ L ‹_›
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (normalBundle L t) :=

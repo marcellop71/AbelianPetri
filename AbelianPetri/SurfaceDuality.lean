@@ -67,7 +67,7 @@ theorem eulerCharacteristic_canonical_twist' [IsProjectiveVariety k f]
         (fun _ => -1)) (2 - i)) := by
     intro i hi
     have h := S i
-    rw [if_pos (by omega), if_pos (by omega), Int.toNat_natCast,
+    rw [ite_eq_left (by omega), ite_eq_left (by omega), Int.toNat_natCast,
       show (2 - (i : ℤ)).toNat = 2 - i by omega] at h
     exact h
   rw [eulerCharacteristic_eq_of_finrank_eq_zero' k f L,
@@ -76,11 +76,12 @@ theorem eulerCharacteristic_canonical_twist' [IsProjectiveVariety k f]
     ring
   · intro n hn
     have h := S (2 - n)
-    rw [if_neg (by omega), if_pos (by omega), show (2 - (2 - (n : ℤ))).toNat = n by omega] at h
+    rw [ite_eq_right (by omega), ite_eq_left (by omega), show (2 - (2 - (n : ℤ))).toNat = n
+        by omega] at h
     exact h.symm
   · intro n hn
     have h := S n
-    rw [if_pos (by omega), if_neg (by omega), Int.toNat_natCast] at h
+    rw [ite_eq_left (by omega), ite_eq_right (by omega), Int.toNat_natCast] at h
     exact h
 
 end Duality
@@ -92,6 +93,7 @@ noncomputable abbrev invL (L : X.left.Modules)
     [SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 L] : X.left.Modules :=
   tensorPower X.left.presheaf X.left.ringCatSheaf.2 L (-1)
 
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- `L⁻¹` is coherent. -/
 theorem invL_isCoherent [IsLocallyNoetherian X.left] (L : X.left.Modules)
     [SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 L] :
@@ -127,7 +129,8 @@ theorem ne_zero_of_curve (hdim : topologicalKrullDim X.left = 2) (L : X.left.Mod
   apply genericPoint_not_mem_curve L hdim 0
   have h0 : Stacks.RegularSectionSequence.zeroScheme X.left L 0 = ⊥ :=
     AlgebraicGeometry.zeroScheme_zero X.left L
-  show genericPoint X.left ∈ Set.range (Stacks.RegularSectionSequence.zeroScheme X.left L 0).subschemeι
+  change genericPoint X.left ∈ Set.range
+      (Stacks.RegularSectionSequence.zeroScheme X.left L 0).subschemeι
   rw [Scheme.IdealSheafData.range_subschemeι, h0, Scheme.IdealSheafData.support_bot]
   trivial
 
@@ -147,10 +150,20 @@ theorem curveDegree_of (hdim : topologicalKrullDim X.left = 2) (L : X.left.Modul
   have hLag : SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 L := inferInstance
   have hLst : Stacks.SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ L).2 hLag
-  have : IsLocallyNoetherian (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme := ‹IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme›
-  have : IsProper ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) := ‹IsProper (curveOf X L _)›
-  change chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) -
-      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf) = 2 * chi X L
+  have : IsLocallyNoetherian
+      (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme :=
+    ‹IsLocallyNoetherian
+        (Stacks.RegularSectionSequence.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme›
+  have : IsProper
+      ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) :=
+    ‹IsProper (curveOf X L _)›
+  change chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom)
+      ((Scheme.Modules.pullback
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) -
+      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom)
+          (SheafOfModules.unit
+              (AlgebraicGeometry.zeroScheme X.left L
+                  (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf) = 2 * chi X L
   have hOc : (SheafOfModules.unit X.left.ringCatSheaf).IsCoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X.left
   have hLc : L.IsCoherent :=
@@ -158,39 +171,87 @@ theorem curveDegree_of (hdim : topologicalKrullDim X.left = 2) (L : X.left.Modul
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{0, 0, 0} L 1 :=
     (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one X.left L).1 hLst
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{0, 0, 0}
-      ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) 1 := isFiniteLocallyFreeOfRank_pullback _ L 1
-  have hAc : ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L).IsCoherent :=
+      ((Scheme.Modules.pullback
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) 1 :=
+        isFiniteLocallyFreeOfRank_pullback _ L 1
+  have hAc :
+      ((Scheme.Modules.pullback
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+              L).IsCoherent :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank ℂ
       ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) _ 1
-  have hOCc : (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf).IsCoherent :=
+  have hOCc :
+      (SheafOfModules.unit
+          (AlgebraicGeometry.zeroScheme X.left L
+              (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf).IsCoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent _
-  have hpA : ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L)).IsCoherent :=
-    @ProperCoherenceWitness.isCoherent_pushforward _ _ (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι _ _ _ hAc
-  have hpO : ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)).IsCoherent :=
-    @ProperCoherenceWitness.isCoherent_pushforward _ _ (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι _ _ _ hOCc
+  have hpA :
+      ((Scheme.Modules.pushforward
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+              ((Scheme.Modules.pullback
+                  (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+                      L)).IsCoherent :=
+    @ProperCoherenceWitness.isCoherent_pushforward _ _
+        (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι _ _ _ hAc
+  have hpO :
+      ((Scheme.Modules.pushforward
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+              (SheafOfModules.unit
+                  (AlgebraicGeometry.zeroScheme X.left L
+                      (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)).IsCoherent :=
+    @ProperCoherenceWitness.isCoherent_pushforward _ _
+        (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι _ _ _ hOCc
   -- `0 → 𝒪_X → L → i_* (L|_C) → 0`
   obtain ⟨_, hS1⟩ := AlgebraicGeometry.shortExact_zeroScheme_of_isRegularSection X.left L s hs
   have c10 := @chi_add_of_shortExact X _ _ hS1 hOc hLc hpA
   dsimp only at c10
   have c1 : chi X L = chi X (SheafOfModules.unit X.left.ringCatSheaf) +
-      chi X ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L)) := c10
+      chi X
+          ((Scheme.Modules.pushforward
+              (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+                  ((Scheme.Modules.pullback
+                      (AlgebraicGeometry.zeroScheme X.left L
+                          (s.eval (Opposite.op ⊤))).subschemeι).obj L)) :=
+        c10
   -- `0 → L⁻¹ → 𝒪_X → i_* 𝒪_C → 0`
   have hIc := invL_isCoherent X L
-  letI : MonoidalCategory X.left.Modules :=
+  let : MonoidalCategory X.left.Modules :=
     Stacks.SheafOfModules.sheafTensorMonoidal X.left.sheaf.obj X.left.ringCatSheaf.property
-  obtain ⟨f2, g2, w2, hS2⟩ := AlgebraicGeometry.exists_shortExact_zeroScheme_unit_of_isRegularSection
+  obtain ⟨f2, g2, w2, hS2⟩ :=
+    AlgebraicGeometry.exists_shortExact_zeroScheme_unit_of_isRegularSection
     X.left L s hs (invL X L)
     (tensorPowerSuccIso X.left.presheaf X.left.ringCatSheaf.2 L (-1) ≪≫
       tensorPowerReindex X.left.presheaf X.left.ringCatSheaf.2 L (by norm_num : (-1 : ℤ) + 1 = 0))
   have c20 := @chi_add_of_shortExact X _ _ hS2 hIc hOc hpO
   dsimp only at c20
   have c2 : chi X (SheafOfModules.unit X.left.ringCatSheaf) = chi X (invL X L) +
-      chi X ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)) := c20
-  have p1 : chi X ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L)) =
-      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) ((Scheme.Modules.pullback (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) :=
+      chi X
+          ((Scheme.Modules.pushforward
+              (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+                  (SheafOfModules.unit
+                      (AlgebraicGeometry.zeroScheme X.left L
+                          (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)) :=
+        c20
+  have p1 : chi X
+      ((Scheme.Modules.pushforward
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+              ((Scheme.Modules.pullback
+                  (AlgebraicGeometry.zeroScheme X.left L
+                      (s.eval (Opposite.op ⊤))).subschemeι).obj L)) =
+      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom)
+          ((Scheme.Modules.pullback
+              (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj L) :=
     eulerCharacteristic_pushforward_of_isClosedImmersion ℂ _ X.hom _ hAc hpA
-  have p2 : chi X ((Scheme.Modules.pushforward (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)) =
-      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom) (SheafOfModules.unit (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf) :=
+  have p2 : chi X
+      ((Scheme.Modules.pushforward
+          (AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι).obj
+              (SheafOfModules.unit
+                  (AlgebraicGeometry.zeroScheme X.left L
+                      (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf)) =
+      chiOn ((AlgebraicGeometry.zeroScheme X.left L (s.eval (Opposite.op ⊤))).subschemeι ≫ X.hom)
+          (SheafOfModules.unit
+              (AlgebraicGeometry.zeroScheme X.left L
+                  (s.eval (Opposite.op ⊤))).subscheme.ringCatSheaf) :=
     eulerCharacteristic_pushforward_of_isClosedImmersion ℂ _ X.hom _ hOCc hpO
   have h0 : chi X (SheafOfModules.unit X.left.ringCatSheaf) = 0 := hχ
   linarith

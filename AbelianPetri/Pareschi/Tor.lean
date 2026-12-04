@@ -13,9 +13,11 @@ import AbelianPetri.KLReduced
 
 * (B1) `exists_cokernelIso_tw`: `coker(tw M) ≅ i_*i^*(M ⊗ L)` through the unit (Stacks
   `exists_cokernelIso_unit_zeroScheme_twist'`, any `M`).
-* (B2) `tw_pushforward_eq_zero`: `s` kills `i_*A` (`tw (i_*A) = 0`): `tw ≫ unit = 0` and the unit is an
+* (B2) `tw_pushforward_eq_zero`: `s` kills `i_*A` (`tw (i_*A) = 0`): `tw ≫ unit = 0` and the unit is
+  an
   isomorphism at `i_*A ⊗ L ≅ i_*(A ⊗ i^*L)`.
-* (B3) `projectionFormula`: `i_*A ⊗ M ≅ i_*(A ⊗ i^*M)` (Stacks `closedImmersionProjectionFormulaIso`).
+* (B3) `projectionFormula`: `i_*A ⊗ M ≅ i_*(A ⊗ i^*M)` (Stacks
+  `closedImmersionProjectionFormulaIso`).
 * `nonempty_kernel_pullback_iso`: for `S` short exact with `S.X₃ ≅ i_*A` and `tw S.X₂` mono,
   `ker i^*(S.f ▷ L) ≅ A` (snake lemma on `tw : S ⟶ S ⊗ L`, then `i_*` preserves kernels and is
   fully faithful, Stacks 08KS).

@@ -15,7 +15,8 @@ noncomputable local instance twistaModulesMonoidal (X : Scheme.{0}) :
     MonoidalCategory X.Modules :=
   Stacks.SheafOfModules.sheafTensorMonoidal X.sheaf.obj X.ringCatSheaf.property
 
-noncomputable local instance twistaModulesSymmetric (X : Scheme.{0}) : SymmetricCategory X.Modules :=
+noncomputable local instance twistaModulesSymmetric (X : Scheme.{0}) :
+    SymmetricCategory X.Modules :=
   Stacks.SheafOfModules.sheafTensorSymmetric X.sheaf.obj X.ringCatSheaf.property
 
 namespace AbelianPetri
@@ -119,7 +120,7 @@ theorem twist_asm (Aε : Z.Modules) (A : C.Modules)
     simp only [Category.assoc, Iso.hom_inv_id_assoc]
     rw [← MonoidalCategory.whiskerLeft_comp, ← hcu, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]
-  haveI hm : Mono (projMap g L Aε) := IsIso.mono_of_iso (projMap g L Aε)
+  have hm : Mono (projMap g L Aε) := IsIso.mono_of_iso (projMap g L Aε)
   refine (cancel_mono (projMap g L Aε)).1 ?_
   refine hA.symm.trans ?_
   rw [hB]
@@ -128,7 +129,7 @@ theorem twist_asm (Aε : Z.Modules) (A : C.Modules)
   simp only [← Functor.map_comp_assoc (Scheme.Modules.pushforward i)]
   simp only [Category.assoc] at htw
   rw [htw, ← reassoc_of% hκ, Iso.hom_inv_id_app_assoc]
-  simp only [T', A1, M, Functor.comp_map, Functor.map_comp, Category.assoc]
+  simp only [T', A1, M, Functor.map_comp, Category.assoc]
 
 end TwistProof
 end AbelianPetri

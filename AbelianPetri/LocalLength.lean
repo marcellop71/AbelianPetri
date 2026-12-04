@@ -60,11 +60,11 @@ theorem localLengthOne_of {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVarie
     (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L] : LocalLengthOne L := by
   intro _ w₁ w₂ c x' hw₁ hw₂ hcl hx hlen
   classical
-  letI : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
-  haveI : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
-  haveI : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
+  let : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
+  have : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
+  have : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
     RingHom.smooth_algebraMap.1 (CharZeroBertini.smooth_chartRingHom _ c.U)
-  haveI : IsNoetherianRing Γ(c.U.toScheme, ⊤) := Algebra.FiniteType.isNoetherianRing ℂ _
+  have : IsNoetherianRing Γ(c.U.toScheme, ⊤) := Algebra.FiniteType.isNoetherianRing ℂ _
   apply exists_uniform
   -- the stalk ideal of the meet is maximal
   have hmax : (IdealSheafData.stalk (meet L w₁ w₂) (c.U.ι x')).IsMaximal := by
@@ -94,9 +94,9 @@ theorem localLengthOne_of {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVarie
   rw [hstalk] at hmax'
   have hJ := IsLocalRing.eq_maximalIdeal hmax'
   -- the localization
-  letI := TopCat.Presheaf.algebra_section_stalk c.U.toScheme.presheaf
+  let := TopCat.Presheaf.algebra_section_stalk c.U.toScheme.presheaf
     (⟨x', trivial⟩ : (⊤ : c.U.toScheme.Opens))
-  haveI hloc := (isAffineOpen_top c.U.toScheme).isLocalization_stalk ⟨x', trivial⟩
+  have hloc := (isAffineOpen_top c.U.toScheme).isLocalization_stalk ⟨x', trivial⟩
   have hPI : ((isAffineOpen_top c.U.toScheme).primeIdealOf ⟨x', trivial⟩).asIdeal =
       (c.U.toScheme.toSpecΓ x').asIdeal := by
     rw [IsAffineOpen.primeIdealOf, IsAffineOpen.isoSpec_hom, Scheme.Opens.toSpecΓ_top]

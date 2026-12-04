@@ -179,6 +179,7 @@ theorem sardStepFor_sup (hlin : SardLinear X L n) (htriv : TrivialExtends X L) :
   · exact htriv t v hv D
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 set_option synthInstance.maxHeartbeats 400000 in
 /-- **Corollario 1.9 for a class `V`** (same proof as `corollary19_of`). -/
 theorem corollary19_of_for [IsIntegral X.left] [IsProper X.hom] (V : DeformationClass X L)
@@ -193,13 +194,13 @@ theorem corollary19_of_for [IsIntegral X.left] [IsProper X.hom] (V : Deformation
     obtain ⟨_, s, hs⟩ := lmGeneration X L t D hD
     obtain ⟨c, d, hex, hw⟩ := hp t D K hK hD h2D hdeg s hs
     have hinj := hδ t D K hK hD h2D hdeg s hs c d hex
-    letI := Stacks.Zeta.ffAlg (curveOf X L t)
+    let := Stacks.Zeta.ffAlg (curveOf X L t)
     obtain ⟨w, hw0⟩ := exists_ker_ne_zero hni
     have hδw : c.delta d w ≠ 0 := fun h => hw0 (hinj (h.trans (c.delta d).map_zero.symm))
     obtain ⟨v, hV, hv⟩ := hw w hδw
     exact hv (hall v hV)
   · unfold FailureDense at hd
-    push_neg at hd
+    push Not at hd
     obtain ⟨Q, hQv, hQ⟩ := hd
     refine ⟨b, Q₀ * Q, h1, h2, mul_ne_zero hQ₀ hQ, fun c hc => ?_⟩
     rw [map_mul] at hc
@@ -222,7 +223,7 @@ theorem pareschi18For_of_normalSpan (h : Pareschi18NormalSpan X L n) :
   obtain ⟨c, d, α, deform, hex, h18, hspan⟩ := h t D K hK hD h2 hdeg s hs
   refine ⟨c, d, hex, fun w hw => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   -- every `deform u` with `u` in the spanning set extends, so `ν u (δ w) = 0` there
   have hzero : ∀ u, nu L t α u (c.delta d w) = 0 := by
     refine eq_zero_of_span_top hspan
@@ -247,6 +248,7 @@ theorem corollary19_of_normal [IsIntegral X.left] [IsProper X.hom]
 
 /-! ### Density: finitely many strata -/
 
+set_option linter.unusedFintypeInType false in
 /-- **Pigeonhole for Zariski density**: if a finite union is dense (no nonzero polynomial vanishes
 on it), one of the pieces is. -/
 theorem exists_dense_of_iUnion {m : ℕ} {ι : Type*} [Fintype ι] (S : ι → Set (Fin m → ℂ))
@@ -254,7 +256,7 @@ theorem exists_dense_of_iUnion {m : ℕ} {ι : Type*} [Fintype ι] (S : ι → S
     ∃ i, ∀ Q : MvPolynomial (Fin m) ℂ, (∀ c ∈ S i, MvPolynomial.eval c Q = 0) → Q = 0 := by
   classical
   by_contra hne
-  push_neg at hne
+  push Not at hne
   choose Q hQ hQ0 using hne
   apply Finset.prod_ne_zero_iff.2 (fun i _ => hQ0 i) (h (∏ i, Q i) fun c hc => ?_)
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hc
@@ -325,7 +327,8 @@ theorem dualNumber_prime_eq (p : Ideal (DualNumber ℂ)) [hp : p.IsPrime] :
     exact hp.mem_or_mem (hsq ▸ p.zero_mem) |>.elim id id
 
 instance : Subsingleton (PrimeSpectrum (DualNumber ℂ)) :=
-  ⟨fun x y => PrimeSpectrum.ext (by rw [dualNumber_prime_eq x.asIdeal, dualNumber_prime_eq y.asIdeal])⟩
+  ⟨fun x y => PrimeSpectrum.ext
+    (by rw [dualNumber_prime_eq x.asIdeal, dualNumber_prime_eq y.asIdeal])⟩
 
 instance : Subsingleton (Spec (.of (DualNumber ℂ))) :=
   inferInstanceAs (Subsingleton (PrimeSpectrum (DualNumber ℂ)))
@@ -339,10 +342,10 @@ theorem exists_dual_lift {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
     (h : (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom.comp φξ = φv.comp f) :
     ∃ ψ : B →+* DualNumber ℂ, ψ.comp f = φξ ∧
       (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom.comp ψ = φv := by
-  letI : Algebra A B := f.toAlgebra
-  letI : Algebra A (DualNumber ℂ) := φξ.toAlgebra
-  letI : Algebra A ℂ := ((TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom.comp φξ).toAlgebra
-  haveI : Algebra.FormallySmooth A B := hf
+  let : Algebra A B := f.toAlgebra
+  let : Algebra A (DualNumber ℂ) := φξ.toAlgebra
+  let : Algebra A ℂ := ((TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom.comp φξ).toAlgebra
+  have : Algebra.FormallySmooth A B := hf
   let g : DualNumber ℂ →ₐ[A] ℂ :=
     { (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom with commutes' := fun _ => rfl }
   let φ : B →ₐ[A] ℂ := { φv with commutes' := fun a => (RingHom.congr_fun h a).symm }
@@ -364,6 +367,7 @@ theorem exists_dual_lift {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
     exact this
 
 set_option maxHeartbeats 400000 in
+-- the elaboration of this proof is long
 /-- **Infinitesimal lifting at a smooth point** (`LiftAtSmoothPoint`, stated inline). -/
 theorem liftsAt_of_smoothLocus {V Y : Scheme.{0}} (q : V ⟶ Y) [LocallyOfFinitePresentation q]
     (v : Spec (.of ℂ) ⟶ V) (hv : ∀ x, v x ∈ q.smoothLocus)
@@ -453,8 +457,8 @@ def ExistsBNFamily : Prop := ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b �
 theorem sardLinear_of_family (hF : ExistsBNFamily X L n) (hS : SardLift) : SardLinear X L n := by
   intro b hb hd
   obtain ⟨F⟩ := hF b hb
-  haveI := F.ft
-  haveI := F.qc
+  have := F.ft
+  have := F.qc
   obtain ⟨c, w, hws, hwp, hl⟩ := hS n F.W F.s F.p F.hover fun Q hQ =>
     hd Q fun c hc => hQ c (F.cover c hc)
   exact ⟨_, F.realize c w hws hwp hl⟩

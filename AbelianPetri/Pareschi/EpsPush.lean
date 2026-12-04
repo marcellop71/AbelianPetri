@@ -52,6 +52,8 @@ variable [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curve
   (D : Stacks.Zeta.ClosedPoint
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ)
 
+omit [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem j_ι_fst : (v.j ≫ v.ι) ≫ pullback.fst X.hom dualStructure = curveι L t := by
   rw [Category.assoc]; exact v.compat
 
@@ -76,15 +78,17 @@ noncomputable def qX : (F v).obj Aε ⟶ pushedLineBundle L t D :=
   (F v).map (π1 (gε v) Aε ≫ (e1 v Aε).hom) ≫ (cX v Aε D e).hom
 
 theorem mX_qX : mX v Aε D e ≫ qX v Aε D e = 0 := by
-  simp only [mX, qX, Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id_assoc,
+  simp only [mX, qX, Category.assoc, ← Functor.map_comp_assoc, 
     reassoc_of% (mulMap_π1 (gε v) Aε), zero_comp, Functor.map_zero, comp_zero]
 
+omit [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- `0 → A_ε/εA_ε →(ε·) A_ε → A_ε/εA_ε` is exact. -/
 theorem exact_mulMap [Flat (gε v)]
     [Stacks.SheafOfModules.IsInvertible v.Z.presheaf v.Z.ringCatSheaf.property Aε] :
     Mono (mulMap (gε v) Aε) ∧
       (ShortComplex.mk (mulMap (gε v) Aε) (π1 (gε v) Aε) (mulMap_π1 _ _)).Exact := by
-  haveI := isIso_mulK (gε v) Aε
+  have := isIso_mulK (gε v) Aε
   have hk : mulMap (gε v) Aε = mulK (gε v) Aε ≫ kernel.ι (C := v.Z.Modules) (π1 (gε v) Aε) :=
     (kernel.lift_ι _ _ _).symm
   refine ⟨by rw [hk]; infer_instance, ?_⟩
@@ -105,8 +109,8 @@ theorem mono_exact [Flat (gε v)]
   · simp only [mX, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.refl_hom,
       Category.comp_id, ShortComplex.map_f, Category.assoc, Functor.map_comp]
   · simp only [qX, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.refl_hom,
-      Category.id_comp, ShortComplex.map_g, Category.assoc, Functor.map_comp,
-      Iso.hom_inv_id_assoc, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id, Category.comp_id]
+      Category.id_comp, ShortComplex.map_g, Category.assoc, 
+      Iso.hom_inv_id_assoc, ← Functor.map_comp, Iso.hom_inv_id, Category.comp_id]
 
 /-- **The sections lift through `q`.** -/
 theorem surjective_h0_qX (hA : Stacks.Ample.IsInvertibleModule v.Z Aε)

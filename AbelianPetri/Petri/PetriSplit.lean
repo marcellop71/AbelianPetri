@@ -25,8 +25,6 @@ import AbelianPetri.Petri.PetriPairing
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 
@@ -66,12 +64,12 @@ theorem petriMap_injective_iff_tensorPairing_of_class (L N : C.Modules)
     (h2 : Stacks.SheafOfModules.picardClass C.sheaf.obj C.ringCatSheaf.property N hN =
       divisorClass g (K - D)) :
     Function.Injective (petriMap g D K) ↔ TensorPairingInjective g L N := by
-  letI := ffAlg g
+  let := ffAlg g
   have : IsIntegral C := inferInstance
-  haveI : FiniteDimensional ℂ (rrSpace g D) := rrSpaceFinite g D
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
+  have : FiniteDimensional ℂ (rrSpace g D) := rrSpaceFinite g D
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property N :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property N :=
     hN.toAlgebraicGeometry
   obtain ⟨s, hs, f, hf, hD⟩ := exists_frame_of_class g L hL D h1
   obtain ⟨t, ht, f', hf', hE⟩ := exists_frame_of_class g N hN (K - D) h2
@@ -181,7 +179,8 @@ def PetriTensorModel : Prop :=
               [IsLocallyNoetherian
                 (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme]
               (hM : Stacks.SheafOfModules.IsInvertible
-                (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.sheaf.obj
+                (Stacks.RegularSectionSequence.zeroScheme X.left L
+                    (comb X L b c)).subscheme.sheaf.obj
                 (Stacks.RegularSectionSequence.zeroScheme X.left L
                   (comb X L b c)).subscheme.ringCatSheaf.property
                 ((Scheme.Modules.pullback (curveι L (comb X L b c))).obj L)),

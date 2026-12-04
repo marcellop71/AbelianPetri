@@ -40,7 +40,8 @@ noncomputable abbrev strict (X : Scheme.{0}) : MonoidalCategory X.Modules :=
   Stacks.AlgebraicGeometry.PullbackSectionMul.schemeTensorStrict X
 
 theorem rightUnitor_inv_eq (X : Scheme.{0}) (M : X.Modules) :
-    (ρ_ M).inv = (@MonoidalCategoryStruct.rightUnitor _ _ (strict X).toMonoidalCategoryStruct M).inv :=
+    (ρ_ M).inv = (@MonoidalCategoryStruct.rightUnitor _ _ (strict X).toMonoidalCategoryStruct
+        M).inv :=
   congrArg Iso.inv (Stacks.AlgebraicGeometry.PullbackSectionMul.tensorProductRightUnitor_eq X M)
 
 theorem whiskerLeft_eq (X : Scheme.{0}) (M : X.Modules) {N N' : X.Modules} (g : N ⟶ N') :

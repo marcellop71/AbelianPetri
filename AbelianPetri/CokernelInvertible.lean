@@ -8,7 +8,8 @@ import AbelianPetri.SardDecomposition
 /-!
 # The sheaf `N` on the curve is invertible
 
-If `i_*N ≅ coker(𝒪^h → E_{C,A})`, then `N` is invertible (`isInvertible_of_pushforward_iso_cokernel`):
+If `i_*N ≅ coker(𝒪^h → E_{C,A})`, then `N` is invertible
+(`isInvertible_of_pushforward_iso_cokernel`):
 stalkwise `coker ι` is `𝒪_X/(f)` (`nonempty_stalk_cokernel_lmIota`, through
 `exists_cokernel_transpose`: for `0 → K → P → R/(f) → 0` over a local ring, `P` projective, `f` a
 nonzerodivisor, `K^∨ ↠ R/(f)` with kernel the image of `P^∨`), so `N_z ≅ 𝒪_{C,z}`
@@ -17,8 +18,6 @@ of `CokernelClass` is the class (`CokernelClassInv`). `SurfaceBackground57`, `ma
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-
-set_option synthInstance.maxHeartbeats 200000
 
 namespace AbelianPetri
 namespace CanSeq
@@ -77,7 +76,8 @@ theorem exists_cokernel_transpose {R : Type*} [CommRing R] [IsLocalRing R] {K P 
       have h1 : l p₀ ∈ IsLocalRing.maximalIdeal R := hn
       obtain ⟨c, hc⟩ := (hq0 (l p₀ - 1)).1 (by rw [map_sub, hl']; exact sub_eq_zero.2 hp₀)
       have : (1 : R) = l p₀ - f * c := by rw [← hc]; ring
-      exact (IsLocalRing.maximalIdeal R).ne_top_iff_one.1 (IsLocalRing.maximalIdeal.isMaximal R).ne_top
+      exact (IsLocalRing.maximalIdeal R).ne_top_iff_one.1
+          (IsLocalRing.maximalIdeal.isMaximal R).ne_top
         (this ▸ Ideal.sub_mem _ h1 (Ideal.mul_mem_right _ _ hfm))
     obtain ⟨u, hu⟩ := hu
     let p : P := (↑u⁻¹ : R) • p₀
@@ -89,7 +89,8 @@ theorem exists_cokernel_transpose {R : Type*} [CommRing R] [IsLocalRing R] {K P 
     let k₀ : K := J.symm ⟨f • p, hfp⟩
     have hk₀ : j k₀ = f • p := by
       have := LinearEquiv.ofInjective_apply (h := hj) j k₀
-      rw [show LinearEquiv.ofInjective j hj k₀ = J k₀ from rfl, LinearEquiv.apply_symm_apply] at this
+      rw [show LinearEquiv.ofInjective j hj k₀ =
+          J k₀ from rfl, LinearEquiv.apply_symm_apply] at this
       exact this.symm
     -- `δ k = l (j k) / f`
     have hδ : ∀ k : K, ∃ c, l (j k) = f * c := fun k => by
@@ -233,7 +234,8 @@ theorem nonempty_stalk_cokernel_lmIota {X : Over (Spec (.of ℂ))} [IsIntegral X
   have hnat : ∀ ψ',
       stalkHom (dualMap kι) x (dT.symm ψ') = dK.symm (Module.Dual.transpose jP ψ') :=
     fun ψ' => dualStalkEquiv_stalkHom_dualMap_symm kι x ψ'
-  have hΘk : LinearMap.ker Θ = LinearMap.range (Module.Dual.transpose (R := X.left.presheaf.stalk x) jP) := by
+  have hΘk : LinearMap.ker Θ = LinearMap.range
+      (Module.Dual.transpose (R := X.left.presheaf.stalk x) jP) := by
     ext ψ
     rw [LinearMap.mem_ker, LinearMap.mem_range]
     constructor

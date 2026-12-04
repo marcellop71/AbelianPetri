@@ -27,7 +27,7 @@ COMMIT = git("rev-parse", "HEAD")
 SHORT = COMMIT[:7]
 
 # ---------------------------------------------------------------- Lean index
-DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec|unsafe)\s+)*"
+DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|nonrec|unsafe|public|meta)\s+)*"
                   r"(theorem|lemma|def|abbrev|structure|class|instance|inductive)\s+([^\s:({\[]+)")
 
 def index_lean():
@@ -37,7 +37,12 @@ def index_lean():
         rel = os.path.relpath(f, ROOT)
         lines = open(f, encoding="utf-8").read().split("\n")
         stack = []                       # (kind, name)
+        depth = 0                        # inside a (doc) comment
         for i, l in enumerate(lines):
+            was = depth
+            depth = max(0, depth + l.count("/-") - l.count("-/"))
+            if was:
+                continue
             m = re.match(r"^(namespace|section)\s*([\w.'«»]*)", l)
             if m and (m.group(1) == "namespace" or l.strip() == "section" or m.group(2)):
                 stack.append((m.group(1), m.group(2)))
@@ -118,7 +123,7 @@ def inline(text):
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, text)
     parts = TOK.split(text)
     out = []
-    bold = ital = False
+    bold = ital = quote = False
     for k, p in enumerate(parts):
         if k % 2:
             if p.startswith("$$"):
@@ -141,6 +146,8 @@ def inline(text):
                 else:
                     k2 = p.index("]{", i) if p.startswith("\x00hyperref", i) else p.index("}{", i)
                     buf += "\\" + p[j:k2 + 2]; i = k2 + 2
+            elif p[i] == '"':
+                buf += "''" if quote else "``"; quote = not quote; i += 1
             else:
                 buf += SPECIAL.get(p[i], p[i]); i += 1
         out.append(buf)
@@ -162,7 +169,10 @@ def split_row(row):
 def table(rows):
     head = split_row(rows[0]); body = [split_row(r) for r in rows[2:]]
     n = len(head)
-    widths = {2: [0.40, 0.54], 3: [0.36, 0.38, 0.18]}.get(n, [0.94 / n] * n)
+    # column widths from the content: proportional to the square root of the longest cell
+    longest = [max([len(r[k]) if k < len(r) else 0 for r in body + [head]] + [6]) for k in range(n)]
+    w = [min(x, 400) ** 0.5 for x in longest]
+    widths = [(0.97 - 0.03 * n) * x / sum(w) for x in w]
     spec = "".join(">{\\raggedright\\arraybackslash}p{%.2f\\linewidth}" % w for w in widths)
     o = ["{\\small\\begin{longtable}{" + spec + "}", "\\toprule",
          " & ".join("\\textbf{" + inline(c) + "}" for c in head) + " \\\\", "\\midrule", "\\endhead"]
@@ -361,19 +371,49 @@ above. Where the prose and the Lean text differ, the Lean text is what has been 
 
 \section*{What this is}
 
-AbelianPetri is a Lean~4 formalization of the theorem of M.~Paris, \emph{La proprietà di Petri per
-curve su superfici abeliane} (PhD thesis, Roma, 2000): on a complex abelian surface $X$ with
-$\mathrm{NS}(X) = \mathbb{Z}\,c_1(H)$ of type $(1,n)$, $n \ge 2$, no smooth curve of $|H|$ carries
-a $g^r_d$ with $\rho < -r(r+2)$, and on the generic curve of $|H|$ the Petri map is injective in
-every degree $d \ne g-1$. The statement is
-\href{%(repo)s/blob/%(commit)s/AbelianPetri/Statement.lean}{\code{AbelianPetri.MainTheorem}} and its
-proof \href{%(repo)s/blob/%(commit)s/AbelianPetri/Petri/MainProof.lean}{\code{AbelianPetri.mainTheorem}}.
+The algebraic geometry of a first graduate course is still thinly represented in proof
+assistants. Schemes, sheaves of modules and many properties of morphisms are in Mathlib; the
+classical theory built on them, of curves, surfaces and abelian varieties, mostly is not. This
+guide lists what one library adds: %(n)d classical results, naming %(m)d Lean declarations, on
+surfaces, abelian varieties, curves and families, each in ordinary notation next to its Lean
+text. It is written for algebraic geometers who want to know what is available in Lean today,
+and in what form.
 
-The proof assumes none of the results it cites, so a good deal of classical algebraic geometry
-had to be proved on the way: on surfaces, on abelian varieties, on curves, and on families. This
-guide lists those results, %(n)d entries naming %(m)d Lean declarations, for readers who want to
-know what is available in Lean and in what form. The main theorem and the steps that only serve
-its proof are not listed.
+\paragraph{The occasion.} The results were proved on the way to a theorem on the Petri property
+for curves on abelian surfaces (M.~Paris, PhD thesis, Roma, 2000;
+\href{%(repo)s/blob/%(commit)s/AbelianPetri/Statement.lean}{\code{AbelianPetri.MainTheorem}},
+proved as \href{%(repo)s/blob/%(commit)s/AbelianPetri/Petri/MainProof.lean}{\code{mainTheorem}}).
+That theorem is of specialised interest and is not the subject here. It was a good excuse: its
+proof passes through the Lazarsfeld--Mukai bundle and Bogomolov's inequality, the group $K(L)$
+and Mumford's vanishing, Bertini's theorem, first-order deformations, and the Brill--Noether
+strata of a linear system; and since the formal proof assumes none of the results it cites, each
+of these had to be proved. The steps that only serve that proof are not listed.
+
+\paragraph{Other formalizations.} This library stands on others, and is one of several recent
+efforts. The list is a snapshot of December 2026 and surely incomplete.
+\begin{itemize}
+\item \href{https://github.com/leanprover-community/mathlib4}{Mathlib}: schemes and their
+  morphisms, sheaves of modules, and the group law on Weierstrass elliptic curves
+  (\href{https://arxiv.org/abs/2302.10640}{Angdinata--Xu}).
+\item \href{https://github.com/AxiomMath/Stacks}{Axiom's formalization of the Stacks Project}
+  (November 2026), on which this library is built: it supplies, among much else, cohomology of
+  sheaves, Serre duality, Riemann--Roch for curves, ample sheaves, the Picard group and abelian
+  varieties. On top of it Axiom formalized
+  \href{https://github.com/AxiomMath/MMP}{the minimal model program in dimension at most four}
+  and \href{https://github.com/AxiomMath/Mordell}{Faltings' theorem}; this library uses both,
+  for the Hodge decomposition in degree one and for $\mathrm{Pic}^0$ of an abelian variety.
+\item Fermat's Last Theorem: the
+  \href{https://imperialcollegelondon.github.io/FLT}{Imperial College project} led by K.~Buzzard,
+  and \href{https://www.anthropic.com/research/formalizing-fermats-last-theorem}{a complete proof
+  produced by Anthropic's Claude}.
+\item Smaller projects on single topics, for instance
+  \href{https://cguth7.github.io/projects/roch-riemann/}{Riemann's inequality for curves through
+  function fields} and
+  \href{https://github.com/AxelDlv00/LeanAlgebraicGeometry}{the Jacobian of a curve}.
+\end{itemize}
+A search at the time of writing found no other formalization of Bogomolov's inequality, of the
+vanishing theorems and the group $K(L)$ on an abelian variety, or of statements of
+Brill--Noether--Petri type; corrections are welcome.
 
 \paragraph{How to read an entry.} Each entry has a title and
 

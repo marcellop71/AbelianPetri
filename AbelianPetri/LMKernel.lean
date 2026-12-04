@@ -95,7 +95,8 @@ theorem lmConstruction_of (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVarie
   have hKc : (lmDual _ s).IsCoherent :=
     @SheafOfModules.kernel_isCoherent _ _ _ _ _ hT hM (evalMap _ s)
   let S : ShortComplex X.left.Modules :=
-    ShortComplex.mk (kernel.ι (evalMap (pushedLineBundle L t D) s)) (evalMap (pushedLineBundle L t D) s)
+    ShortComplex.mk (kernel.ι (evalMap (pushedLineBundle L t D) s))
+      (evalMap (pushedLineBundle L t D) s)
       (kernel.condition (evalMap (pushedLineBundle L t D) s))
   have hmono : Mono (kernel.ι (evalMap (pushedLineBundle L t D) s)) := equalizer.ι_mono
   have hS : S.ShortExact := ShortComplex.ShortExact.mk' (ShortComplex.exact_kernel _)

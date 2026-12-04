@@ -60,7 +60,8 @@ theorem chiOn_tensor_sub_on_curve {Z : Scheme.{0}} (g : Z ⟶ Spec (.of ℂ)) [I
 
 /-- `A ⊗ B`. -/
 noncomputable abbrev tens (Y : Scheme.{0}) (A B : Y.Modules) : Y.Modules :=
-  ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj A).obj B
+  ((Stacks.SheafOfModules.Tensor.sheafTensor
+      ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj A).obj B
 
 /-- `χ(W ⊗ i_* G) = χ(Z, G ⊗ i^* W)` (projection formula), in `chiOn` form. -/
 theorem chiOn_tensor_pushforward {Y Z : Scheme.{0}} (f : Y ⟶ Spec (.of ℂ)) [IsProper f]
@@ -241,9 +242,11 @@ theorem chi_secondDiff (hdim : topologicalKrullDim X.left = 2) (L : X.left.Modul
   obtain ⟨_, hS1⟩ := AlgebraicGeometry.shortExact_zeroScheme_of_isRegularSection X.left L s hs
   let : MonoidalCategory X.left.Modules :=
     Stacks.SheafOfModules.sheafTensorMonoidal X.left.sheaf.obj X.left.ringCatSheaf.property
-  obtain ⟨f2, g2, w2, hS2⟩ := AlgebraicGeometry.exists_shortExact_zeroScheme_unit_of_isRegularSection
+  obtain ⟨f2, g2, w2, hS2⟩ :=
+      AlgebraicGeometry.exists_shortExact_zeroScheme_unit_of_isRegularSection
     X.left L s hs (invL X L)
-    (Stacks.SheafOfModules.Invertible.tensorPowerSuccIso X.left.presheaf X.left.ringCatSheaf.2 L (-1) ≪≫
+    (Stacks.SheafOfModules.Invertible.tensorPowerSuccIso X.left.presheaf X.left.ringCatSheaf.2 L
+        (-1) ≪≫
       Stacks.SheafOfModules.Invertible.tensorPowerReindex X.left.presheaf X.left.ringCatSheaf.2 L
         (by norm_num : (-1 : ℤ) + 1 = 0))
   have key := chiOn_secondDiff X.hom

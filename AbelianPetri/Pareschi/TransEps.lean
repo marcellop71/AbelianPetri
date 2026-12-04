@@ -66,22 +66,24 @@ def TranslationTwist (ξ : TangentVector X) : Prop :=
 theorem neg_exact {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] {A B C : 𝒜} (m : A ⟶ B) (q : B ⟶ C)
     (h0 : m ≫ q = 0) (h : (ShortComplex.mk m q h0).Exact)
     (h0' : m ≫ (-q) = 0) : (ShortComplex.mk m (-q) h0').Exact := by
-  haveI : Mono (-𝟙 C) := ⟨fun g k hgk => by
+  have : Mono (-𝟙 C) := ⟨fun g k hgk => by
     simpa [Preadditive.comp_neg] using congrArg (· ≫ (-𝟙 C)) hgk⟩
   let φ : ShortComplex.mk m q h0 ⟶ ShortComplex.mk m (-q) h0' :=
     { τ₁ := 𝟙 _, τ₂ := 𝟙 _, τ₃ := -𝟙 _, comm₁₂ := by simp, comm₂₃ := by simp }
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).mp h
 
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] [Flat X.hom]
+    [LocallyOfFinitePresentation X.hom] [IsIntegral X.left] hN in
 /-- **`TranslationEpsSplit (nTrans L t)` from `TranslationTwist`.** -/
 theorem translationEpsSplit_of (hT : ∀ ξ, TranslationTwist L t D ξ) :
     TranslationEpsSplit L t D s (nTrans L t) := by
   intro ξ hext σ hσ
   obtain ⟨Aε, hA, ⟨e⟩, hrank⟩ := hext
-  haveI : Aε.IsQuasicoherent :=
+  have : Aε.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule Aε
-  haveI : Stacks.SheafOfModules.IsInvertible (translationDeform L t ξ).Z.presheaf
+  have : Stacks.SheafOfModules.IsInvertible (translationDeform L t ξ).Z.presheaf
       (translationDeform L t ξ).Z.ringCatSheaf.property Aε := hA
-  haveI : Flat (gε (translationDeform L t ξ)) := (translationDeform L t ξ).flat
+  have : Flat (gε (translationDeform L t ξ)) := (translationDeform L t ξ).flat
   obtain ⟨hm, hex⟩ := mono_exact (translationDeform L t ξ) Aε D e
   obtain ⟨sε, hsε⟩ : ∃ sε : (evSeq L t D s).X₂ ⟶ (F (translationDeform L t ξ)).obj Aε,
       sε ≫ qX (translationDeform L t ξ) Aε D e = (evSeq L t D s).g :=

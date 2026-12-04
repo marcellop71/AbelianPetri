@@ -24,8 +24,6 @@ import AbelianPetri.Petri.PetriAssemble
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct Matrix
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 
@@ -103,11 +101,11 @@ theorem petriKernelPairing_of_general [Stacks.Ample.IsInvertibleModule X.left L]
     (hK : KernelMulModelHolds) (hB : ComplementFamily X L n) : PetriKernelPairing X L n := by
   intro b r d A x
   obtain ⟨ℬ, hℬinv, hcomp⟩ := hB b d A
-  haveI := A.proper
-  haveI := A.flat
-  haveI := A.inv
-  haveI : LocallyOfFiniteType A.s := A.ft
-  haveI : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
+  have := A.proper
+  have := A.flat
+  have := A.inv
+  have : LocallyOfFiniteType A.s := A.ft
+  have : IsLocallyNoetherian A.W := LocallyOfFiniteType.isLocallyNoetherian A.s
   obtain ⟨A', _, U, _, hx, a₁, β₁, a₂, β₂, a₃, D₁, D₂, μ, hadd, hsmul, hnat, hfib⟩ :=
     hK (pullback.snd (univQ b) A.p) A.𝒜 ℬ x
   refine ⟨A', inferInstance, U, inferInstance, hx, a₁, β₁, a₂, β₂, a₃, D₁, D₂, μ, hadd, hsmul,

@@ -16,8 +16,10 @@ geometric statement, `SimpleBasePoints X L`: the base points of `|L|` are closed
 each of them some section is not in `m²` (read on the trivializing charts).
 
 * Ring level (`AbelianPetri.SimpleBertini`):
-  - `exists_residue`: Nullstellensatz, `A/m ≅ k` for `A` of finite type over `k` algebraically closed.
-  - `eq_map_C_of_disjoint`: a prime of `A[x]` over the generic point of `k[x]` containing `m[x]` is `m[x]`.
+  - `exists_residue`: Nullstellensatz, `A/m ≅ k` for `A` of finite type over `k` algebraically
+    closed.
+  - `eq_map_C_of_disjoint`: a prime of `A[x]` over the generic point of `k[x]` containing `m[x]` is
+    `m[x]`.
   - `mul_notMem_map_C_sq`: the tangent computation `s·∑ xᵢfᵢ ∉ m²[x]` (via a map `A → k[ε]`
     built from a functional on `m/m²`).
   - `isRegularLocalRing_ulq_atPrime`: `A[x]/(∑ xᵢfᵢ)` is regular along the generic fibre
@@ -49,8 +51,8 @@ variable {k : Type u} [Field k] {A : Type u} [CommRing A] [Algebra k A]
 has residue field `k`, through a ring map `r : A → k` with `a - r a ∈ m`. -/
 theorem exists_residue [IsAlgClosed k] [Algebra.FiniteType k A] (m : Ideal A) [m.IsMaximal] :
     ∃ r : A →+* k, (∀ a, a - algebraMap k A (r a) ∈ m) ∧ (∀ a, r a = 0 ↔ a ∈ m) := by
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
-  haveI : Module.Finite k (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
+  have : Module.Finite k (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
   have hsurj : Function.Surjective (algebraMap k (A ⧸ m)) := by
     intro y
     have hy : IsIntegral k y := Algebra.IsIntegral.isIntegral y
@@ -212,7 +214,7 @@ theorem mul_notMem_map_C_sq [IsAlgClosed k] [Algebra.FiniteType k A] (m : Ideal 
     rw [MvPolynomial.mem_map_C_iff]
     intro μ
     have := congrArg (fun p => p.coeff μ) h
-    rw [coeff_map, _root_.MvPolynomial.coeff_zero] at this
+    rw [coeff_map, AddMonoidAlgebra.coeff_zero] at this
     exact (hr0 _).1 this
   · have hev := congrArg (MvPolynomial.eval (Pi.single j (1 : k))) h
     simp only [ℓ, map_sum, map_mul, eval_C, eval_X, map_zero] at hev
@@ -277,11 +279,13 @@ theorem isRegularLocalRing_quotient_atPrime_iff' {R : Type u} [CommRing R] (f : 
     (Localization.AtPrime q)).toRingEquiv
   exact ⟨fun _ ↦ IsRegularLocalRing.of_ringEquiv e, fun _ ↦ IsRegularLocalRing.of_ringEquiv e.symm⟩
 
+set_option linter.unusedDecidableInType false in
 omit [Algebra k A] in
 theorem pderiv_universalLinearForm [DecidableEq ι] (f : ι → A) (j : ι) :
     _root_.MvPolynomial.pderiv j (Algebra.universalLinearForm f) = C (f j) := by
   simp [Algebra.universalLinearForm, Pi.single_apply]
 
+set_option linter.unusedDecidableInType false in
 /-- **Regularity of `H_univ` along the generic fibre, at simple base points.** `A` smooth over an
 algebraically closed `k`; the common zeros of the `fᵢ` are closed points, at each of which some
 `fᵢ ∉ m²`. Then `A[x]/(∑ xᵢfᵢ)` is regular at every prime meeting no nonzero element of
@@ -296,13 +300,13 @@ theorem isRegularLocalRing_ulq_atPrime [IsAlgClosed k] [Algebra.Smooth k A] [Dec
     IsRegularLocalRing (Localization.AtPrime Q) := by
   set F := Algebra.universalLinearForm f
   let Q' : Ideal (MvPolynomial ι A) := Q.comap (Ideal.Quotient.mk (Ideal.span {F}))
-  haveI hQ' : Q'.IsPrime := Ideal.IsPrime.comap _
+  have hQ' : Q'.IsPrime := Ideal.IsPrime.comap _
   have hFQ : F ∈ Q' := by
     change Ideal.Quotient.mk _ F ∈ Q
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self F)]
     exact Q.zero_mem
-  haveI : Algebra.Smooth k (MvPolynomial ι A) := Algebra.Smooth.comp k A _
-  haveI : IsRegularRing (MvPolynomial ι A) := Algebra.isRegularRing_of_smooth k _
+  have : Algebra.Smooth k (MvPolynomial ι A) := Algebra.Smooth.comp k A _
+  have : IsRegularRing (MvPolynomial ι A) := Algebra.isRegularRing_of_smooth k _
   have hx : algebraMap _ (Localization.AtPrime Q') F ∈ maximalIdeal (Localization.AtPrime Q') := by
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal Q']
     exact Ideal.mem_map_of_mem _ hFQ
@@ -316,8 +320,8 @@ theorem isRegularLocalRing_ulq_atPrime [IsAlgClosed k] [Algebra.Smooth k A] [Dec
       exact hj
     · push Not at h
       let p : Ideal A := Q'.comap C
-      haveI : p.IsPrime := Ideal.IsPrime.comap _
-      haveI hpm : p.IsMaximal := hcl p inferInstance h
+      have : p.IsPrime := Ideal.IsPrime.comap _
+      have hpm : p.IsMaximal := hcl p inferInstance h
       have hQeq : Q' = Ideal.map C p :=
         eq_map_C_of_disjoint (k := k) p Q' Ideal.map_comap_le (fun g hg hmem => hQ g hg hmem)
       obtain ⟨j, hj⟩ := hsq p hpm h
@@ -356,36 +360,36 @@ theorem exists_smooth_away_of_genericRegular {P T : Type u} [CommRing P] [IsDoma
   let M := Algebra.algebraMapSubmonoid T (nonZeroDivisors P)
   let F := FractionRing P
   let R := Localization M
-  letI : Algebra F R := localizationAlgebra (Rₘ := F) (Sₘ := R) (nonZeroDivisors P) T
-  haveI : IsScalarTower P F R := IsScalarTower.of_algebraMap_eq fun x => by
+  let : Algebra F R := localizationAlgebra (Rₘ := F) (Sₘ := R) (nonZeroDivisors P) T
+  have : IsScalarTower P F R := IsScalarTower.of_algebraMap_eq fun x => by
     rw [IsScalarTower.algebraMap_apply P T R x]
     exact (IsLocalization.map_eq (S := F) (Q := R) (T := M)
       (g := algebraMap P T) _ x).symm
-  haveI : Algebra.IsPushout P T F R :=
+  have : Algebra.IsPushout P T F R :=
     Algebra.isPushout_of_isLocalization (nonZeroDivisors P) F T R
-  haveI : IsNoetherianRing R := IsLocalization.isNoetherianRing M R inferInstance
-  haveI : IsRegularRing R := by
+  have : IsNoetherianRing R := IsLocalization.isNoetherianRing M R inferInstance
+  have : IsRegularRing R := by
     rw [isRegularRing_iff]
     intro P' hP'
     let Q := P'.comap (algebraMap T R)
-    haveI : Q.IsPrime := Ideal.IsPrime.comap _
+    have : Q.IsPrime := Ideal.IsPrime.comap _
     have hQ : ∀ s : P, s ≠ 0 → algebraMap P T s ∉ Q := by
       intro s hs hmem
       have hu : IsUnit (algebraMap T R (algebraMap P T s)) :=
         IsLocalization.map_units R
           (⟨algebraMap P T s, ⟨s, mem_nonZeroDivisors_of_ne_zero hs, rfl⟩⟩ : M)
       exact hP'.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
-    haveI := hT Q hQ
-    haveI : IsLocalization.AtPrime (Localization.AtPrime P') Q :=
+    have := hT Q hQ
+    have : IsLocalization.AtPrime (Localization.AtPrime P') Q :=
       IsLocalization.isLocalization_atPrime_localization_atPrime M P'
     exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv Q.primeCompl
       (Localization.AtPrime Q) (Localization.AtPrime P')).toRingEquiv
-  haveI : Algebra.FinitePresentation F R := by
-    haveI : Algebra.IsPushout P F T R := Algebra.IsPushout.symm inferInstance
+  have : Algebra.FinitePresentation F R := by
+    have : Algebra.IsPushout P F T R := Algebra.IsPushout.symm inferInstance
     exact Algebra.FinitePresentation.equiv (R := F)
       (A := TensorProduct P F T) (B := R)
       (Algebra.IsPushout.equiv P F T R)
-  haveI : Algebra.Smooth F R := Stacks.RingTheory.SmoothDescent.smooth_of_isRegularRing F R
+  have : Algebra.Smooth F R := Stacks.RingTheory.SmoothDescent.smooth_of_isRegularRing F R
   have hloc : Algebra.smoothLocus F R = Set.univ :=
     Algebra.smoothLocus_eq_univ_iff.2 inferInstance
   have hcomap := Algebra.smoothLocus_comap_of_isPushout P T F R
@@ -396,7 +400,7 @@ theorem exists_smooth_away_of_genericRegular {P T : Type u} [CommRing P] [IsDoma
     have hmem : (⟨Ideal.map (algebraMap T R) Q, hQ'⟩ : PrimeSpectrum R) ∈
         Algebra.smoothLocus F R := by rw [hloc]; trivial
     rw [← hcomap] at hmem
-    have heq := IsLocalization.comap_map_of_isPrime_disjoint M R hQ hd
+    have heq := IsLocalization.under_map_of_isPrime_disjoint M R hQ hd
     have hpt : (⟨Q, hQ⟩ : PrimeSpectrum T) =
         PrimeSpectrum.comap (algebraMap T R) ⟨_, hQ'⟩ := PrimeSpectrum.ext heq.symm
     rw [hpt]
@@ -458,15 +462,15 @@ theorem isRegularLocalRing_chart [Smooth D.toBase] [IsAlgClosed D.k]
     (hQ : ∀ s : Γ(D.parameterBase, ⊤), s ≠ 0 →
       (D.universalFamilyMap.appLE ⊤ (D.chartDivisorOpen c.U) le_top).hom s ∉ Q) :
     IsRegularLocalRing (Localization.AtPrime Q) := by
-  letI : Algebra D.k Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
-  haveI : Algebra.Smooth D.k Γ(c.U.toScheme, ⊤) :=
+  let : Algebra D.k Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
+  have : Algebra.Smooth D.k Γ(c.U.toScheme, ⊤) :=
     RingHom.smooth_algebraMap.1 (CharZeroBertini.smooth_chartRingHom D c.U)
   classical
   let e : Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) ≃+*
       CharZeroBertini.ULQ (D.chartEquationIndex c.U c.triv) := D.chartSubschemeΓEquiv c.U c.triv
   let Qs : Ideal (CharZeroBertini.ULQ (D.chartEquationIndex c.U c.triv)) :=
     Q.comap (e.symm : _ →+* _)
-  haveI : Qs.IsPrime := Ideal.IsPrime.comap _
+  have : Qs.IsPrime := Ideal.IsPrime.comap _
   have hQs : ∀ g : MvPolynomial D.basisIndex D.k, g ≠ 0 →
       Ideal.Quotient.mk _ (MvPolynomial.map (algebraMap D.k Γ(c.U.toScheme, ⊤)) g) ∉ Qs := by
     intro g hg hmem
@@ -480,12 +484,13 @@ theorem isRegularLocalRing_chart [Smooth D.toBase] [IsAlgClosed D.k]
       rw [Ne, map_eq_zero_iff _ D.parameterBaseΓEquiv.injective]
       exact hg
     apply hQ _ hne
-    have : e.symm (Ideal.Quotient.mk _ (MvPolynomial.map (FamilyDivisors.chartRingHom c.U) g)) ∈ Q :=
+    have : e.symm (Ideal.Quotient.mk _ (MvPolynomial.map (FamilyDivisors.chartRingHom c.U) g)) ∈
+        Q :=
       hmem
     have key := h2.symm.trans h1
     have key2 := (e.symm_apply_apply _).symm.trans (congrArg e.symm key)
     exact (congrArg (· ∈ Q) key2).mpr this
-  haveI hreg : IsRegularLocalRing (Localization.AtPrime Qs) :=
+  have hreg : IsRegularLocalRing (Localization.AtPrime Qs) :=
     isRegularLocalRing_ulq_atPrime (k := D.k) (D.chartEquationIndex c.U c.triv) (h c).1 (h c).2
       Qs hQs
   have hmap : Q.primeCompl.map (e : _ →* _) = Qs.primeCompl := by
@@ -506,16 +511,16 @@ theorem exists_basicOpen_subset_smoothLocus_of_simple [Smooth D.toBase] [CharZer
     ∃ d : Γ(D.parameterBase, ⊤), d ≠ 0 ∧
       (D.universalFamilyMap ⁻¹ᵁ D.parameterBase.basicOpen d : Set D.universalDivisorScheme) ⊆
         D.universalFamilyMap.smoothLocus := by
-  haveI := D.locallyOfFinitePresentation_universalFamilyMap
-  haveI : IsDomain Γ(D.parameterBase, ⊤) :=
+  have := D.locallyOfFinitePresentation_universalFamilyMap
+  have : IsDomain Γ(D.parameterBase, ⊤) :=
     Function.Injective.isDomain D.parameterBaseΓEquiv.symm.toRingHom
       D.parameterBaseΓEquiv.symm.injective
-  haveI : IsNoetherianRing Γ(D.parameterBase, ⊤) :=
+  have : IsNoetherianRing Γ(D.parameterBase, ⊤) :=
     isNoetherianRing_of_ringEquiv _ D.parameterBaseΓEquiv
-  haveI : CharZero Γ(D.parameterBase, ⊤) :=
+  have : CharZero Γ(D.parameterBase, ⊤) :=
     charZero_of_injective_ringHom (f := D.parameterBaseΓEquiv.toRingHom)
       D.parameterBaseΓEquiv.injective
-  haveI : CharZero (FractionRing Γ(D.parameterBase, ⊤)) :=
+  have : CharZero (FractionRing Γ(D.parameterBase, ⊤)) :=
     charZero_of_injective_ringHom (IsFractionRing.injective Γ(D.parameterBase, ⊤) _)
   have hs : ∀ c : D.Chart, ∃ s : Γ(D.parameterBase, ⊤), s ≠ 0 ∧
       ∀ (z : D.universalDivisorScheme) (hz : z ∈ D.chartDivisorOpen c.U),
@@ -523,13 +528,13 @@ theorem exists_basicOpen_subset_smoothLocus_of_simple [Smooth D.toBase] [CharZer
           z ∈ D.universalFamilyMap.smoothLocus := by
     intro c
     have hV := D.isAffineOpen_chartDivisorOpen c.U
-    letI : Algebra Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
+    let : Algebra Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
       (D.universalFamilyMap.appLE ⊤ (D.chartDivisorOpen c.U) le_top).hom.toAlgebra
-    haveI : Algebra.FinitePresentation Γ(D.parameterBase, ⊤)
+    have : Algebra.FinitePresentation Γ(D.parameterBase, ⊤)
         Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
       HasRingHomProperty.appLE @LocallyOfFinitePresentation D.universalFamilyMap inferInstance
         ⟨⊤, isAffineOpen_top _⟩ ⟨_, hV⟩ le_top
-    haveI : IsNoetherianRing Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
+    have : IsNoetherianRing Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) :=
       Algebra.FiniteType.isNoetherianRing Γ(D.parameterBase, ⊤) _
     obtain ⟨s, hs0, hs⟩ := exists_smooth_away_of_genericRegular (P := Γ(D.parameterBase, ⊤))
       (T := Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U))
@@ -547,7 +552,8 @@ theorem exists_basicOpen_subset_smoothLocus_of_simple [Smooth D.toBase] [CharZer
         (algebraMap Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s) :=
       (Scheme.Hom.mem_preimage _).2 (by rw [hV.fromSpec_primeIdealOf]; exact h1)
     have h2 := (congrArg (hV.primeIdealOf ⟨z, hz⟩ ∈ ·) (hV.fromSpec_preimage_basicOpen
-      (algebraMap Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s))).mp h3
+      (algebraMap Γ(D.parameterBase, ⊤) Γ(D.universalDivisorScheme, D.chartDivisorOpen c.U) s))).mp
+          h3
     exact h2 hmem
   classical
   choose s hs0 hs using hs
@@ -580,9 +586,9 @@ theorem forGeneral_smooth_of_simpleBasePoints [Smooth D.toBase] [CharZero D.k] [
         w = ∑ i, TensorProduct.tmul D.k (D.basis i) (a i) →
           Smooth ((D.specializedDivisor K a).subschemeι ≫ D.baseChangeToSpec K)) := by
   obtain ⟨d, hd0, hd⟩ := exists_basicOpen_subset_smoothLocus_of_simple D h
-  haveI := D.locallyOfFinitePresentation_universalFamilyMap
+  have := D.locallyOfFinitePresentation_universalFamilyMap
   refine D.smooth_specializedDivisor_forGeneral _ ?_ hd
-  haveI := D.isIntegral_parameterBase
+  have := D.isIntegral_parameterBase
   rw [Set.nonempty_iff_ne_empty]
   intro h'
   have hbot : D.parameterBase.basicOpen d = ⊥ :=
@@ -618,13 +624,13 @@ theorem smoothGenerically_of_simpleBasePoints (X : Over (Spec (.of ℂ))) [GrpOb
     [Stacks.Ample.IsInvertibleModule X.left L] (hamp : Scheme.Modules.IsAmple X.left L)
     (n : ℕ) (hn : 1 ≤ n) (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
     (h : SimpleBasePoints X L) : InfBN.SmoothGenerically X L n := by
-  haveI := GenericAlg.finiteDimensional_globalSections hn hh0
+  have := GenericAlg.finiteDimensional_globalSections hn hh0
   refine GenericAlg.genericSmoothCurve_of_genericSmoothMember X hdim L hamp n hn hh0 ?_
   refine GenericAlg.genericSmoothMember_of_forGeneral hn hh0 ?_
-  haveI : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
-  haveI : CompactSpace (GenericAlg.sectionsFamily X L).X :=
+  have : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
+  have : CompactSpace (GenericAlg.sectionsFamily X L).X :=
     QuasiCompact.compactSpace_of_compactSpace X.hom
-  haveI : IsAlgClosed (GenericAlg.sectionsFamily X L).k := Complex.isAlgClosed
+  have : IsAlgClosed (GenericAlg.sectionsFamily X L).k := Complex.isAlgClosed
   exact SimpleBertini.forGeneral_smooth_of_simpleBasePoints (GenericAlg.sectionsFamily X L) h
 
 /-- **`BertiniInput` from base-point-freeness for `n ≥ 3` and simple base points for `n = 2`.** -/

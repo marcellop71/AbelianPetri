@@ -18,8 +18,6 @@ import StacksFrontier.AlgebraicGeometry.Curves.DualizingInvertibleDimensionDuali
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Zeta TensorProduct
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 
 section Curve
@@ -27,6 +25,7 @@ section Curve
 variable {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ)) [IsProper g] [Smooth g] [IsCurve ℂ g]
   [IsLocallyNoetherian C]
 
+omit [IsLocallyNoetherian C] in
 /-- `ω_C` is invertible (Stacks spelling). -/
 theorem dualizing_isInvertible :
     Stacks.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
@@ -53,7 +52,8 @@ theorem isCanonicalDivisor_of_isDualizingDivisor {K : ClosedPoint C →₀ ℤ}
   have hdim1 : topologicalKrullDim C = 1 := IsCurve.topologicalKrullDim_eq_one (f := g)
   have : IsIso ((Scheme.ΓSpecIso (.of ℂ)).inv ≫ g.appTop) := isIso_globalSections_of_isAlgClosed ℂ g
   have hωag : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
-      (Stacks.Duality.dualizingSheafOverField g) := isInvertible_dualizingSheafOverField_of_isCurve g
+      (Stacks.Duality.dualizingSheafOverField g) := isInvertible_dualizingSheafOverField_of_isCurve
+      g
   have hω := dualizing_isInvertible g
   have hdω : Stacks.Picard.picardDegree g (topologicalKrullDim_le_one g) (divisorClass g K) =
       2 * (genus g : ℤ) - 2 := by
@@ -155,7 +155,7 @@ theorem petriMap_mem (D K : ClosedPoint C →₀ ℤ)
   | zero => rw [map_zero]; exact Submodule.zero_mem _
   | add a b ha hb => rw [map_add]; exact Submodule.add_mem _ ha hb
   | tmul x y =>
-    show petriMap g D K (x ⊗ₜ[ℂ] y) ∈ rrSpace g K
+    change petriMap g D K (x ⊗ₜ[ℂ] y) ∈ rrSpace g K
     rw [petriMap_tmul]
     by_cases hx : (x : C.functionField) = 0
     · rw [hx, zero_mul]; exact Submodule.zero_mem _

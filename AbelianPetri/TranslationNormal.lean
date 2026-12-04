@@ -48,7 +48,7 @@ theorem dualMap_id {A : Type} [CommRing A] : dualMap (RingHom.id A) = RingHom.id
 
 theorem dualMap_algebraMap {A B : Type} [CommRing A] [CommRing B] (φ : A →+* B) :
     (dualMap φ).comp (algebraMap A (DualNumber A)) = (algebraMap B (DualNumber B)).comp φ := by
-  ext x <;> first | rfl | simp [TrivSqZeroExt.algebraMap_eq_inl] <;> rfl
+  ext x <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 theorem fst_dualMap {A B : Type} [CommRing A] [CommRing B] (φ : A →+* B) :
     (TrivSqZeroExt.fstHom B B B).toRingHom.comp (dualMap φ) =
@@ -61,8 +61,7 @@ variable (X : Over (Spec (.of ℂ))) [GrpObj X] [LocallyOfFiniteType X.hom]
 
 omit [LocallyOfFiniteType X.hom] in
 theorem eta_comp : η[X].left ≫ X.hom = 𝟙 _ := by
-  have := Over.w η[X]
-  simpa using this
+  simp
 
 /-- The origin, as a closed point. -/
 noncomputable def originPt : closedPoints X.left :=
@@ -188,8 +187,9 @@ theorem rank_tangentVector :
 `κ(x₀)`-space (Stacks 0CBK, `finrank_dottedTangentArrow_of_smoothOfRelativeDimension`). -/
 theorem finrank_tangentVector [IsAbelianVariety ℂ X] (hdim : topologicalKrullDim X.left = 2) :
     Module.finrank ℂ (TangentVector X) = 2 := by
-  haveI := smoothOfRelativeDimension_two X hdim
-  have h := Scheme.Hom.finrank_dottedTangentArrow_of_smoothOfRelativeDimension X.hom 2 (originPt X).1
+  have := smoothOfRelativeDimension_two X hdim
+  have h :=
+    Scheme.Hom.finrank_dottedTangentArrow_of_smoothOfRelativeDimension X.hom 2 (originPt X).1
   rw [Module.finrank, rank_tangentVector]
   exact h
 
@@ -224,7 +224,8 @@ theorem unit_comp_map (f : A ⟶ B) (h : B ⟶ D) (M : D.Modules) (N : A.Modules
       (Scheme.Modules.pushforward (f ≫ h)).map ((Scheme.Modules.pullbackComp f h).inv.app M ≫ ψ) ≫
         (Scheme.Modules.pushforwardComp f h).inv.app N =
     (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app M ≫
-      (Scheme.Modules.pushforward h).map ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app _ ≫
+      (Scheme.Modules.pushforward h).map
+          ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app _ ≫
         (Scheme.Modules.pushforward f).map ψ) := by
   have hu := AlgebraicGeometry.pullbackComp_unit f h M
   have hn := (Scheme.Modules.pushforwardComp f h).hom.naturality ψ
@@ -389,11 +390,11 @@ theorem iNormal_scale (j : C ⟶ Y) (σ : Y ⟶ Y) (g : Y ⟶ X) (ιC : C ⟶ X)
     rw [tauN, Category.assoc, ← Functor.map_comp_assoc, this]
     erw [CategoryTheory.Functor.map_id, Category.id_comp]
     exact hι'
-  haveI : IsIso ((Scheme.Modules.pushforward j).map ((Scheme.Modules.pullbackComp j g).hom.app L ≫
+  have : IsIso ((Scheme.Modules.pushforward j).map ((Scheme.Modules.pullbackComp j g).hom.app L ≫
       (Scheme.Modules.pullbackCongr hg).hom.app L)) := by
     change IsIso ((Scheme.Modules.pushforward j).map Φ.hom)
     infer_instance
-  haveI : Epi (tauN j g ιC hg L) := by
+  have : Epi (tauN j g ιC hg L) := by
     unfold tauN
     exact epi_comp _ _
   let ρ := (Scheme.Modules.pullbackPushforwardAdjunction σ).unit.app
@@ -428,8 +429,7 @@ theorem iNormal_scale (j : C ⟶ Y) (σ : Y ⟶ Y) (g : Y ⟶ X) (ιC : C ⟶ X)
               (iN' ≫ (Stacks.RegularSequence.globalSmulCenter Y a).app _)).app ⊤ w =
       a • iN'.app ⊤ w' := by
     simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-      Scheme.Modules.pushforwardComp_inv_app_app, Scheme.Modules.pushforwardCongr_inv_app_app,
-      Category.id_comp]
+      Scheme.Modules.pushforwardComp_inv_app_app, Scheme.Modules.pushforwardCongr_inv_app_app]
     erw [ConcreteCategory.comp_apply, presheaf_map_top_self, ConcreteCategory.comp_apply,
       Stacks.RegularSequence.globalSmulCenter_app_app, ring_map_top_self,
       SectionsEqualizer.moduleHom_app_preimage_top σ iN']
@@ -503,11 +503,11 @@ theorem transfer_app (j' : C ⟶ Y') (j : C ⟶ Y) (σ : Y' ⟶ Y) (g : Y ⟶ X)
     rw [tauN, Category.assoc, ← Functor.map_comp_assoc, this]
     erw [CategoryTheory.Functor.map_id, Category.id_comp]
     exact hι'
-  haveI : IsIso ((Scheme.Modules.pushforward j).map ((Scheme.Modules.pullbackComp j g).hom.app L ≫
+  have : IsIso ((Scheme.Modules.pushforward j).map ((Scheme.Modules.pullbackComp j g).hom.app L ≫
       (Scheme.Modules.pullbackCongr hg).hom.app L)) := by
     change IsIso ((Scheme.Modules.pushforward j).map Φ.hom)
     infer_instance
-  haveI : Epi (tauN j g ιC hg L) := by
+  have : Epi (tauN j g ιC hg L) := by
     unfold tauN
     exact epi_comp _ _
   let ρ := rhoMap σ g L
@@ -527,8 +527,7 @@ theorem transfer_app (j' : C ⟶ Y') (j : C ⟶ Y) (σ : Y' ⟶ Y) (g : Y ⟶ X)
               (iN' ≫ (Stacks.RegularSequence.globalSmulCenter Y' a).app _)).app ⊤ w =
       a • iN'.app ⊤ w' := by
     simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-      Scheme.Modules.pushforwardComp_inv_app_app, Scheme.Modules.pushforwardCongr_inv_app_app,
-      Category.id_comp]
+      Scheme.Modules.pushforwardComp_inv_app_app, Scheme.Modules.pushforwardCongr_inv_app_app]
     erw [ConcreteCategory.comp_apply, presheaf_map_top_self, ConcreteCategory.comp_apply,
       Stacks.RegularSequence.globalSmulCenter_app_app, ring_map_top_self,
       SectionsEqualizer.moduleHom_app_preimage_top σ iN']
@@ -605,7 +604,8 @@ end AbelianPetri
 
 For `ξ` a tangent vector at the origin, `g = transMap ξ : C[ε] → X` is `(c, ε) ↦ c + εξ` and
 `M = g^* L`. Multiplication by `ε` on `M` factors as `M → j_* j^* M →iota M` (`j : C → C[ε]` the
-closed fibre), `iota` is a monomorphism, and `g^* t`, which vanishes on `C`, is `iota u` for a unique
+closed fibre), `iota` is a monomorphism, and `g^* t`, which vanishes on `C`, is `iota u` for a
+unique
 `u ∈ H⁰(C, j^* M) = H⁰(C, N_C)`: `nTrans ξ := u`. The two exactness facts of `M` over `ℂ[ε]`
 (`EpsExact`) are proved (`epsExact`, from `kerEps` and `torsEps`). Part 1 is `T₀X` as a
 `ℂ`-space with `dim T₀X = 2` (`finrank_tangentVector`); the end proves
@@ -636,9 +636,11 @@ noncomputable def closedC :
   pullback.lift (𝟙 _) (curveOf X L t ≫ dualClosedPoint) (by
     rw [Category.id_comp, Category.assoc, dualClosedPoint_comp_dualStructure', Category.comp_id])
 
+omit [GrpObj X] in
 theorem closedC_curveEps : closedC L t ≫ curveEps L t = curveι L t ≫ (sigmaO X).left := by
   apply pullback.hom_ext
-  · simp only [Category.assoc, closedC, curveEps, pullback.lift_fst, pullback.lift_fst_assoc, sigmaO,
+  · simp only
+        [Category.assoc, closedC, curveEps, pullback.lift_fst, pullback.lift_fst_assoc, sigmaO,
       Over.homMk_left, Category.id_comp, Category.comp_id]
   · simp only [Category.assoc, closedC, curveEps, pullback.lift_snd, sigmaO, Over.homMk_left]
     rfl
@@ -648,6 +650,7 @@ theorem closedC_transMap (ξ : TangentVector X) : closedC L t ≫ transMap L t �
   rw [transMap, reassoc_of% closedC_curveEps, reassoc_of% sigma_translate]
   simp [sigmaO]
 
+omit [GrpObj X] in
 /-- `t|_C = 0`. -/
 theorem curveι_t_eq_zero
     [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] :
@@ -702,7 +705,8 @@ section Top
 variable {Y : Scheme.{0}}
 
 /-- `1 ∈ Γ(𝒪_Y, ⊤)` as a section of the unit module. -/
-noncomputable abbrev oneTop (Y : Scheme.{0}) : (SheafOfModules.unit Y.ringCatSheaf).val.obj (op ⊤) :=
+noncomputable abbrev oneTop (Y : Scheme.{0}) :
+    (SheafOfModules.unit Y.ringCatSheaf).val.obj (op ⊤) :=
   (1 : Γ(Y, ⊤))
 
 /-- The morphism `𝒪_Y ⟶ F` of a global section. -/
@@ -750,7 +754,8 @@ noncomputable abbrev epsY : Γ(pullback (curveOf X L t) dualStructure, ⊤) :=
   (pullback.snd (curveOf X L t) dualStructure).appTop.hom Sard.epsT
 
 /-- `M = g^* L` on `C[ε]`. -/
-noncomputable abbrev transBundle (ξ : TangentVector X) : (pullback (curveOf X L t) dualStructure).Modules :=
+noncomputable abbrev transBundle (ξ : TangentVector X) :
+    (pullback (curveOf X L t) dualStructure).Modules :=
   (Scheme.Modules.pullback (transMap L t ξ)).obj L
 
 /-- Multiplication by `ε` on `M`. -/
@@ -795,13 +800,15 @@ theorem unitC_pullback_t
       (pullbackGlobalSections (transMap L t ξ) L t)) = 0 := by
     rw [transN, SectionsEqualizer.pullbackGlobalSections_comp,
       SectionsEqualizer.pullbackGlobalSections_congr, curveι_t_eq_zero]
-  have h' := iso_app_top_eq_zero ((Scheme.Modules.pullbackComp (closedC L t) (transMap L t ξ)).app L) _
+  have h' :=
+    iso_app_top_eq_zero ((Scheme.Modules.pullbackComp (closedC L t) (transMap L t ξ)).app L) _
     (iso_app_top_eq_zero ((Scheme.Modules.pullbackCongr (closedC_transMap L t ξ)).app L) _ h)
   rw [SectionsEqualizer.pullbackGlobalSections_unit] at h'
   exact h'
 
 /-- **`u` is the normal section of the translation by `ξ`**: `u` is the image in `N_C` of the
-`v ∈ H⁰(C, j^* M)` with `iota v = g^* t`, for the `iota : j_* j^* M → M` with `restriction ≫ iota = ε`. -/
+`v ∈ H⁰(C, j^* M)` with `iota v = g^* t`, for the `iota : j_* j^* M → M` with `restriction ≫ iota =
+ε`. -/
 def IsTranslationNormal (ξ : TangentVector X) (u : H0N L t) : Prop :=
   ∃ v : Γ((Scheme.Modules.pullback (closedC L t)).obj (transBundle L t ξ), ⊤),
     u = (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom
@@ -841,7 +848,7 @@ noncomputable def nTrans (ξ : TangentVector X) : H0N L t :=
 theorem nTrans_spec [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
     (h : EpsExact L t) (ξ : TangentVector X) : IsTranslationNormal L t ξ (nTrans L t ξ) := by
   have he : ∃ u, IsTranslationNormal L t ξ u := (existsUnique_translationNormal L t h ξ).exists
-  rw [nTrans, dif_pos he]
+  rw [nTrans, dite_eq_left he]
   exact he.choose_spec
 
 theorem nTrans_eq [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
@@ -862,9 +869,11 @@ noncomputable abbrev epsAt (U : (pullback (curveOf X L t) dualStructure).Opens) 
 instance : IsClosedImmersion (closedC L t) := by
   have : IsClosedImmersion dualClosedPoint :=
     IsClosedImmersion.spec_of_surjective _ fun x => ⟨TrivSqZeroExt.inl x, by simp⟩
-  exact MorphismProperty.of_isPullback (P := @IsClosedImmersion) (isPullback_closedFibre (curveOf X L t)).flip
+  exact MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+      (isPullback_closedFibre (curveOf X L t)).flip
     inferInstance
 
+omit [GrpObj X] in
 theorem closedC_appTop_eps : (closedC L t).appTop (epsY L t) = 0 := by
   have h1 : closedC L t ≫ pullback.snd (curveOf X L t) dualStructure =
       curveOf X L t ≫ dualClosedPoint := pullback.lift_snd _ _ _
@@ -875,14 +884,17 @@ theorem closedC_appTop_eps : (closedC L t).appTop (epsY L t) = 0 := by
     rw [Sard.epsT]
     erw [← this]
     simp
-  change ((pullback.snd (curveOf X L t) dualStructure).appTop ≫ (closedC L t).appTop).hom Sard.epsT = 0
-  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+  change
+      ((pullback.snd (curveOf X L t) dualStructure).appTop ≫ (closedC L t).appTop).hom Sard.epsT = 0
+  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+      RingHom.comp_apply,
     h2, map_zero]
 
+omit [GrpObj X] in
 /-- `ε` lies in the kernel of `𝒪_{C[ε]} → j_* 𝒪_C` on every open. -/
 theorem eps_mem_ker (U : (pullback (curveOf X L t) dualStructure).Opens) :
     epsAt L t U ∈ RingHom.ker ((closedC L t).toLRSHom.c.app (Opposite.op U)).hom := by
-  show ((closedC L t).toLRSHom.c.app (Opposite.op U)).hom (epsAt L t U) = 0
+  change ((closedC L t).toLRSHom.c.app (Opposite.op U)).hom (epsAt L t U) = 0
   have h := congrArg (fun φ => φ.hom (epsY L t))
     ((closedC L t).toLRSHom.c.naturality (TopologicalSpace.Opens.leTop U).op)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
@@ -904,6 +916,7 @@ def TorsEps : Prop :=
     (a : (pullback (curveOf X L t) dualStructure).ringCatSheaf.obj.obj (Opposite.op V.1)),
     epsAt L t V.1 * a = 0 → ∃ b, a = epsAt L t V.1 * b
 
+omit [GrpObj X] in
 theorem eps_zero_of_ann (F : (pullback (curveOf X L t) dualStructure).Modules)
     (h : ∀ (U : (pullback (curveOf X L t) dualStructure).Opens)
       (a : (pullback (curveOf X L t) dualStructure).ringCatSheaf.obj.obj (Opposite.op U)),
@@ -913,22 +926,26 @@ theorem eps_zero_of_ann (F : (pullback (curveOf X L t) dualStructure).Modules)
   ext U m
   exact h _ _ (eps_mem_ker L t _) m
 
+omit [GrpObj X] in
 theorem ker_res {U V : (pullback (curveOf X L t) dualStructure).Opens}
-    (hVU : V ≤ U) (a : (pullback (curveOf X L t) dualStructure).ringCatSheaf.obj.obj (Opposite.op U))
+    (hVU : V ≤ U)
+        (a : (pullback (curveOf X L t) dualStructure).ringCatSheaf.obj.obj (Opposite.op U))
     (ha : a ∈ RingHom.ker ((closedC L t).toLRSHom.c.app (Opposite.op U)).hom) :
     (pullback (curveOf X L t) dualStructure).ringCatSheaf.obj.map (homOfLE hVU).op a ∈
       RingHom.ker ((closedC L t).toLRSHom.c.app (Opposite.op V)).hom := by
-  show ((closedC L t).toLRSHom.c.app (Opposite.op V)).hom _ = 0
+  change ((closedC L t).toLRSHom.c.app (Opposite.op V)).hom _ = 0
   have ha' : ((closedC L t).toLRSHom.c.app (Opposite.op U)).hom a = 0 := ha
-  refine (congrArg (fun φ => φ.hom a) ((closedC L t).toLRSHom.c.naturality (homOfLE hVU).op)).trans ?_
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+  refine
+      (congrArg (fun φ => φ.hom a) ((closedC L t).toLRSHom.c.naturality (homOfLE hVU).op)).trans ?_
+  simp only [CommRingCat.hom_comp]
   exact (congrArg (CommRingCat.Hom.hom _) ha').trans (map_zero _)
 
+omit [GrpObj X] in
 theorem epsAt_mul_self (U : (pullback (curveOf X L t) dualStructure).Opens) :
     epsAt L t U * epsAt L t U = 0 := by
   have : epsY L t * epsY L t = 0 := by
     rw [epsY, ← map_mul, Sard.epsT, ← map_mul, DualNumber.eps_mul_eps, map_zero, map_zero]
-  show ((pullback (curveOf X L t) dualStructure).presheaf.map
+  change ((pullback (curveOf X L t) dualStructure).presheaf.map
       (TopologicalSpace.Opens.leTop U).op).hom (epsY L t) *
     ((pullback (curveOf X L t) dualStructure).presheaf.map
       (TopologicalSpace.Opens.leTop U).op).hom (epsY L t) = 0
@@ -989,10 +1006,12 @@ theorem epsExact_of
     rw [this]
     infer_instance
   · refine Scheme.Modules.exact_of_affinewise _
-      (fun W => Nonempty (Γ(transBundle L t ξ, W.1) ≃ₗ[Γ(pullback (curveOf X L t) dualStructure, W.1)]
+      (fun W => Nonempty
+          (Γ(transBundle L t ξ, W.1) ≃ₗ[Γ(pullback (curveOf X L t) dualStructure, W.1)]
         Γ(pullback (curveOf X L t) dualStructure, W.1))) ?_ ?_
     · intro x U hx
-      obtain ⟨W', hxW', hW'⟩ := Stacks.Tag0C6KZeroSchemeAnnihilation.exists_local_section_linearEquiv
+      obtain ⟨W', hxW', hW'⟩ :=
+        Stacks.Tag0C6KZeroSchemeAnnihilation.exists_local_section_linearEquiv
         _ (transBundle L t ξ) x
       obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
         (pullback (curveOf X L t) dualStructure).isBasis_affineOpens.exists_subset_of_mem_open
@@ -1010,29 +1029,32 @@ theorem epsExact_of
       refine ⟨e.symm b', ?_⟩
       have h2 : e.symm (εW • b') = εW • e.symm b' := e.symm.map_smul εW b'
       have h3 : εW • b' = e β := by rw [hb]; rfl
-      show εW • e.symm b' = β
+      change εW • e.symm b' = β
       exact h2.symm.trans (by rw [h3, e.symm_apply_apply])
 
 
+omit [GrpObj X] in
 /-- **`TorsEps`**: `Γ(V)` is flat over `ℂ[ε]` (`C[ε] → Spec ℂ[ε]` is a base change of
 `C → Spec ℂ`), so `ker(ε ·) = ε Γ(V)` (`Sard.EpsSeq.ker_eps_smul`). -/
 theorem torsEps : TorsEps L t := by
   intro V a ha
   let g := pullback.snd (curveOf X L t) dualStructure
   let φV := Stacks.Coherent.baseSectionHom (DualNumber ℂ) g V.1
-  letI : Algebra (DualNumber ℂ) Γ(pullback (curveOf X L t) dualStructure, V.1) := φV.toAlgebra
-  haveI : Module.Flat (DualNumber ℂ) Γ(pullback (curveOf X L t) dualStructure, V.1) :=
+  let : Algebra (DualNumber ℂ) Γ(pullback (curveOf X L t) dualStructure, V.1) := φV.toAlgebra
+  have : Module.Flat (DualNumber ℂ) Γ(pullback (curveOf X L t) dualStructure, V.1) :=
     Sard.EpsSeq.flat_baseSectionHom' g V
   let a' : Γ(pullback (curveOf X L t) dualStructure, V.1) := a
   have hφ : φV DualNumber.eps = epsAt L t V.1 := rfl
   have h0 : (DualNumber.eps : DualNumber ℂ) • a' = 0 := by
     rw [Algebra.smul_def]
     exact (congrArg (· * a') hφ).trans ha
-  obtain ⟨b, hb⟩ := Sard.EpsSeq.ker_eps_smul (M := Γ(pullback (curveOf X L t) dualStructure, V.1)) a' h0
+  obtain ⟨b, hb⟩ :=
+    Sard.EpsSeq.ker_eps_smul (M := Γ(pullback (curveOf X L t) dualStructure, V.1)) a' h0
   refine ⟨b, ?_⟩
   rw [Algebra.smul_def] at hb
   exact hb.trans (congrArg (· * b) hφ)
 
+omit [GrpObj X] in
 /-- **`KerEps`**: `C` is the fibre of `C[ε] → Spec ℂ[ε]` over `ε = 0`, so the kernel of
 `Γ(V) → Γ(C, j⁻¹ V)` is `ε Γ(V)` (`Sard.EpsSeq.ker_eq_baseIdealSheaf'`). -/
 theorem kerEps : KerEps L t := by
@@ -1167,7 +1189,7 @@ theorem exists_connectingNTrans [IsAbelianVariety ℂ X] (hdim : topologicalKrul
     (hlin : NTransLinearModW L) (hbr : NormalRestrictionShear L) (hK : TangentKernelZeroPic L) :
     ∃ D : TangentVector X →ₗ[ℂ] H1O X, ConnectingNTrans L D ∧ TangentKernelZero D := by
   have hT := finrank_tangentVector X hdim
-  haveI : FiniteDimensional ℂ (TangentVector X) :=
+  have : FiniteDimensional ℂ (TangentVector X) :=
     Module.finite_of_finrank_pos (by rw [hT]; norm_num)
   have hH : 2 ≤ Module.finrank ℂ (H1O X) := h1StructureTwo X hdim L hamp
   obtain ⟨f, hf⟩ := exists_linearIndependent_of_le_finrank (R := ℂ) (M := H1O X) hH
@@ -1279,7 +1301,8 @@ theorem normalRestrictionShear_of [Stacks.Ample.IsInvertibleModule X.left L]
 /-! #### `T₀K(L) = 0` from the length of `R²pr₁_* M` at the origin -/
 
 /-- `R² pr₁_* M` (`M` the Mumford bundle); canseq's `R2`. -/
-noncomputable abbrev R2M : X.left.Modules := KL.RPush (CartesianMonoidalCategory.fst X X).left 2 (KL.mumfordBundle X L)
+noncomputable abbrev R2M : X.left.Modules :=
+  KL.RPush (CartesianMonoidalCategory.fst X X).left 2 (KL.mumfordBundle X L)
 
 /-- `ℂ` acting on a stalk through `Γ(X, 𝒪_X)`; canseq's `stalkC`. -/
 noncomputable abbrev stalkCM (F : X.left.Modules) (x : X.left) :
@@ -1376,6 +1399,7 @@ noncomputable abbrev scaleX (c : ℂ) : pullback X.hom dualStructure ⟶ pullbac
 noncomputable abbrev scaleXO (c : ℂ) : XeO X ⟶ XeO X :=
   Over.homMk (scaleX c) (by simp [XeO])
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem scaleXO_prO (c : ℂ) : scaleXO c ≫ prO X = prO X := by
   ext1
   simp [prO]
@@ -1402,6 +1426,7 @@ noncomputable abbrev scaleCurve (c : ℂ) :
   pullback.map (curveOf X L t) dualStructure (curveOf X L t) dualStructure (𝟙 _) (scaleC c) (𝟙 _)
     (by simp) (by rw [Category.comp_id, scaleC_dualStructure])
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem scaleCurve_curveEps (c : ℂ) :
     scaleCurve L t c ≫ curveEps L t = curveEps L t ≫ scaleX c := by
   apply pullback.hom_ext <;> simp [curveEps]
@@ -1411,12 +1436,14 @@ theorem transMap_smul (c : ℂ) (ξ : TangentVector X) :
     transMap L t (c • ξ) = scaleCurve L t c ≫ transMap L t ξ := by
   rw [transMap, transMap, reassoc_of% scaleCurve_curveEps, scaleX_translate]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem closedC_scaleCurve (c : ℂ) : closedC L t ≫ scaleCurve L t c = closedC L t := by
   apply pullback.hom_ext
   · simp [closedC]
   · simp only [closedC, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
     rw [dualClosedPoint_scaleC]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem scaleCurve_eps (c : ℂ) :
     (scaleCurve L t c).appTop (epsY L t) =
       (pullback.snd (curveOf X L t) dualStructure).appTop.hom
@@ -1433,7 +1460,8 @@ theorem scaleCurve_eps (c : ℂ) :
     refine TrivSqZeroExt.ext ?_ ?_ <;> simp [scaleDualNumber]
   change ((pullback.snd (curveOf X L t) dualStructure).appTop ≫ (scaleCurve L t c).appTop).hom
     Sard.epsT = _
-  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+      RingHom.comp_apply,
     Sard.epsT, h2]
 
 end Scale
@@ -1450,6 +1478,7 @@ noncomputable abbrev cY (c : ℂ) : Γ(pullback (curveOf X L t) dualStructure, �
   (pullback.snd (curveOf X L t) dualStructure).appTop.hom
     ((Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv.hom (algebraMap ℂ (DualNumber ℂ) c))
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem scaleCurve_eps' (c : ℂ) :
     (scaleCurve L t c).appTop (epsY L t) = cY L t c * epsY L t := by
   have hce : (c • DualNumber.eps : DualNumber ℂ) =
@@ -1457,6 +1486,7 @@ theorem scaleCurve_eps' (c : ℂ) :
     ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
   rw [scaleCurve_eps, hce, map_mul, map_mul]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem closedC_cY (c : ℂ) :
     (closedC L t).appTop (cY L t c) =
       (curveOf X L t).appTop ((Scheme.ΓSpecIso (.of ℂ)).inv.hom c) := by
@@ -1474,6 +1504,7 @@ theorem closedC_cY (c : ℂ) :
     (closedC L t).appTop).hom _ = _
   rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, h2]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem cohIso_inv_smul (c : ℂ) (w : Γ(normalBundle L t, ⊤)) :
     c • (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom w =
       (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom
@@ -1484,7 +1515,8 @@ theorem cohIso_inv_smul (c : ℂ) (w : Γ(normalBundle L t, ⊤)) :
     have h := Scheme.Hom.appLE_eq_app (curveOf X L t) (U := ⊤)
     exact congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (.of ℂ)).inv.hom c)) h
   refine (LinearMap.map_smul
-    (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom c w).symm.trans ?_
+    (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).inv.hom c
+        w).symm.trans ?_
   congr 1
   exact congrArg (fun r => r • w) key
 
@@ -1561,6 +1593,7 @@ noncomputable abbrev closedC2 :
       pullback (curveOf X L t) ddStructure :=
   closedC L t ≫ inclY L t (LinearMap.fst ℂ ℂ ℂ)
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem closedC_inclY (f : ℂ × ℂ →ₗ[ℂ] ℂ) : closedC L t ≫ inclY L t f = closedC2 L t := by
   apply pullback.hom_ext
   · simp [closedC2]
@@ -1572,6 +1605,7 @@ noncomputable abbrev eps2 (v : ℂ × ℂ) : Γ(pullback (curveOf X L t) ddStruc
   (pullback.snd (curveOf X L t) ddStructure).appTop.hom
     ((Scheme.ΓSpecIso (.of (DoubleDualNumber ℂ))).inv.hom (TrivSqZeroExt.inr v))
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem inclY_eps (f : ℂ × ℂ →ₗ[ℂ] ℂ) (v : ℂ × ℂ) :
     (inclY L t f).appTop (eps2 L t v) = cY L t (f v) * epsY L t := by
   have h1 : inclY L t f ≫ pullback.snd (curveOf X L t) ddStructure =
@@ -1625,6 +1659,7 @@ def TwoParamTrans : Prop :=
       inclY L t (LinearMap.snd ℂ ℂ ℂ) ≫ G = transMap L t ζ ∧
       inclY L t (LinearMap.fst ℂ ℂ ℂ + LinearMap.snd ℂ ℂ ℂ) ≫ G = transMap L t (ξ + ζ)
 
+omit [LocallyOfFiniteType X.hom] in
 theorem nTrans_of_iNormal
     [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
     (ξ : TangentVector X) (w : Γ(normalBundle L t, ⊤))
@@ -1635,6 +1670,7 @@ theorem nTrans_of_iNormal
   obtain ⟨v, hvw, hv⟩ := H
   exact nTrans_eq L t (epsExact L t) ξ _ ⟨v, by rw [← hvw]; rfl, hv⟩
 
+omit [LocallyOfFiniteType X.hom] in
 theorem nTrans_inclY [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
     (G : pullback (curveOf X L t) ddStructure ⟶ X.left) (hG : closedC2 L t ≫ G = curveι L t)
     [Epi ((Scheme.Modules.pullbackPushforwardAdjunction (closedC2 L t)).unit.app
@@ -1666,6 +1702,7 @@ theorem nTrans_inclY [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCa
   rw [nTrans_of_iNormal L t ξ _ H', closedC_cY, closedC_cY]
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 /-- **`NTransAdd` from the two-parameter translation and decomposition.** Restricting the
 two-parameter normal section `(w₁, w₂)` of `G` along `ε₁ ↦ ε, ε₂ ↦ 0`, `ε₁ ↦ 0, ε₂ ↦ ε` and
 `ε₁, ε₂ ↦ ε` (`Nat.iNormal_transfer₂`) gives `nTrans ξ = w₁`, `nTrans ζ = w₂`,
@@ -1677,11 +1714,11 @@ theorem nTransAdd_of [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCa
   have hG : closedC2 L t ≫ G = curveι L t := by
     rw [closedC2, Category.assoc, hG1, closedC_transMap]
   obtain ⟨hepi, iota₁, iota₂, hι₁, hι₂, w₁, w₂, ht⟩ := h2 t G hG
-  have e1 := @nTrans_inclY _ _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
+  have e1 := @nTrans_inclY _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
     (LinearMap.fst ℂ ℂ ℂ) ξ hG1
-  have e2 := @nTrans_inclY _ _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
+  have e2 := @nTrans_inclY _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
     (LinearMap.snd ℂ ℂ ℂ) ζ hG2
-  have e3 := @nTrans_inclY _ _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
+  have e3 := @nTrans_inclY _ _ L t _ G hG hepi iota₁ iota₂ hι₁ hι₂ w₁ w₂ ht
     (LinearMap.fst ℂ ℂ ℂ + LinearMap.snd ℂ ℂ ℂ) (ξ + ζ) hGs
   have v1 : (LinearMap.fst ℂ ℂ ℂ) ((1 : ℂ), (0 : ℂ)) = 1 := rfl
   have v2 : (LinearMap.fst ℂ ℂ ℂ) ((0 : ℂ), (1 : ℂ)) = 0 := rfl
@@ -1708,9 +1745,9 @@ noncomputable def ddRingMap {A B : Type} [CommRing A] [CommRing B] (φ : A →+*
   toFun x := TrivSqZeroExt.inl (φ x.fst) + TrivSqZeroExt.inr (φ x.snd.1, φ x.snd.2)
   map_one' := by ext <;> simp
   map_mul' x y := by
-    ext <;> simp [TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_mul, mul_comm] <;> ring
+    ext <;> simp [TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_mul, mul_comm]
   map_zero' := by ext <;> simp
-  map_add' x y := by ext <;> simp <;> ring
+  map_add' x y := by ext <;> simp
 
 @[simp] theorem ddRingMap_fst {A B : Type} [CommRing A] [CommRing B] (φ : A →+* B) (x) :
     (ddRingMap φ x).fst = φ x.fst := by simp [ddRingMap]
@@ -1766,7 +1803,7 @@ theorem exists_mu (ξ ζ : TangentVector X) :
     ∃ μ' : Spec (.of (DoubleDualNumber ℂ)) ⟶ X.left,
       ddMap (LinearMap.fst ℂ ℂ ℂ) ≫ μ' = ξ.ξ ∧ ddMap (LinearMap.snd ℂ ℂ ℂ) ≫ μ' = ζ.ξ ∧
         ddMap (LinearMap.fst ℂ ℂ ℂ + LinearMap.snd ℂ ℂ ℂ) ≫ μ' = (ξ + ζ).ξ := by
-  letI := (dottedStr X).addCommGroup
+  let := (dottedStr X).addCommGroup
   obtain ⟨m0, h1, h2, h3⟩ := (dottedStr X).add_apply (tangentEquiv X ξ) (tangentEquiv X ζ)
   have back : ∀ θ : TangentVector X, specDualToK X ≫ (tangentEquiv X θ).1 = θ.ξ := fun θ => by
     change specDualToK X ≫ specDualToC X ≫ θ.ξ = θ.ξ
@@ -1819,7 +1856,8 @@ noncomputable abbrev curvePt : CeO L t ⟶ X :=
     simp [curveOf])
 
 /-- `(c, ε) ↦ ξ(ε)`, over `ℂ`. -/
-noncomputable abbrev epsPt (φ : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hφ : φ ≫ X.hom = dualStructure) :
+noncomputable abbrev epsPt (φ : Spec (.of (DualNumber ℂ)) ⟶ X.left)
+    (hφ : φ ≫ X.hom = dualStructure) :
     CeO L t ⟶ X :=
   Over.homMk (pullback.snd (curveOf X L t) dualStructure ≫ φ) (by
     simp only [Over.mk_hom, Category.assoc, hφ]
@@ -1829,16 +1867,17 @@ noncomputable abbrev epsPt (φ : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hφ : 
 noncomputable abbrev curveEpsO : CeO L t ⟶ XeO X :=
   Over.homMk (curveEps L t) (by simp [curveEps, curveOf])
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`g_ξ` is the group-law product `c · ξ(ε)`.** -/
 theorem transMap_eq_mul (ξ : TangentVector X) :
     transMap L t ξ = (curvePt L t * epsPt L t ξ.ξ ξ.overC).left := by
   have h1 : curveEpsO L t ≫ prO X = curvePt L t := by
     ext1
-    show curveEps L t ≫ pullback.fst X.hom dualStructure = pullback.fst _ _ ≫ curveι L t
+    change curveEps L t ≫ pullback.fst X.hom dualStructure = pullback.fst _ _ ≫ curveι L t
     exact pullback.lift_fst _ _ _
   have h2 : curveEpsO L t ≫ ξ.v = epsPt L t ξ.ξ ξ.overC := by
     ext1
-    show curveEps L t ≫ pullback.snd X.hom dualStructure ≫ ξ.ξ = pullback.snd _ _ ≫ ξ.ξ
+    change curveEps L t ≫ pullback.snd X.hom dualStructure ≫ ξ.ξ = pullback.snd _ _ ≫ ξ.ξ
     rw [← Category.assoc, curveEps, pullback.lift_snd]
   rw [transMap, TangentVector.translate, shear_fst, ← h1, ← h2, ← MonObj.comp_mul]
   rfl
@@ -1863,12 +1902,12 @@ theorem twoParamTrans : TwoParamTrans L := by
     intro f θ hθ
     have hA : inclO L t f ≫ A2 = curvePt L t := by
       ext1
-      show inclY L t f ≫ pullback.fst _ ddStructure ≫ curveι L t =
+      change inclY L t f ≫ pullback.fst _ ddStructure ≫ curveι L t =
         pullback.fst (curveOf X L t) dualStructure ≫ curveι L t
       rw [← Category.assoc, inclY, pullback.lift_fst, Category.comp_id]
     have hB : inclO L t f ≫ B2 = epsPt L t θ.ξ θ.overC := by
       ext1
-      show inclY L t f ≫ pullback.snd _ ddStructure ≫ μ' =
+      change inclY L t f ≫ pullback.snd _ ddStructure ≫ μ' =
         pullback.snd (curveOf X L t) dualStructure ≫ θ.ξ
       rw [← Category.assoc, inclY, pullback.lift_snd, Category.assoc, hθ]
     rw [transMap_eq_mul, ← hA, ← hB, ← MonObj.comp_mul]
@@ -1924,16 +1963,17 @@ def ShearSectionsRegular : Prop :=
         (Sard.pullbackGlobal (pullback.fst X.hom dualStructure) L t +
           Sard.epsFn X • Sard.pullbackGlobal (pullback.fst X.hom dualStructure) L s)
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`ZeroSchemeBundleShear` from regularity.** -/
 theorem zeroSchemeBundleShear_of [Stacks.Ample.IsInvertibleModule X.left L]
     (hr : ShearSectionsRegular L) : ZeroSchemeBundleShear L := by
   intro t _ ξ s h
   obtain ⟨h1, h2⟩ := hr t ξ s
-  haveI : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property (shearBundle L ξ) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
       (ξ.translate ≫ pullback.fst X.hom dualStructure).toLRSHom.toShHom L
-  haveI : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property (Sard.epsBundle X L) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
       (pullback.fst X.hom dualStructure).toLRSHom.toShHom L
@@ -1968,7 +2008,8 @@ instance jF_isClosedImmersion : IsClosedImmersion (jF f) := by
   exact MorphismProperty.of_isPullback (P := @IsClosedImmersion) (isPullback_closedFibre f).flip
     inferInstance
 
-theorem jF_appTop_eps : (jF f).appTop ((pullback.snd f dualStructure).appTop.hom Sard.epsT) = 0 := by
+theorem jF_appTop_eps : (jF f).appTop
+    ((pullback.snd f dualStructure).appTop.hom Sard.epsT) = 0 := by
   have h1 : jF f ≫ pullback.snd f dualStructure = f ≫ dualClosedPoint := pullback.lift_snd _ _ _
   have h2 : dualClosedPoint.appTop Sard.epsT = 0 := by
     have := congrArg (fun φ => φ.hom DualNumber.eps)
@@ -1978,7 +2019,8 @@ theorem jF_appTop_eps : (jF f).appTop ((pullback.snd f dualStructure).appTop.hom
     erw [← this]
     simp
   change ((pullback.snd f dualStructure).appTop ≫ (jF f).appTop).hom Sard.epsT = 0
-  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply,
+  rw [← Scheme.Hom.comp_appTop, h1, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+      RingHom.comp_apply,
     h2, map_zero]
 
 theorem jF_app_eps (U : (pullback f dualStructure).Opens) : (jF f).app U (epsG f U) = 0 := by
@@ -1987,7 +2029,7 @@ theorem jF_app_eps (U : (pullback f dualStructure).Opens) : (jF f).app U (epsG f
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
   have h0 : ((jF f).toLRSHom.c.app (Opposite.op ⊤)).hom
       ((pullback.snd f dualStructure).appTop.hom Sard.epsT) = 0 := jF_appTop_eps f
-  show ((jF f).toLRSHom.c.app (Opposite.op U)).hom _ = 0
+  change ((jF f).toLRSHom.c.app (Opposite.op U)).hom _ = 0
   erw [h, h0, map_zero]
 
 theorem epsG_mul_self (U : (pullback f dualStructure).Opens) : epsG f U * epsG f U = 0 := by
@@ -1996,7 +2038,8 @@ theorem epsG_mul_self (U : (pullback f dualStructure).Opens) : epsG f U * epsG f
     rw [← map_mul, Sard.epsT, ← map_mul, DualNumber.eps_mul_eps, map_zero, map_zero]
   rw [epsG, ← map_mul, this, map_zero]
 
-theorem kerEps_gen (V : (pullback f dualStructure).affineOpens) (a : Γ(pullback f dualStructure, V.1))
+theorem kerEps_gen (V : (pullback f dualStructure).affineOpens)
+    (a : Γ(pullback f dualStructure, V.1))
     (ha : (jF f).app V.1 a = 0) : ∃ b, a = epsG f V.1 * b := by
   obtain ⟨-, hker⟩ := Sard.EpsSeq.ker_eq_baseIdealSheaf' (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom
     (fun z => ⟨TrivSqZeroExt.inl z, rfl⟩) (pullback.snd f dualStructure) (jF f) f
@@ -2023,7 +2066,8 @@ theorem secRegular_of_closedFibre (M : (pullback f dualStructure).Modules)
   let N := (Scheme.Modules.pullback (jF f)).obj M
   have hpg : ∀ W : (pullback f dualStructure).Opens,
       u.app W (M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op a) =
-        N.presheaf.map (homOfLE (le_top : (jF f) ⁻¹ᵁ W ≤ ⊤)).op (Sard.pullbackGlobal (jF f) M a) := by
+        N.presheaf.map (homOfLE (le_top : (jF f) ⁻¹ᵁ W ≤ ⊤)).op
+            (Sard.pullbackGlobal (jF f) M a) := by
     intro W
     have := congrArg (fun φ => φ a) (u.mapPresheaf.naturality (homOfLE (le_top : W ≤ ⊤)).op)
     exact this
@@ -2040,20 +2084,21 @@ theorem secRegular_of_closedFibre (M : (pullback f dualStructure).Modules)
     intro W r hr
     obtain ⟨b, rfl⟩ := kerEps_gen f W r (hj W.1 r (by rw [hr, map_zero]))
     let φW := Stacks.Coherent.baseSectionHom (DualNumber ℂ) (pullback.snd f dualStructure) W.1
-    letI : Module (DualNumber ℂ) Γ(M, W.1) := Module.compHom Γ(M, W.1) φW
-    letI : Algebra (DualNumber ℂ) Γ(pullback f dualStructure, W.1) := φW.toAlgebra
-    haveI : IsScalarTower (DualNumber ℂ) Γ(pullback f dualStructure, W.1) Γ(M, W.1) :=
+    let : Module (DualNumber ℂ) Γ(M, W.1) := Module.compHom Γ(M, W.1) φW
+    let : Algebra (DualNumber ℂ) Γ(pullback f dualStructure, W.1) := φW.toAlgebra
+    have : IsScalarTower (DualNumber ℂ) Γ(pullback f dualStructure, W.1) Γ(M, W.1) :=
       ⟨fun x y m => by
         change (φW x * y) • m = φW x • y • m
         rw [mul_smul]⟩
-    haveI : Module.Flat (DualNumber ℂ) Γ(pullback f dualStructure, W.1) :=
+    have : Module.Flat (DualNumber ℂ) Γ(pullback f dualStructure, W.1) :=
       Sard.EpsSeq.flat_baseSectionHom' (pullback.snd f dualStructure) W
-    haveI : Module.Flat Γ(pullback f dualStructure, W.1) Γ(M, W.1) :=
+    have : Module.Flat Γ(pullback f dualStructure, W.1) Γ(M, W.1) :=
       Sard.EpsSeq.flat_sections_of_isInvertible' M W
-    haveI : Module.Flat (DualNumber ℂ) Γ(M, W.1) :=
+    have : Module.Flat (DualNumber ℂ) Γ(M, W.1) :=
       Module.Flat.trans (DualNumber ℂ) Γ(pullback f dualStructure, W.1) Γ(M, W.1)
     have hφ : φW DualNumber.eps = epsG f W.1 := rfl
-    have h0 : (DualNumber.eps : DualNumber ℂ) • (b • M.presheaf.map (homOfLE (le_top : W.1 ≤ ⊤)).op a) = 0 := by
+    have h0 : (DualNumber.eps : DualNumber ℂ) •
+        (b • M.presheaf.map (homOfLE (le_top : W.1 ≤ ⊤)).op a) = 0 := by
       change φW DualNumber.eps • (b • M.presheaf.map (homOfLE (le_top : W.1 ≤ ⊤)).op a) = 0
       rw [hφ, smul_smul]
       exact hr
@@ -2113,9 +2158,10 @@ variable {Z : Scheme.{0}} (f : Z ⟶ Spec (.of ℂ)) (L : Z.Modules)
 `j ≫ g = 𝟙` and `t` regular, is regular.** -/
 theorem secRegular_of_closed_eq (g : pullback f dualStructure ⟶ Z) (hg : jF f ≫ g = 𝟙 Z)
     (t : Γ(L, ⊤)) (ht : SecRegular L t) (a : Γ((Scheme.Modules.pullback g).obj L, ⊤))
-    (ha : Sard.pullbackGlobal (jF f) _ a = Sard.pullbackGlobal (jF f) _ (Sard.pullbackGlobal g L t)) :
+    (ha : Sard.pullbackGlobal (jF f) _ a = Sard.pullbackGlobal (jF f) _
+        (Sard.pullbackGlobal g L t)) :
     SecRegular ((Scheme.Modules.pullback g).obj L) a := by
-  haveI : Stacks.SheafOfModules.IsInvertible (pullback f dualStructure).presheaf
+  have : Stacks.SheafOfModules.IsInvertible (pullback f dualStructure).presheaf
       (pullback f dualStructure).ringCatSheaf.property ((Scheme.Modules.pullback g).obj L) :=
     Stacks.RingedSpace.modulePullback_isInvertible g.toLRSHom.toShHom L
   refine secRegular_of_closedFibre f _ a ?_
@@ -2128,7 +2174,8 @@ theorem secRegular_of_closed_eq (g : pullback f dualStructure ⟶ Z) (hg : jF f 
       (((Scheme.Modules.pullbackCongr hg).hom.app L).app ⊤
         (((Scheme.Modules.pullbackComp (jF f) g).hom.app L).app ⊤
           (pullbackGlobalSections (jF f) _ (pullbackGlobalSections g L t)))) = t
-    rw [SectionsEqualizer.pullbackGlobalSections_comp, SectionsEqualizer.pullbackGlobalSections_congr,
+    rw [SectionsEqualizer.pullbackGlobalSections_comp,
+        SectionsEqualizer.pullbackGlobalSections_congr,
       pgs_id]
   rw [ha, he]
   exact ht
@@ -2139,6 +2186,7 @@ section ShearRegularX
 
 variable {X : Over (Spec (.of ℂ))} [GrpObj X] [LocallyOfFiniteType X.hom] (L : X.left.Modules)
 
+omit [LocallyOfFiniteType X.hom] in
 theorem jF_translate_fst (ξ : TangentVector X) :
     jF X.hom ≫ ξ.translate ≫ pullback.fst X.hom dualStructure = 𝟙 X.left := by
   have h := sigma_translate ξ
@@ -2146,13 +2194,15 @@ theorem jF_translate_fst (ξ : TangentVector X) :
   rw [reassoc_of% h]
   simp [sigmaO]
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem jF_fst : jF X.hom ≫ pullback.fst X.hom dualStructure = 𝟙 X.left := pullback.lift_fst _ _ _
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`ShearSectionsRegular`**: both sections restrict on the closed fibre `X` to `t ≠ 0`, regular
 on the integral `X`; regularity lifts to `X[ε]` (`secRegular_of_closedFibre`). -/
 theorem shearSectionsRegular [IsAbelianVariety ℂ X] (hdim : topologicalKrullDim X.left = 2)
     [Stacks.Ample.IsInvertibleModule X.left L] : ShearSectionsRegular L := by
-  haveI : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
+  have : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
     KL.hInv X L
   intro t _ ξ s
   have htreg : SecRegular L t := by
@@ -2168,11 +2218,13 @@ theorem shearSectionsRegular [IsAbelianVariety ℂ X] (hdim : topologicalKrullDi
   have h0 : (jF X.hom).appTop.hom (Sard.epsFn X) = 0 := jF_appTop_eps X.hom
   rw [h0, zero_smul, add_zero]
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`ZeroSchemeBundleShear`, proved** (abelian surface, `L` ample). -/
 theorem zeroSchemeBundleShear [IsAbelianVariety ℂ X] (hdim : topologicalKrullDim X.left = 2)
     [Stacks.Ample.IsInvertibleModule X.left L] : ZeroSchemeBundleShear L :=
   zeroSchemeBundleShear_of L (shearSectionsRegular L hdim)
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **`NormalRestrictionShear` from `EmbeddedNormalUnique` alone.** -/
 theorem normalRestrictionShear_of_unique [IsAbelianVariety ℂ X]
     (hdim : topologicalKrullDim X.left = 2) [Stacks.Ample.IsInvertibleModule X.left L]
@@ -2188,7 +2240,8 @@ end InfBN
 `epsExact`). -/
 theorem openPareschi18Split_of_concrete
     (h : OnEverySetting fun X _ _ L _ n =>
-      InfBN.Pareschi18Vanishing X L n (InfBN.nTrans L) ∧ InfBN.TranslationsIndependentConcrete X L) :
+      InfBN.Pareschi18Vanishing X L n (InfBN.nTrans L) ∧
+          InfBN.TranslationsIndependentConcrete X L) :
     OpenPareschi18Split := by
   intro X _ _ hdim L _ hamp n hn hh0 hNS
   obtain ⟨hv, hi⟩ := h X hdim L hamp n hn hh0 hNS
@@ -2309,7 +2362,8 @@ theorem dualClosedPoint_surj : Function.Surjective dualClosedPoint.base := by
   intro y
   have hs : Function.Surjective (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom :=
     fun z => ⟨TrivSqZeroExt.inl z, rfl⟩
-  have h1 := _root_.range_comap_of_surjective (f := (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom) (hf := hs)
+  have h1 :=
+    _root_.range_comap_of_surjective (f := (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom) (hf := hs)
   have h2 : PrimeSpectrum.zeroLocus
       (RingHom.ker (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom : Set (DualNumber ℂ)) = Set.univ := by
     rw [PrimeSpectrum.zeroLocus_eq_univ_iff]
@@ -2323,9 +2377,9 @@ theorem dualClosedPoint_surj : Function.Surjective dualClosedPoint.base := by
   obtain ⟨x, hx⟩ := this
   exact ⟨x, hx⟩
 
-omit [LocallyOfFiniteType X.hom] in
+omit [LocallyOfFiniteType X.hom] [GrpObj X] in
 theorem jF_surj : Function.Surjective (jF X.hom).base := by
-  haveI : Surjective dualClosedPoint := ⟨dualClosedPoint_surj⟩
+  have : Surjective dualClosedPoint := ⟨dualClosedPoint_surj⟩
   have : Surjective (jF X.hom) :=
     MorphismProperty.of_isPullback (P := @Surjective) (isPullback_closedFibre X.hom).flip
       inferInstance
@@ -2337,7 +2391,7 @@ theorem translate_base (ξ : TangentVector X) :
   intro y
   obtain ⟨x, rfl⟩ := jF_surj (X := X) y
   have h : jF X.hom ≫ ξ.translate = jF X.hom := sigma_translate ξ
-  show (jF X.hom ≫ ξ.translate).base x = _
+  change (jF X.hom ≫ ξ.translate).base x = _
   rw [h]
 
 omit [LocallyOfFiniteType X.hom] in
@@ -2345,18 +2399,19 @@ theorem preimage_translate_fst (ξ : TangentVector X) (V : X.left.Opens) :
     (ξ.translate ≫ pullback.fst X.hom dualStructure) ⁻¹ᵁ V =
       pullback.fst X.hom dualStructure ⁻¹ᵁ V := by
   ext y
-  show (pullback.fst X.hom dualStructure).base (ξ.translate.base y) ∈ V ↔ _
+  change (pullback.fst X.hom dualStructure).base (ξ.translate.base y) ∈ V ↔ _
   rw [translate_base]
   rfl
 
+omit [GrpObj X] [LocallyOfFiniteType X.hom] in
 theorem preimage_jF_fst (V : X.left.Opens) :
     jF X.hom ⁻¹ᵁ (pullback.fst X.hom dualStructure ⁻¹ᵁ V) = V := by
   ext x
   have : (pullback.fst X.hom dualStructure).base ((jF X.hom).base x) = x := by
-    show (jF X.hom ≫ pullback.fst X.hom dualStructure).base x = x
+    change (jF X.hom ≫ pullback.fst X.hom dualStructure).base x = x
     rw [jF_fst]
     rfl
-  show (pullback.fst X.hom dualStructure).base ((jF X.hom).base x) ∈ V ↔ x ∈ V
+  change (pullback.fst X.hom dualStructure).base ((jF X.hom).base x) ∈ V ↔ x ∈ V
   rw [this]
 
 theorem appLE_id_eq {A : Scheme.{0}} (h : A ⟶ A) (hh : h = 𝟙 A) (V : A.Opens) (e : V ≤ h ⁻¹ᵁ V)
@@ -2373,22 +2428,26 @@ theorem appLE_id_eq {A : Scheme.{0}} (h : A ⟶ A) (hh : h = 𝟙 A) (V : A.Open
 
 section Main
 
-variable (L : X.left.Modules) [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
+variable (L : X.left.Modules)
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
 
-omit [LocallyOfFiniteType X.hom] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [LocallyOfFiniteType X.hom]
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 theorem transN_add (t : Γ(L, ⊤)) (ξ : TangentVector X)
     (v w : Γ((Scheme.Modules.pullback (closedC L t)).obj (transBundle L t ξ), ⊤)) :
     transN L t ξ (v + w) = transN L t ξ v + transN L t ξ w := by
   simp only [transN, map_add]
 
-omit [LocallyOfFiniteType X.hom] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [LocallyOfFiniteType X.hom]
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 theorem transN_eq_zero (t : Γ(L, ⊤)) (ξ : TangentVector X)
     (v : Γ((Scheme.Modules.pullback (closedC L t)).obj (transBundle L t ξ), ⊤))
     (h : transN L t ξ v = 0) : v = 0 :=
   iso_app_top_eq_zero ((Scheme.Modules.pullbackComp (closedC L t) (transMap L t ξ)).app L) _
     (iso_app_top_eq_zero ((Scheme.Modules.pullbackCongr (closedC_transMap L t ξ)).app L) _ h)
 
-omit [LocallyOfFiniteType X.hom] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [LocallyOfFiniteType X.hom]
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 theorem transN_pgs (t : Γ(L, ⊤)) (ξ : TangentVector X) (a : Γ(L, ⊤)) :
     transN L t ξ (pullbackGlobalSections (closedC L t) _
       (pullbackGlobalSections (transMap L t ξ) L a)) = pullbackGlobalSections (curveι L t) L a := by
@@ -2437,7 +2496,8 @@ theorem vanish (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
         fun x => by
           rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, Iso.inv_hom_id, ModuleCat.hom_id,
             LinearMap.id_apply]
-      have := congrArg (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).hom.hom h7
+      have :=
+        congrArg (cohomologyOverFieldZeroLinearIso ℂ (curveOf X L t) (normalBundle L t)).hom.hom h7
       exact (hc _).symm.trans (this.trans (hc _))
     rw [h4, map_neg, add_neg_cancel]
   rw [← hvt, ← hy]
@@ -2445,13 +2505,17 @@ theorem vanish (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
   exact (map_add (ConcreteCategory.hom (Scheme.Modules.Hom.app iota ⊤)) v _).symm.trans
     (h8.trans (map_zero _))
 
-omit [LocallyOfFiniteType X.hom] [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [LocallyOfFiniteType X.hom]
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [GrpObj X] in
 theorem ker_curveEps (t : Γ(L, ⊤)) : (curveEps L t).ker =
-    (Stacks.RegularSectionSequence.zeroScheme X.left L t).comap (pullback.fst X.hom dualStructure) := by
+    (Stacks.RegularSectionSequence.zeroScheme X.left L t).comap
+        (pullback.fst X.hom dualStructure) := by
   rw [← (isPullback_curveEps L t).isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
     Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, Scheme.IdealSheafData.ker_subschemeι]
 
-omit [LocallyOfFiniteType X.hom] in
+omit [LocallyOfFiniteType X.hom]
+    [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 theorem appTop_epsFn (t : Γ(L, ⊤)) (ν : TangentVector X) :
     (curveEps L t ≫ ν.translate).appTop (Sard.epsFn X) = epsY L t := by
   have hs : (curveEps L t ≫ ν.translate) ≫ pullback.snd X.hom dualStructure =
@@ -2473,7 +2537,8 @@ theorem vanish_eps (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
         Sard.epsFn X • pullbackGlobalSections (pullback.fst X.hom dualStructure) L (-s))
   refine iso_app_top_eq_zero ((Scheme.Modules.pullbackComp (curveEps L t) ν.translate).app
     (Sard.epsBundle X L)) _ (hc1.trans ?_)
-  have hcomp : (curveEps L t ≫ ν.translate) ≫ pullback.fst X.hom dualStructure = transMap L t ν := by
+  have hcomp : (curveEps L t ≫ ν.translate) ≫ pullback.fst X.hom dualStructure =
+      transMap L t ν := by
     rw [transMap, Category.assoc]
   have hc : ∀ a : Γ(L, ⊤),
       ((Scheme.Modules.pullbackCongr hcomp).hom.app L).app ⊤
@@ -2482,7 +2547,8 @@ theorem vanish_eps (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
           (pullbackGlobalSections (curveEps L t ≫ ν.translate) _
             (pullbackGlobalSections (pullback.fst X.hom dualStructure) L a))) =
         pullbackGlobalSections (transMap L t ν) L a := fun a => by
-    rw [SectionsEqualizer.pullbackGlobalSections_comp, SectionsEqualizer.pullbackGlobalSections_congr]
+    rw [SectionsEqualizer.pullbackGlobalSections_comp,
+        SectionsEqualizer.pullbackGlobalSections_congr]
   refine iso_app_top_eq_zero ((Scheme.Modules.pullbackComp (curveEps L t ≫ ν.translate)
     (pullback.fst X.hom dualStructure)).app L) _
     (iso_app_top_eq_zero ((Scheme.Modules.pullbackCongr hcomp).app L) _ ?_)
@@ -2495,10 +2561,10 @@ theorem vanish_eps (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
 
 theorem lin_le_shear (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
     (hν : nTrans L t ν = normalOfLinear L t s) : linZero L t (-s) ≤ shearZero L t (-ν) := by
-  haveI hE : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have hE : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property (Sard.epsBundle X L) :=
     isInvertible_pullbackObj _ _
-  haveI hE' : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have hE' : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property
       ((Scheme.Modules.pullback ν.translate).obj (Sard.epsBundle X L)) :=
     isInvertible_pullbackObj _ _
@@ -2526,17 +2592,18 @@ theorem lin_le_shear (t : Γ(L, ⊤)) (ν : TangentVector X) (s : Γ(L, ⊤))
 
 /-! ### The reverse inclusion, locally -/
 
+omit [LocallyOfFiniteType X.hom] in
 theorem shear_le_lin_local (t : Γ(L, ⊤)) (ζ : TangentVector X) (s : Γ(L, ⊤))
     (h : linZero L t s ≤ shearZero L t ζ) (V : X.left.affineOpens)
     (e : Γ(L, V.1) ≃ₗ[Γ(X.left, V.1)] Γ(X.left, V.1))
     (W : (pullback X.hom dualStructure).affineOpens)
     (hW : W.1 = pullback.fst X.hom dualStructure ⁻¹ᵁ V.1) :
     (shearZero L t ζ).ideal W ≤ (linZero L t s).ideal W := by
-  haveI : L.IsQuasicoherent := Stacks.Divisors.isQuasicoherent_of_isInvertible L
-  haveI hE : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have : L.IsQuasicoherent := Stacks.Divisors.isQuasicoherent_of_isInvertible L
+  have hE : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property (Sard.epsBundle X L) :=
     isInvertible_pullbackObj _ _
-  haveI hS : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have hS : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property (shearBundle L ζ) :=
     isInvertible_pullbackObj _ _
   have hWp : W.1 ≤ pullback.fst X.hom dualStructure ⁻¹ᵁ V.1 := hW.le
@@ -2582,7 +2649,7 @@ theorem shear_le_lin_local (t : Γ(L, ⊤)) (ζ : TangentVector X) (s : Γ(L, �
     exact appLE_id_eq _ jF_fst _ _ a
   have hπε : ((jF X.hom).appLE W.1 V.1 hVj)
       ((pullback X.hom dualStructure).presheaf.map (homOfLE le_top).op (Sard.epsFn X)) = 0 := by
-    show (X.left.presheaf.map (homOfLE hVj).op) ((jF X.hom).app W.1 (epsG X.hom W.1)) = 0
+    change (X.left.presheaf.map (homOfLE hVj).op) ((jF X.hom).app W.1 (epsG X.hom W.1)) = 0
     rw [jF_app_eps, map_zero]
   have hker : ∀ r, ((jF X.hom).appLE W.1 V.1 hVj) r = 0 → ∃ b,
       r = (pullback X.hom dualStructure).presheaf.map (homOfLE le_top).op (Sard.epsFn X) * b := by
@@ -2608,9 +2675,10 @@ theorem shear_le_lin_local (t : Γ(L, ⊤)) (ζ : TangentVector X) (s : Γ(L, �
   rw [hsh, hlin]
   exact (Ideal.span_singleton_le_iff_mem _).2 hk
 
+omit [LocallyOfFiniteType X.hom] in
 theorem shear_le_lin (t : Γ(L, ⊤)) (ζ : TangentVector X) (s : Γ(L, ⊤))
     (h : linZero L t s ≤ shearZero L t ζ) : shearZero L t ζ ≤ linZero L t s := by
-  haveI : IsAffineHom (pullback.fst X.hom dualStructure) :=
+  have : IsAffineHom (pullback.fst X.hom dualStructure) :=
     MorphismProperty.of_isPullback (P := @IsAffineHom)
       (IsPullback.of_hasPullback X.hom dualStructure).flip inferInstance
   have hcov : ∀ x : X.left, ∃ V : X.left.affineOpens, x ∈ V.1 ∧
@@ -2626,7 +2694,8 @@ theorem shear_le_lin (t : Γ(L, ⊤)) (ζ : TangentVector X) (s : Γ(L, ⊤))
 
 /-! ### `restrSpan` is the image of the restriction -/
 
-omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] [GrpObj X]
+    [LocallyOfFiniteType X.hom] in
 theorem exists_of_mem_restrSpan (t : Γ(L, ⊤)) (w : H0N L t) (hw : w ∈ restrSpan L t) :
     ∃ s : Γ(L, ⊤), normalOfLinear L t s = w := by
   induction hw using Submodule.span_induction with
@@ -2665,7 +2734,8 @@ end ENU
 end InfBN
 end AbelianPetri
 
-/-! ## Assembly: the concrete translations are independent, given `TwoParamDecomp` and `T₀K(L) = 0` -/
+/-! ## Assembly: the concrete translations are independent, given `TwoParamDecomp` and `T₀K(L) = 0`
+-/
 
 namespace AbelianPetri
 namespace InfBN

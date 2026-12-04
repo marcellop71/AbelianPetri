@@ -240,8 +240,8 @@ theorem noAmpleNegInverse : NoAmpleNegInverse := by
   set iv : Y ⟶ Y := (𝟙 Y)⁻¹ with hivdef
   have hiviv : iv ≫ iv = 𝟙 Y := by
     rw [hivdef, GrpObj.comp_inv, Category.comp_id, inv_inv]
-  haveI : IsIso iv := ⟨iv, hiviv, hiviv⟩
-  haveI : IsIso iv.left := (Over.forget _).map_isIso iv
+  have : IsIso iv := ⟨iv, hiviv, hiviv⟩
+  have : IsIso iv.left := (Over.forget _).map_isIso iv
   have hNi := hInv Y N
   let M := (Scheme.Modules.pullback iv.left).obj N
   have hM : Scheme.Modules.IsAmple Y.left M := isAmple_pullback_of_isFinite iv.left N hamp
@@ -459,9 +459,9 @@ theorem exists_span_kernelSplitting_of_constant {A : Type} [CommRing A] [Algebra
   classical
   have hpt : ∀ J : Ideal A, J.IsMaximal → ∃ φ : A →ₐ[ℂ] ℂ, ∀ x ∈ J, φ x = 0 := by
     intro J hJ
-    haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
-    letI := Ideal.Quotient.field J
-    haveI : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
+    have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
+    let := Ideal.Quotient.field J
+    have : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
     have bij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := A ⧸ J)
     let e : ℂ ≃ₐ[ℂ] A ⧸ J := AlgEquiv.ofBijective (Algebra.ofId ℂ _) bij
     refine ⟨(e.symm : A ⧸ J →ₐ[ℂ] ℂ).comp (Ideal.Quotient.mkₐ ℂ J), fun x hx => ?_⟩
@@ -562,12 +562,12 @@ theorem β_cls_pos_of_section {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianV
     (P : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left P] (s : Γ(P, ⊤)) (hs : s ≠ 0)
     (hne : ((zeroScheme X.left P s).support : Set X.left).Nonempty) :
     0 < β X hdim.le (cls L) (cls P) := by
-  haveI : Nonempty (zeroScheme X.left P s).subscheme := by
+  have : Nonempty (zeroScheme X.left P s).subscheme := by
     obtain ⟨x, hx⟩ := hne
     rw [← Scheme.IdealSheafData.range_subschemeι] at hx
     obtain ⟨y, -⟩ := hx
     exact ⟨y⟩
-  haveI := Koszul.isEffectiveCartierDivisor_zeroScheme P s hs
+  have := Koszul.isEffectiveCartierDivisor_zeroScheme P s hs
   have h1 := dim_zeroScheme hdim P s hs
   have hpos := intersectionNumber_pos ℂ X.hom (zeroScheme X.left P s).subschemeι 1 h1
     (fun t : Fin 1 => ![P, L] t.succ) (fun j => by fin_cases j; exact hamp)
@@ -582,7 +582,7 @@ theorem translate_pointOf {X : Over (Spec (.of ℂ))} [GrpObj X]
     (a b : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
     (translate X a).left.base (KLVanish.pointOf X b) = KLVanish.pointOf X (b * a) := by
   rw [← comp_translate]
-  show _ = ((b ≫ translate X a).left).base _
+  change _ = ((b ≫ translate X a).left).base _
   rw [Over.comp_left]
   exact (Scheme.Hom.comp_apply b.left (translate X a).left (IsLocalRing.closedPoint ℂ)).symm
 
@@ -679,7 +679,7 @@ theorem seesawDescends_of_yy (h : SeesawYY) : SeesawDescends := by
     obtain ⟨M, hM, hMc⟩ := Stacks.SheafOfModules.exists_picardClass_eq Y.left.presheaf
       Y.left.ringCatIsSheaf (pullbackPicardHom (lift (toUnit Y ≫ η[Y]) (𝟙 Y)).left c)
     rw [← hMc]
-    haveI : Stacks.Ample.IsInvertibleModule Y.left M := hM
+    have : Stacks.Ample.IsInvertibleModule Y.left M := hM
     exact (pullbackPicardHom_picardClass _ M hM).trans
       (pullbackPicardClass_comp_point_eq_zero Y M y (toUnit Y))
   · rw [map_sub, pullbackPicardHom_comp_apply, ← Over.comp_left, lift_snd, Over.id_left,
@@ -731,10 +731,10 @@ theorem translateSubPicZero : TranslateSubPicZero := by
 zero scheme, `pullbackGlobalSections_ne_zero_of_isIso` for `s' ≠ 0`). -/
 theorem translateSection : TranslateSection := by
   intro X _ _ P _ s hs a
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible X.left.sheaf.obj
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.left.sheaf.obj
       X.left.ringCatSheaf.property P :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
-  haveI : Stacks.Ample.IsInvertibleModule X.left
+  have : Stacks.Ample.IsInvertibleModule X.left
       ((Scheme.Modules.pullback (translate X a).left).obj P) :=
     isInvertible_pullbackObj (translate X a).left P
   refine ⟨(Scheme.Modules.pullback (translate X a).left).obj P, inferInstance,
@@ -749,7 +749,7 @@ theorem translateSection : TranslateSection := by
 nowhere (its zero scheme is `Z(s) ∩ Z(s') = ∅`, Stacks 0B6Y), so `P|_{Z(s')}` is trivial. -/
 theorem disjointSectionsZero : DisjointSectionsZero := by
   intro X _ _ hdim P P' _ _ s s' hs hs' hdisj
-  haveI := Koszul.isEffectiveCartierDivisor_zeroScheme P' s' hs'
+  have := Koszul.isEffectiveCartierDivisor_zeroScheme P' s' hs'
   rw [β_comm, β_cls,
     intersectionNumber_eq_of_isEffectiveCartierDivisor' ℂ X.hom (𝟙 X.left) 1 hdim.le ![P', P]
       (zeroScheme X.left P' s') (Koszul.nonempty_iso_zeroScheme P' s' hs').some,
@@ -759,13 +759,13 @@ theorem disjointSectionsZero : DisjointSectionsZero := by
     funext fun t => by fin_cases t; rfl
   rw [intersectionNumber_congr_family ℂ X.hom D.subschemeι 1 _ hfam]
   erw [intersectionNumber_one_eq_invertibleCurveDegree]
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible X.left.sheaf.obj
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible X.left.sheaf.obj
       X.left.ringCatSheaf.property P :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
-  haveI : Stacks.Ample.IsInvertibleModule D.subscheme
+  have : Stacks.Ample.IsInvertibleModule D.subscheme
       ((Scheme.Modules.pullback D.subschemeι).obj P) :=
     isInvertible_pullbackObj D.subschemeι P
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible D.subscheme.sheaf.obj
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible D.subscheme.sheaf.obj
       D.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback D.subschemeι).obj P) :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ inferInstance
   set s0 := pullbackGlobalSections D.subschemeι P s
@@ -790,7 +790,8 @@ theorem disjointSectionsZero : DisjointSectionsZero := by
 
 /-- **A curve is a prime divisor** (named, true): an infinite irreducible closed `C ⊊ X` on an
 abelian surface is the support of a prime divisor (its reduced structure is integral; `C` has
-codimension one because `dim C = 1` and `X` is a surface: Stacks `codimension_closureSingleton_eq_one_iff`
+codimension one because `dim C = 1` and `X` is a surface: Stacks
+`codimension_closureSingleton_eq_one_iff`
 plus the dimension formula for varieties). -/
 def CurvePrimeDivisor : Prop :=
   ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
@@ -807,11 +808,11 @@ theorem curveSection_of (h : CurvePrimeDivisor) : CurveSection := by
   intro X _ _ hdim C hCc hCi hCne hCinf
   obtain ⟨Z, hZ⟩ := h X hdim C hCc hCi hCne hCinf
   have hufd : ∀ x : X.left, UniqueFactorizationMonoid (X.left.presheaf.stalk x) := fun x => by
-    haveI := smooth_hom X
-    haveI := isRegularLocalRing_stalk_of_smooth_over_field X.hom x
+    have := smooth_hom X
+    have := isRegularLocalRing_stalk_of_smooth_over_field X.hom x
     exact IsRegularLocalRing.uniqueFactorizationMonoid _
   have hD := PrimeDivisor.isEffectiveCartierDivisor_idealSheaf hufd Z
-  haveI := hD
+  have := hD
   refine ⟨Stacks.Divisors.modulesInvertibleSheaf Z.idealSheaf, inferInstance,
     (Stacks.Divisors.canonicalSections Z.idealSheaf).eval (Opposite.op ⊤),
     canonicalSections_eval_top_ne_zero _ hD, ?_⟩
@@ -837,16 +838,16 @@ theorem curvePrimeDivisor : CurvePrimeDivisor := by
     rfl
   have hrange : Set.range I.subschemeι = C := by
     rw [Scheme.IdealSheafData.range_subschemeι, hsupp]
-  haveI : IrreducibleSpace I.subscheme :=
+  have : IrreducibleSpace I.subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme X.left _ (hrange.symm ▸ hCi)
-  haveI hint : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have hint : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   have hξ : closure ({I.subschemeι (genericPoint I.subscheme)} : Set X.left) = C := by
     have h1 := (genericPoint_spec I.subscheme).image I.subschemeι.continuous
     rw [Set.image_univ, hrange, hCc.closure_eq] at h1
     exact h1.def
   refine ⟨⟨I, hint, ?_⟩, hsupp⟩
   let B := IrreducibleCloseds.closureSingleton (I.subschemeι (genericPoint I.subscheme))
-  show codimension B = 1
+  change codimension B = 1
   have hBC : (B : Set X.left) = C := hξ
   obtain ⟨x, hxC, hxc⟩ := hCc.exists_closed_singleton hCi.nonempty
   have hB'B : IrreducibleCloseds.closureSingleton x < B := by

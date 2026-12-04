@@ -44,13 +44,15 @@ theorem homologyFromSingle_symm_naturality {C : Type*} [Category C] [Abelian C]
     (LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap P W q R) hP).symm
         (g ≫ x) =
       (DerivedCategory.singleFunctor C q).map g ≫
-        (LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap Q W q R) hQ).symm x := by
+        (LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap Q W q R)
+            hQ).symm x := by
   apply (LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap P W q R) hP).injective
   rw [LinearEquiv.apply_symm_apply]
   change g ≫ x = DerivedCategory.homologyFromSingle P W q _
   rw [DerivedCategory.homologyFromSingle_apply, Functor.map_comp]
   have hx := congrArg (fun y => g ≫ y)
-    ((LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap Q W q R) hQ).apply_symm_apply x)
+    ((LinearEquiv.ofBijective (DerivedCategory.homologyFromSingleLinearMap Q W q R)
+        hQ).apply_symm_apply x)
   rw [← hx]
   change g ≫ DerivedCategory.homologyFromSingle Q W q _ = _
   rw [DerivedCategory.homologyFromSingle_apply]
@@ -87,7 +89,8 @@ theorem gammaIso_naturality [QuasiCompact f] [QuasiSeparated f] {F G : Y.Modules
         (gammaRightDerivedCohomologyOverFieldIso k f G n).hom =
       (gammaRightDerivedCohomologyOverFieldIso k f F n).hom ≫ cohomologyOverFieldMap k f g n := by
   have hn := (Stacks.Cohomology.AffineBase.affineBaseHigherDirectImageIso f n).inv.naturality
-    (ObjectProperty.homMk g : (⟨F, hF⟩ : (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) ⟶
+    (ObjectProperty.homMk g : (⟨F, hF⟩ :
+        (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) ⟶
       ⟨G, hG⟩)
   ext x
   have := congrArg (fun h => h.hom x) hn
@@ -111,7 +114,8 @@ noncomputable def tail (F : Y.Modules) [F.IsQuasicoherent]
         (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective Y) F (-1) 0 1
         (by omega)).inv ≫
         (DerivedCategory.homologyFunctor (Spec (CommRingCat.of k)).Modules 0).map w.hom ≫
-        ((DerivedCategory.singleFunctorCompHomologyFunctorIso (Spec (CommRingCat.of k)).Modules 0).app
+        ((DerivedCategory.singleFunctorCompHomologyFunctorIso
+            (Spec (CommRingCat.of k)).Modules 0).app
           (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf)).hom)).hom
       ((gammaRightDerivedCohomologyOverFieldIso k f F 1).inv η))
 
@@ -134,7 +138,7 @@ theorem dualizing_apply (hdim : topologicalKrullDim Y = 1) (F : Y.Modules) [F.Is
             (relativeDualizingComplex f hpush
               (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj (-1) k)
           hb).symm (ψ ≫ eqToHom hωX)))) η := by
-  letI : Linear k Y.Modules := modulesLinear k (Over.mk f)
+  let : Linear k Y.Modules := modulesLinear k (Over.mk f)
   unfold dualizingModuleHomLinearEquiv
   dsimp only
   rw [mpr_linearEquiv_apply hωX]
@@ -146,7 +150,8 @@ theorem duality_comp {K K' : quasiCoherentDerivedCategory Y} (h : K ⟶ K')
     (u : K' ⟶ relativeDualizingComplex f hpush
       (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))) :
     letI : Linear k Y.Modules := modulesLinear k (Over.mk f)
-    dualityLinearEquiv k f hpush (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))
+    dualityLinearEquiv k f hpush (DerivedPushforward.derivedStructureSheaf
+        (Spec (CommRingCat.of k)))
         K (h ≫ u) =
       (quasiCoherentDerivedPushforward f hpush).map h ≫
         dualityLinearEquiv k f hpush
@@ -156,6 +161,7 @@ theorem duality_comp {K K' : quasiCoherentDerivedCategory Y} (h : K ⟶ K')
   rw [relativeDualizingComplexHomEquiv_apply, relativeDualizingComplexHomEquiv_apply,
     Functor.map_comp, Category.assoc]
 
+omit [CompactSpace ↥Y] [QuasiSeparatedSpace ↥Y] in
 theorem tail_naturality {F G : Y.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent] (g : F ⟶ G)
     (w : (quasiCoherentDerivedPushforward f hpush).obj (singleQuasiCoherent G inferInstance (-1)) ⟶
       DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))
@@ -167,14 +173,16 @@ theorem tail_naturality {F G : Y.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
       tail k f hpush G w ((cohomologyOverFieldMap k f g 1).hom η) := by
   have h6 := shiftIso_naturality k f g
   have h6' : (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso
-        (Scheme.Modules.pushforward f) (derivedPushforward f) (Stacks.Duality.derivedPushforwardUnit f)
+        (Scheme.Modules.pushforward f) (derivedPushforward f)
+            (Stacks.Duality.derivedPushforwardUnit f)
         (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective Y) F (-1) 0 1
         (by omega)).inv ≫
       (DerivedCategory.homologyFunctor (Spec (CommRingCat.of k)).Modules 0).map
         ((derivedPushforward f).map ((DerivedCategory.singleFunctor Y.Modules (-1)).map g)) =
       ((Scheme.Modules.pushforward f).rightDerived 1).map g ≫
         (Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso
-        (Scheme.Modules.pushforward f) (derivedPushforward f) (Stacks.Duality.derivedPushforwardUnit f)
+        (Scheme.Modules.pushforward f) (derivedPushforward f)
+            (Stacks.Duality.derivedPushforwardUnit f)
         (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective Y) G (-1) 0 1
         (by omega)).inv := by
     rw [Iso.inv_comp_eq, ← Category.assoc, ← h6, Category.assoc, Iso.hom_inv_id, Category.comp_id]
@@ -195,16 +203,19 @@ theorem tail_naturality {F G : Y.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
             (ObjectProperty.homMk ((DerivedCategory.singleFunctor Y.Modules (-1)).map g) :
               singleQuasiCoherent F inferInstance (-1) ⟶ singleQuasiCoherent G inferInstance (-1)) ≫
             w).hom ≫
-        ((DerivedCategory.singleFunctorCompHomologyFunctorIso (Spec (CommRingCat.of k)).Modules 0).app
+        ((DerivedCategory.singleFunctorCompHomologyFunctorIso
+            (Spec (CommRingCat.of k)).Modules 0).app
           (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf)).hom) =
       moduleSpecΓFunctor.map (((Scheme.Modules.pushforward f).rightDerived 1).map g) ≫
         moduleSpecΓFunctor.map
-        ((Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso (Scheme.Modules.pushforward f)
+        ((Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso
+            (Scheme.Modules.pushforward f)
           (derivedPushforward f) (Stacks.Duality.derivedPushforwardUnit f)
           (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective Y) G (-1) 0 1
           (by omega)).inv ≫
           (DerivedCategory.homologyFunctor (Spec (CommRingCat.of k)).Modules 0).map w.hom ≫
-          ((DerivedCategory.singleFunctorCompHomologyFunctorIso (Spec (CommRingCat.of k)).Modules 0).app
+          ((DerivedCategory.singleFunctorCompHomologyFunctorIso
+              (Spec (CommRingCat.of k)).Modules 0).app
             (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf)).hom) := by
     rw [← Functor.map_comp]
     congr 1
@@ -214,17 +225,19 @@ theorem tail_naturality {F G : Y.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent
   rw [hm]
   exact congrArg (fun y => (Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom
     ((moduleSpecΓFunctor.map
-        ((Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso (Scheme.Modules.pushforward f)
+        ((Stacks.DerivedFunctor.homologyTotalRightDerivedSingleShiftIso
+            (Scheme.Modules.pushforward f)
           (derivedPushforward f) (Stacks.Duality.derivedPushforwardUnit f)
           (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective Y) G (-1) 0 1
           (by omega)).inv ≫
           (DerivedCategory.homologyFunctor (Spec (CommRingCat.of k)).Modules 0).map w.hom ≫
-          ((DerivedCategory.singleFunctorCompHomologyFunctorIso (Spec (CommRingCat.of k)).Modules 0).app
+          ((DerivedCategory.singleFunctorCompHomologyFunctorIso
+              (Spec (CommRingCat.of k)).Modules 0).app
             (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf)).hom)).hom y)) hx
 
 theorem dualizingNatural (hdim : topologicalKrullDim Y = 1) :
     NuNat.DualizingNatural k f hpush hdim := by
-  letI : Linear k Y.Modules := modulesLinear k (Over.mk f)
+  let : Linear k Y.Modules := modulesLinear k (Over.mk f)
   intro F G _ _ g φ η
   have hdeg : (-(ENat.toNat ((topologicalKrullDim Y).getD 0) : ℤ)) = -1 := by rw [hdim]; rfl
   have hωX : relativeDualizingModule f hpush
@@ -235,13 +248,15 @@ theorem dualizingNatural (hdim : topologicalKrullDim Y = 1) :
     congrArg (fun c => (DerivedCategory.homologyFunctor Y.Modules c).obj
       (relativeDualizingComplex f hpush
         (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj) hdeg
-  haveI := isGE_neg_one_relativeDualizingComplex_derivedStructureSheaf f hpush (le_of_eq hdim)
+  have := isGE_neg_one_relativeDualizingComplex_derivedStructureSheaf f hpush (le_of_eq hdim)
   have hbF : Function.Bijective (DerivedCategory.homologyFromSingleLinearMap F
     (relativeDualizingComplex f hpush
-      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj (-1) k) := DerivedCategory.bijective_homologyFromSingle_of_isGE _ _ (-1)
+      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj (-1) k) :=
+          DerivedCategory.bijective_homologyFromSingle_of_isGE _ _ (-1)
   have hbG : Function.Bijective (DerivedCategory.homologyFromSingleLinearMap G
     (relativeDualizingComplex f hpush
-      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj (-1) k) := DerivedCategory.bijective_homologyFromSingle_of_isGE _ _ (-1)
+      (DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj (-1) k) :=
+          DerivedCategory.bijective_homologyFromSingle_of_isGE _ _ (-1)
   rw [dualizing_apply k f hpush hdim F _ hωX hbF, dualizing_apply k f hpush hdim G _ hωX hbG,
     Category.assoc]
   erw [homologyFromSingle_symm_naturality k g _ (-1) hbF hbG]
@@ -264,13 +279,15 @@ variable {X : Over (Spec (.of ℂ))} (L : X.left.Modules) (t : Γ(L, ⊤))
   [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
   [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
 
+omit [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 theorem curveDualizingNatural : NuNat.CurveDualizingNatural L t := by
-  letI : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
+  let : CompactSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (curveOf X L t)
-  letI : QuasiSeparatedSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
+  let : QuasiSeparatedSpace (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme :=
     quasiSeparatedSpace_of_quasiSeparated (curveOf X L t)
   exact dualizingNatural ℂ (curveOf X L t) _ _
 
+omit [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme] in
 /-- **`NuCup` holds** (`N_C` invertible). -/
 theorem nuCup
     [AlgebraicGeometry.SheafOfModules.IsInvertible

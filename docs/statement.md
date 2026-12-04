@@ -1,5 +1,9 @@
 # The statement, definition by definition
 
+For a mathematician reviewing the statement, [paper/guide.pdf](../paper/guide.pdf) presents the same
+material with the Lean text of each definition, the tests the definitions pass
+(`AbelianPetri/Sanity.lean`) and the open questions.
+
 The proofs are checked by the Lean kernel. What the kernel cannot check is that `MainTheorem` says
 what the thesis says: that depends on the definitions it is written with. This page lays out each
 of them with its Lean text and its mathematical reading, and lists the points a reader should
@@ -140,8 +144,8 @@ Points to agree with:
     in L(K); the codomain is written as ℂ(C), which does not change injectivity. Under
     L(D) ≅ H⁰(A), L(K − D) ≅ H⁰(K_C ⊗ A^∨), L(K) ≅ H⁰(K_C) this is μ₀(C, A).
 13. **A canonical divisor is characterised numerically:** deg K = 2g − 2 and h⁰(K) = g. By
-    Riemann–Roch such a K is linearly equivalent to a divisor of the dualizing sheaf (classical; this
-    converse is not formalized and not needed). The statement
+    Riemann–Roch such a K is linearly equivalent to a divisor of the dualizing sheaf
+    (`Sard.exists_eq_add_divOf_of_isCanonicalDivisor`, `Petri/PetriModel.lean`). The statement
     quantifies over *every* such K, so it is not weaker than the statement for K_C; and one exists
     (`exists_isCanonicalDivisor`, `CanonicalExists.lean`, from the dualizing sheaf), so the
     condition is not empty.

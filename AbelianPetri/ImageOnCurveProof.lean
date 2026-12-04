@@ -59,8 +59,8 @@ theorem isInvertibleModule_of_forall_stalk_linearEquiv' {X : Scheme.{0}} [IsLoca
           (R := X.presheaf) M.val x
       Nonempty (ToType (M.presheaf.stalk x) ≃ₗ[X.presheaf.stalk x] X.presheaf.stalk x)) :
     Stacks.Ample.IsInvertibleModule X M := by
-  refine Stacks.AlgebraicGeometry.TwistMapsInvertible.isInvertibleModule_of_forall_exists_restrict_isoUnit
-    M fun x => ?_
+  open Stacks.AlgebraicGeometry.TwistMapsInvertible in
+  refine isInvertibleModule_of_forall_exists_restrict_isoUnit M fun x => ?_
   classical
   let A := ToType (X.presheaf.stalk x)
   let B := ToType (TopCat.Presheaf.stalk (C := RingCat)
@@ -109,7 +109,8 @@ theorem isInvertibleModule_of_mono {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ)) [
   have hU : U ≠ ⊥ := fun h => hq0 (eq_zero_of_eq_bot J h _)
   have hηU : genericPoint C ∈ U :=
     ((genericPoint_spec C).mem_open_set_iff U.isOpen).mpr
-      (by rw [Set.univ_inter, Set.nonempty_iff_ne_empty]; exact fun h => hU (SetLike.coe_injective h))
+      (by rw [Set.univ_inter, Set.nonempty_iff_ne_empty]
+          exact fun h => hU (SetLike.coe_injective h))
   have hmq : m.val.app (op U) q ≠ 0 := fun h =>
     hq0 (Scheme.Modules.injective_app_of_mono m U (h.trans (map_zero _).symm))
   have hgerm : J.presheaf.germ U (genericPoint C) hηU q ≠ 0 := by
@@ -168,7 +169,8 @@ theorem exists_effective_class_of_mono {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ
   obtain ⟨sB, hsB⟩ := exists_isRegularMeromorphicSection_of_isIntegral C B
   have hinj := Scheme.Modules.injective_stalkLinearMap_of_mono m inferInstance (genericPoint C)
   set mη := stalkLinearMap J B m (genericPoint C) with hmη
-  set c : C.functionField := (genericBasisEquiv C B sB hsB).symm (mη (genericValue C J sJ)) with hcdef
+  set c : C.functionField :=
+    (genericBasisEquiv C B sB hsB).symm (mη (genericValue C J sJ)) with hcdef
   have hc : mη (genericValue C J sJ) = c • genericValue C B sB := by
     rw [hcdef, ← genericBasisEquiv_apply C B sB hsB, LinearEquiv.apply_symm_apply]
   have hc0 : c ≠ 0 := by
@@ -199,7 +201,8 @@ theorem exists_effective_class_of_mono {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ
       rw [← stalkLinearMap_stalkSpecializes, mul_smul, ← hc, ← map_smul, hval, smul_smul,
         inv_mul_cancel₀ hb0, one_smul]
     have h := (mem_range_stalkSpecializes_iff C B sB hsB Z ha0).1 hmem
-    have hmul : C.ord c Z.genericPoint = C.ord b Z.genericPoint + C.ord (b⁻¹ * c) Z.genericPoint := by
+    have hmul : C.ord c Z.genericPoint =
+        C.ord b Z.genericPoint + C.ord (b⁻¹ * c) Z.genericPoint := by
       rw [← Scheme.ord_mul hb0 ha0, ← mul_assoc, mul_inv_cancel₀ hb0, one_mul]
     simp only [Finsupp.coe_sub, Finsupp.coe_add, Pi.sub_apply, Pi.add_apply, Finsupp.coe_zero,
       Pi.zero_apply]
@@ -221,7 +224,8 @@ def CurveSubLineBundle : Prop :=
     [IsLocallyNoetherian C] (D' : ClosedPoint C →₀ ℤ) (J : C.Modules)
     (m : J ⟶ (Stacks.Picard.picardRepresentative _ (divisorClass g D')).obj), Mono m →
     J.IsCoherent → ¬ IsZero J →
-    ∃ P, 0 ≤ P ∧ Nonempty (J ≅ (Stacks.Picard.picardRepresentative _ (divisorClass g (D' - P))).obj) ∧
+    ∃ P, 0 ≤ P ∧
+      Nonempty (J ≅ (Stacks.Picard.picardRepresentative _ (divisorClass g (D' - P))).obj) ∧
       (P = 0 → IsIso m)
 
 theorem eq_zero_of_nonneg_of_divDeg {C : Scheme.{0}} {P : ClosedPoint C →₀ ℤ} (hP : 0 ≤ P)
@@ -261,8 +265,10 @@ theorem isIso_of_mono_of_iso_invertible {C : Scheme.{0}} (g : C ⟶ Spec (.of �
     exact id_ne_zero_of_isInvertible ℂ g B (hz.eq_of_src _ _)
   have hm : m = f.hom ≫ (c • 𝟙 B) := by rw [← hc, Iso.hom_inv_id_assoc]
   have : IsIso (c • 𝟙 B) := ⟨c⁻¹ • 𝟙 B, by
-    rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, mul_inv_cancel₀ hc0, one_smul],
-    by rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, inv_mul_cancel₀ hc0, one_smul]⟩
+    rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, mul_inv_cancel₀ hc0,
+      one_smul],
+    by rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, inv_mul_cancel₀ hc0,
+      one_smul]⟩
   rw [hm]
   infer_instance
 
@@ -331,7 +337,7 @@ theorem imageOnCurve_of [IsLocallyNoetherian X.left] (hcore : CurveSubLineBundle
     have hpush := (Stacks.ClosedImmersion.pushforward_essImage_iff i
       (pushedLineBundle L t (K - D))).1 ((Scheme.Modules.pushforward i).obj_mem_essImage _)
     have : Mono ι := by
-      show Mono (Abelian.coimageImageComparison φ ≫ Abelian.image.ι φ); infer_instance
+      change Mono (Abelian.coimageImageComparison φ ≫ Abelian.image.ι φ); infer_instance
     apply Scheme.Modules.injective_app_of_mono ι U
     rw [Scheme.Modules.Hom.app_smul, map_zero]
     exact hpush U a ha _
@@ -344,7 +350,7 @@ theorem imageOnCurve_of [IsLocallyNoetherian X.left] (hcore : CurveSubLineBundle
   have hm : (Scheme.Modules.pushforward i).map m = e.hom ≫ ι :=
     (Scheme.Modules.pushforward i).map_preimage _
   have hιm : Mono ι := by
-    show Mono (Abelian.coimageImageComparison φ ≫ Abelian.image.ι φ); infer_instance
+    change Mono (Abelian.coimageImageComparison φ ≫ Abelian.image.ι φ); infer_instance
   have hmono : Mono m := by
     apply (Scheme.Modules.pushforward i).mono_of_mono_map
     rw [hm]; exact @mono_comp _ _ _ _ _ e.hom inferInstance ι hιm

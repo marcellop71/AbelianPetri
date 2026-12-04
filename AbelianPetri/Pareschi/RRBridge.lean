@@ -134,7 +134,8 @@ theorem germ_tensorObj_injective :
     Function.Injective ((Scheme.Modules.tensorObj M N).presheaf.germ ⊤ (genericPoint C)
       (by exact trivial)) := by
   have := isInvertible_tensorObj M N
-  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral C (Scheme.Modules.tensorObj M N)
+  obtain ⟨s, hs⟩ := exists_isRegularMeromorphicSection_of_isIntegral C
+      (Scheme.Modules.tensorObj M N)
   intro a b h
   apply genericCoord_injective C _ s hs
   unfold genericCoord
@@ -176,9 +177,10 @@ noncomputable def productCoord
     ((Scheme.Modules.tensorObj M N).presheaf.germ ⊤ (genericPoint C) (by exact trivial) x))
 
 theorem productCoord_injective :
-    Function.Injective (productCoord g M N sM hsM sN hsN hfM hfN) := fun a b h =>
+    Function.Injective (productCoord g M N sM hsM sN hsN hfM hfN) := fun _ _ h =>
   germ_tensorObj_injective g M N
-    ((tensorStalkEquiv M N _).injective ((tensorFrameEquiv g M N sM hsM sN hsN hfM hfN).injective h))
+    ((tensorStalkEquiv M N _).injective ((tensorFrameEquiv g M N sM hsM sN hsN hfM
+        hfN).injective h))
 
 theorem productCoord_add (a b : Γ(Scheme.Modules.tensorObj M N, ⊤)) :
     productCoord g M N sM hsM sN hsN hfM hfN (a + b) =
@@ -223,7 +225,7 @@ theorem ker_eq_comap_ker_mul
         (rrSpace g (sectionDivisor g N sN hsN + divOf g hfN)).subtype))).comap
       (TensorProduct.congr (sectionsEquivRR g M sM hsM hfM)
         (sectionsEquivRR g N sN hsN hfN)).toLinearMap := by
-  letI := ffAlg g
+  let := ffAlg g
   have key : ∀ z, productCoord g M N sM hsM sN hsN hfM hfN (m z) =
       TensorProduct.lift ((LinearMap.mul Ω C.functionField).compl₁₂
         (rrSpace g (sectionDivisor g M sM hsM + divOf g hfM)).subtype
@@ -231,10 +233,7 @@ theorem ker_eq_comap_ker_mul
         (TensorProduct.congr (sectionsEquivRR g M sM hsM hfM)
           (sectionsEquivRR g N sN hsN hfN) z) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero =>
-      rw [map_zero m, LinearEquiv.map_zero, LinearMap.map_zero]
-      exact productCoord_zero g M N sM hsM sN hsN hfM hfN
+    induction z using TensorProduct.inductionOn with
     | tmul σ τ =>
       rw [hm]
       refine (productCoord_tensorSectionsAt g M N sM hsM sN hsN hfM hfN σ τ).trans ?_
@@ -266,14 +265,16 @@ theorem tensorSectionsAt_add_left (σ σ' : Γ(M, ⊤)) (τ : Γ(N, ⊤)) :
     Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N
         (σ + σ') τ =
       Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N σ τ +
-      Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N σ' τ := by
+      Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤)
+          M N σ' τ := by
   exact Stacks.AlgebraicGeometry.GradedAlgebraTwist.tensorSectionsAt_add_left _ _ (op ⊤) M N σ σ' τ
 
 theorem tensorSectionsAt_add_right (σ : Γ(M, ⊤)) (τ τ' : Γ(N, ⊤)) :
     Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N
         σ (τ + τ') =
       Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N σ τ +
-      Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤) M N σ τ' := by
+      Stacks.SheafOfModules.tensorSectionsAt C.sheaf.obj C.ringCatSheaf.property (op ⊤)
+          M N σ τ' := by
   exact Stacks.AlgebraicGeometry.GradedAlgebraTwist.tensorSectionsAt_add_right _ _ (op ⊤) M N σ τ τ'
 
 /-- **Multiplication of global sections** `H⁰(M) ⊗_Ω H⁰(N) → H⁰(M ⊗ N)`, `σ ⊗ τ ↦ σ ⊗ τ`. -/
@@ -307,7 +308,8 @@ noncomputable abbrev rep (D : ClosedPoint C →₀ ℤ) : C.Modules :=
 instance rep_isInvertible (D : ClosedPoint C →₀ ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
       (rep g D) :=
-  (Stacks.Picard.picardRepresentative C.toRingedSpace (divisorClass g D)).property.toAlgebraicGeometry
+  (Stacks.Picard.picardRepresentative C.toRingedSpace
+      (divisorClass g D)).property.toAlgebraicGeometry
 
 /-- A frame of `𝒪_C(D)`: a regular meromorphic section `s` and `f ≠ 0` with
 `div s + div f = D`. -/
@@ -328,7 +330,7 @@ theorem exists_frame (D : ClosedPoint C →₀ ℤ) :
 theorem nonempty_h0_equiv_rrSpace (D : ClosedPoint C →₀ ℤ) :
     letI := ffAlg g
     Nonempty (cohomologyOverField Ω g (rep g D) 0 ≃ₗ[Ω] rrSpace g D) := by
-  letI := ffAlg g
+  let := ffAlg g
   obtain ⟨s, hs, f, hf, hD⟩ := exists_frame g D
   exact ⟨(cohomologyOverFieldZeroIsoSections Ω g (rep g D)).toLinearEquiv.trans
     ((sectionsEquivRR g (rep g D) s hs hf).trans (LinearEquiv.ofEq _ _ (by rw [hD])))⟩
@@ -354,7 +356,7 @@ theorem nonempty_ker_equiv_ker_petriMap_of (D K : ClosedPoint C →₀ ℤ)
         (rep g D) (rep g (K - D)) σ τ) :
     letI := ffAlg g
     Nonempty (LinearMap.ker m ≃ₗ[Ω] LinearMap.ker (petriMap g D K)) := by
-  letI := ffAlg g
+  let := ffAlg g
   obtain ⟨sM, hsM, fM, hfM, hD⟩ := exists_frame g D
   obtain ⟨sN, hsN, fN, hfN, hD'⟩ := exists_frame g (K - D)
   have h := ker_eq_comap_ker_mul g (rep g D) (rep g (K - D)) sM hsM sN hsN hfM hfN m hm

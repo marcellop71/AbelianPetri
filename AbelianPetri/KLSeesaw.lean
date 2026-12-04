@@ -35,12 +35,13 @@ def SeesawOpen : Prop :=
     ∀ z : Y.left, ∃ U : Y.left.Opens, z ∈ U ∧
       Nonempty ((Scheme.Modules.pullback ((snd Y Y).left ⁻¹ᵁ U).ι).obj Q ≅ SheafOfModules.unit _)
 
-/-- Nullstellensatz: a maximal ideal of a finite type `ℂ`-algebra is in the kernel of a `ℂ`-point. -/
+/-- Nullstellensatz: a maximal ideal of a finite type `ℂ`-algebra is in the kernel of a `ℂ`-point.
+-/
 theorem exists_algHom_of_isMaximal {A : Type} [CommRing A] [Algebra ℂ A] [Algebra.FiniteType ℂ A]
     (J : Ideal A) [J.IsMaximal] : ∃ φ : A →ₐ[ℂ] ℂ, ∀ x ∈ J, φ x = 0 := by
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
-  letI := Ideal.Quotient.field J
-  haveI : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
+  let := Ideal.Quotient.field J
+  have : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
   have bij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := A ⧸ J)
   let e : ℂ ≃ₐ[ℂ] A ⧸ J := AlgEquiv.ofBijective (Algebra.ofId ℂ _) bij
   refine ⟨(e.symm : A ⧸ J →ₐ[ℂ] ℂ).comp (Ideal.Quotient.mkₐ ℂ J), fun x hx => ?_⟩
@@ -139,6 +140,7 @@ section Main
 variable {Y : Over (Spec (.of ℂ))} [GrpObj Y] [IsAbelianVariety ℂ Y]
 
 set_option maxHeartbeats 800000 in
+-- the elaboration of this proof is long
 theorem exists_open_of_isClosed (Q : (Y ⊗ Y).left.Modules)
     (hQ : Stacks.SheafOfModules.IsInvertible (Y ⊗ Y).left.presheaf (Y ⊗ Y).left.ringCatIsSheaf Q)
     (hfib : ∀ y : 𝟙_ (Over (Spec (.of ℂ))) ⟶ Y,
@@ -163,7 +165,7 @@ theorem exists_open_of_isClosed (Q : (Y ⊗ Y).left.Modules)
   have : IsNoetherianRing Γ(Y.left, V) := IsLocallyNoetherian.component_noetherian ⟨V, hV⟩
   let Uv : Spec (.of Γ(Y.left, V)) ⟶ Y.left := hV.fromSpec
   let ι : ℂ →+* Γ(Y.left, V) := (Spec.preimage (Uv ≫ Y.hom)).hom
-  letI : Algebra ℂ Γ(Y.left, V) := ι.toAlgebra
+  let : Algebra ℂ Γ(Y.left, V) := ι.toAlgebra
   have hUι : Uv ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap ℂ Γ(Y.left, V))) :=
     (Spec.map_preimage _).symm
   have hft : Algebra.FiniteType ℂ Γ(Y.left, V) := by
@@ -208,7 +210,7 @@ theorem exists_open_of_isClosed (Q : (Y ⊗ Y).left.Modules)
   have hker0 : RingHom.ker (φ0 : Γ(Y.left, V) →+* ℂ) = y0.asIdeal :=
     (hy0max.eq_of_le (RingHom.ker_ne_top _) (fun x hx => hφ0 x hx)).symm
   have hφ0g : φ0 g ≠ 0 := fun h => hg (hker0 ▸ RingHom.mem_ker.2 h)
-  letI := Stacks.Cech.sectionsModule Y.hom (SheafOfModules.unit Y.left.ringCatSheaf) ⊤
+  let := Stacks.Cech.sectionsModule Y.hom (SheafOfModules.unit Y.left.ringCatSheaf) ⊤
   -- at every `ℂ`-point of `D(g)` the kernel is `Γ(Y, 𝒪_Y)`
   have hE : ∀ φ : Γ(Y.left, V) →ₐ[ℂ] ℂ, φ g ≠ 0 →
       Nonempty (LinearMap.ker (Matrix.mulVecLin (D.map (φ : Γ(Y.left, V) →+* ℂ))) ≃ₗ[ℂ]
@@ -239,7 +241,7 @@ theorem exists_open_of_isClosed (Q : (Y ⊗ Y).left.Modules)
     simpa using this
   have hr : r ≠ 0 := by
     rintro rfl
-    haveI : Nontrivial Γ(SheafOfModules.unit Y.left.ringCatSheaf, ⊤) := hfield.nontrivial
+    have : Nontrivial Γ(SheafOfModules.unit Y.left.ringCatSheaf, ⊤) := hfield.nontrivial
     obtain ⟨a, b, hab⟩ := exists_pair_ne Γ(SheafOfModules.unit Y.left.ringCatSheaf, ⊤)
     apply hab
     apply E0.symm.injective
@@ -387,7 +389,8 @@ end Main
 from `exists_open_of_isClosed` contains it. -/
 theorem seesawOpen : SeesawOpen := by
   intro Y _ _ Q hQ hfib z
-  obtain ⟨z', hz'mem, hz'cl⟩ := (isClosed_closure : IsClosed (closure ({z} : Set Y.left))).exists_closed_singleton
+  obtain ⟨z', hz'mem, hz'cl⟩ :=
+    (isClosed_closure : IsClosed (closure ({z} : Set Y.left))).exists_closed_singleton
     ⟨z, subset_closure rfl⟩
   obtain ⟨U, hU, he⟩ := exists_open_of_isClosed Q hQ hfib z' hz'cl
   exact ⟨U, (specializes_iff_mem_closure.2 hz'mem).mem_open U.isOpen hU, he⟩

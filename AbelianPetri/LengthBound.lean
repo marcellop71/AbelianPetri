@@ -81,7 +81,8 @@ theorem baseLengthBound_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : Wit
     (h4 : TwoMembers L) : BaseLengthBound X L n := by
   intro _
   obtain ⟨w₁, w₂, hw₁, hw₂, hcl⟩ := h4
-  have hBZ : (GenericAlg.sectionsFamily X L).commonZeroSet ⊆ ((meet L w₁ w₂).support : Set X.left) := by
+  have hBZ : (GenericAlg.sectionsFamily X L).commonZeroSet ⊆
+      ((meet L w₁ w₂).support : Set X.left) := by
     intro x hx
     exact (Set.ext_iff.1 (coe_support_meet L _ _) x).2
       ⟨Set.mem_iInter.1 hx w₁, Set.mem_iInter.1 hx w₂⟩
@@ -98,7 +99,8 @@ theorem baseLengthBound_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : Wit
     exact h3 w₁ w₂ hw₁ hw₂ hcl x (hBZ hx) (by omega)
   · have hsZ : (↑s : Set X.left) ⊆ (meet L w₁ w₂).support := hs.trans hBZ
     have h := hsum s hsZ
-    have hc : ((∑ x ∈ s, (len (meet L w₁ w₂) x).toNat : ℕ) : ℤ) = ∑ x ∈ s, len (meet L w₁ w₂) x := by
+    have hc : ((∑ x ∈ s, (len (meet L w₁ w₂) x).toNat : ℕ) : ℤ) = ∑ x ∈ s, len (meet L w₁ w₂)
+        x := by
       push_cast
       exact Finset.sum_congr rfl fun x hx => Int.toNat_of_nonneg (by
         have := hpos x (hsZ hx); omega)
@@ -128,15 +130,16 @@ theorem twoMembers_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot 
     exact ⟨a⟩
   obtain ⟨z0, -, hz0⟩ := isClosed_univ.exists_closed_singleton (Set.univ_nonempty (α := X.left))
   obtain ⟨w₁, hw₁, hz0w⟩ := exists_vanishing_section L hsm hr hz0
-  haveI := hne w₁ z0 hz0w
+  have := hne w₁ z0 hz0w
   have hC₁ : ((zeroScheme X.left L w₁).support : Set X.left) ≠ Set.univ :=
     support_ne_univ_of_dim _ (dim_zeroScheme hdim L w₁ hw₁) (by norm_num) hdim
   obtain ⟨y, hyC, hycl⟩ := nonempty_inter_closedPoints
     (Z := ((zeroScheme X.left L w₁).support : Set X.left)ᶜ)
-    (Set.nonempty_compl.2 hC₁) (zeroScheme X.left L w₁).support.isClosed.isOpen_compl.isLocallyClosed
+    (Set.nonempty_compl.2 hC₁) (zeroScheme X.left L
+        w₁).support.isClosed.isOpen_compl.isLocallyClosed
   have hycl' : IsClosed ({y} : Set X.left) := hycl
   obtain ⟨w₂, hw₂, hyw⟩ := exists_vanishing_section L hsm hr hycl'
-  haveI := hne w₂ y hyw
+  have := hne w₂ y hyw
   refine ⟨w₁, w₂, hw₁, hw₂, fun q hq => ?_⟩
   replace hq := (Set.ext_iff.1 (coe_support_meet L _ _) q).1 hq
   by_contra hqc
@@ -164,7 +167,8 @@ theorem twoMembers_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBot 
 theorem eq_bot_of_smul_le_sq {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
     (P : Ideal A) [P.IsPrime] (s : A) (hs : s ∉ P) (h : ∀ p ∈ P, s * p ∈ P ^ 2) : P = ⊥ := by
   let R := Localization.AtPrime P
-  have hm : IsLocalRing.maximalIdeal R ≤ IsLocalRing.maximalIdeal R • IsLocalRing.maximalIdeal R := by
+  have hm : IsLocalRing.maximalIdeal R ≤ IsLocalRing.maximalIdeal R • IsLocalRing.maximalIdeal
+      R := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.smul_eq_mul, ← Ideal.map_mul,
       ← pow_two, Ideal.map_le_iff_le_comap]
     intro p hp
@@ -181,7 +185,7 @@ theorem eq_bot_of_smul_le_sq {A : Type*} [CommRing A] [IsDomain A] [IsNoetherian
   have hbot := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (IsLocalRing.maximalIdeal R)
     (IsLocalRing.maximalIdeal R) (IsNoetherian.noetherian _) hm
     (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top])
-  rw [← Localization.AtPrime.comap_maximalIdeal (I := P), hbot]
+  rw [← Localization.AtPrime.under_maximalIdeal (I := P), hbot]
   exact Ideal.comap_bot_of_injective _ (IsLocalization.injective R P.primeCompl_le_nonZeroDivisors)
 
 /-- **(3a) The local length.** At a point `x` of a trivializing chart where two members meet with
@@ -203,17 +207,19 @@ theorem lengthOneSimple_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : Wit
     (h : LocalLengthOne L) : LengthOneSimple L := by
   intro _ w₁ w₂ hw₁ hw₂ hcl x hx hlen c hxc
   classical
-  letI : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
-  haveI : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
-  haveI : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
-    RingHom.smooth_algebraMap.1 (CharZeroBertini.smooth_chartRingHom (GenericAlg.sectionsFamily X L) c.U)
-  haveI : IsNoetherianRing Γ(c.U.toScheme, ⊤) := Algebra.FiniteType.isNoetherianRing ℂ _
+  let : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
+  have : Smooth (GenericAlg.sectionsFamily X L).toBase := smooth_hom X
+  have : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
+    RingHom.smooth_algebraMap.1 (CharZeroBertini.smooth_chartRingHom (GenericAlg.sectionsFamily X L)
+        c.U)
+  have : IsNoetherianRing Γ(c.U.toScheme, ⊤) := Algebra.FiniteType.isNoetherianRing ℂ _
   let x' : c.U.toScheme := ⟨x, hxc⟩
   let P := (c.U.toScheme.toSpecΓ x').asIdeal
   obtain ⟨s, hs, hsP⟩ := h w₁ w₂ c x' hw₁ hw₂ hcl hx hlen
   by_contra hall
   push Not at hall
-  have hsq : ∀ w : (GenericAlg.sectionsFamily X L).V, FamilyDivisors.chartFunction c.triv w ∈ P ^ 2 := by
+  have hsq : ∀ w : (GenericAlg.sectionsFamily X L).V, FamilyDivisors.chartFunction c.triv w ∈ P ^
+      2 := by
     intro w
     have h1 := FamilyDivisors.chartFunction_mem_span_chartEquation c.triv w
     rw [← FamilyDivisors.range_chartEquationIndex] at h1
@@ -245,7 +251,7 @@ theorem lengthOneSimple_of (hdim : topologicalKrullDim X.left = ((2 : ℕ) : Wit
     refine (PrimeSpectrum.mem_zeroLocus _ _).2 ?_
     rw [Set.singleton_subset_iff, hf0]
     exact Ideal.zero_mem _
-  haveI : Nonempty (zeroScheme X.left L w₁).subscheme := by
+  have : Nonempty (zeroScheme X.left L w₁).subscheme := by
     rw [← Scheme.IdealSheafData.range_subschemeι] at hηZ
     obtain ⟨a, -⟩ := hηZ
     exact ⟨a⟩

@@ -53,8 +53,10 @@ theorem pushforward_linear_overBase {k : Type u} [Field k] {C Y : Scheme.{u}} (i
     change (i.app U.unop).hom ((Y.presheaf.map (isTerminalTop.from U.unop).op).hom
         ((p.appLE ⊤ ⊤ (le_of_eq p.preimage_top.symm)).hom ((Scheme.ΓSpecIso (.of k)).inv.hom r))) =
       (C.presheaf.map (isTerminalTop.from (i ⁻¹ᵁ U.unop)).op).hom
-        (((i ≫ p).appLE ⊤ ⊤ (le_of_eq (i ≫ p).preimage_top.symm)).hom ((Scheme.ΓSpecIso (.of k)).inv.hom r))
-    have heq : p.appLE ⊤ ⊤ (le_of_eq p.preimage_top.symm) ≫ Y.presheaf.map (isTerminalTop.from U.unop).op ≫
+        (((i ≫ p).appLE ⊤ ⊤ (le_of_eq (i ≫ p).preimage_top.symm)).hom
+            ((Scheme.ΓSpecIso (.of k)).inv.hom r))
+    have heq : p.appLE ⊤ ⊤ (le_of_eq p.preimage_top.symm) ≫ Y.presheaf.map
+        (isTerminalTop.from U.unop).op ≫
         i.app U.unop = (i ≫ p).appLE ⊤ ⊤ (le_of_eq (i ≫ p).preimage_top.symm) ≫
           C.presheaf.map (isTerminalTop.from (i ⁻¹ᵁ U.unop)).op := by
       rw [← Category.assoc, Scheme.Hom.appLE_map, i.app_eq_appLE, Scheme.Hom.appLE_comp_appLE,
@@ -124,8 +126,8 @@ theorem finrank_hom_eq_one {C : Type*} [Category C] [Preadditive C] [Linear ℂ 
       exact ⟨e, he.symm⟩
   let eqv : End E ≃ₗ[ℂ] (E ⟶ P) :=
     End.linearEquiv.trans (LinearEquiv.ofBijective Φ ⟨hinj, hsurj⟩)
-  haveI : FiniteDimensional ℂ (End E) := eqv.symm.finiteDimensional
-  haveI : Nontrivial (End E) := by
+  have : FiniteDimensional ℂ (End E) := eqv.symm.finiteDimensional
+  have : Nontrivial (End E) := by
     refine ⟨⟨1, 0, fun h => hcan ?_⟩⟩
     have h' : (𝟙 E : E ⟶ E) = 0 := congrArg End.asHom h
     have : (𝟙 E : E ⟶ E) ≫ can = 0 := by rw [h']; simp
@@ -166,7 +168,8 @@ noncomputable def h0TwistLinearEquiv (E : Y.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) (B : C.Modules) :
     letI := Scheme.Modules.linearOverBase p
     cohomologyOverField k (i ≫ p)
-        ((Stacks.Duality.LocallyFreeTwist.twist C (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
+        ((Stacks.Duality.LocallyFreeTwist.twist C
+            (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
           ((Scheme.Modules.pullback i).obj E))).obj B) 0 ≃ₗ[k]
       (E ⟶ (Scheme.Modules.pushforward i).obj B) :=
   by
@@ -189,13 +192,15 @@ noncomputable def h0TwistLinearEquiv (E : Y.Modules)
     let G := (Scheme.Modules.pullback i).obj E
     let T : C.Modules := (Stacks.Duality.LocallyFreeTwist.twist C
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf G)).obj B
-    let TG : C.Modules := (Stacks.Duality.LocallyFreeTwist.twist C G).obj (Stacks.Ample.unitModule C)
+    let TG : C.Modules :=
+      (Stacks.Duality.LocallyFreeTwist.twist C G).obj (Stacks.Ample.unitModule C)
     let e1 : cohomologyOverField k (i ≫ p) T 0 ≃ₗ[k] (Stacks.Ample.unitModule C ⟶ T) :=
       (unitHomLinearEquivCohomologyOverFieldZero (i ≫ p) T).symm
     let e2 : (Stacks.Ample.unitModule C ⟶ T) ≃ₗ[k]
         (TG ⟶ B) :=
       (@adjHomLinearEquiv k _ C.Modules C.Modules _ _ _ _ (Scheme.Modules.linearOverBase (i ≫ p))
-        (Scheme.Modules.linearOverBase (i ≫ p)) _ _ adj hadd hlin (Stacks.Ample.unitModule C) B).symm
+        (Scheme.Modules.linearOverBase (i ≫ p)) _ _ adj hadd hlin
+            (Stacks.Ample.unitModule C) B).symm
     let e3 : (TG ⟶ B) ≃ₗ[k] (G ⟶ B) :=
       Linear.homCongr k (twistUnitIso' G : TG ≅ G) (Iso.refl B)
     let e4 : (G ⟶ B) ≃ₗ[k] (E ⟶ (Scheme.Modules.pushforward i).obj B) :=
@@ -206,7 +211,8 @@ noncomputable def h0TwistLinearEquiv (E : Y.Modules)
 proper locally Noetherian `C`. -/
 theorem finiteDimensional_h0_twist (g : C ⟶ Spec (.of k)) [IsProper g] [IsLocallyNoetherian C]
     (G : C.Modules) (hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G)
-    (B : C.Modules) (hB : AlgebraicGeometry.SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2 B) :
+    (B : C.Modules)
+        (hB : AlgebraicGeometry.SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2 B) :
     FiniteDimensional k (cohomologyOverField k g
       ((Stacks.Duality.LocallyFreeTwist.twist C
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf G)).obj B) 0) := by
@@ -227,7 +233,8 @@ end Generic
 /-- **The count, on a generic closed subscheme.** If every nonzero `φ : E ⟶ i_* B` is
 `e ≫ can` with `can ≠ 0` and every nonzero endomorphism of `E` is invertible, then
 `h⁰(C, B ⊗ (i^*E)^∨) = 1`. -/
-theorem finrank_h0_twist_eq_one {C Y : Scheme.{0}} (i : C ⟶ Y) (p : Y ⟶ Spec (.of ℂ)) [IsProper (i ≫ p)]
+theorem finrank_h0_twist_eq_one {C Y : Scheme.{0}} (i : C ⟶ Y) (p : Y ⟶ Spec (.of ℂ))
+    [IsProper (i ≫ p)]
     [IsLocallyNoetherian C] (E : Y.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} E) (B : C.Modules)
     (hB : AlgebraicGeometry.SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2 B)
@@ -238,13 +245,13 @@ theorem finrank_h0_twist_eq_one {C Y : Scheme.{0}} (i : C ⟶ Y) (p : Y ⟶ Spec
       ((Stacks.Duality.LocallyFreeTwist.twist C
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf
           ((Scheme.Modules.pullback i).obj E))).obj B) 0) = 1 := by
-  letI := Scheme.Modules.linearOverBase p
+  let := Scheme.Modules.linearOverBase p
   have hG : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0}
       ((Scheme.Modules.pullback i).obj E) :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme i E hE
-  haveI := finiteDimensional_h0_twist (i ≫ p) _ hG B hB
+  have := finiteDimensional_h0_twist (i ≫ p) _ hG B hB
   let eqv := h0TwistLinearEquiv i p E hE B
-  haveI : FiniteDimensional ℂ (E ⟶ (Scheme.Modules.pushforward i).obj B) :=
+  have : FiniteDimensional ℂ (E ⟶ (Scheme.Modules.pushforward i).obj B) :=
     eqv.finiteDimensional
   rw [eqv.finrank_eq]
   exact finrank_hom_eq_one can hcan hfac hsimple

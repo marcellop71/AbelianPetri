@@ -26,8 +26,6 @@ from 3 named statements.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace P315
 
@@ -129,6 +127,8 @@ end Abstract
 section Split
 variable (X : Over (Spec (.of ℂ))) [IsProper X.hom] [IsIntegral X.left]
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- instance search for limits in the module category is long in this proof
 /-- **`ExtSplitOff` keeping the inclusion**: every extension `0 → 𝒪^m → F → E → 0` contains a
 minimal extension `0 → 𝒪^{m'} → F'' → E → 0` through a map `ι : F'' ⟶ F` over `E`. -/
 theorem splitOffι (E : X.left.Modules) : ∀ (m : ℕ) (F : X.left.Modules)

@@ -5,13 +5,21 @@ Authors: Marcello Paris
 -/
 import AbelianPetri.Pareschi.TwistAsm
 
+/-!
+# Tensoring with an invertible module preserves epimorphisms
+
+`epi_whiskerRight`, `epi_whiskerLeft`: for an invertible module `A` on a scheme and an epimorphism
+`f` of modules, `f ▷ A` and `A ◁ f` are epimorphisms.
+-/
+
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 
 noncomputable local instance twisteModulesMonoidal (X : Scheme.{0}) :
     MonoidalCategory X.Modules :=
   Stacks.SheafOfModules.sheafTensorMonoidal X.sheaf.obj X.ringCatSheaf.property
 
-noncomputable local instance twisteModulesSymmetric (X : Scheme.{0}) : SymmetricCategory X.Modules :=
+noncomputable local instance twisteModulesSymmetric (X : Scheme.{0}) : SymmetricCategory
+    X.Modules :=
   Stacks.SheafOfModules.sheafTensorSymmetric X.sheaf.obj X.ringCatSheaf.property
 
 namespace AbelianPetri
@@ -20,8 +28,8 @@ namespace TwistProof
 theorem epi_whiskerRight {Y : Scheme.{0}} (A : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property A]
     {M N : Y.Modules} (f : M ⟶ N) [Epi f] : Epi (f ▷ A) := by
-  haveI := AbelianPetri.Tor.isEquivalence_tensorRight A
-  haveI : (tensorRight A).PreservesEpimorphisms :=
+  have := AbelianPetri.Tor.isEquivalence_tensorRight A
+  have : (tensorRight A).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction (tensorRight A).asEquivalence.toAdjunction
   exact (tensorRight A).map_epi f
 
@@ -29,8 +37,8 @@ theorem epi_whiskerRight {Y : Scheme.{0}} (A : Y.Modules)
 theorem epi_whiskerLeft {Y : Scheme.{0}} (A : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property A]
     {M N : Y.Modules} (f : M ⟶ N) [Epi f] : Epi (A ◁ f) := by
-  haveI := AlgebraicGeometry.isEquivalence_tensorLeft Y A
-  haveI : (tensorLeft A).PreservesEpimorphisms :=
+  have := AlgebraicGeometry.isEquivalence_tensorLeft Y A
+  have : (tensorLeft A).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction (tensorLeft A).asEquivalence.toAdjunction
   exact (tensorLeft A).map_epi f
 

@@ -76,7 +76,7 @@ theorem hi_unit_duality (i : ℕ) :
       X.left.ringCatSheaf.property).toAlgebraicGeometry
   have S := Faltings.finrank_cohomologyOverField_eq_finrank_cohomologyOverField_canonical_twist
     ℂ X.hom (structureModule X.left) i
-  rw [if_pos (by omega), Int.toNat_natCast] at S
+  rw [ite_eq_left (by omega), Int.toNat_natCast] at S
   change hi X _ i = _
   unfold hi
   rw [S]
@@ -95,7 +95,7 @@ theorem hi_unit_duality (i : ℕ) :
 include hamp hdim in
 /-- `h²(𝒪_X) = h⁰(K_X) = 1`. -/
 theorem hi_unit_two : hi X (structureModule X.left) 2 = 1 := by
-  rw [hi_unit_duality X L hamp hdim 2, if_pos le_rfl]
+  rw [hi_unit_duality X L hamp hdim 2, ite_eq_left le_rfl]
   exact hi_unit_zero X
 
 include hamp hdim in
@@ -107,7 +107,7 @@ theorem chi_unit_eq :
   have h := eulerCharacteristic_eq_of_finrank_eq_zero' ℂ X.hom (structureModule X.left)
     (fun n hn => by
       have := hi_unit_duality X L hamp hdim n
-      rw [if_neg (by omega)] at this
+      rw [ite_eq_right (by omega)] at this
       exact this)
   change chi X _ = _ at h
   rw [h]

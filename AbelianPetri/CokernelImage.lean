@@ -19,8 +19,6 @@ subscheme is a direct image (`essImage_of_germ`, with Stacks 08KS). What is left
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-set_option synthInstance.maxHeartbeats 200000
-
 /-- The tensor product sheaf as a monoidal structure (as in `CanonicalMapProof.lean`). -/
 noncomputable local instance cokImModulesMonoidal (X : Scheme.{0}) :
     MonoidalCategory X.Modules :=
@@ -89,7 +87,8 @@ theorem exists_stalkLift {h : ℕ} {P M : X.Modules} (ev : trivialSheaf X h ⟶ 
   have hv : ∀ v, v = ∑ k, c k v • e k := by
     intro v
     calc v = stalkHom (𝟙 (trivialSheaf X h)) x v := (LinearMap.congr_fun (stalkHom_id _ x) v).symm
-      _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶ trivialSheaf X h) x v :=
+      _ = stalkHom (∑ k : Fin h, freeπ (X := X) k ≫ freeι k : trivialSheaf X h ⟶
+          trivialSheaf X h) x v :=
           congrArg (fun f => stalkHom f x v) (sum_freeπ_ιFree (X := X) (h := h)).symm
       _ = ∑ k : Fin h, stalkHom (freeπ (X := X) k ≫ freeι k) x v :=
           (LinearMap.congr_fun (stalkHom_sum _ _ x) v).trans (LinearMap.sum_apply _ _ _)

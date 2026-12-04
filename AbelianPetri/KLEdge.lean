@@ -35,7 +35,8 @@ noncomputable abbrev edgeComplex : CochainComplex Z.Modules ℕ :=
 
 include f F in
 theorem edgeComplex_acyclic_X (q : ℕ) :
-    Stacks.RightDerivedComp.acyclic (Stacks.Cohomology.AffineBase.moduleGlobalSections Z) ((edgeComplex f F).X q) :=
+    Stacks.RightDerivedComp.acyclic (Stacks.Cohomology.AffineBase.moduleGlobalSections Z)
+        ((edgeComplex f F).X q) :=
   (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic _ _).1
     (Stacks.Cohomology.AffineComparison.rightAcyclic_moduleGlobalSections_pushforward_obj f _
       inferInstance)
@@ -43,17 +44,22 @@ theorem edgeComplex_acyclic_X (q : ℕ) :
 /-- **The module-valued Leray edge isomorphism**
 `Hⁿ(Y, F) ≅ Γ(Z, Rⁿ f_* F)` over `Γ(Z, ⊤)`, under base vanishing. -/
 noncomputable def edgeModuleIso
-    (hvan : ∀ p q : ℕ, 0 < p → IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived p).obj
+    (hvan : ∀ p q : ℕ, 0 < p → IsZero
+        (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived p).obj
       (((Scheme.Modules.pushforward f).rightDerived q).obj F))) (n : ℕ) :
-    (ModuleCat.restrictScalars f.appTop.hom).obj (((Stacks.Cohomology.AffineBase.moduleGlobalSections Y).rightDerived n).obj F) ≅
-      (Stacks.Cohomology.AffineBase.moduleGlobalSections Z).obj (((Scheme.Modules.pushforward f).rightDerived n).obj F) :=
-  have hH : ∀ q, Stacks.RightDerivedComp.acyclic (Stacks.Cohomology.AffineBase.moduleGlobalSections Z)
+    (ModuleCat.restrictScalars f.appTop.hom).obj
+        (((Stacks.Cohomology.AffineBase.moduleGlobalSections Y).rightDerived n).obj F) ≅
+      (Stacks.Cohomology.AffineBase.moduleGlobalSections Z).obj
+          (((Scheme.Modules.pushforward f).rightDerived n).obj F) :=
+  have hH : ∀ q, Stacks.RightDerivedComp.acyclic
+      (Stacks.Cohomology.AffineBase.moduleGlobalSections Z)
       ((edgeComplex f F).homology q) := fun q =>
     Stacks.Cohomology.RightDerivedCoEdge.acyclic_of_iso _
       ((injectiveResolution F).isoRightDerivedObj (Scheme.Modules.pushforward f) q)
       fun p hp => hvan p q hp
   have hiso := Stacks.Cohomology.RightDerivedCoEdge.isIso_homologyToMapHomology_of_acyclic
-    (Stacks.Cohomology.AffineBase.moduleGlobalSections Z) (edgeComplex f F) (edgeComplex_acyclic_X f F) hH n
+    (Stacks.Cohomology.AffineBase.moduleGlobalSections Z) (edgeComplex f F)
+        (edgeComplex_acyclic_X f F) hH n
   Stacks.Cohomology.AffineComparison.restrictScalarsRightDerivedIso f F n ≪≫
     (injectiveResolution F).isoRightDerivedObj
       (Scheme.Modules.pushforward f ⋙ moduleGlobalSections Z) n ≪≫
@@ -65,7 +71,8 @@ noncomputable def edgeModuleIso
 /-- **The Leray edge isomorphism over a field**: `Hⁿ(Y, F) ≅ H⁰(Z, Rⁿ f_* F)` as `k`-spaces,
 when `Hᵖ(Z, R^q f_* F) = 0` for `p > 0`. -/
 noncomputable def cohomologyOverFieldEdgeIso (g : Z ⟶ Spec (.of ℂ))
-    (hvan : ∀ p q : ℕ, 0 < p → IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived p).obj
+    (hvan : ∀ p q : ℕ, 0 < p → IsZero
+        (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived p).obj
       (((Scheme.Modules.pushforward f).rightDerived q).obj F))) (n : ℕ) :
     cohomologyOverField ℂ (f ≫ g) F n ≅
       cohomologyOverField ℂ g (((Scheme.Modules.pushforward f).rightDerived n).obj F) 0 :=
@@ -89,7 +96,8 @@ theorem lerayEdgeLinear : LerayEdgeLinear := by
   have hvan' : ∀ p q : ℕ, 0 < p →
       IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections Z).rightDerived p).obj
         (((Scheme.Modules.pushforward f).rightDerived q).obj F)) := fun p q hp => by
-    have h2 : IsZero (cohomologyOverField ℂ g (((Scheme.Modules.pushforward f).rightDerived q).obj F) p) :=
+    have h2 : IsZero
+        (cohomologyOverField ℂ g (((Scheme.Modules.pushforward f).rightDerived q).obj F) p) :=
       (hvan p q hp).of_iso (cohomologyOverFieldIso ℂ g
         ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward f) q).app F) p)
     rw [ModuleCat.isZero_iff_subsingleton] at h2 ⊢

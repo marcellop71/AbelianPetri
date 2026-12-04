@@ -17,8 +17,6 @@ import AbelianPetri.Petri.StratumLocal
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 
@@ -179,6 +177,7 @@ open TensorProduct
 variable {C : Scheme.{0}} (g : C ⟶ Spec (.of ℂ)) [IsProper g] [Smooth g] [IsCurve ℂ g]
   [IsLocallyNoetherian C]
 
+omit [IsLocallyNoetherian C] in
 theorem divDeg_add' (D E : ClosedPoint C →₀ ℤ) : divDeg (D + E) = divDeg D + divDeg E := by
   unfold divDeg
   rw [Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)]
@@ -186,7 +185,7 @@ theorem divDeg_add' (D E : ClosedPoint C →₀ ℤ) : divDeg (D + E) = divDeg D
 /-- A divisor of degree `0` with a non-zero section is principal: `E + div f = 0`. -/
 theorem exists_add_divOf_eq_zero (E : ClosedPoint C →₀ ℤ) (hdeg : divDeg E = 0)
     (hh : h0 g E ≠ 0) : ∃ (f : C.functionField) (hf : f ≠ 0), E + divOf g hf = 0 := by
-  letI := ffAlg g
+  let := ffAlg g
   have : IsIntegral C := inferInstance
   have hne : rrSpace g E ≠ ⊥ := by
     intro hb
@@ -215,7 +214,7 @@ theorem exists_add_divOf_eq_zero (E : ClosedPoint C →₀ ℤ) (hdeg : divDeg E
 theorem petriMap_canonical_add_divOf_injective_iff (D K : ClosedPoint C →₀ ℤ)
     {f : C.functionField} (hf : f ≠ 0) :
     Function.Injective (petriMap g D (K + divOf g hf)) ↔ Function.Injective (petriMap g D K) := by
-  letI := ffAlg g
+  let := ffAlg g
   have hK : ∀ a, a ∈ rrSpace g (K + divOf g hf - D) ↔ f * a ∈ rrSpace g (K - D) := by
     intro a
     have e : K + divOf g hf - D = K - D + divOf g hf := by abel

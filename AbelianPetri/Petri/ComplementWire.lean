@@ -20,9 +20,10 @@ theorem Sard.complementFamily {X : Over (Spec (.of ℂ))} {L : X.left.Modules} {
 
 /-- **`OpenComplementFamily`** (proved). -/
 theorem openComplementFamily : OpenComplementFamily :=
-  fun X _ _ _ L _ _ n _ _ _ => Sard.complementFamily
+  fun _ _ _ _ _ _ _ _ _ _ _ => Sard.complementFamily
 
-/-- **`PetriClosedOnStratum` on every setting from the general kernel model of multiplication alone** (proved). -/
+/-- **`PetriClosedOnStratum` on every setting from the general kernel model of multiplication
+alone** (proved). -/
 theorem openPetriClosedOnStratum_of_kernelMul (hK : Sard.KernelMulModelHolds) :
     OpenPetriClosedOnStratum :=
   openPetriClosedOnStratum_of_general hK openComplementFamily

@@ -215,7 +215,7 @@ omit [IsIntegral X.left] [IsProper X.hom] [IsLocallyNoetherian X.left] in
 /-- An extension of torsion-free sheaves is torsion free. -/
 theorem isTorsionFree_of_shortExact {S : ShortComplex X.left.Modules} (hS : S.ShortExact)
     (h1 : IsTorsionFree S.X₁) (h3 : IsTorsionFree S.X₃) : IsTorsionFree S.X₂ := by
-  haveI := hS.mono_f
+  have := hS.mono_f
   intro U s hs
   have h3s : S.g.app U s = 0 := h3 U _ (isTorsionSection_app S.g hs)
   obtain ⟨t, rfl⟩ := Stacks.AlgebraicGeometry.Modules.exists_app_eq_of_exact S.f S.g S.zero
@@ -244,7 +244,7 @@ theorem isTorsionFree_of_shortExact {S : ShortComplex X.left.Modules} (hS : S.Sh
 omit [IsIntegral X.left] [IsProper X.hom] [IsLocallyNoetherian X.left] in
 theorem isCoherent_of_shortExact {S : ShortComplex X.left.Modules} (hS : S.ShortExact)
     (h1 : S.X₁.IsCoherent) (h3 : S.X₃.IsCoherent) : S.X₂.IsCoherent := by
-  haveI := @SheafOfModules.coherentModules_isWeakSerreClass _ _ X.left.ringCatSheaf
+  have := @SheafOfModules.coherentModules_isWeakSerreClass _ _ X.left.ringCatSheaf
   exact ObjectProperty.prop_X₂_of_shortExact (fun M : X.left.Modules => M.IsCoherent) hS h1 h3
 
 omit [IsProper X.hom] [IsLocallyNoetherian X.left] in
@@ -260,6 +260,7 @@ variable {X : Over (Spec (.of ℂ))} [IsIntegral X.left] {L : X.left.Modules}
   [Stacks.Ample.IsInvertibleModule X.left L] [IsProper X.hom] [IsLocallyNoetherian X.left]
 
 set_option synthInstance.maxHeartbeats 200000 in
+-- instance search in the module category of `X` is long in this proof
 /-- **The core**: for `G ⊆ F` with torsion-free quotient, `μ(G) < μ(F)`. -/
 theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
     (hTs : TrivialSemistable X L) (hT : TorsionDegreeNonneg X L) (hO : ChiStructureZero X)
@@ -274,10 +275,10 @@ theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
     slope X L G < slope X L F := by
   obtain ⟨hEc, hEtf, hEr, hEst⟩ := hE
   have hOc := trivialSheaf_isCoherent X.left m
-  haveI := hS.mono_f
-  haveI := hS.epi_g
-  haveI := hSQ.mono_f
-  haveI := hSQ.epi_g
+  have := hS.mono_f
+  have := hS.epi_g
+  have := hSQ.mono_f
+  have := hSQ.epi_g
   obtain ⟨hrkF, hdegF⟩ := ses_given L hS hOc hFc hEc
   change rk X F = rk X (trivialSheaf X.left m) + rk X E at hrkF
   change degH X L F = degH X L (trivialSheaf X.left m) + degH X L E at hdegF
@@ -294,7 +295,7 @@ theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
   obtain ⟨hCbc, hrkb, hdegb⟩ := ses_mono L b hIc hEc
   let a : kernel φ ⟶ trivialSheaf X.left m := hS.exact.lift (kernel.ι φ ≫ ι) (by simp [φ])
   have ha : a ≫ f = kernel.ι φ ≫ ι := hS.exact.lift_f _ _
-  haveI : Mono a := by
+  have : Mono a := by
     have : Mono (a ≫ f) := by rw [ha]; infer_instance
     exact mono_of_mono a f
   have hd1 := hTs m (kernel φ) a inferInstance hKc
@@ -336,13 +337,13 @@ theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
     obtain ⟨k, j, e, hkj, hsnd, hk⟩ := hsplit m (kernel φ) a inferInstance hKc hd10
     have hj : 0 < j := by omega
     let p : trivialSheaf X.left m ⟶ trivialSheaf X.left j := e.hom ≫ biprod.snd
-    haveI : Epi p := epi_comp _ _
+    have : Epi p := epi_comp _ _
     let g1 : kernel φ ⟶ trivialSheaf X.left k := a ≫ e.hom ≫ biprod.fst
     have hg1 : a ≫ e.hom = g1 ≫ biprod.inl := by
       apply biprod.hom_ext
       · simp [g1]
       · simpa [g1] using hsnd
-    haveI : Mono g1 := by
+    have : Mono g1 := by
       have : Mono (g1 ≫ (biprod.inl : _ ⟶ trivialSheaf X.left k ⊞ trivialSheaf X.left j)) := by
         rw [← hg1]; infer_instance
       exact mono_of_mono g1 (biprod.inl : _ ⟶ trivialSheaf X.left k ⊞ trivialSheaf X.left j)
@@ -380,10 +381,10 @@ theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
           Abelian.coimage.fac]
         simp only [φ, Category.assoc, ht]
         rw [reassoc_of% wq, zero_comp]
-      haveI : Epi t := by
+      have : Epi t := by
         have : Epi (g ≫ t) := by rw [ht]; exact epi_comp _ _
         exact epi_of_epi g t
-      haveI : Epi (cokernel.desc b t hbt) := epi_of_epi_fac (cokernel.π_desc b t hbt)
+      have : Epi (cokernel.desc b t hbt) := epi_of_epi_fac (cokernel.π_desc b t hbt)
       obtain ⟨-, hrkt, -⟩ := ses_epi L (cokernel.desc b t hbt) hCbc hCc
       omega
     -- `v` is mono
@@ -397,7 +398,7 @@ theorem slope_lt_of_saturated (hpos : 0 < chi X L) (hdiv : DegreeDivisible X L)
     have h0 := hquot _ (cokernel.π mv) inferInstance hCmv (by
       rw [reassoc_of% hfp, hv0, comp_zero])
     rw [rk_trivialSheaf] at hrkv
-    haveI : Mono v := by
+    have : Mono v := by
       have hz := isZero_of_mono_of_rk_zero (kernel.ι v) (trivialSheaf_isCoherent _ j)
         (isTorsionFree_trivialSheaf j) hKv (by omega)
       refine Preadditive.mono_of_cancel_zero _ fun {T} y hy => ?_
@@ -524,7 +525,10 @@ theorem flatInTrivial_split [IsProper X.hom] [IsLocallyNoetherian X.left]
           biprod.mapIso (trivialSheafSuccIso X.left k).symm (Iso.refl _), by omega, ?_, by omega⟩
       simp only [Iso.trans_hom, Category.assoc]
       rw [reassoc_of% hιe]
-      simp [Biprod.unipotentUpper]
+      simp only [biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom, biprod.associator_inv,
+        Biprod.unipotentUpper_hom, biprod.map_snd, Category.comp_id, Biprod.ofComponents_snd,
+        Preadditive.comp_neg, Preadditive.comp_add, biprod.lift_fst_assoc, biprod.lift_snd,
+        biprod.map_fst_assoc, Category.id_comp, biprod.map_snd_assoc, biprod.lift_snd_assoc]
       rw [hψ, neg_add_cancel]
 
 
@@ -610,7 +614,7 @@ theorem trivialSaturated_holds [IsProper X.hom] [IsLocallyNoetherian X.left] [Is
   have hext := exists_extend_trivial v (exists_extend_of_codim_two' v hcl
     (fun x hx => two_le_ringKrullDim_of_mem hdimX hcl hdim hx))
   obtain ⟨r, hr⟩ := hext j (𝟙 _)
-  haveI : Epi r := ⟨fun {Z} a b hab => by
+  have : Epi r := ⟨fun {Z} a b hab => by
     have := congrArg (v ≫ ·) hab
     simpa [reassoc_of% hr] using this⟩
   -- ranks
@@ -625,10 +629,10 @@ theorem trivialSaturated_holds [IsProper X.hom] [IsLocallyNoetherian X.left] [Is
   change rk X T = rk X (trivialSheaf X.left j) + rk X (cokernel v) at h2
   have hz : IsZero (kernel r) := by
     exact isZero_of_mono_of_rk_zero (kernel.ι r) hTc hTtf hK (by omega)
-  haveI : Mono r := Preadditive.mono_of_cancel_zero _ fun {Z} y hy => by
+  have : Mono r := Preadditive.mono_of_cancel_zero _ fun {Z} y hy => by
     rw [← kernel.lift_ι r y hy, hz.eq_of_tgt (kernel.lift r y hy) 0, zero_comp]
-  haveI : IsIso r := isIso_of_mono_of_epi r
-  haveI : IsIso (v ≫ r) := by rw [hr]; infer_instance
+  have : IsIso r := isIso_of_mono_of_epi r
+  have : IsIso (v ≫ r) := by rw [hr]; infer_instance
   exact IsIso.of_isIso_comp_right v r
 
 
@@ -669,13 +673,13 @@ theorem saturation_holds [IsProper X.hom] [IsLocallyNoetherian X.left]
     (hT : TorsionDegreeNonneg X L) : Saturation X L := by
   intro F G ι hι hFc hGc
   have hQ0c : (cokernel ι).IsCoherent := @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hGc hFc ι
-  haveI : (cokernel ι).IsQuasicoherent :=
+  have : (cokernel ι).IsQuasicoherent :=
     (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       _ _ hQ0c).1
-  haveI : (torsionModule (cokernel ι)).IsQuasicoherent :=
+  have : (torsionModule (cokernel ι)).IsQuasicoherent :=
     torsionSubsheaf_isQuasicoherent (cokernel ι)
   let t := torsionIncl (cokernel ι)
-  haveI : Mono t := by
+  have : Mono t := by
     dsimp only [t, torsionIncl]
     exact (inferInstance : Mono (C := SheafOfModules.{0} X.left.ringCatSheaf)
       (torsionSubsheaf (cokernel ι)).ι)
@@ -686,7 +690,7 @@ theorem saturation_holds [IsProper X.hom] [IsLocallyNoetherian X.left]
   obtain ⟨hQc, hrk1, hdeg1⟩ := ses_mono L t hTc hQ0c
   have hQtf : IsTorsionFree (cokernel t) := isTorsionFree_torsionQuotient (cokernel ι)
   let π : F ⟶ cokernel t := cokernel.π ι ≫ cokernel.π t
-  haveI : Epi π := epi_comp _ _
+  have : Epi π := epi_comp _ _
   obtain ⟨hG'c, hrk2, hdeg2⟩ := ses_epi L π hFc hQc
   obtain ⟨-, hrk0, hdeg0⟩ := ses_mono L ι hGc hFc
   refine ⟨kernel π, cokernel t, kernel.ι π, π, kernel.condition π,

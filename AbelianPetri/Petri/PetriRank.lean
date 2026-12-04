@@ -16,8 +16,6 @@ what makes `π_*(𝒜^∨ ⊗ pr_X^*L)` locally free there.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 

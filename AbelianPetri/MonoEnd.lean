@@ -39,7 +39,8 @@ theorem altSum_eval_indicator_eq_zero (d : ℕ) (P : MvPolynomial (Fin d) ℚ)
   obtain ⟨j, hj⟩ : ∃ j, m j = 0 := by
     by_contra hne
     push Not at hne
-    have h1 : ∑ _j : Fin d, 1 ≤ ∑ j, m j := Finset.sum_le_sum fun j _ => Nat.one_le_iff_ne_zero.2 (hne j)
+    have h1 : ∑ _j : Fin d, 1 ≤ ∑ j, m j :=
+      Finset.sum_le_sum fun j _ => Nat.one_le_iff_ne_zero.2 (hne j)
     have h2 : m.sum (fun _ e => e) = ∑ j, m j := Finsupp.sum_fintype _ _ (fun _ => rfl)
     simp at h1
     omega

@@ -16,8 +16,6 @@ What is left is the pairing itself (`CokernelPairing`). `SurfaceBackground60`, `
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Zeta
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace CanSeq
 
@@ -95,37 +93,59 @@ theorem cokernelClassInv_of_pairing (X : Over (Spec (.of ℂ))) [GrpObj X]
   intro t _ _ _ _ D K s hKc hD hs N hN ⟨eN⟩
   obtain ⟨γ, hγ⟩ := H t D K s hKc hD hs N hN ⟨eN⟩
   obtain ⟨hM, hMK⟩ := divisorClass_canonical_eq_restriction X hdim L hamp n hh0 t K hKc
-  let A := Stacks.Picard.picardRepresentative (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace (divisorClass (curveOf X L t) D)
-  have hA : Stacks.SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property A.obj :=
+  let A := Stacks.Picard.picardRepresentative
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace
+      (divisorClass (curveOf X L t) D)
+  have hA : Stacks.SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property A.obj :=
     A.property
   have hAcl : Stacks.SheafOfModules.picardClass _ _ A.obj hA = divisorClass (curveOf X L t) D :=
     Stacks.Picard.classOf_picardRepresentative _ _
-  have hNA : Stacks.SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
+  have hNA : Stacks.SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (curveTensor N A.obj) :=
-    Stacks.Cohomology.Generators.isInvertible_tensorSheaf_of_isInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace N A.obj
+    Stacks.Cohomology.Generators.isInvertible_tensorSheaf_of_isInvertible
+        (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace N A.obj
       hN hA
-  have hsum : (Stacks.SheafOfModules.picardClass _ _ N hN : Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme) +
-      (Stacks.SheafOfModules.picardClass _ _ A.obj hA : Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme) =
+  have hsum : (Stacks.SheafOfModules.picardClass _ _ N hN : Stacks.Picard.ofScheme
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme) +
+      (Stacks.SheafOfModules.picardClass _ _ A.obj hA : Stacks.Picard.ofScheme
+          (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme) =
       (Stacks.SheafOfModules.picardClass _ _ (curveTensor N A.obj) hNA :
         Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme) :=
-    Scheme.picardClass_tensorSheaf (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme N A.obj hN hA hNA
-  have hNag : SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2 N :=
+    Scheme.picardClass_tensorSheaf (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme N
+        A.obj hN hA hNA
+  have hNag : SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2 N :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ N).1 hN
-  have hNAag : SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2 (curveTensor N A.obj) :=
+  have hNAag : SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2
+      (curveTensor N A.obj) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1 hNA
-  have hMag : SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2
+  have hMag : SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.presheaf
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.2
       ((Scheme.Modules.pullback (curveι L t)).obj L) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1 hM
   have hdC := topologicalKrullDim_le_one (curveOf X L t)
   -- degrees
   have hdN := invertibleCurveDegree_of_cokernel X hdim L hamp n hh0 t D K s hs.1 hKc N eN
-  have hpd : ∀ (M : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules) (hM' : Stacks.SheafOfModules.IsInvertible (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
-      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property M), Stacks.Picard.picardDegree (curveOf X L t) hdC
-        (Stacks.SheafOfModules.picardClass _ _ M hM') = invertibleCurveDegree ℂ (curveOf X L t) hdC M :=
+  have hpd : ∀ (M : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules)
+      (hM' : Stacks.SheafOfModules.IsInvertible
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
+      (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property M),
+          Stacks.Picard.picardDegree (curveOf X L t) hdC
+        (Stacks.SheafOfModules.picardClass _ _ M hM') =
+            invertibleCurveDegree ℂ (curveOf X L t) hdC M :=
     fun M hM' => (Stacks.Picard.picardDegree_apply _ _ _).trans
       (Stacks.Picard.picardDegreeFun_picardClass (curveOf X L t) hdC M hM')
   have hdeg : invertibleCurveDegree ℂ (curveOf X L t) hdC (curveTensor N A.obj) =
-      invertibleCurveDegree ℂ (curveOf X L t) hdC ((Scheme.Modules.pullback (curveι L t)).obj L) := by
+      invertibleCurveDegree ℂ (curveOf X L t) hdC
+          ((Scheme.Modules.pullback (curveι L t)).obj L) := by
     have hdM : invertibleCurveDegree ℂ (curveOf X L t) hdC
         ((Scheme.Modules.pullback (curveι L t)).obj L) = divDeg K :=
       (hpd _ hM).symm.trans ((congrArg (Stacks.Picard.picardDegree (curveOf X L t) hdC) hMK).trans

@@ -61,7 +61,7 @@ theorem complementFamily_holds [Stacks.Ample.IsInvertibleModule X.left L] :
                 Stacks.SheafOfModules.picardClass _ _ _ hℬ =
               Stacks.SheafOfModules.picardClass _ _ _ hM := by
   intro b d A
-  haveI := A.inv
+  have := A.inv
   let R := Stacks.Picard.picardRepresentative (pullback (univQ b) A.p).toRingedSpace
     (Stacks.Picard.schemePullbackClass (famToX b A.p) (cls L) - cls A.𝒜)
   have hRinv : Stacks.Ample.IsInvertibleModule _ R.obj := R.property
@@ -69,11 +69,11 @@ theorem complementFamily_holds [Stacks.Ample.IsInvertibleModule X.left L] :
       Stacks.Picard.schemePullbackClass (famToX b A.p) (cls L) - cls A.𝒜 :=
     Stacks.Picard.classOf_picardRepresentative _ _
   refine ⟨R.obj, hRinv, fun c jW hj hM => ?_⟩
-  haveI i1 : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback jW).obj A.𝒜) :=
+  have i1 : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback jW).obj A.𝒜) :=
     isInvertible_pullbackObj _ _
-  haveI i2 : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback jW).obj R.obj) :=
+  have i2 : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback jW).obj R.obj) :=
     isInvertible_pullbackObj _ _
-  haveI i3 : Stacks.Ample.IsInvertibleModule _
+  have i3 : Stacks.Ample.IsInvertibleModule _
       ((Scheme.Modules.pullback (curveι L (comb X L b c))).obj L) := hM
   refine ⟨i1, i2, ?_⟩
   exact cls_pullback_add (famToX b A.p) jW (curveι L (comb X L b c)) hj L A.𝒜 R.obj

@@ -43,7 +43,7 @@ variable (X : Over (Spec (.of ℂ))) [IsIntegral X.left] (L : X.left.Modules)
 def Adjunction : Prop :=
   ∀ t : Γ(L, ⊤), t ≠ 0 → Smooth (curveOf X L t) → IsSmoothCurveOfGenus X L t (n + 1)
 
-omit [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [Stacks.Ample.IsInvertibleModule X.left L] [AlgebraicGeometry.IsIntegral X.left] in
 /-- **A section cutting out a curve is nonzero** on a surface: the zero section cuts out all of
 `X`, and `C_t → X` would then be a homeomorphism onto a space of dimension `2`. -/
 theorem ne_zero_of_isCurve [Stacks.Ample.IsInvertibleModule X.left L]

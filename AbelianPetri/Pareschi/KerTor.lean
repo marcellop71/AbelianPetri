@@ -65,7 +65,7 @@ theorem nonempty_kerR_tensor_iso {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbeli
     (Iso.refl _) (hfree σ hreg _)
   have : Stacks.SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ L ‹_›
-  haveI : SheafOfModules.IsInvertible
+  have : SheafOfModules.IsInvertible
       (AlgebraicGeometry.zeroScheme X.left L (σ.eval (op ⊤))).subscheme.sheaf.obj
       (AlgebraicGeometry.zeroScheme X.left L (σ.eval (op ⊤))).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (Tor.iz L σ)).obj L) :=

@@ -35,7 +35,7 @@ theorem nonempty_iso_along {X' : Scheme.{0}} {B : Type} [CommRing B] (f' : X' �
     (M : X'.Modules) (K : Type) [AddCommGroup K] [Module B K]
     (E : letI := Stacks.Cech.sectionsModule f' M ⊤; K ≃ₗ[B] Γ(M, ⊤)) :
     Nonempty (along f' M ≅ ModuleCat.of B K) := by
-  letI := Stacks.Cech.sectionsModule f' M ⊤
+  let := Stacks.Cech.sectionsModule f' M ⊤
   have hmap : X'.presheaf.map (homOfLE (le_top : (⊤ : X'.Opens) ≤ ⊤)).op = 𝟙 _ := by
     rw [show (homOfLE (le_top : (⊤ : X'.Opens) ≤ ⊤)).op = 𝟙 _ from Subsingleton.elim _ _]
     exact X'.presheaf.map_id _
@@ -125,7 +125,8 @@ theorem Sard.h0BaseChangeComplex : Sard.H0BaseChangeComplex := by
   · let φ : Γ(S, V) →+* B := γ.hom.comp α
     have hφ : IsUnit (φ g) := (IsLocalization.Away.algebraMap_isUnit g).map γ.hom
     rw [Matrix.map_map]
-    obtain ⟨e⟩ := nonempty_sectionsAlong_iso q F U φ (Spec.map γ ≫ Spec.map (CommRingCat.ofHom α) ≫ U)
+    obtain ⟨e⟩ :=
+      nonempty_sectionsAlong_iso q F U φ (Spec.map γ ≫ Spec.map (CommRingCat.ofHom α) ≫ U)
       (by rw [← Category.assoc, ← Spec.map_comp]; rfl)
       (LinearMap.ker (D.map φ).mulVecLin) (fun hsq => Φ φ hφ hsq)
     exact ⟨e⟩

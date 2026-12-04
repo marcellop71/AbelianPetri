@@ -22,8 +22,6 @@ compared with the sheaf multiplication `Γ(𝒪(D)) × Γ(𝒪(K - D)) → Γ(�
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 
@@ -123,6 +121,7 @@ variable (X : Scheme.{0}) [IsIntegral X] [IsLocallyNoetherian X] (L N : X.Module
   (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s)
   (t : MeromorphicSection X.sheaf N) (ht : IsRegularMeromorphicSection X.sheaf N t)
 
+omit [IsIntegral X] [IsLocallyNoetherian X] in
 /-- `L ⊗ N` is invertible. -/
 theorem isInvertible_tensorObj :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
@@ -140,7 +139,7 @@ generic stalk of `L ⊗ N`, and a section of `L ⊗ N` with zero generic germ is
 theorem sum_mulSec_eq_zero_iff {d : ℕ} (v : Fin d → Γ(L, ⊤)) (w : Fin d → Γ(N, ⊤)) :
     ∑ i, mulSec L N (v i) (w i) = 0 ↔
       ∑ i, genericCoord X L s hs (v i) * genericCoord X N t ht (w i) = 0 := by
-  haveI := isInvertible_tensorObj X L N
+  have := isInvertible_tensorObj X L N
   obtain ⟨s', hs'⟩ := exists_isRegularMeromorphicSection_of_isIntegral (X := X)
     (F := Scheme.Modules.tensorObj L N)
   set u := tensorStalkTmul L N (genericPoint X) (genericValue X L s) (genericValue X N t) with hu
@@ -196,9 +195,9 @@ def TensorPairingInjective (L N : C.Modules) : Prop :=
 theorem petriMap_injective_iff_tensorPairing (D K : ClosedPoint C →₀ ℤ) :
     Function.Injective (petriMap g D K) ↔
       TensorPairingInjective g (RR.rep g D) (RR.rep g (K - D)) := by
-  letI := ffAlg g
+  let := ffAlg g
   have : IsIntegral C := inferInstance
-  haveI : FiniteDimensional ℂ (rrSpace g D) := rrSpaceFinite g D
+  have : FiniteDimensional ℂ (rrSpace g D) := rrSpaceFinite g D
   obtain ⟨s, hs, f, hf, hD⟩ := RR.exists_frame g D
   obtain ⟨t, ht, f', hf', hE⟩ := RR.exists_frame g (K - D)
   let α := (RR.sectionsEquivRR g (RR.rep g D) s hs hf).trans

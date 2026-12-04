@@ -83,6 +83,7 @@ theorem isCoherent_dualSheaf [Smooth X.hom] [IsIntegral X.left]
     (isFiniteLocallyFree_dualSheaf X hdim F hF)
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 /-- **Saturation of a subsheaf** on a smooth proper surface with `L` ample. -/
 theorem saturation [IsProper X.hom] [Smooth X.hom] (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) {F G : X.left.Modules} (ι : G ⟶ F) [Mono ι]
@@ -239,7 +240,8 @@ theorem semistableDevissage (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVar
     obtain ⟨hCc, hrkC, hdegC⟩ := rk_deg_of_mono L j hKc hQ'c
     have : Epi (p ≫ cokernel.π j) := epi_comp p _
     obtain ⟨hPc, hrkP, hdegP⟩ := rk_deg_of_epi L (p ≫ cokernel.π j) hFc hCc
-    have hP := hFss (kernel (p ≫ cokernel.π j)) (kernel.ι _) ⟨inferInstance, hPc, by omega, by omega⟩
+    have hP := hFss (kernel (p ≫ cokernel.π j)) (kernel.ι _)
+        ⟨inferInstance, hPc, by omega, by omega⟩
     unfold slope at hP hslG' ⊢
     exact quotient_slope_arith hdegS hrkS hdegP hrkP hdegC hrkC (by omega) (by omega) hslG' hP hK0
 
@@ -492,7 +494,7 @@ theorem stableReflexiveReduction_of [IsProper X.hom] [Smooth X.hom]
   have hFv := isCoherent_dualSheaf hdim F hFc
   have hFvv := isCoherent_dualSheaf hdim _ hFv
   let η := toDoubleDual F
-  haveI hη : Mono η := mono_toDoubleDual_of_isTorsionFree F hFtf
+  have hη : Mono η := mono_toDoubleDual_of_isTorsionFree F hFtf
   obtain ⟨hTc, hrkT, hdegT⟩ := Bogo.rk_deg_of_mono L η hFc hFvv
   have hrk : rk X (dualSheaf (dualSheaf F)) = rk X F := by
     rw [rk_dualSheaf_of_isCoherent _ hFv, rk_dualSheaf_of_isCoherent _ hFc]
@@ -507,7 +509,8 @@ theorem stableReflexiveReduction_of [IsProper X.hom] [Smooth X.hom]
   change chi X (dualSheaf (dualSheaf F)) = chi X F + chi X (cokernel η) at hchi
   have hdeg : degH X L (dualSheaf (dualSheaf F)) = degH X L F := by omega
   refine ⟨isFiniteLocallyFree_dualSheaf X hdim _ hFv,
-    ⟨hFvv, isTorsionFree_of_injective_toDual (𝟙 _) (fun U => Scheme.Modules.injective_app_of_mono (𝟙 _) U), by omega,
+    ⟨hFvv, isTorsionFree_of_injective_toDual (𝟙 _)
+        (fun U => Scheme.Modules.injective_app_of_mono (𝟙 _) U), by omega,
       fun G j hG => ?_⟩, hrk, hdeg, ?_⟩
   · -- stability of `F^∨∨`
     obtain ⟨hj, hGc, hG0, hGF⟩ := hG
@@ -572,7 +575,8 @@ variable (X : Over (Spec (.of ℂ))) [IsIntegral X.left] (L : X.left.Modules)
 noncomputable abbrev endSheaf (F : X.left.Modules) : X.left.Modules :=
   tens X.left (Stacks.Duality.dualModule F) F
 
-/-- `χ(End F) = 2rχ(F) - c₁(F)²` for μ_H-stable vector bundles (Riemann–Roch with `ch₂`, `NS = ℤH`). -/
+/-- `χ(End F) = 2rχ(F) - c₁(F)²` for μ_H-stable vector bundles
+(Riemann–Roch with `ch₂`, `NS = ℤH`). -/
 def ChiEndFormula : Prop :=
   ∀ F : X.left.Modules, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F →
     IsMuStable X L F →
@@ -700,15 +704,18 @@ noncomputable def coev : structureModule Y ⟶ tens Y E (Stacks.Duality.dualModu
   letI := (cover E hE).fintypeI
   letI := (cover E hE).decEqI
   Stacks.SheafOfModules.coevaluation Y.presheaf Y.ringCatSheaf.property E (cover E hE).coversTop
-    (fun k => Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf Y.ringCatSheaf.property ((cover E hE).retract k))
+    (fun k => Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf
+        Y.ringCatSheaf.property ((cover E hE).retract k))
 
 noncomputable def ev : tens Y (Stacks.Duality.dualModule E) E ⟶ structureModule Y :=
   Stacks.SheafOfModules.evaluation Y.presheaf Y.ringCatSheaf.property E
 
-noncomputable def swap : tens Y E (Stacks.Duality.dualModule E) ⟶ tens Y (Stacks.Duality.dualModule E) E :=
+noncomputable def swap : tens Y E (Stacks.Duality.dualModule E)
+    ⟶ tens Y (Stacks.Duality.dualModule E) E :=
   (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap Y.toRingedSpace E _).hom
 
 
+set_option linter.unusedDecidableInType false in
 omit hE in
 theorem matrix_eq_zero_of_idem_trace {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
     {I : Type*} [Fintype I] [DecidableEq I] (P : Matrix I I R) (h : P * P = P)
@@ -773,11 +780,14 @@ theorem sum_dualEval_eq_zero (h : traceMap E hE = 0) (k : (cover E hE).K) :
     letI := (cover E hE).fintypeI
     letI := (cover E hE).decEqI
     ∑ i, Stacks.SheafOfModules.dualEval
-        ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf Y.ringCatSheaf.property ((cover E hE).retract k)).lam i)
-        ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf Y.ringCatSheaf.property ((cover E hE).retract k)).e i) = 0 := by
-  letI := (cover E hE).fintypeI
-  letI := (cover E hE).decEqI
-  set b := fun k => Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf Y.ringCatSheaf.property ((cover E hE).retract k)
+        ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf
+            Y.ringCatSheaf.property ((cover E hE).retract k)).lam i)
+        ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf
+            Y.ringCatSheaf.property ((cover E hE).retract k)).e i) = 0 := by
+  let := (cover E hE).fintypeI
+  let := (cover E hE).decEqI
+  set b := fun k => Stacks.SheafOfModules.FiniteDualBasis.ofRetract Y.presheaf
+      Y.ringCatSheaf.property ((cover E hE).retract k)
   have hc := Stacks.SheafOfModules.coevaluation_app_eq_sum Y.presheaf Y.ringCatSheaf.property E
     (cover E hE).coversTop b ((cover E hE).X k) (b k)
   have h3 := fun r => congrArg (fun z => (ConcreteCategory.hom ((ev E).val.app _))
@@ -803,6 +813,7 @@ local instance moduleSecs (M : Y.Modules) (U : Y.Opensᵒᵖ) :
       Y.ringCatSheaf.property).obj.obj U) (M.val.obj U) :=
   (M.val.obj U).isModule
 
+set_option linter.unusedDecidableInType false in
 omit hE in
 /-- **A finite dual basis with `∑ λᵢ(eᵢ) = 0` is zero** when the ring of sections is a domain of
 characteristic zero: `(λᵢ(eⱼ))` is an idempotent matrix of trace `0`. -/
@@ -810,11 +821,11 @@ theorem e_eq_zero_of_sum {U : Y.Opens} {I : Type} [Fintype I] [DecidableEq I]
     (b : Stacks.SheafOfModules.FiniteDualBasis Y.presheaf Y.ringCatSheaf.property E U I)
     [IsDomain Γ(Y, U)] [CharZero Γ(Y, U)]
     (h : ∑ i, Stacks.SheafOfModules.dualEval (b.lam i) (b.e i) = 0) (j : I) : b.e j = 0 := by
-  letI cr : CommRing ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
+  let cr : CommRing ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
       Y.ringCatSheaf.property).obj.obj (op U)) := commRingSecs (op U)
-  haveI : IsDomain ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
+  have : IsDomain ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
       Y.ringCatSheaf.property).obj.obj (op U)) := inferInstanceAs (IsDomain Γ(Y, U))
-  haveI : CharZero ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
+  have : CharZero ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
       Y.ringCatSheaf.property).obj.obj (op U)) := inferInstanceAs (CharZero Γ(Y, U))
   let P : Matrix I I ((Stacks.SheafOfModules.TensorSheafification.structureSheaf Y.presheaf
       Y.ringCatSheaf.property).obj.obj (op U)) :=
@@ -833,16 +844,19 @@ theorem e_eq_zero_of_sum {U : Y.Opens} {I : Type} [Fintype I] [DecidableEq I]
     ext i j
     rw [Matrix.mul_apply]
     simp only [P]
-    conv_rhs => rw [← Stacks.SheafOfModules.FiniteDualBasis.coord_smul Y.presheaf Y.ringCatSheaf.property b (b.e j)]
+    conv_rhs => rw [← Stacks.SheafOfModules.FiniteDualBasis.coord_smul Y.presheaf
+        Y.ringCatSheaf.property b (b.e j)]
     rw [hlin]
     exact Finset.sum_congr rfl fun m _ => mul_comm _ _
   have hP0 : P = 0 := @matrix_eq_zero_of_idem_trace _ cr inferInstance this _ _ _ P hP h
-  rw [← Stacks.SheafOfModules.FiniteDualBasis.coord_smul Y.presheaf Y.ringCatSheaf.property b (b.e j)]
+  rw [← Stacks.SheafOfModules.FiniteDualBasis.coord_smul Y.presheaf
+      Y.ringCatSheaf.property b (b.e j)]
   refine Finset.sum_eq_zero fun i _ => ?_
   have : Stacks.SheafOfModules.dualEval (b.lam i) (b.e j) = 0 :=
     congrFun (congrFun hP0 i) j
   rw [this, zero_smul]
 
+set_option linter.unusedDecidableInType false in
 omit hE in
 /-- Under the same hypotheses every section of `E` over an open inside `U` vanishes. -/
 theorem section_eq_zero_of_sum {U : Y.Opens} {I : Type} [Fintype I] [DecidableEq I]
@@ -869,17 +883,18 @@ theorem charZero_sections [IsIntegral Y] (p : Y ⟶ Spec (.of ℂ)) (U : Y.Opens
 theorem rk_eq_zero_of_traceMap {X : Over (Spec (.of ℂ))} [IsIntegral X.left] (E : X.left.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} E)
     (h : traceMap E hE = 0) : rk X E = 0 := by
-  letI := (cover E hE).fintypeI
-  letI := (cover E hE).decEqI
+  let := (cover E hE).fintypeI
+  let := (cover E hE).decEqI
   obtain ⟨V, i, ⟨k, ⟨g⟩⟩, hx⟩ := (cover E hE).coversTop ⊤ (genericPoint X.left) trivial
   have hη : genericPoint X.left ∈ (cover E hE).X k := g.le hx
-  haveI : Nonempty ((cover E hE).X k) := ⟨⟨_, hη⟩⟩
-  haveI := charZero_sections X.hom ((cover E hE).X k)
+  have : Nonempty ((cover E hE).X k) := ⟨⟨_, hη⟩⟩
+  have := charZero_sections X.hom ((cover E hE).X k)
   have hs := sum_dualEval_eq_zero E hE h k
   have hz : ∀ (W : X.left.Opens) (hW : genericPoint X.left ∈ W) (a : E.presheaf.obj (op W)),
       E.presheaf.germ W (genericPoint X.left) hW a = 0 := by
     intro W hW a
-    rw [← TopCat.Presheaf.germ_res_apply E.presheaf (homOfLE (inf_le_left : W ⊓ (cover E hE).X k ≤ W))
+    rw [← TopCat.Presheaf.germ_res_apply E.presheaf
+        (homOfLE (inf_le_left : W ⊓ (cover E hE).X k ≤ W))
       (genericPoint X.left) ⟨hW, hη⟩ a]
     have := section_eq_zero_of_sum E _ hs (homOfLE (inf_le_right : W ⊓ (cover E hE).X k ≤ _))
       (E.presheaf.map (homOfLE (inf_le_left : W ⊓ (cover E hE).X k ≤ W)).op a)
@@ -922,7 +937,8 @@ noncomputable abbrev endSheaf (F : X.left.Modules) : X.left.Modules :=
 theorem isFiniteLocallyFree_endSheaf (F : X.left.Modules)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} (endSheaf F) :=
-  isFiniteLocallyFree_tens _ _ (Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf F hF) hF
+  isFiniteLocallyFree_tens _ _
+      (Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf F hF) hF
 
 omit [IsIntegral X.left] in
 /-- `h⁰(F^∨ ⊗ B) = dim Hom(F, B)`. -/
@@ -930,7 +946,7 @@ theorem hi_zero_tens_eq (F B : X.left.Modules)
     (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} F) :
     letI := Scheme.Modules.linearOverBase X.hom
     hi X (tens X.left (dualSheaf F) B) 0 = Module.finrank ℂ (F ⟶ B) := by
-  letI := Scheme.Modules.linearOverBase X.hom
+  let := Scheme.Modules.linearOverBase X.hom
   unfold hi
   exact (finrank_cohomologyOverField_eq_of_iso ℂ X.hom
     (Stacks.SheafOfModules.TensorPresentations.tensorSheafSwap X.left.toRingedSpace
@@ -945,13 +961,14 @@ theorem finrank_end_eq_one [IsProper X.hom] [IsLocallyNoetherian X.left]
     (hst : IsMuStable X L F) :
     letI := Scheme.Modules.linearOverBase X.hom
     Module.finrank ℂ (F ⟶ F) = 1 := by
-  letI := Scheme.Modules.linearOverBase X.hom
-  have hT := isFiniteLocallyFree_tens _ _ hF (Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf F hF)
-  haveI : (tens X.left F (dualSheaf F)).IsCoherent :=
+  let := Scheme.Modules.linearOverBase X.hom
+  have hT := isFiniteLocallyFree_tens _ _ hF
+      (Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf F hF)
+  have : (tens X.left F (dualSheaf F)).IsCoherent :=
     @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X.left _ _ hT
-  haveI := finiteDimensional_cohomologyOverField_of_isProper ℂ X.hom
+  have := finiteDimensional_cohomologyOverField_of_isProper ℂ X.hom
     (tens X.left F (dualSheaf F)) 0
-  haveI : FiniteDimensional ℂ (F ⟶ F) := (h0TwistEquiv X.hom F hF F).finiteDimensional
+  have : FiniteDimensional ℂ (F ⟶ F) := (h0TwistEquiv X.hom F hF F).finiteDimensional
   have hcan : (𝟙 F : F ⟶ F) ≠ 0 := by
     intro h
     have := rk_eq_zero_of_isZero ((IsZero.iff_id_eq_zero F).2 h)
@@ -965,7 +982,7 @@ omit [IsIntegral X.left] in
 /-- `h^n(A) ≤ h^n(B)` when `A` is a retract of a coherent `B` on a proper scheme. -/
 theorem hi_le_of_retract [IsProper X.hom] {A B : X.left.Modules} [B.IsCoherent]
     (s : A ⟶ B) (t : B ⟶ A) (hst : s ≫ t = 𝟙 A) (n : ℕ) : hi X A n ≤ hi X B n := by
-  haveI := finiteDimensional_cohomologyOverField_of_isProper ℂ X.hom B n
+  have := finiteDimensional_cohomologyOverField_of_isProper ℂ X.hom B n
   have hinj : Function.Injective (cohomologyOverFieldMap ℂ X.hom s n).hom := by
     intro a b hab
     have h := congrArg (cohomologyOverFieldMap ℂ X.hom t n).hom hab
@@ -973,7 +990,8 @@ theorem hi_le_of_retract [IsProper X.hom] {A B : X.left.Modules} [B.IsCoherent]
       rw [← cohomologyOverFieldMap_comp, hst, cohomologyOverFieldMap_id]
     have ea := congrArg (fun φ => φ.hom a) e
     have eb := congrArg (fun φ => φ.hom b) e
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_id, LinearMap.id_apply] at ea eb
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_id,
+        LinearMap.id_apply] at ea eb
     rw [← ea, ← eb]
     exact h
   exact LinearMap.finrank_le_finrank_of_injective hinj
@@ -1007,7 +1025,7 @@ theorem endCohomology_of_traceSplitting (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (hT : TraceSplitting X) : EndCohomology' X L := by
   intro F hF hst
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  letI := Scheme.Modules.linearOverBase X.hom
+  let := Scheme.Modules.linearOverBase X.hom
   have hD := Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFree_dualSheaf F hF
   have hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} (endSheaf' X F) :=
     isFiniteLocallyFree_tens _ _ hD hF
@@ -1019,7 +1037,7 @@ theorem endCohomology_of_traceSplitting (hdim : topologicalKrullDim X.left = 2)
   -- `h²`
   have h2 : hi X (endSheaf' X F) 2 = 1 := by
     have S2 := S 2
-    rw [if_pos (by norm_num), if_pos (by norm_num)] at S2
+    rw [ite_eq_left (by norm_num), ite_eq_left (by norm_num)] at S2
     change hi X (endSheaf' X F) 2 = hi X (Stacks.Duality.dualModule (endSheaf' X F)) 0 at S2
     rw [S2]
     have e := dualTensorIso X.left (Stacks.Duality.dualModule F) F hD hF hE
@@ -1027,21 +1045,21 @@ theorem endCohomology_of_traceSplitting (hdim : topologicalKrullDim X.left = 2)
     rw [finrank_cohomologyOverField_eq_of_iso ℂ X.hom e]
     change hi X (tens X.left (dualSheaf F) (dualSheaf (dualSheaf F))) 0 = 1
     rw [hi_zero_tens_eq F _ hF]
-    haveI := hF
-    haveI := isIso_toDoubleDual_of_isFiniteLocallyFree F
+    have := hF
+    have := isIso_toDoubleDual_of_isFiniteLocallyFree F
     rw [← (Linear.homCongr ℂ (Iso.refl F) (asIso (toDoubleDual F))).finrank_eq]
     exact h1F
   -- vanishing from degree 3
   have hvan : ∀ n, 3 ≤ n → hi X (endSheaf' X F) n = 0 := by
     intro n hn
     have Sn := S n
-    rw [if_pos (by omega), if_neg (by omega), Int.toNat_natCast] at Sn
+    rw [ite_eq_left (by omega), ite_eq_right (by omega), Int.toNat_natCast] at Sn
     exact Sn
   have hchi := chi_eq_of_hi_eq_zero X (endSheaf' X F) hvan
   -- `h¹`
   have hpos : 0 < rk X F := hst.2.2.1
   obtain ⟨s, t, hst'⟩ := hT F hF hpos
-  haveI : (endSheaf' X F).IsCoherent :=
+  have : (endSheaf' X F).IsCoherent :=
     @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteLocallyFree X.left _ _ hE
   have h1 := hi_le_of_retract s t hst' 1
   rw [hi_unit_one_eq_two X hdim L hamp] at h1
@@ -1053,7 +1071,7 @@ omit [GrpObj X] [IsAbelianVariety ℂ X] in
 `h⁰(𝒪) = 1`. -/
 theorem traceSplitting (h0 : hi X (structureModule X.left) 0 = 1) : TraceSplitting X := by
   intro F hF hpos
-  letI := Scheme.Modules.linearOverBase X.hom
+  let := Scheme.Modules.linearOverBase X.hom
   let c := traceMap F hF
   have hc : c ≠ 0 := fun h => by
     have := rk_eq_zero_of_traceMap F hF h

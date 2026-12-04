@@ -35,6 +35,7 @@ open IsLocalRing
 
 variable {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra ℂ A]
 
+omit [Algebra ℂ A] in
 /-- Nakayama: `𝔪 ⊄ I` forces `𝔪 ⊄ 𝔪² ⊔ I`. -/
 theorem not_le_sq_sup (I : Ideal A) (hI : ¬ maximalIdeal A ≤ I) :
     ¬ maximalIdeal A ≤ maximalIdeal A ^ 2 ⊔ I := by
@@ -53,20 +54,25 @@ noncomputable def resC : A →ₐ[ℂ] ℂ :=
   (AlgEquiv.ofBijective (Algebra.ofId ℂ (ResidueField A)) hbij).symm.toAlgHom.comp
     (IsScalarTower.toAlgHom ℂ A (ResidueField A))
 
+omit [IsNoetherianRing A] in
 theorem algebraMap_resC (r : A) :
     algebraMap ℂ (ResidueField A) (resC hbij r) = residue A r := by
   have h := (AlgEquiv.ofBijective (Algebra.ofId ℂ (ResidueField A)) hbij).apply_symm_apply
     (residue A r)
   exact h
 
+omit [IsNoetherianRing A] in
 theorem sub_resC_mem (r : A) : r - algebraMap ℂ A (resC hbij r) ∈ maximalIdeal A := by
   rw [← residue_eq_zero_iff, map_sub]
-  have h : residue A (algebraMap ℂ A (resC hbij r)) = algebraMap ℂ (ResidueField A) (resC hbij r) := by
+  have h : residue A (algebraMap ℂ A (resC hbij r)) = algebraMap ℂ (ResidueField A)
+      (resC hbij r) := by
     rw [IsScalarTower.algebraMap_apply ℂ A (ResidueField A), IsLocalRing.ResidueField.algebraMap_eq]
   rw [h, algebraMap_resC, sub_self]
 
+omit [IsNoetherianRing A] in
 theorem resC_algebraMap (c : ℂ) : resC hbij (algebraMap ℂ A c) = c := AlgHom.commutes _ c
 
+omit [IsNoetherianRing A] in
 theorem resC_eq_zero {m : A} (hm : m ∈ maximalIdeal A) : resC hbij m = 0 := by
   apply hbij.1
   rw [algebraMap_resC, map_zero, residue_eq_zero_iff]
@@ -78,7 +84,9 @@ variable (φ : A →ₗ[ℂ] ℂ)
 noncomputable def dualFun (r : A) : DualNumber ℂ :=
   TrivSqZeroExt.inl (resC hbij r) + TrivSqZeroExt.inr (φ (r - algebraMap ℂ A (resC hbij r)))
 
+omit [IsNoetherianRing A] in
 theorem dualFun_fst (r : A) : (dualFun hbij φ r).fst = resC hbij r := by simp [dualFun]
+omit [IsNoetherianRing A] in
 theorem dualFun_snd (r : A) :
     (dualFun hbij φ r).snd = φ (r - algebraMap ℂ A (resC hbij r)) := by simp [dualFun]
 
@@ -175,6 +183,7 @@ section Step1
 
 variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X] (L : X.left.Modules)
   [Stacks.Ample.IsInvertibleModule X.left L]
+set_option linter.unusedVariables false in
 
 /-- **Named (narrow), step 1 geometry: a surjection of the stalk onto `ℂ[ε]` is a point.** For
 `a ∈ K(L)` and a surjective `ℂ`-algebra map `ψ : 𝒪_{X,a} → ℂ[ε]` killing the annihilator of the
@@ -193,6 +202,7 @@ def StalkDualPoint : Prop :=
       Module.length Γ(Spec (.of (DualNumber ℂ)), ⊤)
         Γ((Scheme.Modules.pullback b).obj (R2 X L), ⊤) = 2
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- **Step 1 from its geometric half**: the algebra (`exists_dualHom`, Nakayama on `𝔪`) is
 proved. -/
 theorem dualPointOfNonReduced_of (hsub : MumfordRTwoSuppSub X L) (hpt : StalkDualPoint X L) :
@@ -201,9 +211,9 @@ theorem dualPointOfNonReduced_of (hsub : MumfordRTwoSuppSub X L) (hpt : StalkDua
   simp only [MumfordRTwoStalkReduced, not_forall] at hn
   obtain ⟨x, hx, r, hr, f, hf⟩ := hn
   obtain ⟨a, ha, p, rfl⟩ := hsub x hx
-  letI : Algebra ℂ (X.left.presheaf.stalk (a.left p)) :=
+  let : Algebra ℂ (X.left.presheaf.stalk (a.left p)) :=
     ((X.left.presheaf.Γgerm (a.left p)).hom.comp (scal X)).toAlgebra
-  haveI : IsLocallyNoetherian X.left := inferInstance
+  have : IsLocallyNoetherian X.left := inferInstance
   let I := Module.annihilator (X.left.presheaf.stalk (a.left p))
     ((Scheme.Modules.presheaf (R2 X L)).stalk (a.left p))
   have hI : ¬ IsLocalRing.maximalIdeal _ ≤ I := fun h => hf (Module.mem_annihilator.1 (h hr) f)
@@ -325,7 +335,7 @@ theorem length_pullback_dual {Y : Scheme.{0}} (b : Spec (.of (DualNumber ℂ)) �
   let R := S.presheaf.stalk q
   let M := (Scheme.Modules.presheaf G).stalk (b q)
   let jso := stalkClosedPointIso (CommRingCat.of (DualNumber ℂ))
-  letI alg : Algebra A R := (b.stalkMap q).hom.toAlgebra
+  let alg : Algebra A R := (b.stalkMap q).hom.toAlgebra
   have hji : Function.Injective jso.hom.hom := (ConcreteCategory.bijective_of_isIso jso.hom).1
   have hψ : ∀ r : A, (Scheme.stalkClosedPointTo b).hom r = jso.hom.hom (algebraMap A R r) :=
     fun r => rfl
@@ -336,10 +346,10 @@ theorem length_pullback_dual {Y : Scheme.{0}} (b : Spec (.of (DualNumber ℂ)) �
   -- the stalk of the pullback
   let E1 := Scheme.Modules.pullbackStalkEquiv b G q
   -- global sections are the stalk at the closed point
-  letI algΓ : Algebra Γ(S, ⊤) R := (S.presheaf.Γgerm q).hom.toAlgebra
-  letI modΓ : Module Γ(S, ⊤) ((Scheme.Modules.presheaf N).stalk q) :=
+  let algΓ : Algebra Γ(S, ⊤) R := (S.presheaf.Γgerm q).hom.toAlgebra
+  let modΓ : Module Γ(S, ⊤) ((Scheme.Modules.presheaf N).stalk q) :=
     Module.compHom _ (S.presheaf.Γgerm q).hom
-  haveI : IsScalarTower Γ(S, ⊤) R ((Scheme.Modules.presheaf N).stalk q) :=
+  have : IsScalarTower Γ(S, ⊤) R ((Scheme.Modules.presheaf N).stalk q) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have htop : ∀ U : S.Opens, q ∈ U → U = ⊤ := fun U hU => IsLocalRing.closed_point_mem_iff.1 hU
   have hΓR : Function.Surjective (algebraMap Γ(S, ⊤) R) := by
@@ -359,7 +369,8 @@ theorem length_pullback_dual {Y : Scheme.{0}} (b : Spec (.of (DualNumber ℂ)) �
   have hγi : Function.Injective gm := by
     intro s t hst
     obtain ⟨W, hW, iU, iV, e⟩ :=
-      TopCat.Presheaf.germ_eq (Scheme.Modules.presheaf N) (U := ⊤) (V := ⊤) q trivial trivial s t hst
+      TopCat.Presheaf.germ_eq (Scheme.Modules.presheaf N) (U := ⊤) (V := ⊤) q trivial trivial s t
+          hst
     obtain rfl : W = ⊤ := htop W hW
     have h1 : iU = 𝟙 _ := Subsingleton.elim _ _
     have h2 : iV = 𝟙 _ := Subsingleton.elim _ _
@@ -380,7 +391,7 @@ theorem length_pullback_dual {Y : Scheme.{0}} (b : Spec (.of (DualNumber ℂ)) �
       rw [smul_comm, hre, smul_zero]
     have h0 : algebraMap A R r = 0 := hji (by rw [← hψ, hr0, map_zero])
     rw [Submodule.mem_bot, Algebra.smul_def, h0, zero_mul]
-  letI algD : Algebra A (DualNumber ℂ) := (Scheme.stalkClosedPointTo b).hom.toAlgebra
+  let algD : Algebra A (DualNumber ℂ) := (Scheme.stalkClosedPointTo b).hom.toAlgebra
   let eR : R ≃ₗ[A] DualNumber ℂ :=
     LinearEquiv.ofBijective
       { toFun := fun s => jso.hom.hom s
@@ -450,7 +461,7 @@ theorem dualPt_hom (x : X.left) (ψ : X.left.presheaf.stalk x →+* DualNumber �
 /-- Its closed point is `x`. -/
 theorem dualPt_closedPoint (x : X.left) (ψ : X.left.presheaf.stalk x →+* DualNumber ℂ)
     (hs : Function.Surjective ψ) (z : Spec (.of (DualNumber ℂ))) : dualPt X x ψ z = x := by
-  haveI : IsLocalHom ψ := IsLocalHom.of_surjective ψ hs
+  have : IsLocalHom ψ := IsLocalHom.of_surjective ψ hs
   have h1 : z = closedPoint (DualNumber ℂ) := eq_closedPoint_dual z
   have h2 : Spec.map (CommRingCat.ofHom ψ) (closedPoint (DualNumber ℂ)) =
       closedPoint (X.left.presheaf.stalk x) := IsLocalRing.comap_closedPoint ψ
@@ -500,7 +511,7 @@ theorem stalkDualPoint (hsub : MumfordRTwoSuppSub X L) : StalkDualPoint X L := b
     exact congrArg CommaMorphism.left h
   refine ⟨b, hb, hba, dualPt_ne X _ ψ hs _ hba, ?_⟩
   -- the point of `b` and its stalk map
-  haveI hloc : IsLocalHom (CommRingCat.ofHom ψ).hom := IsLocalHom.of_surjective ψ hs
+  have hloc : IsLocalHom (CommRingCat.ofHom ψ).hom := IsLocalHom.of_surjective ψ hs
   have hE : (SpecToEquivOfLocalRing X.left (CommRingCat.of (DualNumber ℂ))) b =
       ⟨a.left p, ⟨CommRingCat.ofHom ψ, hloc⟩⟩ :=
     (SpecToEquivOfLocalRing X.left (CommRingCat.of (DualNumber ℂ))).apply_symm_apply
@@ -521,7 +532,7 @@ theorem stalkDualPoint (hsub : MumfordRTwoSuppSub X L) : StalkDualPoint X L := b
     rw [h₁']
     exact mumfordRTwoSuppSuper X L hdim hamp a ha p
   obtain ⟨e, he⟩ := mumfordRTwoFiberCyclic X L hdim hamp hsub _ hy
-  haveI : Module.Finite (X.left.presheaf.stalk (b (closedPoint (CommRingCat.of (DualNumber ℂ)))))
+  have : Module.Finite (X.left.presheaf.stalk (b (closedPoint (CommRingCat.of (DualNumber ℂ)))))
       ((Scheme.Modules.presheaf (R2 X L)).stalk
         (b (closedPoint (CommRingCat.of (DualNumber ℂ))))) := by
     have : (R2 X L).IsCoherent := isCoherent_RPush_mumford X L 2

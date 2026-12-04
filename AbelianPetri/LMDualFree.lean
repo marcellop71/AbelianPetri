@@ -26,8 +26,9 @@ import StacksFrontier.AlgebraicGeometry.Divisors.RegularSectionIntegral
 `lmDual = ker(𝒪_X^h ↠ i_* A)` is finite locally free (`isFiniteLocallyFree_lmDual`): off `C` its
 stalk is `𝒪_{X,x}^h`; at `x ∈ C`, `(i_* A)_x ≅ 𝒪_{X,x}/(f)` with `f` the local equation of `C`
 (`nonempty_stalk_pushforward_equiv`, `exists_ker_stalkMap_zeroScheme`), and over a local ring
-`ker(R^h ↠ R/(f)) ≅ R^h` for `f` a nonzerodivisor (`LMDualAlgebra.nonempty_ker_linearEquiv_of_surjective`,
-an explicit change of coordinates); a coherent module with free stalks is finite locally free
+`ker(R^h ↠ R/(f)) ≅ R^h` for `f` a nonzerodivisor
+(`LMDualAlgebra.nonempty_ker_linearEquiv_of_surjective`, an explicit change of coordinates); a
+coherent module with free stalks is finite locally free
 (`isFiniteLocallyFree_kernel_of_stalk`, Stacks 05P2).
 
 Consequences (`lmDual_invariants`, `chi_lmE`): for every surjective evaluation map, `E^∨` has
@@ -117,8 +118,8 @@ theorem nonempty_ker_linearEquiv_of_dot {h : ℕ} (a : Fin h → R) (j : Fin h) 
           ∑ k ∈ univ.erase i, a k * v k :=
         Finset.sum_congr rfl fun k hk => by
           rw [Function.update_of_ne (Finset.ne_of_mem_erase hk)]
-      rw [hs, mul_comm f c, hc, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), add_sub_cancel_right,
-        ← mul_assoc, mul_comm b, hb, one_mul]
+      rw [hs, mul_comm f c, hc, ← Finset.add_sum_erase _ _ (Finset.mem_univ i),
+        add_sub_cancel_right, ← mul_assoc, mul_comm b, hb, one_mul]
     · rw [kerParam_ne _ _ _ _ _ hi, Function.update_of_ne hi]
   exact ⟨(LinearEquiv.ofBijective T ⟨hinj, hsurj⟩).symm⟩
 
@@ -307,7 +308,8 @@ theorem exists_ker_stalkMap_zeroScheme {X : Scheme.{0}} [IsIntegral X] (L : X.Mo
     (isRegularSection_of_eval_top_ne_zero L _ (by rw [hsec]; exact ht))
   rw [hsec] at hreg0
   have hcreg := isRegular_evalAt_dualBasisOne L t hreg0 b
-  set cV := Stacks.AlgebraicGeometry.ReflexiveModules.evalAt L (dualBasisCoord L b) (L.presheaf.map (homOfLE le_top).op t)
+  set cV := Stacks.AlgebraicGeometry.ReflexiveModules.evalAt L (dualBasisCoord L b)
+    (L.presheaf.map (homOfLE le_top).op t)
   refine ⟨X.presheaf.germ V _ hxV cV, ?_, ?_⟩
   · refine mem_nonZeroDivisors_of_ne_zero fun h0 => ?_
     have hc0 : cV = 0 :=

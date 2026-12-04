@@ -20,8 +20,10 @@ Every dependency is pinned to a commit in `lakefile.toml`; the
 that the project imports are compiled from source on the first build, which is
 the long step (the whole build is about 35,600 jobs).
 
-The build replays warnings from Stacks and Mordell (long lines, deprecations);
-none come from this project. `lake build --log-level=error` hides them.
+The build replays warnings from MMP, Stacks and Mordell (long lines, deprecations); they come
+from those libraries and cannot be fixed here. The files of this repository build without
+warnings, apart from Lake's note that a file importing Mathlib could use the module system. `lake build --log-level=error` hides
+them all.
 
 ## Checking the result
 

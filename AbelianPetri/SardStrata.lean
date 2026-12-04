@@ -26,12 +26,12 @@ namespace Sard
 theorem exists_algHom_complex (B : Type) [CommRing B] [Algebra ℂ B] [Algebra.FiniteType ℂ B]
     [Nontrivial B] : Nonempty (B →ₐ[ℂ] ℂ) := by
   obtain ⟨M, hM⟩ := Ideal.exists_maximal B
-  letI := Ideal.Quotient.field M
-  haveI : Algebra.FiniteType ℂ (B ⧸ M) :=
+  let := Ideal.Quotient.field M
+  have : Algebra.FiniteType ℂ (B ⧸ M) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℂ M)
       (Ideal.Quotient.mkₐ_surjective ℂ M)
-  haveI : Module.Finite ℂ (B ⧸ M) := finite_of_finite_type_of_isJacobsonRing ℂ (B ⧸ M)
-  haveI : Algebra.IsIntegral ℂ (B ⧸ M) := Algebra.IsIntegral.of_finite ℂ _
+  have : Module.Finite ℂ (B ⧸ M) := finite_of_finite_type_of_isJacobsonRing ℂ (B ⧸ M)
+  have : Algebra.IsIntegral ℂ (B ⧸ M) := Algebra.IsIntegral.of_finite ℂ _
   let e : ℂ ≃ₐ[ℂ] B ⧸ M :=
     AlgEquiv.ofBijective (Algebra.ofId ℂ (B ⧸ M)) IsAlgClosed.algebraMap_bijective_of_isIntegral
   exact ⟨e.symm.toAlgHom.comp (Ideal.Quotient.mkₐ ℂ M)⟩
@@ -43,25 +43,27 @@ theorem exists_away_smooth {m : ℕ} (B₀ : Type) [CommRing B₀] [IsDomain B�
     (hinj : Function.Injective (algebraMap (MvPolynomial (Fin m) ℂ) B₀)) :
     ∃ r : B₀, r ≠ 0 ∧ Algebra.Smooth (MvPolynomial (Fin m) ℂ) (Localization.Away r) := by
   let A := MvPolynomial (Fin m) ℂ
-  haveI : Algebra.FinitePresentation A B₀ := Algebra.FinitePresentation.of_finiteType.1 inferInstance
-  haveI : (⊥ : Ideal B₀).IsPrime := Ideal.isPrime_bot
+  have : Algebra.FinitePresentation A B₀ :=
+      Algebra.FinitePresentation.of_finiteType.1 inferInstance
+  have : (⊥ : Ideal B₀).IsPrime := Ideal.isPrime_bot
   let F := FractionRing B₀
   let K := FractionRing A
-  haveI : FaithfulSMul A F := by
+  have : FaithfulSMul A F := by
     rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq A B₀ F]
     exact (IsFractionRing.injective B₀ F).comp hinj
-  letI : Algebra K F := FractionRing.liftAlgebra A F
-  haveI : IsScalarTower A K F := FractionRing.isScalarTower_liftAlgebra A F
-  haveI : Algebra.FormallySmooth A K := Algebra.FormallySmooth.of_isLocalization (nonZeroDivisors A)
-  haveI : Algebra.EssFiniteType B₀ F := Algebra.EssFiniteType.of_isLocalization F (nonZeroDivisors B₀)
-  haveI : Algebra.EssFiniteType A F := Algebra.EssFiniteType.comp A B₀ F
-  haveI : Algebra.EssFiniteType K F := Algebra.EssFiniteType.of_comp A K F
-  haveI : Algebra.FormallySmooth K F := Algebra.FormallySmooth.of_perfectField
-  haveI : Algebra.FormallySmooth A F := Algebra.FormallySmooth.comp A K F
+  let : Algebra K F := FractionRing.liftAlgebra A F
+  have : IsScalarTower A K F := FractionRing.isScalarTower_liftAlgebra A F
+  have : Algebra.FormallySmooth A K := Algebra.FormallySmooth.of_isLocalization (nonZeroDivisors A)
+  have : Algebra.EssFiniteType B₀ F :=
+      Algebra.EssFiniteType.of_isLocalization F (nonZeroDivisors B₀)
+  have : Algebra.EssFiniteType A F := Algebra.EssFiniteType.comp A B₀ F
+  have : Algebra.EssFiniteType K F := Algebra.EssFiniteType.of_comp A K F
+  have : Algebra.FormallySmooth K F := Algebra.FormallySmooth.of_perfectField
+  have : Algebra.FormallySmooth A F := Algebra.FormallySmooth.comp A K F
   have hcompl : (⊥ : Ideal B₀).primeCompl = nonZeroDivisors B₀ := by
     ext x; simp [mem_nonZeroDivisors_iff_ne_zero]
-  haveI : IsLocalization (⊥ : Ideal B₀).primeCompl F := by rw [hcompl]; infer_instance
-  haveI : Algebra.IsSmoothAt A (⊥ : Ideal B₀) :=
+  have : IsLocalization (⊥ : Ideal B₀).primeCompl F := by rw [hcompl]; infer_instance
+  have : Algebra.IsSmoothAt A (⊥ : Ideal B₀) :=
     Algebra.FormallySmooth.of_equiv
       ((IsLocalization.algEquiv (⊥ : Ideal B₀).primeCompl F
         (Localization.AtPrime (⊥ : Ideal B₀))).restrictScalars A)
@@ -78,16 +80,16 @@ theorem exists_smooth_point_alg {m : ℕ} (R : Type) [CommRing R] [Algebra ℂ R
       ((ι.comp π : MvPolynomial (Fin m) ℂ →ₐ[ℂ] B) : MvPolynomial (Fin m) ℂ →+* B).Smooth := by
   classical
   let A := MvPolynomial (Fin m) ℂ
-  haveI : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℂ R
-  letI : Fintype (minimalPrimes R) := (minimalPrimes.finite_of_isNoetherianRing R).fintype
+  have : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℂ R
+  let : Fintype (minimalPrimes R) := (minimalPrimes.finite_of_isNoetherianRing R).fintype
   let S : minimalPrimes R → Set (Fin m → ℂ) := fun P =>
     {c | ∃ χ : R →ₐ[ℂ] ℂ, χ.comp π = MvPolynomial.aeval c ∧ (P : Ideal R) ≤ RingHom.ker χ}
   obtain ⟨⟨P, hP⟩, hPd⟩ := exists_dense_of_iUnion S fun Q hQ => hd Q fun c ⟨χ, hχ⟩ => by
-    haveI : (RingHom.ker (χ : R →+* ℂ)).IsPrime := RingHom.ker_isPrime _
+    have : (RingHom.ker (χ : R →+* ℂ)).IsPrime := RingHom.ker_isPrime _
     obtain ⟨P, hP, hle⟩ := Ideal.exists_minimalPrimes_le (I := ⊥)
       (J := RingHom.ker (χ : R →+* ℂ)) bot_le
     exact hQ c (Set.mem_iUnion.2 ⟨⟨P, hP⟩, χ, hχ, hle⟩)
-  haveI : P.IsPrime := hP.1.1
+  have : P.IsPrime := hP.1.1
   let B₀ := R ⧸ P
   let π₀ : A →ₐ[ℂ] B₀ := (Ideal.Quotient.mkₐ ℂ P).comp π
   have hinj : Function.Injective π₀ := by
@@ -100,22 +102,22 @@ theorem exists_smooth_point_alg {m : ℕ} (R : Type) [CommRing R] [Algebra ℂ R
     rw [AlgHom.comp_apply, h2] at h3
     rw [← MvPolynomial.coe_aeval_eq_eval]
     exact h3.symm
-  letI : Algebra A B₀ := π₀.toRingHom.toAlgebra
-  haveI : IsScalarTower ℂ A B₀ := IsScalarTower.of_algebraMap_eq fun a => (π₀.commutes a).symm
-  haveI : Algebra.FiniteType ℂ B₀ :=
+  let : Algebra A B₀ := π₀.toRingHom.toAlgebra
+  have : IsScalarTower ℂ A B₀ := IsScalarTower.of_algebraMap_eq fun a => (π₀.commutes a).symm
+  have : Algebra.FiniteType ℂ B₀ :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ ℂ P)
       (Ideal.Quotient.mkₐ_surjective ℂ P)
-  haveI : Algebra.FiniteType A B₀ := Algebra.FiniteType.of_restrictScalars_finiteType ℂ A B₀
+  have : Algebra.FiniteType A B₀ := Algebra.FiniteType.of_restrictScalars_finiteType ℂ A B₀
   obtain ⟨r, hr0, hsm⟩ := exists_away_smooth (m := m) B₀ hinj
   let B := Localization.Away r
-  haveI : Nontrivial B := by
+  have : Nontrivial B := by
     have := IsLocalization.injective B (powers_le_nonZeroDivisors_of_noZeroDivisors hr0)
     exact this.nontrivial
-  haveI : IsScalarTower ℂ A B := IsScalarTower.of_algebraMap_eq fun a => by
+  have : IsScalarTower ℂ A B := IsScalarTower.of_algebraMap_eq fun a => by
     rw [IsScalarTower.algebraMap_apply ℂ B₀ B, IsScalarTower.algebraMap_apply A B₀ B,
       ← IsScalarTower.algebraMap_apply ℂ A B₀]
-  haveI : Algebra.FiniteType ℂ A := inferInstance
-  haveI : Algebra.FiniteType ℂ B :=
+  have : Algebra.FiniteType ℂ A := inferInstance
+  have : Algebra.FiniteType ℂ B :=
     haveI := hsm.finitePresentation
     Algebra.FiniteType.trans (S := A) inferInstance inferInstance
   obtain ⟨χ⟩ := exists_algHom_complex B
@@ -130,6 +132,7 @@ theorem exists_smooth_point_alg {m : ℕ} (R : Type) [CommRing R] [Algebra ℂ R
   exact hsm
 
 set_option maxHeartbeats 800000 in
+-- the elaboration of this proof is long
 set_option synthInstance.maxHeartbeats 200000 in
 /-- **`ExistsSmoothPiece` for an affine source.** -/
 theorem exists_smooth_piece_affine {m : ℕ} (R : CommRingCat.{0}) (s : Spec R ⟶ Spec (.of ℂ))
@@ -145,8 +148,8 @@ theorem exists_smooth_piece_affine {m : ℕ} (R : CommRingCat.{0}) (s : Spec R �
   have hσπ : σ = CommRingCat.ofHom (algebraMap ℂ (MvPolynomial (Fin m) ℂ)) ≫ π := by
     apply Spec.map_injective
     rw [Spec.map_comp, hπ, hσ, hp]
-  letI : Algebra ℂ R := σ.hom.toAlgebra
-  haveI : Algebra.FiniteType ℂ R := by
+  let : Algebra ℂ R := σ.hom.toAlgebra
+  have : Algebra.FiniteType ℂ R := by
     have h : LocallyOfFiniteType (Spec.map σ) := by rw [hσ]; infer_instance
     exact HasRingHomProperty.Spec_iff.1 h
   have hσa : ∀ a : ℂ, π.hom (algebraMap ℂ (MvPolynomial (Fin m) ℂ) a) = algebraMap ℂ R a := by
@@ -155,7 +158,8 @@ theorem exists_smooth_piece_affine {m : ℕ} (R : CommRingCat.{0}) (s : Spec R �
     rw [hσπ]
     rfl
   let πa : MvPolynomial (Fin m) ℂ →ₐ[ℂ] R := { π.hom with commutes' := hσa }
-  obtain ⟨B, _, _, ι, χ, hsm⟩ := exists_smooth_point_alg R πa fun Q hQ => hd Q fun c ⟨w, hw1, hw2⟩ => by
+  obtain ⟨B, _, _, ι, χ, hsm⟩ := exists_smooth_point_alg R πa
+      fun Q hQ => hd Q fun c ⟨w, hw1, hw2⟩ => by
     let χw := Spec.preimage w
     have hχw : Spec.map χw = w := Spec.map_preimage w
     have h1 : σ ≫ χw = 𝟙 _ := by
@@ -181,10 +185,10 @@ theorem exists_smooth_piece_affine {m : ℕ} (R : CommRingCat.{0}) (s : Spec R �
       ((ι.comp πa : MvPolynomial (Fin m) ℂ →ₐ[ℂ] B) : MvPolynomial (Fin m) ℂ →+* B)) := by
     rw [← hπ, ← Spec.map_comp]
     rfl
-  haveI hSm : Smooth (ιs ≫ p) := by
+  have hSm : Smooth (ιs ≫ p) := by
     rw [hcomp]
     exact HasRingHomProperty.Spec_iff.2 hsm
-  haveI hLF : LocallyOfFinitePresentation (ιs ≫ p) := by
+  have hLF : LocallyOfFinitePresentation (ιs ≫ p) := by
     rw [hcomp]
     exact HasRingHomProperty.Spec_iff.2 (@Algebra.Smooth.finitePresentation _ _ _ _ _ hsm)
   refine ⟨Spec (.of B), ιs, c, v, hLF, ?_, ?_, ?_⟩
@@ -211,10 +215,11 @@ theorem exists_smooth_piece_affine {m : ℕ} (R : CommRingCat.{0}) (s : Spec R �
     trivial
 
 set_option synthInstance.maxHeartbeats 200000 in
+-- instance search for this declaration exceeds the default budget
 /-- **`ExistsSmoothPiece`, proved.** -/
 theorem existsSmoothPiece : ExistsSmoothPiece := by
   intro m W s _ _ p hp hd
-  haveI : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace s
+  have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace s
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover
     (fun U : W.affineOpens => ((U : W.Opens) : Set W)) (fun U => (U : W.Opens).2) (by
       intro x _
@@ -230,7 +235,7 @@ theorem existsSmoothPiece : ExistsSmoothPiece := by
     obtain ⟨U, hUt, hxU⟩ : ∃ U ∈ t, w x0 ∈ ((U : W.Opens) : Set W) := by
       simpa using ht (Set.mem_univ (w x0))
     have hUa : IsAffineOpen (U : W.Opens) := U.2
-    haveI : IsOpenImmersion hUa.fromSpec := inferInstance
+    have : IsOpenImmersion hUa.fromSpec := inferInstance
     have hr : Set.range w ⊆ Set.range hUa.fromSpec := by
       rw [hUa.range_fromSpec]
       rintro _ ⟨y, rfl⟩
@@ -241,12 +246,12 @@ theorem existsSmoothPiece : ExistsSmoothPiece := by
     · change IsOpenImmersion.lift hUa.fromSpec w hr ≫ hUa.fromSpec ≫ p = _
       rw [← Category.assoc, IsOpenImmersion.lift_fac, hw2]
   have hUa : IsAffineOpen (U.1 : W.Opens) := U.1.2
-  haveI : IsOpenImmersion hUa.fromSpec := inferInstance
-  haveI : LocallyOfFiniteType hUa.fromSpec := inferInstance
-  haveI : LocallyOfFiniteType (hUa.fromSpec ≫ s) := inferInstance
+  have : IsOpenImmersion hUa.fromSpec := inferInstance
+  have : LocallyOfFiniteType hUa.fromSpec := inferInstance
+  have : LocallyOfFiniteType (hUa.fromSpec ≫ s) := inferInstance
   obtain ⟨V, ι, c, v, _, h1, h2, h3⟩ := exists_smooth_piece_affine Γ(W, (U.1 : W.Opens))
     (hUa.fromSpec ≫ s) (hUa.fromSpec ≫ p) (by rw [Category.assoc, hp]) hU
-  haveI : LocallyOfFinitePresentation ((ι ≫ hUa.fromSpec) ≫ p) := by
+  have : LocallyOfFinitePresentation ((ι ≫ hUa.fromSpec) ≫ p) := by
     rw [Category.assoc]; infer_instance
   refine ⟨V, ι ≫ hUa.fromSpec, c, v, inferInstance, by simpa using h1, by simpa using h2,
     fun x => ?_⟩
@@ -288,8 +293,9 @@ variable {X L}
 theorem trivialExtends_of (hL : LineBundleH0 X L) (hT : TrivialH0) : TrivialExtends X L := by
   intro t _ _ _ _ v hv D
   obtain ⟨e, he1, he2⟩ := hv
-  haveI hA : Stacks.Ample.IsInvertibleModule _ (lineBundle L t D) :=
-    (Stacks.Picard.picardRepresentative _ (divisorClass (curveOf X L t) D)).property.toAlgebraicGeometry
+  have hA : Stacks.Ample.IsInvertibleModule _ (lineBundle L t D) :=
+    (Stacks.Picard.picardRepresentative _
+        (divisorClass (curveOf X L t) D)).property.toAlgebraicGeometry
   let q := e.hom ≫ pullback.fst (curveOf X L t) dualStructure
   have hjq : v.j ≫ q = 𝟙 _ := he2
   refine ⟨(Scheme.Modules.pullback q).obj (lineBundle L t D),
@@ -350,7 +356,7 @@ theorem failsWith_of_failsAt (hdeg : DegreeBound) {t : Γ(L, ⊤)} (h : FailsAt 
     ∃ r d : ℕ, 1 ≤ r ∧ r ≤ d ∧ d < n ∧ FailsWith X L n r d t := by
   obtain ⟨hs, hnb⟩ := h
   unfold BaseCaseAt at hnb
-  push_neg at hnb
+  push Not at hnb
   obtain ⟨i1, i2, i3, i4, D, K, hK, hD, h2, hlt, hni⟩ := hnb
   have hb := hdeg (curveOf X L t) D (by omega)
   refine ⟨h0 (curveOf X L t) D - 1, (divDeg D).toNat, by omega, by omega, by omega,
@@ -366,11 +372,11 @@ theorem sardLinear_of_pieces (hdeg : DegreeBound) (hP : ExistsBNPieces X L n) (h
   obtain ⟨i, hi⟩ := exists_dense_of_iUnion S fun Q hQ => hd Q fun c hc => by
     obtain ⟨r, d, hr, hrd, hdn, hw⟩ := failsWith_of_failsAt hdeg hc
     refine hQ c (Set.mem_iUnion.2 ⟨(⟨r - 1, by omega⟩, ⟨d, hdn⟩), ?_⟩)
-    show FailsWith X L n (r - 1 + 1) d _
+    change FailsWith X L n (r - 1 + 1) d _
     rwa [Nat.sub_add_cancel hr]
   obtain ⟨F⟩ := hP b hb (i.1 + 1) i.2 (by omega) i.2.isLt
-  haveI := F.ft
-  haveI := F.qc
+  have := F.ft
+  have := F.qc
   obtain ⟨c, w, hws, hwp, hl⟩ := hS n F.W F.s F.p F.hover fun Q hQ =>
     hi Q fun c hc => hQ c (F.cover c hc)
   exact ⟨_, F.realize c w hws hwp hl⟩

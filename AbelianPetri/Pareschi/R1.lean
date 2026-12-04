@@ -32,7 +32,8 @@ variable {X : Over (Spec (.of ℂ))} (L : X.left.Modules) (t : Γ(L, ⊤))
   (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections)
 
 /-- `ker r`, `r = i^*(E^∨ ↪ 𝒪_X^h)`. -/
-noncomputable abbrev kerR : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
+noncomputable abbrev kerR :
+    (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules :=
   kernel (restrictIncl L t D s)
 
 /-- `X₁ ≅ 𝒪_C` as soon as `ker r` is invertible of class `-[K - D]`. -/
@@ -42,7 +43,7 @@ theorem nonempty_X₁_iso_of_class
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (kerR L t D s))
     (hcl : Stacks.SheafOfModules.picardClass _ _ (kerR L t D s) hk =
-      - divisorClass (curveOf X L t) (K - D)) :
+      -divisorClass (curveOf X L t) (K - D)) :
     Nonempty ((costrSeq L t D K s).X₁ ≅ structureModule _) := by
   let C := (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
   let B := Stacks.Picard.picardRepresentative C.toRingedSpace (divisorClass (curveOf X L t) (K - D))
@@ -83,7 +84,8 @@ theorem nonempty_X₁_iso_of_kerClass [GrpObj X] [IsAbelianVariety ℂ X]
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (curveι L t)).obj L))
-    (hcl : (show Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
+    (hcl :
+        (show Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
         from Stacks.SheafOfModules.picardClass _ _ (kerR L t D s) hk) +
         (show Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
         from Stacks.SheafOfModules.picardClass _ _ _ hM) = divisorClass (curveOf X L t) D) :
@@ -153,7 +155,8 @@ open Stacks.Zeta Costr
 
 /-- **The Costruzione for every curve, from `KerRestrictClass`** (and G1), in the quantifier
 shape of `Pareschi18Normal`. -/
-theorem costruzione_exists_of_kerRestrictClass {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X] [IsProper X.hom]
+theorem costruzione_exists_of_kerRestrictClass {X : Over (Spec (.of ℂ))} [GrpObj X]
+    [IsAbelianVariety ℂ X] [IsProper X.hom]
     (hdim : topologicalKrullDim X.left = 2) (L : X.left.Modules)
     [Stacks.Ample.IsInvertibleModule X.left L] (hamp : Scheme.Modules.IsAmple X.left L) (n : ℕ)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
@@ -191,7 +194,8 @@ def KerRestrictIso (X : Over (Spec (.of ℂ))) (L : X.left.Modules) : Prop :=
       Nonempty (R1.kerR L t D s ≅ lineBundle L t D ⊗
         (Stacks.Picard.picardRepresentative
           (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace
-          (-(show Stacks.Picard.ofScheme (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
+          (-(show Stacks.Picard.ofScheme
+              (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme
             from Stacks.SheafOfModules.picardClass _ _ _ hM))).obj)
 
 namespace R1

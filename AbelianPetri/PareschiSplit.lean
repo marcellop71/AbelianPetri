@@ -25,9 +25,11 @@ variable {X : Over (Spec (.of ℂ))} (L : X.left.Modules) (t : Γ(L, ⊤))
 
 /-- `Γ(X, i_* N) = Γ(C, N)`, `ℂ`-linearly. -/
 noncomputable def sectionsPushEquiv :
-    (restrictScalarsOverBase ℂ X.hom).obj ((SheafOfModules.evaluation X.left.ringCatSheaf (op (⊤ : X.left.Opens))).obj
+    (restrictScalarsOverBase ℂ X.hom).obj
+      ((SheafOfModules.evaluation X.left.ringCatSheaf (op (⊤ : X.left.Opens))).obj
       ((Scheme.Modules.pushforward (curveι L t)).obj (normalBundle L t))) ≃ₗ[ℂ]
-    (restrictScalarsOverBase ℂ (curveOf X L t)).obj ((SheafOfModules.evaluation _ (op ⊤)).obj (normalBundle L t)) where
+    (restrictScalarsOverBase ℂ (curveOf X L t)).obj
+      ((SheafOfModules.evaluation _ (op ⊤)).obj (normalBundle L t)) where
   toFun x := x
   invFun x := x
   map_add' _ _ := rfl
@@ -36,7 +38,8 @@ noncomputable def sectionsPushEquiv :
     erw [ModuleCat.restrictScalars.smul_def]
     change (show Γ((Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme, ⊤) from
       (curveι L t).app ⊤ (((Scheme.ΓSpecIso (.of ℂ)).inv ≫ X.hom.appLE ⊤ ⊤ (by simp)).hom c)) •
-      (show (normalBundle L t).val.obj (op ⊤) from x) = (((Scheme.ΓSpecIso (.of ℂ)).inv ≫ (curveOf X L t).appLE ⊤ ⊤ (by simp)).hom c) •
+      (show (normalBundle L t).val.obj (op ⊤) from x) =
+      (((Scheme.ΓSpecIso (.of ℂ)).inv ≫ (curveOf X L t).appLE ⊤ ⊤ (by simp)).hom c) •
       (show (normalBundle L t).val.obj (op ⊤) from x)
     congr 1
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, curveOf, Scheme.Hom.comp_appLE,

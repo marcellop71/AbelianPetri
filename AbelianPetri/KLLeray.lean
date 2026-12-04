@@ -27,9 +27,6 @@ import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SheafTensorAdditiveOnOpen
 import StacksFrontier.AlgebraicGeometry.GroupScheme.Differentials
 import StacksFrontier.AlgebraicGeometry.Descent.CounitFlatBaseChange
 import StacksFrontier.AlgebraicGeometry.DeRham.RelativePoincareDuality.GlobalSectionsPointedConnected
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open MonoidalCategory CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj
 
 /-!
 # `ChiProduct` and `ChiKernelLe` by Leray along `pr₁`
@@ -58,6 +55,10 @@ Stacks 01F4 (2) (`isZero_cohomology_of_baseVanishing`). Second route, `openKLOrd
 for a locally free sheaf, ample vanishing).
 -/
 
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open MonoidalCategory CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj
+
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -76,8 +77,8 @@ def LerayOneRow : Prop :=
       if d ≤ n then Module.finrank ℂ (cohomologyOverField ℂ g (RPush f d F) (n - d)) else 0
 
 /-- **[Stacks, Tag 01F4] (1) over `ℂ`, `ℂ`-linearly**: if `Rᵠ π_* M = 0` for `q > 0` then
-`Hⁿ(Y, M) ≅ Hⁿ(Z, π_* M)`. (The same composite as Stacks' `cohomologyOverFieldPushforwardIsoOfIsZero`,
-whose module is not built.) -/
+`Hⁿ(Y, M) ≅ Hⁿ(Z, π_* M)`. (The same composite as Stacks'
+`cohomologyOverFieldPushforwardIsoOfIsZero`, whose module is not built.) -/
 noncomputable def cohomologyPushforwardIsoOfIsZero {Y Z : Scheme.{0}} (π : Y ⟶ Z)
     (g : Z ⟶ Spec (.of ℂ)) (M : Y.Modules) (hM : ∀ q : ℕ, 0 < q → IsZero (RPush π q M))
     (n : ℕ) :
@@ -121,7 +122,8 @@ theorem isZero_cohomology_of_baseVanishing {Y Z : Scheme.{0}} (f : Y ⟶ Z)
     (hvan : ∀ p q : ℕ, 0 < p → IsZero (cohomologyOverField ℂ g (RPush f q F) p))
     (n : ℕ) (hn : IsZero (RPush f n F)) : IsZero (cohomologyOverField ℂ (f ≫ g) F n) := by
   rw [isZero_cohomologyOverField_iff_isZero_hgroup]
-  obtain ⟨e⟩ := Stacks.Cohomology.LerayModules.nonempty_cohomology_iso_higherDirectImage_of_vanishing
+  obtain ⟨e⟩ :=
+    Stacks.Cohomology.LerayModules.nonempty_cohomology_iso_higherDirectImage_of_vanishing
     f.toLRSHom.toShHom F (fun p q hp => by
       have h := (isZero_cohomologyOverField_iff_isZero_hgroup ℂ g _ p).1 (hvan p q hp)
       exact h.of_iso ((Hfunctor _ ⊤ p).mapIso
@@ -153,6 +155,7 @@ variable (X : Over (Spec (.of ℂ))) [GrpObj X] (L : X.left.Modules)
 omit [GrpObj X] in
 theorem fst_left_comp : (fst X X).left ≫ X.hom = (X ⊗ X).hom := Over.w (fst X X)
 
+omit [GrpObj X] in
 /-- `hⁿ(X × X, F)` read along `pr₁`. -/
 theorem hi_of_leray (hL : LerayOneRow) (F : (X ⊗ X).left.Modules)
     (hv : ∀ q : ℕ, q ≠ 2 → IsZero (RPush (fst X X).left q F)) (n : ℕ) :
@@ -206,7 +209,7 @@ theorem chiKernelLe_of_leray [IsProper X.hom] (hL : LerayOneRow) (hv : MumfordVa
     rw [hi_of_leray X hL _ hv n]
     by_cases h2 : n = 2
     · subst h2; simp
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       split_ifs with hn
       · exact mumfordRTwo_acyclic X L hc hs (n - 2) (by omega)
       · rfl
@@ -240,14 +243,14 @@ theorem chiProduct_of_leray (hdim : topologicalKrullDim X.left = 2)
     refine chi_eq_of_concentrated _ _ _ fun n => ?_
     rw [hi_of_leray X hL _ hv n]
     by_cases h2 : n = 2
-    · subst h2; simp only [le_refl, if_true, Nat.sub_self]; exact hr 0
-    · rw [if_neg h2]
+    · subst h2; simp only [le_refl, ite_true, Nat.sub_self]; exact hr 0
+    · rw [ite_eq_right h2]
       split_ifs with hn
       · rw [hr, show hi X L (n - 2) = 0 from
           finrank_cohomology_eq_zero_of_pos X hdim L hamp (n - 2) (by omega), mul_zero]
       · rfl
   have hd := finrank_dual_eq X L hamp hdim L hLf 0
-  simp only [le_refl, if_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
+  simp only [le_refl, ite_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
   have hd' : hi X (Stacks.Duality.dualModule L) 2 = hi X L 0 := hd.symm
   have h0 : chi X L = hi X L 0 := chi_eq_h0 X hdim L hamp
   unfold ChiProduct
@@ -256,7 +259,7 @@ theorem chiProduct_of_leray (hdim : topologicalKrullDim X.left = 2)
 /-! ### `MumfordRTwoCoherent` (proved, Stacks 02O5) -/
 
 instance isProper_fst_left : IsProper (fst X X).left := by
-  show IsProper (pullback.fst X.hom X.hom); infer_instance
+  change IsProper (pullback.fst X.hom X.hom); infer_instance
 
 omit [GrpObj X] [IsAbelianVariety ℂ X] in
 theorem dual_rank_one :
@@ -310,7 +313,7 @@ theorem chiKernelLe_of_edge (he : LerayEdgeLinear) (hv : MumfordVanish X L)
     rw [hn n]
     by_cases h2 : n = 2
     · subst h2; simp
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       have := isZero_cohomologyOverField_of_isZero X.hom (hv n h2) 0
       unfold hi
       have : Subsingleton (cohomologyOverField ℂ X.hom
@@ -323,10 +326,12 @@ theorem chiKernelLe_of_edge (he : LerayEdgeLinear) (hv : MumfordVanish X L)
 /-! ### `ChiProduct` by Leray along `pr₂` (row at `q = 0`, proved) -/
 
 omit [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
+omit [GrpObj X] in
 theorem snd_left_comp : (snd X X).left ≫ X.hom = (X ⊗ X).hom := Over.w (snd X X)
 
 /-- **`Rᵠ pr₂_*(pr₁^* L ⊗ pr₂^* L^∨) = 0` for `q > 0`**: projection formula and flat base change
-give `Hᵠ(X, L) ⊗_ℂ L^∨`, and `Hᵠ(L) = 0` for `q > 0` (`L` ample). Proved: `productSndVanish_holds`. -/
+give `Hᵠ(X, L) ⊗_ℂ L^∨`, and `Hᵠ(L) = 0` for `q > 0` (`L` ample). Proved:
+`productSndVanish_holds`. -/
 def ProductSndVanish : Prop :=
   ∀ q : ℕ, 0 < q → IsZero (RPush (snd X X).left q (productBundle X L))
 
@@ -344,12 +349,13 @@ theorem hi_dual_eq_zero (hdim : topologicalKrullDim X.left = 2)
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{0, 0, 0} L 1
   have hd := finrank_dual_eq X L hamp hdim L hLf (2 - (n : ℤ))
   rcases Nat.lt_or_gt_of_ne hn with h | h
-  · rw [if_pos (by omega), if_pos (by omega),
+  · rw [ite_eq_left (by omega), ite_eq_left (by omega),
       show (2 - (2 - (n : ℤ))).toNat = n by omega,
       show (2 - (n : ℤ)).toNat = 2 - n by omega,
       finrank_cohomology_eq_zero_of_pos X hdim L hamp (2 - n) (by omega)] at hd
     exact hd.symm
-  · rw [if_neg (by omega), if_pos (by omega), show (2 - (2 - (n : ℤ))).toNat = n by omega] at hd
+  · rw [ite_eq_right (by omega), ite_eq_left (by omega),
+      show (2 - (2 - (n : ℤ))).toNat = n by omega] at hd
     exact hd.symm
 
 /-- **`ChiProduct` from the two `pr₂` pieces** (Leray along `pr₂` is proved). -/
@@ -359,7 +365,7 @@ theorem chiProduct_of_snd (hdim : topologicalKrullDim X.left = 2)
   have hLf : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{0, 0, 0} L :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{0, 0, 0} L 1
   have hd := finrank_dual_eq X L hamp hdim L hLf 0
-  simp only [le_refl, if_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
+  simp only [le_refl, ite_true, Int.toNat_zero, sub_zero, Nat.ofNat_nonneg] at hd
   have hd' : hi X (Stacks.Duality.dualModule L) 2 = hi X L 0 := hd.symm
   have hχP : chi (X ⊗ X) (productBundle X L) = hi X L 0 * hi X L 0 := by
     refine chi_eq_of_concentrated _ _ _ fun n => ?_
@@ -371,7 +377,7 @@ theorem chiProduct_of_snd (hdim : topologicalKrullDim X.left = 2)
     rw [hp n]
     by_cases h2 : n = 2
     · subst h2; simp [hd']
-    · rw [if_neg h2, hi_dual_eq_zero X L hdim hamp n h2, mul_zero]
+    · rw [ite_eq_right h2, hi_dual_eq_zero X L hdim hamp n h2, mul_zero]
   have h0 : chi X L = hi X L 0 := chi_eq_h0 X hdim L hamp
   unfold ChiProduct
   rw [hχP, chi_dual_eq X L hamp hdim L hLf, h0]
@@ -418,7 +424,7 @@ theorem isPullback_fst_snd : IsPullback (fst X X).left (snd X X).left X.hom X.ho
 
 /-- `Rᵠ pr₂_*(pr₁^* L) = 0` for `q > 0`: flat base change (Stacks 02KH) of `Rᵠ X.hom_* L = 0`. -/
 instance flat_fst_left : Flat (fst X X).left := by
-  show Flat (pullback.fst X.hom X.hom); infer_instance
+  change Flat (pullback.fst X.hom X.hom); infer_instance
 
 theorem isZero_rightDerived_snd (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (q : ℕ) (hq : 0 < q) :
@@ -568,6 +574,7 @@ theorem hi_zero_eq_of_iso (hdim : topologicalKrullDim X.left = 2)
     finrank_spec_unit_zero, mul_one]
 
 set_option maxHeartbeats 1600000 in
+-- the elaboration of this proof is long
 /-- **`ProductSndPush`**: `hⁿ(X, pr₂_*(pr₁^* L ⊗ pr₂^* L^∨)) = h⁰(L) · hⁿ(L^∨)`. -/
 theorem productSndPush (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (n : ℕ) :

@@ -48,7 +48,8 @@ theorem pbTensor_hom (M N : W.Modules) : (pbTensor h M N).hom =
 
 theorem pbTensor_naturality {A B : W.Modules} (g : A ⟶ B) (N : W.Modules) :
     (Scheme.Modules.pullback h).map (g ▷ N) ≫ (pbTensor h B N).hom =
-      (pbTensor h A N).hom ≫ ((Scheme.Modules.pullback h).map g ▷ (Scheme.Modules.pullback h).obj N) := by
+      (pbTensor h A N).hom ≫
+          ((Scheme.Modules.pullback h).map g ▷ (Scheme.Modules.pullback h).obj N) := by
   let c := Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom
   have hwhisker : ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((W.toRingedSpace)).presheaf, ((W.toRingedSpace)).IsSheaf⟩))).map
@@ -86,14 +87,17 @@ variable {Y : Scheme.{0}} (L : Y.Modules)
 
 theorem tw_comp_unit (M : Y.Modules) :
     AbelianPetri.Tor.tw L σ M ≫
-      (Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).unit.app (M ⊗ L) = 0 := by
+      (Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).unit.app
+          (M ⊗ L) = 0 := by
   obtain ⟨e, he⟩ := AbelianPetri.Tor.exists_cokernelIso_tw L σ M
   rw [← he, ← Category.assoc, cokernel.condition, zero_comp]
 
 theorem pullback_map_eq_homEquiv_symm {M M' : Y.Modules} (f : M ⟶ M') :
     (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map f =
       ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
-        (f ≫ (Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).unit.app M') := by
+        (f ≫
+            (Scheme.Modules.pullbackPushforwardAdjunction
+                (AbelianPetri.Tor.iz L σ)).unit.app M') := by
   rw [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
     Adjunction.left_triangle_components, Category.comp_id]
 
@@ -109,10 +113,12 @@ variable [SheafOfModules.IsInvertible
     ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj L)]
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 /-- **The Tor data.** -/
 theorem torData (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     (A : (AlgebraicGeometry.zeroScheme Y L (σ.eval (op ⊤))).subscheme.Modules)
-    (eA : S.X₃ ≅ (Scheme.Modules.pushforward (AbelianPetri.Tor.iz L σ)).obj A) (hm : Mono (AbelianPetri.Tor.tw L σ S.X₂)) :
+    (eA : S.X₃ ≅ (Scheme.Modules.pushforward (AbelianPetri.Tor.iz L σ)).obj A)
+        (hm : Mono (AbelianPetri.Tor.tw L σ S.X₂)) :
     ∃ (τ : S.X₂ ⟶ S.X₁ ⊗ L)
       (γ : (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj S.X₂ ⟶
         kernel ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ⊗
@@ -121,10 +127,12 @@ theorem torData (S : ShortComplex Y.Modules) (hS : S.ShortExact)
           (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj S.X₁),
       τ ≫ S.f ▷ L = AbelianPetri.Tor.tw L σ S.X₂ ∧ Epi γ ∧
       γ ≫ kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ▷ _ =
-        (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map τ ≫ (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ∧
+        (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map τ ≫
+            (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ∧
       ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
           (S.g ≫ eA.hom) ≫ κ =
-        γ ≫ kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ▷ _ ≫ (β_ _ _).hom ∧
+        γ ≫ kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ▷ _ ≫
+            (β_ _ _).hom ∧
       κ ≫ _ ◁ (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f = 0 := by
   let P := Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)
   let Q := Scheme.Modules.pushforward (AbelianPetri.Tor.iz L σ)
@@ -194,7 +202,7 @@ theorem torData (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     rw [kernel.lift_ι, kernel.lift_ι_assoc]
   have hz : S.f ≫ τ ≫ adj.unit.app (S.X₁ ⊗ L) = 0 := by
     have hfτ : S.f ≫ τ = AbelianPetri.Tor.tw L σ S.X₁ := by
-      haveI : Mono (S.f ▷ L) := hT.mono_f
+      have : Mono (S.f ▷ L) := hT.mono_f
       rw [← cancel_mono (S.f ▷ L), Category.assoc, hτ]
       exact (AbelianPetri.Tor.tw_naturality L σ S.f).symm
     rw [← Category.assoc, hfτ, tw_comp_unit]
@@ -218,7 +226,7 @@ theorem torData (S : ShortComplex Y.Modules) (hS : S.ShortExact)
       (adj.unit.naturality (S.f ▷ L)).symm
     rw [hn, ← Category.assoc, hτ]
     exact tw_comp_unit L σ S.X₂
-  haveI := hγ₁e
+  have := hγ₁e
   let κ : A ⟶ N ⊗ P.obj S.X₁ :=
     κ₁ ≫ (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ≫ (β_ (P.obj S.X₁) N).hom
   refine ⟨τ, γ, κ, hτ, ?_, hγ, ?_, ?_⟩
@@ -244,21 +252,26 @@ theorem braiding_self {W : Scheme.{0}} (N : W.Modules)
 deformation equation), the pushout along `u` splits. -/
 theorem split_of_rho (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     (A : (AlgebraicGeometry.zeroScheme Y L (σ.eval (op ⊤))).subscheme.Modules)
-    (eA : S.X₃ ≅ (Scheme.Modules.pushforward (AbelianPetri.Tor.iz L σ)).obj A) (hm : Mono (AbelianPetri.Tor.tw L σ S.X₂))
+    (eA : S.X₃ ≅ (Scheme.Modules.pushforward (AbelianPetri.Tor.iz L σ)).obj A)
+        (hm : Mono (AbelianPetri.Tor.tw L σ S.X₂))
     (u : 𝟙_ _ ⟶ (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj L)
     (hρ : ∀ τ : S.X₂ ⟶ S.X₁ ⊗ L, τ ≫ S.f ▷ L = AbelianPetri.Tor.tw L σ S.X₂ →
       ∃ ρ : (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj S.X₁ ⟶ A,
-        (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map τ ≫ (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ≫
+        (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map τ ≫
+            (pbTensor (AbelianPetri.Tor.iz L σ) S.X₁ L).hom ≫
             ρ ▷ _ =
-          ((Scheme.Modules.pullbackPushforwardAdjunction (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
+          ((Scheme.Modules.pullbackPushforwardAdjunction
+              (AbelianPetri.Tor.iz L σ)).homEquiv _ _).symm
             (S.g ≫ eA.hom) ≫ (ρ_ A).inv ≫ A ◁ u) :
     ∃ (T : (AlgebraicGeometry.zeroScheme Y L (σ.eval (op ⊤))).subscheme.Modules)
       (ρ : (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj S.X₁ ⟶ T)
       (κ : T ⟶ (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj L ⊗
         (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj S.X₁),
-      κ ≫ _ ◁ Abelian.factorThruImage ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) = 0 ∧
+      κ ≫ _ ◁ Abelian.factorThruImage
+          ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) = 0 ∧
       kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ≫ ρ ≫ κ =
-        ((λ_ _).inv ≫ u ▷ _) ≫ _ ◁ kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) := by
+        ((λ_ _).inv ≫ u ▷ _) ≫ _ ◁ kernel.ι
+            ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) := by
   obtain ⟨τ, γ, κ, hτ, hγe, hγ, h2, hκ⟩ := torData L σ S hS A eA hm
   obtain ⟨ρ, hρ'⟩ := hρ τ hτ
   let N := (Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj L
@@ -272,7 +285,7 @@ theorem split_of_rho (S : ShortComplex Y.Modules) (hS : S.ShortExact)
     rw [← cancel_mono (N ◁ Abelian.image.ι r), Category.assoc,
       ← MonoidalCategory.whiskerLeft_comp, Abelian.image.fac, zero_comp]
     exact hκ
-  · haveI := hγe
+  · have := hγe
     rw [Category.assoc]
     refine Core.split_identity (𝒞 := (AlgebraicGeometry.zeroScheme Y L
       (σ.eval (op ⊤))).subscheme.Modules) (kernel.ι r) u ρ κ γ _ (braiding_self N) ?_ h2

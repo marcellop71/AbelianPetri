@@ -26,12 +26,12 @@ namespace KerDim
 every `ℂ`-point is zero. -/
 theorem eq_zero_of_forall_algHom {A : Type} [CommRing A] [Algebra ℂ A] [IsReduced A]
     [Algebra.FiniteType ℂ A] (x : A) (h : ∀ φ : A →ₐ[ℂ] ℂ, φ x = 0) : x = 0 := by
-  haveI : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
+  have : IsJacobsonRing A := isJacobsonRing_of_finiteType (A := ℂ)
   have hj : (⊥ : Ideal A).jacobson = ⊥ := IsJacobsonRing.out ‹_› Ideal.isRadical_bot
   rw [← Ideal.mem_bot, ← hj, Ideal.jacobson, Ideal.mem_sInf]
   rintro J ⟨-, hJ⟩
-  letI := Ideal.Quotient.field J
-  haveI : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
+  let := Ideal.Quotient.field J
+  have : Module.Finite ℂ (A ⧸ J) := finite_of_finite_type_of_isJacobsonRing ℂ (A ⧸ J)
   have bij := IsAlgClosed.algebraMap_bijective_of_isIntegral (k := ℂ) (K := A ⧸ J)
   let e : ℂ ≃ₐ[ℂ] A ⧸ J := AlgEquiv.ofBijective (Algebra.ofId ℂ _) bij
   have := h ((e.symm : A ⧸ J →ₐ[ℂ] ℂ).comp (Ideal.Quotient.mkₐ ℂ J))
@@ -98,12 +98,12 @@ theorem exists_fst_mulVec_eq_snd {a b r : ℕ} (E : Matrix (Fin b) (Fin a) (Dual
     ∃ x1 : Fin a → ℂ, (E.map fst) *ᵥ x1 = (E.map snd) *ᵥ x0 := by
   classical
   by_contra hne
-  push_neg at hne
+  push Not at hne
   generalize hy : (E.map snd) *ᵥ x0 = y at hne
   -- `x₀ ≠ 0`
   obtain ⟨j0, hj0⟩ : ∃ j0, x0 j0 ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : x0 = 0 := funext h
     subst this
     rw [mulVec_zero] at hy
@@ -124,7 +124,8 @@ theorem exists_fst_mulVec_eq_snd {a b r : ℕ} (E : Matrix (Fin b) (Fin a) (Dual
       · simp [G, updateCol_ne hj]
     rw [h1, mulVec_sub, mulVec_smul, hx0, smul_zero, sub_zero]
   have hlt : LinearMap.range (E.map fst).mulVecLin < LinearMap.range G.mulVecLin := by
-    refine SetLike.lt_iff_le_and_exists.2 ⟨hle, y, LinearMap.mem_range.2 ⟨Pi.single j0 1, ?_⟩, ?_⟩
+    refine IsConcreteLE.lt_iff_le_and_exists.2
+        ⟨hle, y, LinearMap.mem_range.2 ⟨Pi.single j0 1, ?_⟩, ?_⟩
     · rw [mulVecLin_apply, mulVec_single_one]
       ext i
       simp [G]
@@ -141,7 +142,7 @@ theorem exists_fst_mulVec_eq_snd {a b r : ℕ} (E : Matrix (Fin b) (Fin a) (Dual
   obtain ⟨f, g, hfg⟩ : ∃ (f : Fin (r + 1) → Fin b) (g : Fin (r + 1) → Fin a),
       (G.submatrix f g).det ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have : _root_.minorIdeal G (r + 1) ≤ ⊥ := by
       unfold _root_.minorIdeal
       rw [Ideal.span_le]
@@ -199,14 +200,14 @@ theorem exists_fst_mulVec_eq_snd {a b r : ℕ} (E : Matrix (Fin b) (Fin a) (Dual
     by_cases hk1 : ∃ k1, k1 ≠ k0 ∧ g k1 = j0
     · obtain ⟨k1, hne1, hk1⟩ := hk1
       exact hfg (det_zero_of_column_eq hne1.symm fun i => by simp [hk0, hk1])
-    · push_neg at hk1
+    · push Not at hk1
       have hprod : ∏ k, c (g k) = DualNumber.eps := by
         rw [Fintype.prod_eq_single k0 fun k hk => by
           simp [c, hk1 k hk]]
         simp [c, hk0]
       rw [hdet, hprod, mul_comm] at hF0
       exact hfg (hz ▸ (EpsSeq.eps_mul_eq_zero_iff _).1 hF0)
-  · push_neg at hk
+  · push Not at hk
     have hprod : ∏ k, c (g k) = 1 :=
       Finset.prod_eq_one fun k _ => by simp [c, hk k]
     rw [hdet, hprod, mul_one] at hF0
@@ -343,7 +344,7 @@ theorem finrank_eq_add_of_exact {K V₁ V₂ V₃ : Type*} [Field K] [AddCommGro
     (f : V₁ →ₗ[K] V₂) (g : V₂ →ₗ[K] V₃) (hf : Function.Injective f) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) :
     Module.finrank K V₂ = Module.finrank K V₁ + Module.finrank K V₃ := by
-  haveI : FiniteDimensional K V₂ := Module.Finite.of_exact hfg hg
+  have : FiniteDimensional K V₂ := Module.Finite.of_exact hfg hg
   have hrn := LinearMap.finrank_range_add_finrank_ker g
   rw [hfg.linearMap_ker_eq, LinearMap.finrank_range_of_inj hf, LinearMap.range_eq_top.2 hg,
     finrank_top] at hrn
@@ -357,12 +358,12 @@ theorem finrank_eq_two_mul_of_surjective [Flat g] [Stacks.Ample.IsInvertibleModu
     Module.finrank ℂ (cohomologyOverField ℂ (g ≫ dualStructure) G 0) =
       2 * Module.finrank ℂ (cohomologyOverField ℂ (pullback.snd g dualClosedPoint)
         ((Scheme.Modules.pullback (j0 g)).obj G) 0) := by
-  haveI : G.IsQuasicoherent :=
+  have : G.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule G
-  haveI : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property G := ‹_›
+  have : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property G := ‹_›
   obtain ⟨hj, hker⟩ := ker_j0 g
-  haveI := hj
-  haveI := isIso_mulK g G
+  have := hj
+  have := isIso_mulK g G
   let e1 := idealQuotientPushforwardIso (Jε g) 1 G (j0 g) hker
   have hπ : π1 g G ≫ e1.hom = unitJ g G := by
     simp only [e1, idealQuotientPushforwardIso_hom]
@@ -375,13 +376,15 @@ theorem finrank_eq_two_mul_of_surjective [Flat g] [Stacks.Ample.IsInvertibleModu
   let f0 := g ≫ dualStructure
   let N := (Scheme.Modules.pullback (j0 g)).obj G
   -- `H⁰(S.X₃) ≅ H⁰(S.X₁) ≅ H⁰(N)`
-  let c3 : cohomologyOverField ℂ f0 S.X₃ 0 ≅ cohomologyOverField ℂ (pullback.snd g dualClosedPoint) N 0 :=
+  let c3 : cohomologyOverField ℂ f0 S.X₃ 0 ≅
+      cohomologyOverField ℂ (pullback.snd g dualClosedPoint) N 0 :=
     cohomologyOverFieldIso ℂ f0 e1 0 ≪≫ h0PushIso g N
-  let c1 : cohomologyOverField ℂ f0 S.X₁ 0 ≅ cohomologyOverField ℂ (pullback.snd g dualClosedPoint) N 0 :=
+  let c1 : cohomologyOverField ℂ f0 S.X₁ 0 ≅
+      cohomologyOverField ℂ (pullback.snd g dualClosedPoint) N 0 :=
     cohomologyOverFieldIso ℂ f0 ((asIso (mulK g G)).symm ≪≫ e1) 0 ≪≫ h0PushIso g N
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ f0 S.X₃ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ f0 S.X₃ 0) :=
     Module.Finite.equiv c3.toLinearEquiv.symm
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ f0 S.X₁ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ f0 S.X₁ 0) :=
     Module.Finite.equiv c1.toLinearEquiv.symm
   obtain ⟨-, hinj, hex, -, -⟩ := exists_cohomologyOverField_longExactSequence ℂ f0 hS
   -- `H⁰(π) ≫ H⁰(e1) = H⁰(unit)` is onto and `H⁰(e1)` is injective, so `H⁰(π)` is onto
@@ -389,7 +392,8 @@ theorem finrank_eq_two_mul_of_surjective [Flat g] [Stacks.Ample.IsInvertibleModu
     intro y
     obtain ⟨x, hx⟩ := hsurj (cohomologyOverFieldMap ℂ f0 e1.hom 0 y)
     refine ⟨x, ?_⟩
-    have hinv : ∀ z, cohomologyOverFieldMap ℂ f0 e1.inv 0 (cohomologyOverFieldMap ℂ f0 e1.hom 0 z) = z :=
+    have hinv : ∀ z, cohomologyOverFieldMap ℂ f0 e1.inv 0
+        (cohomologyOverFieldMap ℂ f0 e1.hom 0 z) = z :=
       fun z => by
         rw [← ConcreteCategory.comp_apply, ← cohomologyOverFieldMap_comp, e1.hom_inv_id,
           cohomologyOverFieldMap_id, ConcreteCategory.id_apply]
@@ -449,7 +453,8 @@ theorem finrank_closedFibre_eq {W P : Scheme.{0}} (q : P ⟶ W) (𝒜 : P.Module
     ((Scheme.Modules.pullbackIsoPushforward e.symm).app _).symm ≪≫
       (Scheme.Modules.pullbackComp e.hom (pullback.fst q (dualClosedPoint ≫ ξ'))).app 𝒜 ≪≫
       (Scheme.Modules.pullbackCongr hfst).app 𝒜 ≪≫
-      ((Scheme.Modules.pullbackComp (Grauert.j0 (pullback.snd q ξ')) (pullback.fst q ξ')).app 𝒜).symm
+      ((Scheme.Modules.pullbackComp (Grauert.j0 (pullback.snd q ξ'))
+          (pullback.fst q ξ')).app 𝒜).symm
   rw [hsnd, (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion ℂ e.inv
       (pullback.snd (pullback.snd q ξ') dualClosedPoint) _ 0).toLinearEquiv.finrank_eq,
     finrank_cohomologyOverField_eq_of_iso ℂ _ iM 0]
@@ -457,14 +462,14 @@ theorem finrank_closedFibre_eq {W P : Scheme.{0}} (q : P ⟶ W) (𝒜 : P.Module
 /-- **`GrauertDualNumbers` from `SectionsExtendDualNumbers`.** -/
 theorem grauertDualNumbers_of (h : SectionsExtendDualNumbers) : GrauertDualNumbers := by
   intro W _ s _ P q _ _ 𝒜 _ m hfib ξ' hξ
-  haveI : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback (pullback.fst q ξ')).obj 𝒜) :=
+  have : Stacks.Ample.IsInvertibleModule _ ((Scheme.Modules.pullback (pullback.fst q ξ')).obj 𝒜) :=
     isInvertible_pullbackObj _ _
   have hw : (dualClosedPoint ≫ ξ') ≫ s = 𝟙 _ := by
     rw [Category.assoc, hξ, dualClosedPoint_comp_dualStructure]
   have hm := (finrank_closedFibre_eq q 𝒜 ξ').trans (hfib _ hw)
   rcases Nat.eq_zero_or_pos m with h0 | hpos
   · rw [h0]; exact Nat.zero_le _
-  haveI hfin := Module.finite_of_finrank_pos (hm.symm ▸ hpos)
+  have hfin := Module.finite_of_finrank_pos (hm.symm ▸ hpos)
   have := Grauert.finrank_eq_two_mul_of_surjective (pullback.snd q ξ')
     ((Scheme.Modules.pullback (pullback.fst q ξ')).obj 𝒜) (h W s P q 𝒜 m hfib ξ' hξ) hfin
   rw [this, hm]

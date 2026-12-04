@@ -14,7 +14,8 @@ import StacksFrontier.AlgebraicGeometry.CohomologyZeroLinear.Basic
 /-!
 # Proposizione 1.8 on two explicit families: linear deformations and translations
 
-* `linearDeform ht s`: `V(t + ε s) ⊂ X[ε]`; flat (`linearZero_flat`, Stacks 062Y (3) along the closed
+* `linearDeform ht s`: `V(t + ε s) ⊂ X[ε]`; flat (`linearZero_flat`, Stacks 062Y (3) along the
+  closed
   fibre `σ : X → X[ε]`) and with closed fibre `C_t` (`linearDeformFibre`);
   `isLinearDeformation_linearDeform` by construction.
 * `translationDeform L t ξ`: `C × Spec ℂ[ε] → X[ε]`, `(c, ε) ↦ c + ε ξ`, for a tangent vector `ξ`
@@ -42,7 +43,7 @@ theorem ideal_dualNumber_cases {k : Type*} [Field k] (I : Ideal (DualNumber k)) 
   · obtain ⟨a, ha, h0⟩ := hu
     refine Or.inr (Or.inl (Ideal.eq_top_of_isUnit_mem I ha ?_))
     exact TrivSqZeroExt.isUnit_iff_isUnit_fst.2 (isUnit_iff_ne_zero.2 h0)
-  push_neg at hu
+  push Not at hu
   have hform : ∀ a : DualNumber k, TrivSqZeroExt.fst a = 0 →
       a = TrivSqZeroExt.inl (TrivSqZeroExt.snd a) * DualNumber.eps := by
     intro a ha
@@ -93,8 +94,10 @@ noncomputable def sigma : X.left ⟶ Xeps X :=
   pullback.lift (𝟙 _) (X.hom ≫ dualClosedPoint)
     (by rw [Category.id_comp, Category.assoc, dualClosedPoint_comp_dualStructure, Category.comp_id])
 
-@[reassoc (attr := simp)] theorem sigma_fst : sigma X ≫ pullback.fst _ _ = 𝟙 _ := pullback.lift_fst _ _ _
-@[reassoc (attr := simp)] theorem sigma_snd : sigma X ≫ pullback.snd _ _ = X.hom ≫ dualClosedPoint :=
+@[reassoc (attr := simp)] theorem sigma_fst : sigma X ≫ pullback.fst _ _ = 𝟙 _ := pullback.lift_fst
+    _ _ _
+@[reassoc (attr := simp)] theorem sigma_snd : sigma X ≫ pullback.snd _ _ = X.hom ≫
+    dualClosedPoint :=
   pullback.lift_snd _ _ _
 
 /-- `X` is the closed fibre of `X[ε]`. -/
@@ -111,7 +114,8 @@ theorem sigma_appTop_epsX : (sigma X).appTop (epsX X) = 0 := by
   rw [h1, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
   have h2 := congrArg (fun φ => φ.hom DualNumber.eps)
     (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (TrivSqZeroExt.fstHom ℂ ℂ ℂ).toRingHom))
-  have h3 : dualClosedPoint.appTop ((Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv.hom DualNumber.eps) = 0 := by
+  have h3 : dualClosedPoint.appTop ((Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv.hom DualNumber.eps) =
+      0 := by
     refine (h2.symm.trans ?_)
     change (Scheme.ΓSpecIso _).inv.hom (TrivSqZeroExt.fst DualNumber.eps) = 0
     simp
@@ -119,6 +123,7 @@ theorem sigma_appTop_epsX : (sigma X).appTop (epsX X) = 0 := by
 
 variable [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L]
 
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 theorem sigma_epsSection (t s : Γ(L, ⊤)) :
     pullbackGlobalSections (sigma X) (Sard.epsBundle X L) (epsSection X L t s) =
       pullbackGlobalSections (sigma X) (Sard.epsBundle X L) (pullSec X L t) := by
@@ -128,10 +133,12 @@ theorem sigma_epsSection (t s : Γ(L, ⊤)) :
 /-- `σ^*(t + ε s) = t`, through `σ^* pr^* L ≅ L`: the zero scheme of the closed fibre. -/
 theorem comap_sigma_linearZero (t s : Γ(L, ⊤)) :
     (linearZero X L t s).comap (sigma X) = Stacks.RegularSectionSequence.zeroScheme X.left L t := by
-  have e1 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (sigma X) (Sard.epsBundle X L) (epsSection X L t s)
+  have e1 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (sigma X) (Sard.epsBundle X L)
+      (epsSection X L t s)
   have hsec : pullbackGlobalSections (sigma X) (Sard.epsBundle X L) (epsSection X L t s) =
       pullbackGlobalSections (sigma X) (Sard.epsBundle X L) (pullSec X L t) := by
-    rw [epsSection, map_add, SectionsEqualizer.pullbackGlobalSections_smul, sigma_appTop_epsX, zero_smul, add_zero]
+    rw [epsSection, map_add, SectionsEqualizer.pullbackGlobalSections_smul, sigma_appTop_epsX,
+        zero_smul, add_zero]
   rw [hsec] at e1
   have : SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2
       ((Scheme.Modules.pullback (pullback.fst X.hom dualStructure) ⋙
@@ -140,7 +147,8 @@ theorem comap_sigma_linearZero (t s : Γ(L, ⊤)) :
   have e2 := zeroScheme_eq_of_iso
     ((Scheme.Modules.pullbackComp (sigma X) (pullback.fst X.hom dualStructure)).app L)
     (SectionsEqualizer.pullbackGlobalSections_comp (sigma X) (pullback.fst X.hom dualStructure) L t)
-  have e3 := GoodNeighbourhood.zeroScheme_pullback_eq_comap (sigma X ≫ pullback.fst X.hom dualStructure) L t
+  have e3 := GoodNeighbourhood.zeroScheme_pullback_eq_comap
+      (sigma X ≫ pullback.fst X.hom dualStructure) L t
   have e4 : (Stacks.RegularSectionSequence.zeroScheme X.left L t).comap
       (sigma X ≫ pullback.fst X.hom dualStructure) =
       Stacks.RegularSectionSequence.zeroScheme X.left L t := by
@@ -202,6 +210,7 @@ theorem exists_iso_fromSpecResidueField (x : Spec (.of (DualNumber ℂ))) :
   rfl
 
 
+omit [SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L] in
 /-- `σ^*(t + ε s) ≠ 0` when `t ≠ 0`. -/
 theorem sigma_epsSection_ne_zero (t s : Γ(L, ⊤)) (ht : t ≠ 0) :
     pullbackGlobalSections (sigma X) (Sard.epsBundle X L) (epsSection X L t s) ≠ 0 := by
@@ -220,21 +229,24 @@ theorem sigma_epsSection_ne_zero (t s : Γ(L, ⊤)) (ht : t ≠ 0) :
 theorem linearZero_flat_local [Flat X.hom] [LocallyOfFinitePresentation X.hom] [IsIntegral X.left]
     (t s : Γ(L, ⊤)) (ht : t ≠ 0) (z : Xeps X) (hz : z ∈ (linearZero X L t s).support) :
     ∃ V : (Xeps X).Opens, z ∈ V ∧
-      Flat (((linearZero X L t s).comap V.ι).subschemeι ≫ V.ι ≫ pullback.snd X.hom dualStructure) := by
+      Flat (((linearZero X L t s).comap V.ι).subschemeι ≫ V.ι ≫ pullback.snd X.hom
+          dualStructure) := by
   obtain ⟨e, he⟩ := exists_iso_fromSpecResidueField (pullback.snd X.hom dualStructure z)
   have hF : IsPullback (sigma X) (X.hom ≫ e.inv) (pullback.snd X.hom dualStructure)
       ((Spec (.of (DualNumber ℂ))).fromSpecResidueField (pullback.snd X.hom dualStructure z)) := by
     rw [he]
     exact (isPullback_sigma X).of_iso (Iso.refl _) (Iso.refl _) e.symm (Iso.refl _)
       (by simp) (by simp) (by simp) (by simp)
-  obtain ⟨w, hw, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := pullback.snd X.hom dualStructure)
+  obtain ⟨w, hw, -⟩ := Scheme.Pullback.exists_preimage_pullback
+      (f := pullback.snd X.hom dualStructure)
     (g := dualClosedPoint) z (IsLocalRing.closedPoint ℂ) (Subsingleton.elim _ _)
   let y₀ : X.left := (isPullback_sigma X).isoPullback.inv w
   have hy₀ : sigma X (𝟙 X.left y₀) = z := by
     rw [← hw]
     change ((isPullback_sigma X).isoPullback.inv ≫ sigma X) w = _
     rw [IsPullback.isoPullback_inv_fst]
-  have hg : pullbackGlobalSections (𝟙 X.left ≫ sigma X) (Sard.epsBundle X L) (epsSection X L t s) ≠ 0 := by
+  have hg : pullbackGlobalSections (𝟙 X.left ≫ sigma X) (Sard.epsBundle X L) (epsSection X L t s) ≠
+      0 := by
     rw [Category.id_comp]; exact sigma_epsSection_ne_zero X L t s ht
   exact GoodNeighbourhood.exists_flat_zeroScheme_of_isPullback (pullback.snd X.hom dualStructure)
     (Sard.epsBundle X L) (epsSection X L t s) z hz _ rfl (sigma X) (X.hom ≫ e.inv) hF (𝟙 X.left) y₀
@@ -248,7 +260,7 @@ theorem flat_subschemeι_of_local {P S : Scheme.{0}} (f : P ⟶ S) (Z : P.IdealS
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat.{0})
   have key : ∀ x : Z.subscheme, ∃ V : P.Opens, Z.subschemeι x ∈ V ∧
       Flat ((Z.comap V.ι).subschemeι ≫ V.ι ≫ f) := fun x => h _ (by
-    show Z.subschemeι x ∈ (Z.support : Set P)
+    change Z.subschemeι x ∈ (Z.support : Set P)
     rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨x, rfl⟩)
   choose V hV hflat using key
   refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Flat.{0})
@@ -318,7 +330,8 @@ end InfBN
 end AbelianPetri
 
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
+    MonoidalCategory
 open scoped MonObj
 
 namespace AbelianPetri
@@ -332,7 +345,8 @@ theorem isPullback_closedFibre {Y : Scheme} (f : Y ⟶ Spec (.of ℂ)) :
     IsPullback (pullback.lift (𝟙 Y) (f ≫ dualClosedPoint) (by
       rw [Category.id_comp, Category.assoc, dualClosedPoint_comp_dualStructure', Category.comp_id]))
       f (pullback.snd f dualStructure) dualClosedPoint := by
-  refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f dualStructure)
+  refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _)
+      (IsPullback.of_hasPullback f dualStructure)
   rw [pullback.lift_fst, dualClosedPoint_comp_dualStructure']
   exact IsPullback.of_horiz_isIso ⟨by simp⟩
 
@@ -346,7 +360,8 @@ noncomputable abbrev XeO : Over (Spec (.of ℂ)) :=
 noncomputable abbrev prO : XeO X ⟶ X := Over.homMk (pullback.fst X.hom dualStructure) rfl
 
 /-- The shear `x ↦ x * v x` of `X[ε]` along `v : X[ε] → X`, over `ℂ[ε]`. -/
-noncomputable def shear (v : XeO X ⟶ X) : pullback X.hom dualStructure ⟶ pullback X.hom dualStructure :=
+noncomputable def shear (v : XeO X ⟶ X) : pullback X.hom dualStructure ⟶ pullback X.hom
+    dualStructure :=
   pullback.lift (prO X * v).left (pullback.snd X.hom dualStructure) (by
     rw [Over.w (prO X * v)]; exact pullback.condition)
 
@@ -380,7 +395,7 @@ theorem shearO_shearO_inv (v : XeO X ⟶ X) (hv : FactorsSnd X v) :
   ext1
   apply pullback.hom_ext
   · have h := congrArg CommaMorphism.left (congrArg (shearO X v ≫ ·) (shearO_pr X v⁻¹))
-    simp only [Over.comp_left, Category.assoc] at h
+    simp only [Over.comp_left] at h
     rw [Over.comp_left, Category.assoc]
     change _ ≫ (shearO X v⁻¹).left ≫ (prO X).left = _
     rw [h, ← Over.comp_left, MonObj.comp_mul, shearO_pr, shearO_comp_of_factorsSnd X v _
@@ -445,10 +460,12 @@ theorem sigma_translate (ξ : TangentVector X) :
 variable (L : X.left.Modules) (t : Γ(L, ⊤))
 
 /-- `C × Spec ℂ[ε] → X[ε]`, `(c, ε) ↦ (c, ε)`. -/
-noncomputable def curveEps : pullback (curveOf X L t) dualStructure ⟶ pullback X.hom dualStructure :=
+noncomputable def curveEps : pullback (curveOf X L t) dualStructure ⟶ pullback X.hom
+    dualStructure :=
   pullback.lift (pullback.fst _ _ ≫ curveι L t) (pullback.snd _ _) (by
     rw [Category.assoc]; exact pullback.condition)
 
+omit [GrpObj X] in
 theorem isPullback_curveEps :
     IsPullback (curveEps L t) (pullback.fst (curveOf X L t) dualStructure)
       (pullback.fst X.hom dualStructure) (curveι L t) := by
@@ -458,7 +475,8 @@ theorem isPullback_curveEps :
   exact (IsPullback.of_hasPullback (curveOf X L t) dualStructure).flip
 
 instance : IsClosedImmersion (curveEps L t) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion) (isPullback_curveEps L t).flip inferInstance
+  MorphismProperty.of_isPullback (P := @IsClosedImmersion) (isPullback_curveEps L t).flip
+      inferInstance
 
 /-- **The translation of `C_t` by `ξ`**: `C × Spec ℂ[ε] → X[ε]`, `(c, ε) ↦ c + ε ξ`. -/
 noncomputable def translationDeform [Flat (curveOf X L t)] (ξ : TangentVector X) :
@@ -509,6 +527,7 @@ section Translate
 
 variable {X : Over (Spec (.of ℂ))} [GrpObj X] {L : X.left.Modules} {t : Γ(L, ⊤)}
 
+omit [GrpObj X] in
 theorem EmbeddedFirstOrder.j_ι (v : EmbeddedFirstOrder X L t) :
     v.j ≫ v.ι = curveι L t ≫ (sigmaO X).left := by
   apply pullback.hom_ext
@@ -523,7 +542,8 @@ noncomputable def EmbeddedFirstOrder.translate (v : EmbeddedFirstOrder X L t)
   EmbeddedFirstOrder.mk v.Z (v.ι ≫ ξ.translate)
     (haveI := v.isClosedImmersion; inferInstance)
     (h ▸ v.flat) v.j (h ▸ v.isPullback)
-    (by simp only [Category.assoc]; rw [reassoc_of% v.j_ι, reassoc_of% sigma_translate]; simp [sigmaO])
+    (by simp only [Category.assoc]; rw [reassoc_of% v.j_ι, reassoc_of% sigma_translate]; simp
+        [sigmaO])
 
 end Translate
 
@@ -562,9 +582,9 @@ theorem piecewise_honest {H S T E : Type*} (nL : S → H) (nT : T → H) (lin : 
       (∃ ξ, nT ξ = u ∧ piecewise nL nT lin tr junk u = tr ξ) := by
   unfold piecewise
   by_cases h : ∃ s, nL s = u
-  · exact Or.inl ⟨h.choose, h.choose_spec, by rw [dif_pos h]⟩
+  · exact Or.inl ⟨h.choose, h.choose_spec, by rw [dite_eq_left h]⟩
   · have h' : ∃ ξ, nT ξ = u := hu.resolve_left h
-    exact Or.inr ⟨h'.choose, h'.choose_spec, by rw [dif_neg h, dif_pos h']⟩
+    exact Or.inr ⟨h'.choose, h'.choose_spec, by rw [dite_eq_right h, dite_eq_left h']⟩
 
 theorem span_piecewise {H S T E : Type*} [AddCommGroup H] [Module ℂ H] (nL : S → H) (nT : T → H)
     (lin : S → E) (tr : T → E) (junk : H → E) (P : E → Prop) (hl : ∀ s, P (lin s))
@@ -655,7 +675,7 @@ theorem pareschi18For_of_explicit (h : Pareschi18Explicit X L n) :
   obtain ⟨ht, c, d, α, nT, hex, hspan, hlin, htr⟩ := h t D K hK hD h2 hdeg s hs
   refine ⟨c, d, hex, fun w hw => ?_⟩
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hzero : ∀ u, nu L t α u (c.delta d w) = 0 := by
     refine Sard.eq_zero_of_span_top hspan
       ((LinearMap.applyₗ (c.delta d w)).comp (nu L t α).toLinearMap) (fun u hu => ?_)

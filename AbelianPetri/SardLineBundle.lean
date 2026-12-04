@@ -90,7 +90,8 @@ noncomputable abbrev rep (D : ClosedPoint C →₀ ℤ) : C.Modules :=
 instance rep_isInvertible (D : ClosedPoint C →₀ ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property
       (rep g D) :=
-  (Stacks.Picard.picardRepresentative C.toRingedSpace (divisorClass g D)).property.toAlgebraicGeometry
+  (Stacks.Picard.picardRepresentative C.toRingedSpace
+      (divisorClass g D)).property.toAlgebraicGeometry
 
 /-- A frame of `𝒪_C(D)`: a regular meromorphic section `s` and `f ≠ 0` with
 `div s + div f = D`. -/
@@ -111,7 +112,7 @@ theorem exists_frame (D : ClosedPoint C →₀ ℤ) :
 theorem nonempty_h0_equiv_rrSpace (D : ClosedPoint C →₀ ℤ) :
     letI := ffAlg g
     Nonempty (cohomologyOverField Ω g (rep g D) 0 ≃ₗ[Ω] rrSpace g D) := by
-  letI := ffAlg g
+  let := ffAlg g
   obtain ⟨s, hs, f, hf, hD⟩ := exists_frame g D
   exact ⟨(cohomologyOverFieldZeroIsoSections Ω g (rep g D)).toLinearEquiv.trans
     ((sectionsEquivRR g (rep g D) s hs hf).trans (LinearEquiv.ofEq _ _ (by rw [hD])))⟩

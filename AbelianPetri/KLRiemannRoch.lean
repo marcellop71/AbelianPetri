@@ -6,9 +6,6 @@ Authors: Marcello Paris
 import AbelianPetri.KLPhi
 import StacksFrontier.AlgebraicGeometry.PullbackTensor.StalkFormula
 import StacksFrontier.AlgebraicGeometry.EulerCharIso.SchemeIsoDegree
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open MonoidalCategory CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj
 
 /-!
 # `|K(L)| = χ(L)²` from Mumford's proof of Riemann–Roch (§16), split into standard pieces
@@ -22,6 +19,10 @@ open scoped CategoryTheory.MonObj
   `i ≠ g = 2`, of length one at each point (`K(L)` reduced in characteristic `0`), so
   `χ(M) = (-1)^g |K(L)| = |K(L)|`.
 -/
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open MonoidalCategory CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj
 
 namespace AbelianPetri.KL
 
@@ -137,7 +138,7 @@ instance : IsIso (shear X) :=
     · simp [shear, shearInv]⟩⟩
 
 theorem mu_eq : μ[X] = fst X X * snd X X := by
-  show μ = lift (fst X X) (snd X X) ≫ μ
+  change μ = lift (fst X X) (snd X X) ≫ μ
   rw [lift_fst_snd, Category.id_comp]
 
 theorem shear_fst : (shear X).left ≫ (fst X X).left = μ[X].left := by

@@ -168,7 +168,7 @@ theorem topDim_eq (hamp : Scheme.Modules.IsAmple X.left L)
           (fun _ => L) := by
     intro V
     have hV1 : topologicalKrullDim V.1.subscheme = ((1 : ℕ) : WithBot ℕ∞) := V.2.2.2.trans hsupp
-    haveI := V.2.1
+    have := V.2.1
     have hgen : V.1.subschemeι (genericPoint V.1.subscheme) ≠ genericPoint X.left := by
       intro h
       refine support_ne_univ_of_dim V.1 hV1 (by norm_num) hdim ?_
@@ -240,7 +240,8 @@ theorem exists_topDim_of_not_isClosed (s : Γ(L, ⊤)) (hs : s ≠ 0)
     simpa using this
   have hcl : topologicalKrullDim (closure ({q} : Set X.left)) = ((1 : ℕ) : WithBot ℕ∞) :=
     le_antisymm hle hge
-  haveI : IsIntegral Z.subscheme := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure q
+  have : IsIntegral Z.subscheme := Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure
+      q
   refine ⟨⟨Z, inferInstance, ?_, ?_⟩, hZs⟩
   · rw [hZs, hsupp]; exact hsub
   · rw [← topologicalKrullDim_range_eq Z.subschemeι, Scheme.IdealSheafData.range_subschemeι, hZs,
@@ -258,9 +259,9 @@ theorem exists_vanishing_section [FiniteDimensional ℂ (globalSections ℂ X.ho
   classical
   set D := GenericAlg.sectionsFamily X L
   obtain ⟨c, -, hyc⟩ := D.exists_chart_le ⊤ y trivial
-  letI : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
-  haveI : Smooth D.toBase := hsm
-  haveI : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
+  let : Algebra ℂ Γ(c.U.toScheme, ⊤) := (FamilyDivisors.chartRingHom c.U).toAlgebra
+  have : Smooth D.toBase := hsm
+  have : Algebra.Smooth ℂ Γ(c.U.toScheme, ⊤) :=
     RingHom.smooth_algebraMap.1 (CharZeroBertini.smooth_chartRingHom D c.U)
   let y' : c.U.toScheme := ⟨y, hyc⟩
   let P : Ideal Γ(c.U.toScheme, ⊤) := (c.U.toScheme.toSpecΓ y').asIdeal
@@ -357,7 +358,8 @@ theorem basePointsClosed_of (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVar
   have hr : 2 ≤ Module.finrank ℂ (Stacks.Bertini.globalSections ℂ X.hom L) := by
     rw [GenericAlg.finrank_globalSections hh0]; exact hn
   have hsm : Smooth X.hom := smooth_hom X
-  have hB : ∀ w : Γ(L, ⊤), x ∈ ((zeroScheme X.left L w).support : Set X.left) := fun w => Set.mem_iInter.1 hx w
+  have hB : ∀ w : Γ(L, ⊤), x ∈ ((zeroScheme X.left L w).support : Set X.left) := fun w =>
+      Set.mem_iInter.1 hx w
   -- a member `C₀` of `|L|`
   obtain ⟨z0, -, hz0⟩ := isClosed_univ.exists_closed_singleton (Set.univ_nonempty (α := X.left))
   obtain ⟨w0, hw0, -⟩ := exists_vanishing_section L hsm hr hz0
@@ -366,18 +368,19 @@ theorem basePointsClosed_of (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVar
     rw [← Scheme.IdealSheafData.range_subschemeι] at hw
     obtain ⟨a, -⟩ := hw
     exact ⟨a⟩
-  haveI := hne0 w0 (hB w0)
+  have := hne0 w0 (hB w0)
   have hΓ : closure ({x} : Set X.left) ≠ Set.univ := by
     intro h
     refine support_ne_univ_of_dim _ (dim_zeroScheme hdim' L w0 hw0) (by norm_num) hdim' ?_
-    exact Set.eq_univ_of_univ_subset (h ▸ (zeroScheme X.left L w0).support.isClosed.closure_subset_iff.2
+    exact Set.eq_univ_of_univ_subset
+        (h ▸ (zeroScheme X.left L w0).support.isClosed.closure_subset_iff.2
       (Set.singleton_subset_iff.2 (hB w0)))
   -- a closed point `y ∉ Γ` and a member `C` through it
   obtain ⟨y, hyΓ, hycl⟩ := nonempty_inter_closedPoints (Z := (closure ({x} : Set X.left))ᶜ)
     (Set.nonempty_compl.2 hΓ) isClosed_closure.isOpen_compl.isLocallyClosed
   have hycl' : IsClosed ({y} : Set X.left) := hycl
   obtain ⟨w, hw, hyw⟩ := exists_vanishing_section L hsm hr hycl'
-  haveI := hne0 w (hB w)
+  have := hne0 w (hB w)
   obtain ⟨ξ, hξE, hξy, hξco⟩ := exists_generalization hdim' L w hw hyw
   have hξc : ¬ IsClosed ({ξ} : Set X.left) := by
     intro h

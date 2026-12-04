@@ -25,8 +25,6 @@ import AbelianPetri.Petri.PetriGeneral
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct Matrix
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 namespace KernelMul
@@ -415,7 +413,7 @@ theorem mu_eq (M₁ : SecModel q F₁ U) (M₂ : SecModel q F₂ U)
         (IsPullback.of_hasPullback (pullback.snd q U) (Spec.map (CommRingCat.ofHom φ)))
         ⟨v, mem_ker_of _ _ hv⟩ ⟨w, mem_ker_of _ _ hw⟩ : Fin M₃.r → B) := by
   unfold mu
-  exact dif_pos ⟨⟨h1, h2, h3⟩, hv, hw⟩
+  exact dite_eq_left ⟨⟨h1, h2, h3⟩, hv, hw⟩
 
 theorem mu_add (M₁ : SecModel q F₁ U) (M₂ : SecModel q F₂ U)
     (M₃ : SecModel q (Scheme.Modules.tensorObj F₁ F₂) U) {B : Type} [CommRing B] (φ : A →+* B)
@@ -541,11 +539,12 @@ theorem mu_fib (H : PullCompMul) (M₁ : SecModel q F₁ U) (M₂ : SecModel q F
     Submodule.coe_sum, Finset.sum_congr rfl fun i _ => key2 i]
 
 set_option maxHeartbeats 1600000 in
+-- the elaboration of this proof is long
 /-- **`KernelMulModelHolds` from the coherence along a composite** (proved: steps 1, 2, 3, 5). -/
 theorem kernelMulModelHolds (H : PullCompMul) : KernelMulModelHolds := by
   intro S P q _ _ _ F₁ F₂ _ _ x
   obtain ⟨A, _, _, U, _, y, rfl⟩ := FreeModel.exists_chart x
-  haveI : Stacks.Ample.IsInvertibleModule P (Scheme.Modules.tensorObj F₁ F₂) := by
+  have : Stacks.Ample.IsInvertibleModule P (Scheme.Modules.tensorObj F₁ F₂) := by
     have i1 : Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property F₁ :=
       Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ inferInstance
     have i2 : Stacks.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property F₂ :=
@@ -628,6 +627,7 @@ theorem tensorHom_mulSec {Z : Scheme.{0}} {M M' N N' : Z.Modules} (a : M ⟶ M')
   Stacks.TensorSheafWorld.tensorSheafBifunctor_map_val_app_tensorSheafUnit _ _ _ a b (op ⊤) s t
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 /-- **Step 4 on sections** (proved, from `pbTensorObj_comp`). -/
 theorem pullCompMul : PullCompMul := by
   intro Y'' Y' Y h f A B s t

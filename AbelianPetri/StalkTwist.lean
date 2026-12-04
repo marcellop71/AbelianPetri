@@ -17,8 +17,6 @@ is zero (`eq_zero_of_stalkHom`). So `StalkTwistRelation` holds (`stalkTwistRelat
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules Stacks.SheafOfModules.SheafHomStalk
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri.CanSeq.TwistFam
 
 section Tensor
@@ -26,7 +24,8 @@ section Tensor
 variable {C : Scheme.{0}}
 
 noncomputable abbrev tens (A G : C.Modules) : C.Modules :=
-  ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨C.toRingedSpace.presheaf, C.toRingedSpace.IsSheaf⟩).obj
+  ((Stacks.SheafOfModules.Tensor.sheafTensor
+      ⟨C.toRingedSpace.presheaf, C.toRingedSpace.IsSheaf⟩).obj
     A).obj G
 
 noncomputable abbrev tensMap (G : C.Modules) {A B : C.Modules} (f : A ⟶ B) : tens A G ⟶ tens B G :=
@@ -80,8 +79,7 @@ theorem sum_smul_map_eq_zero {R P Q G : Type*} [CommRing R] [AddCommGroup P] [Ad
     [AddCommGroup G] [Module R P] [Module R Q] [Module R G] {h : ℕ} (f : Fin h → (P →ₗ[R] Q))
     (c : Fin h → R) (hc : ∀ n, ∑ k, c k • f k n = 0) (x : TensorProduct R P G) :
     ∑ k, c k • TensorProduct.map (f k) LinearMap.id x = 0 := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul n g =>
     simp only [TensorProduct.map_tmul, LinearMap.id_apply]
     rw [show (∑ k, c k • (f k n ⊗ₜ[R] g)) = (∑ k, c k • f k n) ⊗ₜ[R] g by

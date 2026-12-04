@@ -66,7 +66,7 @@ theorem length_eq_length_complex (M : Type*) [AddCommGroup M] [Module R M] [Modu
     simp [← mul_smul, hε]
   have hQ : ∀ y : M ⧸ S, ε • y = 0 := by
     rintro ⟨m⟩
-    show Submodule.Quotient.mk (ε • m) = 0
+    change Submodule.Quotient.mk (ε • m) = 0
     exact (Submodule.Quotient.mk_eq_zero S).2 ⟨m, rfl⟩
   have h1 := Module.length_eq_add_of_exact S.subtype S.mkQ Subtype.val_injective
     (Submodule.mkQ_surjective S) (LinearMap.exact_subtype_mkQ S)
@@ -113,10 +113,10 @@ theorem ker_res_gen {U V : (pullback f dualStructure).Opens}
     (ha : a ∈ RingHom.ker ((jF f).toLRSHom.c.app (Opposite.op U)).hom) :
     (pullback f dualStructure).ringCatSheaf.obj.map (homOfLE hVU).op a ∈
       RingHom.ker ((jF f).toLRSHom.c.app (Opposite.op V)).hom := by
-  show ((jF f).toLRSHom.c.app (Opposite.op V)).hom _ = 0
+  change ((jF f).toLRSHom.c.app (Opposite.op V)).hom _ = 0
   have ha' : ((jF f).toLRSHom.c.app (Opposite.op U)).hom a = 0 := ha
   refine (congrArg (fun φ => φ.hom a) ((jF f).toLRSHom.c.naturality (homOfLE hVU).op)).trans ?_
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [CommRingCat.hom_comp]
   exact (congrArg (CommRingCat.Hom.hom _) ha').trans (map_zero _)
 
 theorem eps_zero_of_ann_gen (F : (pullback f dualStructure).Modules)
@@ -134,8 +134,8 @@ theorem torsEps_gen (V : (pullback f dualStructure).affineOpens)
     ∃ b, a = epsG f V.1 * b := by
   let g := pullback.snd f dualStructure
   let φV := Stacks.Coherent.baseSectionHom (DualNumber ℂ) g V.1
-  letI : Algebra (DualNumber ℂ) Γ(pullback f dualStructure, V.1) := φV.toAlgebra
-  haveI : Module.Flat (DualNumber ℂ) Γ(pullback f dualStructure, V.1) :=
+  let : Algebra (DualNumber ℂ) Γ(pullback f dualStructure, V.1) := φV.toAlgebra
+  have : Module.Flat (DualNumber ℂ) Γ(pullback f dualStructure, V.1) :=
     Sard.EpsSeq.flat_baseSectionHom' g V
   have hφ : φV DualNumber.eps = epsG f V.1 := rfl
   have h0 : (DualNumber.eps : DualNumber ℂ) • a = 0 := by
@@ -208,8 +208,8 @@ theorem epsSeq_gen :
       (fun W => Nonempty (Γ(M, W.1) ≃ₗ[Γ(pullback f dualStructure, W.1)]
         Γ(pullback f dualStructure, W.1))) ?_ ?_
     · intro x U hx
-      obtain ⟨W', hxW', hW'⟩ := Stacks.Tag0C6KZeroSchemeAnnihilation.exists_local_section_linearEquiv
-        _ M x
+      obtain ⟨W', hxW', hW'⟩ :=
+        Stacks.Tag0C6KZeroSchemeAnnihilation.exists_local_section_linearEquiv _ M x
       obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
         (pullback f dualStructure).isBasis_affineOpens.exists_subset_of_mem_open
           (show x ∈ (U ⊓ W' : TopologicalSpace.Opens _) from ⟨hx, hxW'⟩) (U ⊓ W').isOpen
@@ -226,7 +226,7 @@ theorem epsSeq_gen :
       refine ⟨e.symm b', ?_⟩
       have h2 : e.symm (εW • b') = εW • e.symm b' := e.symm.map_smul εW b'
       have h3 : εW • b' = e β := by rw [hb]; rfl
-      show εW • e.symm b' = β
+      change εW • e.symm b' = β
       exact h2.symm.trans (by rw [h3, e.symm_apply_apply])
 
 /-- `ε = res ≫ ι`: the factorisation of `ε` through the closed fibre. -/
@@ -238,12 +238,12 @@ noncomputable def iotaM : (Scheme.Modules.pushforward (jF f)).obj
 
 theorem res_iotaM : resM f M ≫ iotaM f M = epsM f M := by
   have h := (epsSeq_gen f M).1
-  haveI := (epsSeq_gen f M).2.1
+  have := (epsSeq_gen f M).2.1
   exact h.2.gIsCokernel.fac (CokernelCofork.ofπ (epsM f M) (epsSeq_gen f M).2.2.1)
     WalkingParallelPair.one
 
 theorem iotaM_res : iotaM f M ≫ resM f M = 0 := by
-  haveI := (epsSeq_gen f M).2.1
+  have := (epsSeq_gen f M).2.1
   rw [← cancel_epi (resM f M), ← Category.assoc, res_iotaM, comp_zero]
   exact (epsSeq_gen f M).1.1
 
@@ -259,11 +259,11 @@ theorem shortExact_gen : (ShortComplex.mk _ _ (iotaM_res f M)).ShortExact := by
     rw [Preadditive.mono_iff_cancel_zero]
     intro A x hx
     obtain ⟨A', e, he, y, hy⟩ := (epi_iff_surjective_up_to_refinements (resM f M)).1 hepi x
-    haveI := he
+    have := he
     have hy0 : y ≫ epsM f M = 0 := by
       rw [← res_iotaM, ← Category.assoc, ← hy, Category.assoc, hx, comp_zero]
     obtain ⟨A'', e', he', z, hz'⟩ := hex2.exact_up_to_refinements y hy0
-    haveI := he'
+    have := he'
     have : (e' ≫ e) ≫ x = 0 := by
       rw [Category.assoc, hy, ← Category.assoc, hz']
       simp only [Category.assoc]
@@ -316,7 +316,7 @@ theorem exists_comp_ne_zero {N E N' O : C} (ι : N ⟶ E) (π : E ⟶ N')
     [FiniteDimensional ℂ (N' ⟶ O)] (h2 : Module.finrank ℂ (E ⟶ O) = 2)
     (h1 : Module.finrank ℂ (N' ⟶ O) ≤ 1) : ∃ φ : E ⟶ O, ι ≫ φ ≠ 0 := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   let g : (N' ⟶ O) →ₗ[ℂ] (E ⟶ O) := Linear.leftComp ℂ O π
   have hsurj : Function.Surjective g := fun φ => by
     obtain ⟨φ', hφ'⟩ := exists_factor_of_comp_eq_zero ι π hιπ hcok φ (hne φ)
@@ -377,15 +377,16 @@ theorem psiD_eq (a : ℂ) : psiD a = (Scheme.ΓSpecIso (.of (DualNumber ℂ))).i
 
 /-- **Length over `Γ(Spec ℂ[ε])` is dimension over `ℂ`**, for a module whose `ℂ`-structure is
 restriction of scalars along `ℂ → Γ(Spec ℂ[ε])`. -/
-theorem finrank_eq_two_of_length (M : Type) [AddCommGroup M] [Module Γ(Spec (.of (DualNumber ℂ)), ⊤) M]
+theorem finrank_eq_two_of_length (M : Type) [AddCommGroup M]
+    [Module Γ(Spec (.of (DualNumber ℂ)), ⊤) M]
     (h : Module.length Γ(Spec (.of (DualNumber ℂ)), ⊤) M = 2) :
     letI := Module.compHom M psiD
     Module.finrank ℂ M = 2 := by
-  letI : Algebra ℂ Γ(Spec (.of (DualNumber ℂ)), ⊤) := psiD.toAlgebra
-  letI : Module ℂ M := Module.compHom M psiD
-  haveI : IsScalarTower ℂ Γ(Spec (.of (DualNumber ℂ)), ⊤) M :=
+  let : Algebra ℂ Γ(Spec (.of (DualNumber ℂ)), ⊤) := psiD.toAlgebra
+  let : Module ℂ M := Module.compHom M psiD
+  have : IsScalarTower ℂ Γ(Spec (.of (DualNumber ℂ)), ⊤) M :=
     ⟨fun a r m => by
-      show (psiD a * r) • m = psiD a • r • m
+      change (psiD a * r) • m = psiD a • r • m
       rw [mul_smul]⟩
   let ε : Γ(Spec (.of (DualNumber ℂ)), ⊤) :=
     (Scheme.ΓSpecIso (.of (DualNumber ℂ))).inv.hom DualNumber.eps
@@ -404,16 +405,16 @@ theorem finrank_eq_two_of_length (M : Type) [AddCommGroup M] [Module Γ(Spec (.o
     have hx' : x = algebraMap ℂ (DualNumber ℂ) x.fst + algebraMap ℂ (DualNumber ℂ) x.snd *
         DualNumber.eps := by
       ext <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
-    show r = psiD x.fst + psiD x.snd * ε
+    change r = psiD x.fst + psiD x.snd * ε
     rw [psiD_eq, psiD_eq, hx]
     conv_lhs => rw [hx']
     rw [map_add, map_mul]
   have hl := length_eq_length_complex ε hε hspan M
   rw [h] at hl
   have hfin : Module.length ℂ M ≠ ⊤ := by rw [← hl]; simp
-  haveI : IsNoetherian ℂ M :=
+  have : IsNoetherian ℂ M :=
     (isFiniteLength_iff_isNoetherian_isArtinian.1 (Module.length_ne_top_iff.1 hfin)).1
-  haveI : Module.Finite ℂ M := Module.IsNoetherian.finite ℂ M
+  have : Module.Finite ℂ M := Module.IsNoetherian.finite ℂ M
   have := Module.length_eq_finrank ℂ M
   rw [← hl] at this
   exact_mod_cast this.symm
@@ -448,19 +449,18 @@ instance (X : Over (Spec (.of ℂ))) : IsProper (pullback.fst X.hom dualStructur
 variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X]
 
 /-- **`h²(X, p_* P) = 2`** when `Γ(Spec ℂ[ε], R² q_* P)` has length `2`. -/
-theorem finrank_H2_pushforward (P : (pullback X.hom dualStructure).Modules) [P.IsCoherent] [P.IsQuasicoherent]
+theorem finrank_H2_pushforward (P : (pullback X.hom dualStructure).Modules) [P.IsCoherent]
+    [P.IsQuasicoherent]
     (hlen : Module.length Γ(Spec (.of (DualNumber ℂ)), ⊤)
         Γ(RPush (pullback.snd X.hom dualStructure) 2 P, ⊤) = 2) :
     Module.finrank ℂ (cohomologyOverField ℂ X.hom
       ((Scheme.Modules.pushforward (pullback.fst X.hom dualStructure)).obj P) 2) = 2 := by
-  haveI : IsScalarTower ℂ (DualNumber ℂ) (DualNumber ℂ) :=
+  have : IsScalarTower ℂ (DualNumber ℂ) (DualNumber ℂ) :=
     ⟨fun a b c => by
-      first
-        | exact Algebra.smul_mul_assoc a b c
-        | (ext <;> simp [mul_assoc, smul_add, mul_smul, smul_mul_assoc, mul_left_comm, mul_add])⟩
-  haveI : IsArtinianRing (DualNumber ℂ) := IsArtinianRing.of_finite ℂ (DualNumber ℂ)
-  haveI : IsNoetherianRing (DualNumber ℂ) := inferInstance
-  haveI : IsProper (pullback.snd X.hom dualStructure) :=
+      exact Algebra.smul_mul_assoc a b c⟩
+  have : IsArtinianRing (DualNumber ℂ) := IsArtinianRing.of_finite ℂ (DualNumber ℂ)
+  have : IsNoetherianRing (DualNumber ℂ) := inferInstance
+  have : IsProper (pullback.snd X.hom dualStructure) :=
     MorphismProperty.of_isPullback (P := @IsProper)
       (IsPullback.of_hasPullback X.hom dualStructure) inferInstance
   let q := pullback.snd X.hom dualStructure
@@ -513,6 +513,7 @@ noncomputable def homUnitEquiv (hdim : topologicalKrullDim X.left = 2) (F : X.le
       (fun j hj => Stacks.Duality.isZero_homology_relativeDualizingComplex_of_ne_of_isProper X.hom
         hCM hequi j (by omega)) F
 
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 theorem topDim_eq_two (hdim : topologicalKrullDim X.left = 2) :
     ENat.toNat ((topologicalKrullDim X.left).getD 0) = 2 := by
   rw [hdim]
@@ -525,10 +526,10 @@ theorem finrank_hom_unit (hdim : topologicalKrullDim X.left = 2) (F : X.left.Mod
     Module.finrank ℂ (F ⟶ Stacks.Ample.unitModule X.left) =
       Module.finrank ℂ (cohomologyOverField ℂ X.hom F 2) ∧
       FiniteDimensional ℂ (F ⟶ Stacks.Ample.unitModule X.left) := by
-  letI := Scheme.linearOver X.hom
+  let := Scheme.linearOver X.hom
   let e := homUnitEquiv X hdim F
   have hn := topDim_eq_two X hdim
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ X.hom F
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ X.hom F
       (ENat.toNat ((topologicalKrullDim X.left).getD 0))) := by
     rw [hn]
     exact finiteDimensional_cohomologyOverField_of_isProper ℂ X.hom F 2
@@ -547,9 +548,9 @@ theorem finrank_end_unit_le (hdim : topologicalKrullDim X.left = 2) :
     letI := Scheme.linearOver X.hom
     Module.finrank ℂ (Stacks.Ample.unitModule X.left ⟶ Stacks.Ample.unitModule X.left) ≤ 1 ∧
       FiniteDimensional ℂ (Stacks.Ample.unitModule X.left ⟶ Stacks.Ample.unitModule X.left) := by
-  letI := Scheme.linearOver X.hom
+  let := Scheme.linearOver X.hom
   let M := Stacks.Ample.unitModule X.left
-  letI : Module ℂ (M.val.obj (Opposite.op (⊤ : X.left.Opens))) :=
+  let : Module ℂ (M.val.obj (Opposite.op (⊤ : X.left.Opens))) :=
     Module.compHom _ (psiX X)
   let one : M.val.obj (Opposite.op (⊤ : X.left.Opens)) := by
     change X.left.ringCatSheaf.obj.obj (Opposite.op (⊤ : X.left.Opens))
@@ -567,16 +568,16 @@ theorem finrank_end_unit_le (hdim : topologicalKrullDim X.left = 2) :
     have hh := (M.unitHomEquiv h).property (Limits.isTerminalTop.from V.unop).op
     exact hg.symm.trans ((congrArg _ hgh).trans hh)
   have h1 : Module.finrank ℂ (M.val.obj (Opposite.op (⊤ : X.left.Opens))) = 1 := by
-    letI : Algebra ℂ Γ(X.left, ⊤) := (psiX X).toAlgebra
-    haveI : IsProper X.hom := inferInstance
-    haveI := smoothOfRelativeDimension_two X hdim
-    haveI : Smooth X.hom := SmoothOfRelativeDimension.smooth 2 X.hom
-    haveI : PreconnectedSpace X.left :=
+    let : Algebra ℂ Γ(X.left, ⊤) := (psiX X).toAlgebra
+    have : IsProper X.hom := inferInstance
+    have := smoothOfRelativeDimension_two X hdim
+    have : Smooth X.hom := SmoothOfRelativeDimension.smooth 2 X.hom
+    have : PreconnectedSpace X.left :=
       ⟨(IrreducibleSpace.isIrreducible_univ X.left).isPreirreducible.isPreconnected⟩
     exact finrank_globalSections_eq_one_of_section ℂ X.hom η[X].left (InfBN.eta_comp X)
-  haveI : FiniteDimensional ℂ (M.val.obj (Opposite.op (⊤ : X.left.Opens))) :=
+  have : FiniteDimensional ℂ (M.val.obj (Opposite.op (⊤ : X.left.Opens))) :=
     Module.finite_of_finrank_eq_succ h1
-  haveI : FiniteDimensional ℂ (M ⟶ M) := Module.Finite.of_injective ev hinj
+  have : FiniteDimensional ℂ (M ⟶ M) := Module.Finite.of_injective ev hinj
   exact ⟨h1 ▸ LinearMap.finrank_le_finrank_of_injective hinj, inferInstance⟩
 
 /-- **`DualTopTrivial` on an abelian surface.** `E = p_* P` has `h²(E) = 2`; Serre duality gives
@@ -585,21 +586,21 @@ sequence `0 → 𝒪_X → E → 𝒪_X → 0` splits, a section of `P` restrict
 the five lemma on `0 → j_* j^* → · → j_* j^* → 0` makes `𝒪 → P` an isomorphism. -/
 theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial X := by
   intro P _ ⟨e0⟩ hlen
-  letI := Scheme.linearOver X.hom
+  let := Scheme.linearOver X.hom
   -- invertibility, coherence
-  haveI hPinv : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have hPinv : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property P :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ P).2
       (inferInstance : SheafOfModules.IsInvertible (pullback X.hom dualStructure).presheaf
         (pullback X.hom dualStructure).ringCatSheaf.2 P)
-  haveI : IsLocallyNoetherian (pullback X.hom dualStructure) :=
+  have : IsLocallyNoetherian (pullback X.hom dualStructure) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst X.hom dualStructure ≫ X.hom)
-  haveI : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  haveI : P.IsCoherent :=
+  have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
+  have : P.IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible _ P
-  haveI : P.IsQuasicoherent := inferInstance
+  have : P.IsQuasicoherent := inferInstance
   let O' := structureModule (pullback X.hom dualStructure)
-  haveI hOinv : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
+  have hOinv : SheafOfModules.IsInvertible (pullback X.hom dualStructure).sheaf.obj
       (pullback X.hom dualStructure).ringCatSheaf.property O' :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ O').2
       (Stacks.Ample.isInvertibleModule_unit _ : SheafOfModules.IsInvertible
@@ -607,21 +608,21 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
   let p := pullback.fst X.hom dualStructure
   let j := jF X.hom
   let E := (Scheme.Modules.pushforward p).obj P
-  haveI : E.IsQuasicoherent := inferInstance
-  haveI : E.IsCoherent := ProperCoherenceWitness.isCoherent_pushforward p P
+  have : E.IsQuasicoherent := inferInstance
+  have : E.IsCoherent := ProperCoherenceWitness.isCoherent_pushforward p P
   -- `h²(E) = 2`, so `dim Hom(E, 𝒪_X) = 2`
   have hH2 := finrank_H2_pushforward X P hlen
   obtain ⟨hE, -⟩ := finrank_hom_unit X hdim E
   rw [hH2] at hE
   -- the sequence on `X`
   obtain ⟨⟨hz, hex⟩, hepi, -⟩ := epsSeq_gen X.hom P
-  haveI := hepi
+  have := hepi
   let ι' := (Scheme.Modules.pushforward p).map (iotaM X.hom P)
   let π' := (Scheme.Modules.pushforward p).map (resM X.hom P)
-  haveI : ((Scheme.Modules.pushforward j).obj ((Scheme.Modules.pullback j).obj P)).IsQuasicoherent :=
+  have : ((Scheme.Modules.pushforward j).obj ((Scheme.Modules.pullback j).obj P)).IsQuasicoherent :=
     inferInstance
-  haveI : Epi π' := Stacks.AlgebraicGeometry.AffineQcohExactness.epi_pushforward_map p _
-  haveI := Stacks.AlgebraicGeometry.AffineQcohExactness.preservesColimit_parallelPair_zero p
+  have : Epi π' := Stacks.AlgebraicGeometry.AffineQcohExactness.epi_pushforward_map p _
+  have := Stacks.AlgebraicGeometry.AffineQcohExactness.preservesColimit_parallelPair_zero p
     (epsM X.hom P)
   have hcok0 := isColimitCoforkMapOfIsColimit' (Scheme.Modules.pushforward p) hz hex.gIsCokernel
   have hιπ : ι' ≫ π' = 0 := by
@@ -636,9 +637,9 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
     (Scheme.Modules.pushforwardComp j p).app _ ≪≫ (Scheme.Modules.pushforwardCongr hjp).app _ ≪≫
       (Scheme.Modules.pushforwardId X.left).app _ ≪≫ e0
   obtain ⟨hEnd, hEndF⟩ := finrank_end_unit_le X hdim
-  haveI := hEndF
+  have := hEndF
   let eHN := Linear.homCongr ℂ eN (Iso.refl (Stacks.Ample.unitModule X.left))
-  haveI : FiniteDimensional ℂ (N ⟶ Stacks.Ample.unitModule X.left) :=
+  have : FiniteDimensional ℂ (N ⟶ Stacks.Ample.unitModule X.left) :=
     LinearEquiv.finiteDimensional eHN.symm
   have hN1 : Module.finrank ℂ (N ⟶ Stacks.Ample.unitModule X.left) ≤ 1 := by
     rw [eHN.finrank_eq]; exact hEnd
@@ -652,7 +653,7 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
   -- some `φ : E → 𝒪_X` does not kill `ι'`
   obtain ⟨φ, hφ⟩ : ∃ φ : E ⟶ Stacks.Ample.unitModule X.left, ι' ≫ φ ≠ 0 := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     let g : (N ⟶ Stacks.Ample.unitModule X.left) →ₗ[ℂ] (E ⟶ Stacks.Ample.unitModule X.left) :=
       Linear.leftComp ℂ (Stacks.Ample.unitModule X.left) π'
     have hsurj : Function.Surjective g := fun φ => by
@@ -668,7 +669,7 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
     apply hφ
     have : ι' ≫ φ = eN.hom ≫ ρ := by simp [ρ]
     rw [this, h, comp_zero]
-  haveI : IsIso ρ := isIso_of_ne_zero_of_finrank_le_one hEnd ρ hρ
+  have : IsIso ρ := isIso_of_ne_zero_of_finrank_le_one hEnd ρ hρ
   -- a retraction of `ι'`, hence a section `σ` of `π'`
   let r : E ⟶ N := φ ≫ inv ρ ≫ eN.inv
   have hr : ι' ≫ r = 𝟙 N := by
@@ -690,7 +691,8 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
     (eN.inv ≫ σ).val.app (Opposite.op ⊤) oneX
   let sec : P.sections := PresheafOfModules.sectionsMk
       (fun V => P.val.map (Limits.isTerminalTop.from V.unop).op s) (fun V W g =>
-        (PresheafOfModules.map_comp_apply P.val (Limits.isTerminalTop.from V.unop).op g s).symm.trans
+        (PresheafOfModules.map_comp_apply P.val
+          (Limits.isTerminalTop.from V.unop).op g s).symm.trans
           (PresheafOfModules.congr_map_apply P.val
             (Quiver.Hom.unop_inj (Limits.isTerminalTop.hom_ext _ _)) s))
   let st : O' ⟶ P := P.unitHomEquiv.symm sec
@@ -704,7 +706,7 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
     have h := congrArg (fun f => f.val.app (Opposite.op ⊤) oneX)
       (show (eN.inv ≫ σ) ≫ π' = eN.inv by rw [Category.assoc, hσπ, Category.comp_id])
     exact h
-  haveI : Nonempty (⊤ : X.left.Opens) :=
+  have : Nonempty (⊤ : X.left.Opens) :=
     ⟨⟨(η[X].left).base (IsLocalRing.closedPoint ℂ), trivial⟩⟩
   have hone : eN.inv.val.app (Opposite.op ⊤) oneX ≠ 0 := by
     intro h
@@ -729,30 +731,31 @@ theorem dualTopTrivial (hdim : topologicalKrullDim X.left = 2) : DualTopTrivial 
   let g := (Scheme.Modules.pullbackUnitIso j).inv ≫ (Scheme.Modules.pullback j).map st ≫ e0.hom
   have hgst : (Scheme.Modules.pullback j).map st =
       (Scheme.Modules.pullbackUnitIso j).hom ≫ g ≫ e0.inv := by
-    simp only [g, Category.assoc, Iso.hom_inv_id, Category.comp_id, Iso.hom_inv_id_assoc] <;> rfl
+    simp only [g, Category.assoc, Iso.hom_inv_id, Category.comp_id, Iso.hom_inv_id_assoc]
+    rfl
   have hg : g ≠ 0 := by
     intro h
     apply hJ
-    show (Scheme.Modules.pushforward j).map ((Scheme.Modules.pullback j).map st) = 0
+    change (Scheme.Modules.pushforward j).map ((Scheme.Modules.pullback j).map st) = 0
     rw [hgst, h, zero_comp, comp_zero]
     apply Functor.map_zero
-  haveI : IsIso g := isIso_of_ne_zero_of_finrank_le_one hEnd g hg
-  haveI : IsIso ((Scheme.Modules.pullback j).map st) := by
+  have : IsIso g := isIso_of_ne_zero_of_finrank_le_one hEnd g hg
+  have : IsIso ((Scheme.Modules.pullback j).map st) := by
     have : (Scheme.Modules.pullback j).map st =
         ((Scheme.Modules.pullbackUnitIso j) ≪≫ asIso g ≪≫ e0.symm).hom := by
       rw [hgst]; rfl
     rw [this]
     exact Iso.isIso_hom _
-  haveI : IsIso J := Functor.map_isIso (Scheme.Modules.pushforward j) _
+  have : IsIso J := Functor.map_isIso (Scheme.Modules.pushforward j) _
   -- the five lemma
-  haveI := (epsSeq_gen X.hom O').2.1
+  have := (epsSeq_gen X.hom O').2.1
   have comm₁₂ : iotaM X.hom O' ≫ st = J ≫ iotaM X.hom P := by
     rw [← cancel_epi (resM X.hom O'), ← Category.assoc, res_iotaM, ← Category.assoc, ← hnat,
       Category.assoc, res_iotaM]
     exact ((Stacks.RegularSequence.globalSmulCenter _ (eps0 X.hom)).naturality st).symm
   let φ5 : ShortComplex.mk _ _ (iotaM_res X.hom O') ⟶ ShortComplex.mk _ _ (iotaM_res X.hom P) :=
     { τ₁ := J, τ₂ := st, τ₃ := J, comm₁₂ := comm₁₂.symm, comm₂₃ := hnat }
-  haveI : IsIso J := inferInstance
+  have : IsIso J := inferInstance
   have : IsIso st := ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ φ5 (shortExact_gen X.hom O')
     (shortExact_gen X.hom P)
   exact ⟨(asIso st).symm⟩

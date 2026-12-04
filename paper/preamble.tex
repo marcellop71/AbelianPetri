@@ -95,3 +95,13 @@
   frame=leftline, framerule=2pt, rulecolor=\color{leanink!35}, framesep=3mm,
   baselinestretch=1.05,
 }
+
+%% A question put to the reviewer (guide.tex).
+\definecolor{questionbg}{HTML}{FFFBEB}
+\newtcolorbox{question}{
+  enhanced, breakable,
+  colback=questionbg, colframe=remframe,
+  boxrule=0pt, leftrule=2.5pt,
+  left=4mm, right=4mm, top=2mm, bottom=2mm,
+  before skip=0.8\baselineskip, after skip=0.8\baselineskip,
+}

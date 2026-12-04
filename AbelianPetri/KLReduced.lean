@@ -53,6 +53,7 @@ theorem s_mu (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b ≫ X.hom = du
 
 variable (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L]
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- **Step 2: `s^* M ≅ shear_b^* p^* L ⊗ p^* L^∨`** on `X[ε]`. -/
 theorem dualFibreIso (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b ≫ X.hom = dualStructure)
     (s : pullback X.hom dualStructure ⟶ (X ⊗ X).left)
@@ -101,6 +102,7 @@ theorem dualFibreIso_inv (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b �
       ((Scheme.Modules.pullback (pullback.fst X.hom dualStructure)).mapIso
         (invLIsoDual X L hLf).symm)⟩
 
+omit [Stacks.Ample.IsInvertibleModule X.left L] in
 /-- **Tangent-vector form**: for `ξ` at the origin, `s^* M ≅ ξ.translate^* p^* L ⊗ p^* L^∨`. -/
 theorem dualFibreIso_tangent (ξ : TangentVector X) (s : pullback X.hom dualStructure ⟶ (X ⊗ X).left)
     (hs₁ : s ≫ (fst X X).left = pullback.snd X.hom dualStructure ≫ ξ.ξ)
@@ -148,6 +150,7 @@ theorem dualSection_snd (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b ≫
 
 variable [GrpObj X]
 
+omit [GrpObj X] in
 theorem isPullback_dualSection (b : Spec (.of (DualNumber ℂ)) ⟶ X.left)
     (hb : b ≫ X.hom = dualStructure) :
     IsPullback (dualSection X b hb) (pullback.snd X.hom dualStructure) (fst X X).left b := by
@@ -156,6 +159,7 @@ theorem isPullback_dualSection (b : Spec (.of (DualNumber ℂ)) ⟶ X.left)
   rw [dualSection_snd, hb]
   exact IsPullback.of_hasPullback X.hom dualStructure
 
+omit [GrpObj X] in
 /-- On the closed fibre, `dualSection` is the fibre section over the closed point of `b`. -/
 theorem closedFibre_dualSection (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
     (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b ≫ X.hom = dualStructure)
@@ -179,12 +183,14 @@ variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X] (L : X.
   [Stacks.Ample.IsInvertibleModule X.left L]
   (hdim : topologicalKrullDim X.left = 2) (hamp : Scheme.Modules.IsAmple X.left L)
 
+omit [IsAbelianVariety ℂ X] in
 theorem isInvertibleModule_mumfordBundle :
     Stacks.Ample.IsInvertibleModule (X ⊗ X).left (mumfordBundle X L) := by
   have hst := (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one
     (X ⊗ X).left (mumfordBundle X L)).2 (mumfordBundle_rank_one X L)
   exact (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).1 hst
 
+set_option linter.unusedSectionVars false in
 include hdim hamp in
 /-- **Over a `ℂ[ε]`-point `b` through `a ∈ K(L)` with `Γ(b^* R²)` of length `2`, the Mumford
 bundle restricted to `X[ε]` is trivial**, given Serre duality on `X[ε]` (`DualTopTrivial`):
@@ -259,7 +265,7 @@ theorem tvec_v (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
 
 omit [GrpObj X] in
 theorem toUnit_DO_left : (toUnit (DO : Over (Spec (.of ℂ)))).left = dualStructure := by
-  simpa using Over.w (toUnit (DO : Over (Spec (.of ℂ))))
+  simp
 
 /-- **A zero tangent vector is constant**: `ξ = 0 → ξ = (ε ↦ 0)` (the constant vector is `0`,
 `KL.tangentVector_eq_zero_of_const`). -/
@@ -292,6 +298,7 @@ theorem eq_const_of_tvec_eq_zero [LocallyOfFiniteType X.hom] (a : 𝟙_ (Over (S
 
 variable [IsAbelianVariety ℂ X]
 
+omit [IsAbelianVariety ℂ X] in
 /-- **`shear_b = t_a ∘ shear_ξ`** on `X[ε]`, `ξ = b · a⁻¹`. -/
 theorem shear_vOf_fst (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
     (b : Spec (.of (DualNumber ℂ)) ⟶ X.left) (hb : b ≫ X.hom = dualStructure)
@@ -300,8 +307,8 @@ theorem shear_vOf_fst (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X)
       ((tvec a b hb hba).translate ≫ pullback.fst X.hom dualStructure) ≫ (translate X a).left := by
   have hv : DualFibre.vOf X b hb = pO ≫ bO b hb := by ext1; rfl
   simp only [TangentVector.translate]
-  rw [InfBN.shear_fst, InfBN.shear_fst, ← Over.comp_left, KL.comp_translate_gen, tvec_v, hv, mul_assoc,
-    mul_assoc, inv_mul_cancel, mul_one]
+  rw [InfBN.shear_fst, InfBN.shear_fst, ← Over.comp_left, KL.comp_translate_gen, tvec_v, hv,
+    mul_assoc, mul_assoc, inv_mul_cancel, mul_one]
 
 end Translate
 
@@ -314,6 +321,7 @@ theorem stInv {Y : Scheme.{0}} (N : Y.Modules) [Stacks.Ample.IsInvertibleModule 
     Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf N :=
   inferInstance
 
+omit [LocallyOfFiniteType X.hom] in
 /-- **Step 3 (class)**: if the Mumford bundle is trivial on `X[ε]` over `b` (through `a ∈ K(L)`),
 then `dφ_L(b · a⁻¹) = 0`. -/
 theorem dPhiPic_tvec_eq_zero (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (ha : a ∈ kernelSet X L)
@@ -384,6 +392,7 @@ section Compose
 variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X] (L : X.left.Modules)
   [Stacks.Ample.IsInvertibleModule X.left L]
 
+set_option linter.unusedVariables false in
 /-- **Named (narrow), step 1: a non-reduced stalk of `R²` gives a `ℂ[ε]`-point.** If some stalk of
 `R² pr₁_* M` is not killed by its maximal ideal, there are `a ∈ K(L)` and a non-constant
 `ℂ[ε]`-point `b` through `a` with `Γ(b^* R²)` of length `2` over `ℂ[ε]`. True: the stalk at
@@ -418,6 +427,7 @@ namespace AbelianPetri
 
 open KL KL.Reduced
 
+set_option linter.unusedVariables false in
 /-- **`OpenKLStalkReduced ⇐ DualTopTrivial + TangentKernelZeroPic`** (with step 1 named). -/
 theorem openKLStalkReduced_of
     (hD : ∀ (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X],
@@ -483,7 +493,8 @@ end AbelianPetri
 namespace AbelianPetri
 
 /-- The theorem conditional on 3 open points, `Pareschi18Vanishing` among them. -/
-theorem mainTheorem_of_openPoints_dualPetriVan (h1 : OpenDualPointOfNonReduced) (hP : OpenPetriClosedOnStratum)
+theorem mainTheorem_of_openPoints_dualPetriVan (h1 : OpenDualPointOfNonReduced)
+    (hP : OpenPetriClosedOnStratum)
     (hV : OpenPareschi18Vanishing) : MainTheorem :=
   mainTheorem_of_openPoints_klStalk (openKLStalkReduced_of_dualPoint h1) hP hV
 

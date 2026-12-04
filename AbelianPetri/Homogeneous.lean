@@ -101,13 +101,15 @@ theorem prop_3_3 (hdiv : DegreeDivisible X L) (hχ : 0 < chi X L)
 
 /-- **Chapter 3's conclusion**, `HomIsOne`, from Proposizione 3.3 and
 `HomFromHomogeneousKernels`. -/
-theorem homIsOne_of (hdim : topologicalKrullDim X.left = 2) (hAdj : Adjunction X L n) (hχn : chi X L = n) (hn : 2 ≤ n)
+theorem homIsOne_of (hdim : topologicalKrullDim X.left = 2) (hAdj : Adjunction X L n)
+    (hχn : chi X L = n) (hn : 2 ≤ n)
     (hdiv : DegreeDivisible X L)
     (hE : LMStableE X L n) (hK : ElementaryKernel X L n) (hBog : BogomolovSemistable X L)
     (hImg : ImageOnCurve X L) (hM : MukaiKernelHomogeneous X L)
     (hH : HomFromHomogeneousKernels X L) : HomIsOne X L n := by
   intro t _ _ _ _ D K hKc hD h2 hdeg s hs
-  have hg : genus (curveOf X L t) = n + 1 := (hAdj t (ne_zero_of_isCurve X L hdim t) inferInstance).2
+  have hg : genus (curveOf X L t) = n + 1 :=
+    (hAdj t (ne_zero_of_isCurve X L hdim t) inferInstance).2
   have hχ : 0 < chi X L := by rw [hχn]; exact_mod_cast (by omega : 0 < n)
   refine hH t D K s hKc hD h2 hs ?_ fun φ hφ =>
     prop_3_3 hdiv hχ hE hK hBog hImg hM t hg D K hKc s hD hs φ hφ

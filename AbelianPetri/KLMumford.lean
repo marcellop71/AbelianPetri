@@ -36,12 +36,14 @@ over `ℂ`): its global sections are the product of its stalks along the support
 theorem isZero_of_supp_le_zero_of_isZero_h0 {Y : Scheme.{0}} (g : Y ⟶ Spec (.of ℂ)) [IsProper g]
     (G : Y.Modules) [G.IsCoherent] (hG : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0)
     (h0 : IsZero (cohomologyOverField ℂ g G 0)) : IsZero G := by
-  have h0' : IsZero (((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).rightDerived 0).obj G) := by
+  have h0' : IsZero (((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).rightDerived 0).obj
+      G) := by
     have hsub := (ModuleCat.isZero_iff_subsingleton).1 h0
     exact (ModuleCat.isZero_iff_subsingleton).2 hsub
   have hz : IsZero ((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).obj G) :=
     h0'.of_iso
-      ((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).rightDerivedZeroIsoSelf.app G).symm
+      ((SheafOfModules.evaluation Y.ringCatSheaf (Opposite.op ⊤)).rightDerivedZeroIsoSelf.app
+          G).symm
   have hs : Subsingleton Γ(G, ⊤) := ModuleCat.isZero_iff_subsingleton.1 hz
   refine isZero_of_supp_eq_empty G (Set.eq_empty_iff_forall_notMem.2 fun x hx => ?_)
   classical
@@ -83,10 +85,13 @@ theorem mumfordVanish_of_global (hg : GlobalVanishM X L) (hs : RqSuppFinite X L)
     fun p q hp => by
       have := hcoh q
       have h2 : IsZero (cohomologyOverField ℂ X.hom
-          (((Scheme.Modules.pushforward (fst X X).left).rightDerived q).obj (mumfordBundle X L)) p) :=
-        (isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero ℂ X.hom _ (hs q) p hp).of_iso
+          (((Scheme.Modules.pushforward (fst X X).left).rightDerived q).obj (mumfordBundle X L))
+          p) :=
+        (isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero ℂ X.hom _ (hs q) p
+            hp).of_iso
           (cohomologyOverFieldIso ℂ X.hom
-            ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (fst X X).left) q).app
+            ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (fst X X).left)
+                q).app
               _) p)
       rw [ModuleCat.isZero_iff_subsingleton] at h2 ⊢
       exact h2
@@ -99,7 +104,8 @@ theorem mumfordVanish_of_global (hg : GlobalVanishM X L) (hs : RqSuppFinite X L)
     rw [ModuleCat.isZero_iff_subsingleton]
     exact Module.finrank_zero_iff.1 h
   have hr : IsZero (cohomologyOverField ℂ X.hom (RPush (fst X X).left n (mumfordBundle X L)) 0) :=
-    (hl.of_iso (cohomologyOverFieldEdgeIso (fst X X).left (mumfordBundle X L) X.hom hvan' n).symm).of_iso
+    (hl.of_iso (cohomologyOverFieldEdgeIso (fst X X).left (mumfordBundle X L) X.hom hvan'
+        n).symm).of_iso
       (cohomologyOverFieldIso ℂ X.hom
         ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (fst X X).left) n).app
           _) 0).symm

@@ -55,7 +55,8 @@ theorem π1_e1 [Aε.IsQuasicoherent] : π1 (gε v) Aε ≫ (e1 v Aε).hom =
   exact idealQuotientPushforwardMap_π _ _ _ _ _
 
 /-- `H⁰` on `Z` of `j_* N` is `H⁰(C, N)`. -/
-noncomputable def h0Push (N : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules) :
+noncomputable def h0Push
+    (N : (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules) :
     cohomologyOverField ℂ (fZ v) ((Scheme.Modules.pushforward v.j).obj N) 0 ≅
       cohomologyOverField ℂ (curveOf X L t) N 0 :=
   (cohomologyOverFieldPushforwardIsoOfIsClosedImmersion ℂ v.j (fZ v) N 0).symm ≪≫
@@ -69,9 +70,9 @@ theorem surjective_of_finrank {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Modu
     (h2 : Module.finrank ℂ V₂ = 2 * n) : Function.Surjective g := by
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
-    haveI : Subsingleton V₃ := Module.finrank_zero_iff.1 h3
+    have : Subsingleton V₃ := Module.finrank_zero_iff.1 h3
     exact fun y => ⟨0, Subsingleton.elim _ _⟩
-  haveI : FiniteDimensional ℂ V₂ := Module.finite_of_finrank_pos (by omega)
+  have : FiniteDimensional ℂ V₂ := Module.finite_of_finrank_pos (by omega)
   have hrn := LinearMap.finrank_range_add_finrank_ker g
   rw [hfg.linearMap_ker_eq, LinearMap.finrank_range_of_inj hf] at hrn
   have : LinearMap.range g = ⊤ :=
@@ -90,11 +91,11 @@ theorem surjective_h0_π1 (D : Stacks.Zeta.ClosedPoint
     haveI : Aε.IsQuasicoherent :=
       Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule Aε
     Function.Surjective (cohomologyOverFieldMap ℂ (fZ v) (π1 (gε v) Aε) 0) := by
-  haveI : Aε.IsQuasicoherent :=
+  have : Aε.IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule Aε
-  haveI : Stacks.SheafOfModules.IsInvertible v.Z.presheaf v.Z.ringCatSheaf.property Aε := hA
-  haveI := v.flat
-  haveI := isIso_mulK (gε v) Aε
+  have : Stacks.SheafOfModules.IsInvertible v.Z.presheaf v.Z.ringCatSheaf.property Aε := hA
+  have := v.flat
+  have := isIso_mulK (gε v) Aε
   let S := ShortComplex.mk (kernel.ι (C := v.Z.Modules) (π1 (gε v) Aε)) (π1 (gε v) Aε)
     (kernel.condition _)
   have hS : S.ShortExact :=
@@ -104,11 +105,11 @@ theorem surjective_h0_π1 (D : Stacks.Zeta.ClosedPoint
   let N := (Scheme.Modules.pullback v.j).obj Aε
   have hL : Stacks.SheafOfModules.IsInvertible _ _ (lineBundle L t D) :=
     (Stacks.Picard.picardRepresentative _ (Stacks.Zeta.divisorClass (curveOf X L t) D)).property
-  haveI := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ (lineBundle L t D)
+  have := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible _ (lineBundle L t D)
   let cN : cohomologyOverField ℂ (curveOf X L t) N 0 ≅
       cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0 :=
     cohomologyOverFieldIso ℂ (curveOf X L t) e 0
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0) :=
     finiteDimensional_cohomologyOverField_of_isProper ℂ (curveOf X L t) _ 0
   let c3 : cohomologyOverField ℂ (fZ v) S.X₃ 0 ≅
       cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0 :=
@@ -117,9 +118,9 @@ theorem surjective_h0_π1 (D : Stacks.Zeta.ClosedPoint
       cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0 :=
     cohomologyOverFieldIso ℂ (fZ v) ((asIso (mulK (gε v) Aε)).symm ≪≫ e1 v Aε) 0 ≪≫
       h0Push v N ≪≫ cN
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ (fZ v) S.X₃ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ (fZ v) S.X₃ 0) :=
     Module.Finite.equiv c3.toLinearEquiv.symm
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ (fZ v) S.X₁ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ (fZ v) S.X₁ 0) :=
     Module.Finite.equiv c1.toLinearEquiv.symm
   obtain ⟨-, hinj, hex, -, -⟩ := exists_cohomologyOverField_longExactSequence ℂ (fZ v) hS
   exact surjective_of_finrank (cohomologyOverFieldMap ℂ (fZ v) S.f 0).hom

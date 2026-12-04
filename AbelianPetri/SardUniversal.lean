@@ -95,7 +95,7 @@ end ZS
 /-- **`SameZeroSchemeUnit`**. -/
 theorem sameZeroSchemeUnit : SameZeroSchemeUnit := by
   intro Y _ M _ a t h
-  haveI : Stacks.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M :=
+  have : Stacks.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible Y.presheaf _ M)
   obtain ⟨r, hr⟩ := ZS.exists_eq_smul_of_zeroScheme_eq M h
   obtain ⟨r', hr'⟩ := ZS.exists_eq_smul_of_zeroScheme_eq M h.symm
@@ -140,7 +140,7 @@ theorem pullbackGlobal_eq_pullSec (X : Over (Spec (.of ℂ))) (L : X.left.Module
 /-- **`ZeroSchemeClosedFibre`**. -/
 theorem zeroSchemeClosedFibre : ZeroSchemeClosedFibre := by
   intro X L _ t v a w h
-  haveI : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
+  have : SheafOfModules.IsInvertible X.left.sheaf.obj X.left.ringCatSheaf.property L :=
     inferInstanceAs (Stacks.SheafOfModules.IsInvertible X.left.presheaf _ L)
   have hs : pullbackGlobal (pullback.fst X.hom dualStructure) L a +
       epsFn X • pullbackGlobal (pullback.fst X.hom dualStructure) L w = epsSection X L a w := by
@@ -166,7 +166,8 @@ theorem zeroSchemeClosedFibre : ZeroSchemeClosedFibre := by
   have hE := GoodNeighbourhood.isPullback_comap_subschemeι Zs (sigma X)
   have hφ := IsPullback.isoIsPullback_hom_fst _ _ hD' hE
   have hker : Stacks.RegularSectionSequence.zeroScheme X.left L t = Zs.comap (sigma X) := by
-    rw [← Scheme.IdealSheafData.ker_subschemeι (Stacks.RegularSectionSequence.zeroScheme X.left L t),
+    rw [← Scheme.IdealSheafData.ker_subschemeι
+        (Stacks.RegularSectionSequence.zeroScheme X.left L t),
       ← Scheme.IdealSheafData.ker_subschemeι (Zs.comap (sigma X))]
     change m.ker = _
     rw [← hφ, Scheme.Hom.ker_comp_of_isIso]
@@ -197,13 +198,15 @@ open InfBN Stacks.Zeta
 /-- **The ε-sequence of an invertible module on a first-order deformation** (named, true):
 `0 → j_* j^* A_ε →(ε·) A_ε → j_* j^* A_ε → 0`. `Z` is flat over `ℂ[ε]`, so is `A_ε`; tensoring
 `0 → (ε) → ℂ[ε] → ℂ → 0` with `A_ε` gives `0 → ε A_ε → A_ε → A_ε/ε A_ε → 0`, with
-`(ε) ≅ ℂ` as `ℂ[ε]`-modules, and `A_ε / ε A_ε = j_* j^* A_ε` since `j` is the closed immersion cut out
+`(ε) ≅ ℂ` as `ℂ[ε]`-modules, and `A_ε / ε A_ε = j_* j^* A_ε` since `j` is the closed immersion cut
+out
 by `ε` (`v.isPullback`). -/
 def EpsSequence : Prop :=
   ∀ (X : Over (Spec (.of ℂ))) (L : X.left.Modules) (t : Γ(L, ⊤)) (v : EmbeddedFirstOrder X L t)
     (Aε : v.Z.Modules), Stacks.Ample.IsInvertibleModule v.Z Aε →
     ∃ S : ShortComplex v.Z.Modules, S.ShortExact ∧ Nonempty (S.X₂ ≅ Aε) ∧
-      Nonempty (S.X₁ ≅ (Scheme.Modules.pushforward v.j).obj ((Scheme.Modules.pullback v.j).obj Aε)) ∧
+      Nonempty (S.X₁ ≅ (Scheme.Modules.pushforward v.j).obj
+          ((Scheme.Modules.pullback v.j).obj Aε)) ∧
       Nonempty (S.X₃ ≅ (Scheme.Modules.pushforward v.j).obj ((Scheme.Modules.pullback v.j).obj Aε))
 
 instance isClosedImmersion_dualClosedPoint : IsClosedImmersion dualClosedPoint :=
@@ -235,7 +238,7 @@ theorem h0EpsUpperBound_of (hE : EpsSequence) : H0EpsUpperBound := by
   intro X L t _ _ _ _ v D Aε hA ⟨hj⟩
   obtain ⟨S, hS, ⟨e2⟩, ⟨e1⟩, ⟨e3⟩⟩ := hE X L t v Aε hA
   set g := v.ι ≫ pullback.fst X.hom dualStructure ≫ X.hom
-  haveI := isClosedImmersion_j v
+  have := isClosedImmersion_j v
   have hcurve : v.j ≫ g = curveOf X L t := by
     simp only [g, curveOf]
     rw [← v.compat]
@@ -253,7 +256,7 @@ theorem h0EpsUpperBound_of (hE : EpsSequence) : H0EpsUpperBound := by
   obtain ⟨c1⟩ := eC _ e1
   obtain ⟨c3⟩ := eC _ e3
   -- finite dimensionality and dimension of `H⁰(C, 𝒪_C(D))`
-  haveI : Stacks.SheafOfModules.IsInvertible
+  have : Stacks.SheafOfModules.IsInvertible
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (lineBundle L t D) :=
@@ -264,7 +267,7 @@ theorem h0EpsUpperBound_of (hE : EpsSequence) : H0EpsUpperBound := by
       (cohomologyOverField ℂ (curveOf X L t) (lineBundle L t D) 0) :=
     cohomologyFiniteDimensionalOverFieldOn ℂ (curveOf X L t) _ hcoh 0
   have hh0 := lineBundleH0 X L t D
-  haveI : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₃ 0) :=
+  have : FiniteDimensional ℂ (cohomologyOverField ℂ g S.X₃ 0) :=
     Module.Finite.equiv c3.toLinearEquiv.symm
   obtain ⟨-, hinj, hex, -, -⟩ := exists_cohomologyOverField_longExactSequence ℂ g hS
   have key := finrank_le_add_of_exact
@@ -330,6 +333,7 @@ def ExtendsAtLeastAt (Z' : Scheme.{0}) (ι' : Z' ⟶ pullback X.hom dualStructur
     2 * h0 (curveOf X L t) D ≤
       Module.finrank ℂ (cohomologyOverField ℂ (ι' ≫ pullback.fst X.hom dualStructure ≫ X.hom) Aε 0)
 
+omit [IsProper (curveOf X L t)] in
 /-- **Transport along an isomorphism over `X[ε]`.** -/
 theorem extendsAtLeastAt_of_iso {Z' Z'' : Scheme.{0}} {ι' : Z' ⟶ pullback X.hom dualStructure}
     {ι'' : Z'' ⟶ pullback X.hom dualStructure} (e : Z'' ≅ Z') (he : e.hom ≫ ι' = ι'')

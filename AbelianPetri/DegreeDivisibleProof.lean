@@ -195,7 +195,8 @@ theorem β_pullback_self (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithB
   have hNc : cls N = c := picardClass_picardRep c
   have : Stacks.Ample.IsInvertibleModule X.left ((Scheme.Modules.pullback f).obj N) :=
     isInvertible_pullbackObj f N
-  have hpc : Stacks.Picard.schemePullbackClassHom f c = cls ((Scheme.Modules.pullback f).obj N) := by
+  have hpc : Stacks.Picard.schemePullbackClassHom f c =
+      cls ((Scheme.Modules.pullback f).obj N) := by
     rw [← schemePullbackClass_cls f N, hNc]
     rfl
   have h1 : β X hd (cls ((Scheme.Modules.pullback f).obj N))
@@ -225,7 +226,8 @@ theorem β_pullback_iso (hdim : topologicalKrullDim X.left = ((2 : ℕ) : WithBo
   rw [map_add, β_add_left, β_add_right, β_add_right, β_add_left, β_add_right, β_add_right,
     hs a, hs b] at hab
   have := β_comm hd b a
-  have := β_comm hd (Stacks.Picard.schemePullbackClassHom f b) (Stacks.Picard.schemePullbackClassHom f a)
+  have := β_comm hd (Stacks.Picard.schemePullbackClassHom f b)
+      (Stacks.Picard.schemePullbackClassHom f a)
   linarith
 
 /-- The inversion `[-1]` of `X`. -/
@@ -234,7 +236,7 @@ noncomputable abbrev invX : X ⟶ X := GrpObj.inv
 omit [IsAbelianVariety ℂ X] in
 theorem invX_comp_invX : (invX (X := X)).left ≫ (invX (X := X)).left = 𝟙 X.left := by
   rw [← Over.comp_left]
-  show ((GrpObj.inv : X ⟶ X) ≫ GrpObj.inv).left = _
+  change ((GrpObj.inv : X ⟶ X) ≫ GrpObj.inv).left = _
   rw [← CategoryTheory.GrpObj.zpow_id_neg_one, GrpObj.comp_zpow,
     Category.comp_id, ← zpow_mul]
   norm_num
@@ -362,6 +364,7 @@ variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X]
 /-- The theorem of the cube for `X` (Stacks, `Cube/Main.lean`). -/
 theorem hasCube : Stacks.Groupoids.HasTheoremOfTheCube X := Stacks.Cube.hasTheoremOfTheCube
 
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
 /-- A nonzero global section, from `h⁰(L) ≥ 2`. -/
 theorem exists_section_ne_zero (L : X.left.Modules) (n : ℕ) (hn : 2 ≤ n)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n) : ∃ t : Γ(L, ⊤), t ≠ 0 := by

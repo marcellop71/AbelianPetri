@@ -26,7 +26,7 @@ renaming in MMP breaks this file (not its soundness).
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
-open private MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.finrank_cohomologyOverField_zero_le_finrank_span_isDR
+open private finrank_cohomologyOverField_zero_le_finrank_span_isDR
   MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.eq_zero_of_isDR_of_eq_conjH
   MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.isDR_zero
   MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.mapCoeff_star_star
@@ -51,13 +51,15 @@ theorem finrank_differentials_le_finrank_unit_one_of_surface
   have : Smooth (X ↘ Spec (.of ℂ)) := SmoothOfRelativeDimension.smooth 2 _
   have := finiteDimensional_analyticSingularCohomology (X := X) ℂ 1
   have hb := SurfaceHodge.finrank_analyticSingularCohomology_one_eq (X ↘ Spec (.of ℂ))
-  have e2 := MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.finrank_cohomologyOverField_zero_le_finrank_span_isDR (X := X) hn
+  have e2 := finrank_cohomologyOverField_zero_le_finrank_span_isDR (X := X) hn
   -- the holomorphic classes
   let W : Submodule ℂ (analyticSingularCohomology ℂ (X ↘ Spec (.of ℂ)) 1) :=
     { carrier := {a | ∃ ω, IsDR X ω a}
       add_mem' := by
         rintro a b ⟨ω, hω⟩ ⟨η, hη⟩
-        exact ⟨ω - (0 - η), by simpa using hω.sub ((MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.isDR_zero (V := X)).sub hη)⟩
+        exact ⟨ω - (0 - η), by
+          simpa using hω.sub ((MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.isDR_zero
+            (V := X)).sub hη)⟩
       zero_mem' := ⟨0, MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.isDR_zero⟩
       smul_mem' := by
         rintro c a ⟨ω, hω⟩
@@ -78,7 +80,8 @@ theorem finrank_differentials_le_finrank_unit_one_of_surface
   have hinf : W ⊓ W' = ⊥ := by
     rw [eq_bot_iff]
     rintro a ⟨⟨ω, hω⟩, ⟨b, ⟨η, hη⟩, hab⟩⟩
-    exact MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.eq_zero_of_isDR_of_eq_conjH hn hω hη hab
+    exact MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.eq_zero_of_isDR_of_eq_conjH
+      hn hω hη hab
   have hle : Module.finrank ℂ W ≤ Module.finrank ℂ W' := by
     let c : W →ₗ[ℝ] W' :=
       { toFun := fun b ↦ ⟨conjH X b, b, b.2, rfl⟩
@@ -89,7 +92,8 @@ theorem finrank_differentials_le_finrank_unit_one_of_surface
           rw [map_smulₛₗ, Complex.conj_ofReal]) }
     have hc : Function.Injective c := fun b b' h ↦ by
       have h' := congrArg (fun x : W' ↦ conjH X (x : analyticSingularCohomology ℂ _ 1)) h
-      simp only [c, LinearMap.coe_mk, AddHom.coe_mk, MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.mapCoeff_star_star] at h'
+      simp only [c, LinearMap.coe_mk, AddHom.coe_mk,
+        MMP.FourfoldProofs.MmpConductorSurfaceH1PolarizationProof.mapCoeff_star_star] at h'
       exact Subtype.ext h'
     have := LinearMap.finrank_le_finrank_of_injective hc
     rw [finrank_real_of_complex, finrank_real_of_complex] at this

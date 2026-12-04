@@ -47,6 +47,7 @@ theorem mem_kernelSet_iff (a : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) :
   · rintro ⟨e⟩
     exact ⟨et ≪≫ e ≪≫ eid⟩
 
+omit [GrpObj X] in
 /-- The pullback along a morphism through a `ℂ`-point is trivial. -/
 theorem pullbackPicardClass_comp_point_eq_zero {B : Over (Spec (.of ℂ))}
     (x : 𝟙_ (Over (Spec (.of ℂ))) ⟶ X) (b : B ⟶ 𝟙_ (Over (Spec (.of ℂ)))) :

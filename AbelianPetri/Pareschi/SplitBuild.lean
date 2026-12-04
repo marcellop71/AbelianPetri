@@ -63,7 +63,7 @@ theorem split_of_epsModule (S : ShortComplex Y.Modules) (hS : S.ShortExact)
       kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) ≫ ρ ≫ κ =
         ((λ_ _).inv ≫ u ▷ _) ≫
           _ ◁ kernel.ι ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).map S.f) := by
-  haveI := hmono
+  have := hmono
   refine split_of_rho L σ S hS A eA hm u fun τ hτ => ?_
   have hev : S.f ≫ S.g ≫ eA.hom = 0 := by rw [← Category.assoc, S.zero, zero_comp]
   obtain ⟨φ', hφ⟩ := star_of_epsModule' L σ S (S.g ≫ eA.hom) hev m q hmq0 hmq s hs D' hσ τ hτ
@@ -101,6 +101,7 @@ def EpsSplitData (u : H0N L t) : Prop :=
       (Scheme.Modules.pushforward (curveι L t)).map ((ρ_ _).inv ≫ _ ◁ uMap L t u) =
         D' ≫ projMap (curveι L t) L (lineBundle L t D)
 
+omit [GrpObj X] [Flat X.hom] [LocallyOfFinitePresentation X.hom] in
 /-- **`PushoutSplit` from an ε-module.** -/
 theorem pushoutSplit_of_epsSplitData (hs : IsLMData L t D s) (ht : t ≠ 0) (u : H0N L t)
     (h : EpsSplitData L t D s u) : PushoutSplit L t D s u := by
@@ -110,7 +111,7 @@ theorem pushoutSplit_of_epsSplitData (hs : IsLMData L t D s) (ht : t ≠ 0) (u :
   have hreg := isRegularSection_of_eval_top_ne_zero L σ ht
   have hS := KerTor.evSeq_shortExact L _ D s hs
   have hm := KerTor.monoTwFree X L σ hreg (h0 (curveOf X L (σ.eval (op ⊤))) D)
-  letI : SheafOfModules.IsInvertible
+  let : SheafOfModules.IsInvertible
       (AlgebraicGeometry.zeroScheme X.left L (σ.eval (op ⊤))).subscheme.sheaf.obj
       (AlgebraicGeometry.zeroScheme X.left L (σ.eval (op ⊤))).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (AbelianPetri.Tor.iz L σ)).obj L) :=
@@ -123,6 +124,7 @@ def LinearEpsSplit : Prop :=
   ∀ (ht : t ≠ 0) (s' : Γ(L, ⊤)), ExtendsWithSections (linearDeform ht s') D →
     EpsSplitData L t D s (normalOfLinear L t s')
 
+omit [GrpObj X] in
 theorem linearCover_of_epsSplit (hs : IsLMData L t D s) (h : LinearEpsSplit L t D s) :
     LinearCover L t D K s :=
   fun ht s' hext => coverFor_of_pushoutSplit L t D K s _
@@ -132,6 +134,7 @@ theorem linearCover_of_epsSplit (hs : IsLMData L t D s) (h : LinearEpsSplit L t 
 def TranslationEpsSplit (nT : TangentVector X → H0N L t) : Prop :=
   ∀ ξ, ExtendsWithSections (translationDeform L t ξ) D → EpsSplitData L t D s (nT ξ)
 
+omit [Flat X.hom] [LocallyOfFinitePresentation X.hom] in
 theorem translationCover_of_epsSplit (hs : IsLMData L t D s) (ht : t ≠ 0)
     (nT : TangentVector X → H0N L t) (h : TranslationEpsSplit L t D s nT) :
     TranslationCover L t D K s nT :=
@@ -158,7 +161,7 @@ def LinearEpsModule : Prop :=
       AbelianPetri.Tor.tw L σ Pε =
         -(q ≫ AbelianPetri.Tor.tw L σ' (pushedLineBundle L t D) ≫ m ▷ L)
 
-omit [GrpObj X] in
+omit [GrpObj X] hN in
 theorem linearEpsSplit_of (hTW : ∀ s', PullbackTwist L t s') (hE : LinearEpsModule L t D s) :
     LinearEpsSplit L t D s := by
   intro ht s' hext σ hσt

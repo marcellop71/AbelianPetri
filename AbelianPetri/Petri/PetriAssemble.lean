@@ -25,8 +25,6 @@ import AbelianPetri.Petri.PetriRank
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct Matrix
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace Sard
 
@@ -45,7 +43,7 @@ theorem injective_iff_pairing_basis {k : Type} [Field k] {F : Type} [Field F] [A
     {d : ℕ} (e : Module.Basis (Fin d) k V) :
     Function.Injective (TensorProduct.lift ((LinearMap.mul k F).compl₁₂ P.subtype Q.subtype)) ↔
       ∀ w : Fin d → W, ∑ i, m (e i) (w i) = 0 → ∀ i, w i = 0 := by
-  haveI : FiniteDimensional k P := Module.Finite.of_basis (e.map α)
+  have : FiniteDimensional k P := Module.Finite.of_basis (e.map α)
   constructor
   · intro h w
     exact (injective_iff_pairing P Q α β m hm).1 h d e w e.linearIndependent
@@ -165,7 +163,7 @@ theorem minors_of_finrank_ker {A : Type} [CommRing A] {a β : ℕ} (D : Matrix (
       have h1 : ¬ ∀ y ∈ _root_.minorIdeal D (a - 0), φ y = 0 := fun hc => by
         have := h0.2 hc
         omega
-      push_neg at h1
+      push Not at h1
       exact (exists_minor_ne_iff D φ _).1 h1
   | succ r =>
     obtain ⟨h1, h2⟩ := (BNCutA.finrank_ker_eq_iff D φ r).1 h
@@ -203,11 +201,11 @@ theorem exists_coord_equivs (L N : C.Modules)
       ∀ (d : ℕ) (v : Fin d → _) (w : Fin d → _),
         ∑ i, PetriPairing.mulSec L N (v i) (w i) = 0 ↔
           ∑ i, ((α (v i) : C.functionField)) * ((β (w i) : C.functionField)) = 0 := by
-  letI := ffAlg g
+  let := ffAlg g
   have : IsIntegral C := inferInstance
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property L :=
     hL.toAlgebraicGeometry
-  haveI : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property N :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible C.sheaf.obj C.ringCatSheaf.property N :=
     hN.toAlgebraicGeometry
   obtain ⟨s, hs, f, hf, hD⟩ := exists_frame_of_class g L hL D h1
   obtain ⟨t, ht, f', hf', hE⟩ := exists_frame_of_class g N hN (K - D) h2
@@ -319,7 +317,8 @@ def PetriKernelPairing : Prop :=
               [IsLocallyNoetherian
                 (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme]
               (hM : Stacks.SheafOfModules.IsInvertible
-                (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme.sheaf.obj
+                (Stacks.RegularSectionSequence.zeroScheme X.left L
+                  (comb X L b c)).subscheme.sheaf.obj
                 (Stacks.RegularSectionSequence.zeroScheme X.left L
                   (comb X L b c)).subscheme.ringCatSheaf.property
                 ((Scheme.Modules.pullback (curveι L (comb X L b c))).obj L)),
@@ -367,7 +366,8 @@ theorem petriTensorModel_of_kernelPairing (X : Over (Spec (.of ℂ))) [GrpObj X]
   obtain ⟨A', _, U, _, hx, a₁, β₁, a₂, β₂, a₃, D₁, D₂, μ, hadd, hsmul, hnat, hfib⟩ :=
     hG b r d A x
   let J : MinorChoice (a₁ - (r + 1)) β₁ a₁ × MinorChoice (a₂ - (r + 1 + n - d)) β₂ a₂ → Ideal A' :=
-    fun _ => _root_.minorIdeal D₁ ((a₁ - (r + 1)) + 1) ⊔ _root_.minorIdeal D₂ ((a₂ - (r + 1 + n - d)) + 1)
+    fun _ => _root_.minorIdeal D₁ ((a₁ - (r + 1)) + 1) ⊔
+      _root_.minorIdeal D₂ ((a₂ - (r + 1 + n - d)) + 1)
   let h : MinorChoice (a₁ - (r + 1)) β₁ a₁ × MinorChoice (a₂ - (r + 1 + n - d)) β₂ a₂ → A' :=
     fun i => (D₁.submatrix i.1.1 i.1.2.1).det * (D₂.submatrix i.2.1 i.2.2.1).det
   have hb₁ := fun i : MinorChoice (a₁ - (r + 1)) β₁ a₁ × MinorChoice (a₂ - (r + 1 + n - d)) β₂ a₂ =>
@@ -377,7 +377,8 @@ theorem petriTensorModel_of_kernelPairing (X : Over (Spec (.of ℂ))) [GrpObj X]
   choose τ₁ vv₁ hv₁ using hb₁
   choose τ₂ vv₂ hv₂ using hb₂
   refine ⟨A', inferInstance, U, inferInstance, hx,
-    MinorChoice (a₁ - (r + 1)) β₁ a₁ × MinorChoice (a₂ - (r + 1 + n - d)) β₂ a₂, inferInstance, J, h, fun _ => a₃,
+    MinorChoice (a₁ - (r + 1)) β₁ a₁ × MinorChoice (a₂ - (r + 1 + n - d)) β₂ a₂, inferInstance,
+    J, h, fun _ => a₃,
     fun _ => (a₁ - (a₁ - (r + 1))) * (a₂ - (a₂ - (r + 1 + n - d))),
     fun i => Matrix.of fun l col => μ (Realize.pieceMap (J i) (h i))
       (vv₁ i (finProdFinEquiv.symm col).1) (vv₂ i (finProdFinEquiv.symm col).2) l, ?_, ?_⟩
@@ -444,7 +445,7 @@ theorem petriTensorModel_of_kernelPairing (X : Over (Spec (.of ℂ))) [GrpObj X]
     obtain ⟨hk2, hδ2, hsp2⟩ := hv₂ i ρ
     rw [← petriMap_injective_iff_tensorPairing_of_class (curveOf X L (comb X L b c)) 𝒜w ℬw h𝒜 hℬ
       D₀ (D₀ + E) (hcl D₀ hF) hℬ']
-    letI := ffAlg (curveOf X L (comb X L b c))
+    let := ffAlg (curveOf X L (comb X L b c))
     refine (PetriPairing.injective_iff_pairing_basis
       (rrSpace (curveOf X L (comb X L b c)) D₀)
       (rrSpace (curveOf X L (comb X L b c)) (D₀ + E - D₀)) (Φ₁.trans α) (Φ₂.trans β)
@@ -478,7 +479,8 @@ end Sard
 def OpenPetriKernelPairing : Prop :=
   OnEverySetting fun X _ _ L _ n => Sard.PetriKernelPairing X L n
 
-/-- **`PetriClosedOnStratum` on every setting from the multiplication in kernel coordinates** (proved). -/
+/-- **`PetriClosedOnStratum` on every setting from the multiplication in kernel coordinates**
+(proved). -/
 theorem openPetriClosedOnStratum_of_kernelPairing (h : OpenPetriKernelPairing) :
     OpenPetriClosedOnStratum :=
   openPetriClosedOnStratum_of_tensorModel fun X _ _ hdim L _ hamp n hn hh0 hNS =>

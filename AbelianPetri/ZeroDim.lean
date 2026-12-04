@@ -47,7 +47,7 @@ omit [GrpObj X] [IsAbelianVariety ℂ X] in
 theorem dim_le_zero (Z : X.left.IdealSheafData)
     (hcl : ∀ x ∈ (Z.support : Set X.left), IsClosed ({x} : Set X.left)) :
     topologicalKrullDim Z.subscheme ≤ ((0 : ℕ) : WithBot ℕ∞) := by
-  haveI := t1Space_subscheme Z hcl
+  have := t1Space_subscheme Z hcl
   simpa using Stacks.Topology.Dimension.topologicalKrullDim_le_zero_of_quasiSober_of_t1Space
     (S := Z.subscheme)
 
@@ -70,7 +70,7 @@ theorem chi_eq_intersectionNumber_zero [IsProper X.hom] (Z : X.left.IdealSheafDa
     (L0 : Fin 0 → X.left.Modules)
     [∀ j, SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2 (L0 j)] :
     chi X (structSheaf Z) = intersectionNumber ℂ X.hom Z.subschemeι 0 hd L0 := by
-  haveI : ∀ j : Fin 0, SheafOfModules.IsInvertible Z.subscheme.presheaf Z.subscheme.ringCatSheaf.2
+  have : ∀ j : Fin 0, SheafOfModules.IsInvertible Z.subscheme.presheaf Z.subscheme.ringCatSheaf.2
     ((Scheme.Modules.pullback Z.subschemeι).obj (L0 j)) := fun j => j.elim0
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have hZcoh : (Stacks.Ample.unitModule Z.subscheme).IsCoherent :=
@@ -88,7 +88,7 @@ theorem zeroDimLength_of : ZeroDimLength X := by
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have hZcoh : (Stacks.Ample.unitModule Z.subscheme).IsCoherent :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit ℂ (Z.subschemeι ≫ X.hom)
-  haveI hFcoh : (structSheaf Z).IsCoherent :=
+  have hFcoh : (structSheaf Z).IsCoherent :=
     isCoherent_pushforward_of_isClosedImmersion Z.subschemeι (Stacks.Ample.unitModule Z.subscheme)
   have hsupp : SheafOfModules.supp (structSheaf Z) = (Z.support : Set X.left) := by
     rw [Stacks.Chow.supp_pushforwardStructureSheaf, Z.range_subschemeι]
@@ -104,12 +104,12 @@ theorem zeroDimLength_of : ZeroDimLength X := by
     unfold len; omega
   refine ⟨hpos, fun s hs => ?_⟩
   have hd0 := dim_le_zero Z hcl
-  haveI hL0 : ∀ j : Fin 0, SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2
+  have hL0 : ∀ j : Fin 0, SheafOfModules.IsInvertible X.left.presheaf X.left.ringCatSheaf.2
     ((Fin.elim0 : Fin 0 → X.left.Modules) j) := fun j => j.elim0
   rw [chi_eq_intersectionNumber_zero Z hd0 Fin.elim0,
     intersectionNumber_eq_sum_dimComponents ℂ X.hom Z.subschemeι 0 hd0 Fin.elim0]
-  haveI := finite_dimIntegralSubscheme ℂ X.hom Z.subschemeι 0 hd0
-  letI := Fintype.ofFinite (DimIntegralSubscheme (structSheaf Z) 0)
+  have := finite_dimIntegralSubscheme ℂ X.hom Z.subschemeι 0 hd0
+  let := Fintype.ofFinite (DimIntegralSubscheme (structSheaf Z) 0)
   rw [finsum_eq_sum_of_fintype]
   -- the reduced point at `x`
   let W : ∀ x, x ∈ (Z.support : Set X.left) → DimIntegralSubscheme (structSheaf Z) 0 :=

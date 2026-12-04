@@ -77,9 +77,7 @@ theorem dualClosedPoint_dualPt (c u : Fin n → ℂ) :
   · simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
       Function.comp_apply, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X,
       MvPolynomial.eval_X]
-    first
-    | rfl
-    | simp [TrivSqZeroExt.algebraMap_eq_inl]
+    simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 variable (X L n)
 

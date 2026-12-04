@@ -58,7 +58,7 @@ theorem finrank_h0 {Y : Scheme.{0}} (g : Y ⟶ Spec (.of ℂ)) (G : Y.Modules) :
     letI := baseModule g G ⊤
     Module.finrank ℂ (cohomologyOverField ℂ g G 0) =
       Module.finrank Γ(Spec (.of ℂ), ⊤) Γ(G, ⊤) := by
-  letI := baseModule g G ⊤
+  let := baseModule g G ⊤
   rw [(cohomologyOverFieldZeroIsoSections ℂ g G).toLinearEquiv.finrank_eq]
   exact congrArg Cardinal.toNat (rank_eq_of_equiv_equiv (Scheme.ΓSpecIso (.of ℂ)).inv.hom
     (AddEquiv.refl _) (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of ℂ)).inv)
@@ -73,7 +73,7 @@ theorem finrank_h0 {Y : Scheme.{0}} (g : Y ⟶ Spec (.of ℂ)) (G : Y.Modules) :
 theorem finrank_ΓSpecDual :
     letI := baseAlgebra dualStructure
     Module.finrank Γ(Spec (.of ℂ), ⊤) Γ(Spec (.of (DualNumber ℂ)), ⊤) = 2 := by
-  letI := baseAlgebra dualStructure
+  let := baseAlgebra dualStructure
   rw [← finrank_dualNumber ℂ]
   refine congrArg Cardinal.toNat (rank_eq_of_equiv_equiv (Scheme.ΓSpecIso (.of ℂ)).hom.hom
     (Scheme.ΓSpecIso (.of (DualNumber ℂ))).commRingCatIsoToRingEquiv.toAddEquiv
@@ -91,9 +91,9 @@ theorem finrank_ΓSpecDual :
 /-- **`TrivialH0`**: `h⁰(C × Spec ℂ[ε], pr₁^* F) = 2 h⁰(C, F)`. -/
 theorem trivialH0 : TrivialH0 := by
   intro C fC _ F _ Z e f hf
-  haveI : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace fC
-  haveI : QuasiSeparatedSpace C := quasiSeparatedSpace_of_quasiSeparated fC
-  haveI : F.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule F
+  have : CompactSpace C := QuasiCompact.compactSpace_of_compactSpace fC
+  have : QuasiSeparatedSpace C := quasiSeparatedSpace_of_quasiSeparated fC
+  have : F.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule F
   have H : IsPullback (e.hom ≫ pullback.fst fC dualStructure)
       (e.hom ≫ pullback.snd fC dualStructure) fC dualStructure :=
     IsPullback.of_iso_pullback ⟨by simp [pullback.condition]⟩ e rfl rfl
@@ -102,14 +102,14 @@ theorem trivialH0 : TrivialH0 := by
   subst hf
   rw [hf', finrank_h0, finrank_h0]
   obtain ⟨E, -⟩ := sectionsDualBaseChange fC F H
-  letI := baseAlgebra dualStructure
-  letI := baseModule fC F ⊤
-  letI := baseModule ((e.hom ≫ pullback.fst fC dualStructure) ≫ fC)
+  let := baseAlgebra dualStructure
+  let := baseModule fC F ⊤
+  let := baseModule ((e.hom ≫ pullback.fst fC dualStructure) ≫ fC)
     ((Scheme.Modules.pullback (e.hom ≫ pullback.fst fC dualStructure)).obj F) ⊤
-  letI := baseModule (e.hom ≫ pullback.snd fC dualStructure)
+  let := baseModule (e.hom ≫ pullback.snd fC dualStructure)
     ((Scheme.Modules.pullback (e.hom ≫ pullback.fst fC dualStructure)).obj F) ⊤
-  haveI := baseTower H ((Scheme.Modules.pullback (e.hom ≫ pullback.fst fC dualStructure)).obj F) ⊤
-  letI : Field Γ(Spec (.of ℂ), ⊤) := isField_ΓSpecℂ.toField
+  have := baseTower H ((Scheme.Modules.pullback (e.hom ≫ pullback.fst fC dualStructure)).obj F) ⊤
+  let : Field Γ(Spec (.of ℂ), ⊤) := isField_ΓSpecℂ.toField
   rw [← (E.restrictScalars Γ(Spec (.of ℂ), ⊤)).finrank_eq, Module.finrank_tensorProduct,
     finrank_ΓSpecDual]
 
@@ -164,10 +164,10 @@ theorem exists_eps_decomp {C : Scheme.{0}} (fC : C ⟶ Spec (.of ℂ)) [CompactS
     (σ : Γ((Scheme.Modules.pullback p).obj F, ⊤)) :
     ∃ a w : Γ(F, ⊤), σ = pullbackGlobal p F a + k.appTop.hom epsT • pullbackGlobal p F w := by
   obtain ⟨E, hE⟩ := sectionsDualBaseChange fC F H
-  letI := baseAlgebra dualStructure
-  letI := baseModule fC F ⊤
-  letI := baseModule (p ≫ fC) ((Scheme.Modules.pullback p).obj F) ⊤
-  letI := baseModule k ((Scheme.Modules.pullback p).obj F) ⊤
+  let := baseAlgebra dualStructure
+  let := baseModule fC F ⊤
+  let := baseModule (p ≫ fC) ((Scheme.Modules.pullback p).obj F) ⊤
+  let := baseModule k ((Scheme.Modules.pullback p).obj F) ⊤
   have hpg : ∀ a, pullbackGlobal p F a = pullbackUnitSections p F ⊤ a := fun _ => rfl
   -- the scalars of `Γ(Spec ℂ)` on `Γ(F)`, pulled back, are those of `Γ(Z)`
   have hsm : ∀ (r : Γ(Spec (.of ℂ), ⊤)) (m : Γ(F, ⊤)),
@@ -184,8 +184,7 @@ theorem exists_eps_decomp {C : Scheme.{0}} (fC : C ⟶ Spec (.of ℂ)) [CompactS
   have key : ∀ x, ∃ a w : Γ(F, ⊤),
       E x = pullbackGlobal p F a + k.appTop.hom epsT • pullbackGlobal p F w := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => exact ⟨0, 0, by rw [map_zero, pullbackGlobal_zero, smul_zero, add_zero]⟩
+    induction x using TensorProduct.inductionOn with
     | tmul b m =>
       obtain ⟨k₁, k₂, rfl⟩ := ΓSpecDual_decomp b
       refine ⟨k₁ • m, k₂ • m, ?_⟩
@@ -237,10 +236,12 @@ by `v.isPullback` and `v.compat`). -/
 def ZeroSchemeClosedFibre : Prop :=
   ∀ (X : Over (Spec (.of ℂ))) (L : X.left.Modules) [Stacks.Ample.IsInvertibleModule X.left L]
     (t : Γ(L, ⊤)) (v : EmbeddedFirstOrder X L t) (a w : Γ(L, ⊤)),
-    (∃ e : v.Z ≅ (Stacks.RegularSectionSequence.zeroScheme (pullback X.hom dualStructure) (epsBundle X L)
+    (∃ e : v.Z ≅
+        (Stacks.RegularSectionSequence.zeroScheme (pullback X.hom dualStructure) (epsBundle X L)
         (pullbackGlobal (pullback.fst X.hom dualStructure) L a +
           epsFn X • pullbackGlobal (pullback.fst X.hom dualStructure) L w)).subscheme,
-      e.hom ≫ (Stacks.RegularSectionSequence.zeroScheme (pullback X.hom dualStructure) (epsBundle X L)
+      e.hom ≫
+          (Stacks.RegularSectionSequence.zeroScheme (pullback X.hom dualStructure) (epsBundle X L)
         (pullbackGlobal (pullback.fst X.hom dualStructure) L a +
           epsFn X • pullbackGlobal (pullback.fst X.hom dualStructure) L w)).subschemeι = v.ι) →
     Stacks.RegularSectionSequence.zeroScheme X.left L a =
@@ -264,11 +265,11 @@ variable {X : Over (Spec (.of ℂ))} {L : X.left.Modules} {n : ℕ}
 theorem linearIsDirection_of [Stacks.Ample.IsInvertibleModule X.left L]
     (h1 : ZeroSchemeClosedFibre) (h2 : SameZeroSchemeUnit) : LinearIsDirection X L n := by
   intro hi hp b hb c _ v ⟨s, e, he⟩
-  haveI := hi
-  haveI := hp
-  haveI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
-  haveI : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
-  haveI : L.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L
+  have := hi
+  have := hp
+  have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  have : QuasiSeparatedSpace X.left := quasiSeparatedSpace_of_quasiSeparated X.hom
+  have : L.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L
   obtain ⟨a, w, rfl⟩ :=
     exists_eps_decomp X.hom L (IsPullback.of_hasPullback X.hom dualStructure) s
   have hz := h1 X L (comb X L b c) v a w ⟨e, he⟩

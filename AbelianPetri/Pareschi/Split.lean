@@ -151,7 +151,8 @@ theorem exists_sheafLift_of_pushoutSplit (u : H0N L t) (h : PushoutSplit L t D s
   refine exists_lift_of_factor (mulU L t D K s u) (costrSeq_shortExact L t D K s)
     (B ◁ ρ) (B ◁ κ ≫ sw _) ?_ ?_
   · change (B ◁ κ ≫ sw _) ≫ N ◁ (B ◁ Abelian.factorThruImage (restrictIncl L t D s)) = 0
-    have h := twist_kappa (𝒞 := (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules)
+    have h := twist_kappa
+        (𝒞 := (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.Modules)
       (B := B) κ (Abelian.factorThruImage (restrictIncl L t D s))
     refine h.trans ?_
     rw [hκ]

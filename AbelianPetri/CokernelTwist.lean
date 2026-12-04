@@ -17,15 +17,14 @@ family (`TwistFamily`). `SurfaceBackground63`, `mainTheorem_of_63`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Zeta
 
-set_option synthInstance.maxHeartbeats 200000
-
 namespace AbelianPetri
 namespace CanSeq
 
 /-- `M ⊗ N^{⊗ -1}` on a scheme. -/
 noncomputable abbrev twistInv {C : Scheme.{0}} (M N : C.Modules)
     [SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2 N] : C.Modules :=
-  ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨C.toRingedSpace.presheaf, C.toRingedSpace.IsSheaf⟩).obj
+  ((Stacks.SheafOfModules.Tensor.sheafTensor
+      ⟨C.toRingedSpace.presheaf, C.toRingedSpace.IsSheaf⟩).obj
     M).obj (Stacks.SheafOfModules.Invertible.tensorPowerModule N (-1))
 
 /-- `evalMap` typed in `X.Modules`. -/
@@ -85,7 +84,8 @@ theorem cokernelClassInv_of_twistMap (X : Over (Spec (.of ℂ))) [GrpObj X]
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ N).1 hN
   obtain ⟨Φ, hΦ, hΦ0⟩ := H t D K s hKc hD hs N ⟨eN⟩
   have hepi : Epi (evalMapX s) := hs.1
-  obtain ⟨γ, hγ⟩ := @exists_ne_zero_of_comp_kernel _ _ (curveι L t) _ _ _ _ (evalMapX s) hepi Φ hΦ hΦ0
+  obtain ⟨γ, hγ⟩ :=
+    @exists_ne_zero_of_comp_kernel _ _ (curveι L t) _ _ _ _ (evalMapX s) hepi Φ hΦ hΦ0
   obtain ⟨hM, hMK⟩ := divisorClass_canonical_eq_restriction X hdim L hamp n hh0 t K hKc
   let A := Stacks.Picard.picardRepresentative
     (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.toRingedSpace
@@ -118,7 +118,8 @@ theorem cokernelClassInv_of_twistMap (X : Over (Spec (.of ℂ))) [GrpObj X]
         (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
         (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property M),
       Stacks.Picard.picardDegree (curveOf X L t) hdC
-        (Stacks.SheafOfModules.picardClass _ _ M hM') = invertibleCurveDegree ℂ (curveOf X L t) hdC M :=
+        (Stacks.SheafOfModules.picardClass _ _ M hM') = invertibleCurveDegree ℂ
+            (curveOf X L t) hdC M :=
     fun M hM' => (Stacks.Picard.picardDegree_apply _ _ _).trans
       (Stacks.Picard.picardDegreeFun_picardClass (curveOf X L t) hdC M hM')
   have hdN := invertibleCurveDegree_of_cokernel X hdim L hamp n hh0 t D K s hs.1 hKc N eN

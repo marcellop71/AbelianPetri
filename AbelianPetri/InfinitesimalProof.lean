@@ -181,7 +181,7 @@ theorem exists_ker_ne_zero {R M N : Type*} [Ring R] [AddCommMonoid M] [AddCommMo
     [Module R M] [Module R N] {f : M →ₗ[R] N} (h : ¬ Function.Injective f) :
     ∃ w : LinearMap.ker f, w ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   apply h
   intro x y hxy
   have hk : x + (-1 : R) • y ∈ LinearMap.ker f := by
@@ -204,6 +204,7 @@ theorem pareschi18_of_split (h : Pareschi18Split X L n) : Pareschi18 X L n := by
   exact ⟨v, fun hext => hv (h18 v hext w)⟩
 
 set_option maxHeartbeats 1000000 in
+-- the elaboration of this proof is long
 set_option synthInstance.maxHeartbeats 400000 in
 /-- **Corollario 1.9** from generic smoothness, the Sard step and Proposizione 1.8: if the
 failure locus were dense, Sard gives a failing `(C, A)` where every first-order deformation
@@ -221,13 +222,13 @@ theorem corollary19_of [IsIntegral X.left] [IsProper X.hom]
     obtain ⟨_, s, hs⟩ := lmGeneration X L t D hD
     obtain ⟨c, d, hex, hw⟩ := hp t D K hK hD h2D hdeg s hs
     have hinj := hδ t D K hK hD h2D hdeg s hs c d hex
-    letI := Stacks.Zeta.ffAlg (curveOf X L t)
+    let := Stacks.Zeta.ffAlg (curveOf X L t)
     obtain ⟨w, hw0⟩ := exists_ker_ne_zero hni
     have hδw : c.delta d w ≠ 0 := fun h => hw0 (hinj (h.trans (c.delta d).map_zero.symm))
     obtain ⟨v, hv⟩ := hw w hδw
     exact hv (hall v)
   · unfold FailureDense at hd
-    push_neg at hd
+    push Not at hd
     obtain ⟨Q, hQv, hQ⟩ := hd
     refine ⟨b, Q₀ * Q, h1, h2, mul_ne_zero hQ₀ hQ, fun c hc => ?_⟩
     rw [map_mul] at hc

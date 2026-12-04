@@ -87,11 +87,13 @@ instance lineBundle_isInvertible
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.sheaf.obj
       (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme.ringCatSheaf.property
       (lineBundle L t E) :=
-  (Stacks.Picard.picardRepresentative _ (divisorClass (curveOf X L t) E)).property.toAlgebraicGeometry
+  (Stacks.Picard.picardRepresentative _ (divisorClass (curveOf X L t)
+      E)).property.toAlgebraicGeometry
 
 /-- The evaluation sequence `E^∨ → 𝒪_X^h → i_*A` on `X`. -/
 noncomputable def evSeq : ShortComplex X.left.Modules :=
-  ShortComplex.mk (kernel.ι (evalMap (pushedLineBundle L t D) s)) (evalMap (pushedLineBundle L t D) s)
+  ShortComplex.mk (kernel.ι (evalMap (pushedLineBundle L t D) s))
+      (evalMap (pushedLineBundle L t D) s)
     (kernel.condition (evalMap (pushedLineBundle L t D) s))
 
 /-- `r = i^*(E^∨ ↪ 𝒪_X^h)`. -/
@@ -153,7 +155,8 @@ noncomputable def obsSeq : ShortComplex
       rw [← cancel_epi (Abelian.factorThruImage (restrictIncl L t D s)), ← Category.assoc,
         Abelian.image.fac, restrictIncl, comp_zero]
       exact ((Scheme.Modules.pullback (curveι L t)).map_comp _ _).symm.trans
-        ((congrArg _ (evSeq L t D s).zero).trans (Functor.map_zero _ _ _)))).map (tensorLeft (lineBundle L t (K - D)))
+        ((congrArg _ (evSeq L t D s).zero).trans (Functor.map_zero _ _ _)))).map
+            (tensorLeft (lineBundle L t (K - D)))
 
 theorem obsSeq_shortExact (hs : IsLMData L t D s) : (obsSeq L t D K s).ShortExact := by
   refine shortExact_tensorLeft _ ?_
