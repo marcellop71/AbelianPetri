@@ -217,3 +217,4 @@ import AbelianPetri.Spectral.LineCharts
 import AbelianPetri.Spectral.DoubleCover
 import AbelianPetri.Spectral.CurveNumerics
 import AbelianPetri.Spectral.FiniteOrbitLength
+import AbelianPetri.Spectral.PencilChart
