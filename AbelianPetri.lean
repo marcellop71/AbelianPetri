@@ -167,3 +167,4 @@ import AbelianPetri.PencilFamily
 import AbelianPetri.PencilIncidence
 import AbelianPetri.PencilIncidenceFibres
 import AbelianPetri.DegreeGMinusOne
+import AbelianPetri.PencilIncidenceDim
