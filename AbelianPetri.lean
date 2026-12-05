@@ -185,3 +185,4 @@ import AbelianPetri.Rigidity.LemmaB
 import AbelianPetri.Rigidity.Places
 import AbelianPetri.Rigidity.NoForm
 import AbelianPetri.Rigidity.InvariantForms
+import AbelianPetri.Rigidity.TranscendenceChoice
