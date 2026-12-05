@@ -571,9 +571,15 @@ dimension $g$. So the locus is a countable union of sets of dimension $\le g-1$,
 of curves has dimension $g$. The locus is also constructible: $\hom(E,Q)\ge2$ is closed in the relative
 Brill--Noether scheme by semicontinuity, and its image in the family of curves is constructible
 by Chevalley's theorem. A constructible subset of an irreducible complex variety which lies in
-a countable union of proper closed subsets is not dense (its closure would be a countable union
-of proper closed subsets, which over $\mathbb{C}$ is impossible), so it lies in a proper closed
-subset.
+a countable union of proper closed subsets is not dense: if it were, it would contain a
+non-empty open subset, and over $\mathbb{C}$ a non-empty open subset is not contained in a
+countable union of proper closed subsets. So it lies in a proper closed subset.
+
+The same holds inside the linear system $|H|$ alone, of dimension $g-2$, which is what the
+formal statement uses: for $D\in\mathcal{R}$ the set of pairs with $D_B=D$ is invariant under
+translations of $X$ (a translation twists $\hQ$ by a degree-$0$ line bundle of $\hX$), and
+$X\times|H|\to\{$curves$\}$ is finite and surjective, so the curves of $|H|$ carrying such a
+pair form a set of dimension $\le g-3$.
 \end{proof}
 
 \begin{rem}
@@ -680,11 +686,22 @@ self-intersection $0$. It fails, as it must, in the example of Prop.~\ref{prop:f
 
 The argument of \S\ref{sec:kernels}, in the form of Remark~\ref{rem:eigen}, extends to every
 $r$, and replaces the vanishing theorem of \S\ref{sec:tame} by a parameter count of Knutsen,
-Lelli-Chiesa and Mongardi. Let $A$ have degree $g-1$ and $h^0(A)=r+1$, $B=K_C\otimes A^{-1}$,
+Lelli-Chiesa and Mongardi. Let $A$ be base-point free of degree $g-1$ with $h^0(A)=r+1$,
+$B=K_C\otimes A^{-1}$,
 $E=E_{C,A}$ of rank $r+1$, $Q=i_*B$, and suppose $\varphi\in\Hom(E,Q)\smallsetminus\mathbb{C}q$.
 Write $K_l=\ker(\varphi-lq)$ for $l\in\mathbb{C}$ and $K_\infty=\ker q=V\otimes\cO_X$. As before,
 $D_B=\iota(D_A)$ is an integral curve of class $\widehat H$, through $0$, with $p_a=g$
 (Prop.~\ref{prop:fm}).
+
+Two facts are used in every rank, and neither needs $\chi(E)\ne0$. \emph{(i) $E$ is
+$\mu$-stable.} A saturated $S\subset E^\vee\subset H^0(A)\otimes\cO_X$ of rank $\rho<r+1$ has
+$\det S\hookrightarrow\Lambda^\rho\cO^{r+1}$, so $c_1(S)=-kH$ with $k\ge0$; if $k=0$ the
+Pl\"ucker point is constant and $S=W\otimes\cO_X$, against $H^0(E^\vee)=0$. \emph{(ii) Every
+non-zero $\psi\colon E\to Q$ is onto, and $\ker\psi$ is locally free, $\mu$-semistable, with
+$c_1=0$, $\chi=0$ and trivial determinant.} The image is $i_*B(-Z)$ and the kernel $K'$ has
+$c_1=0$, $\chi(K')=\operatorname{length}Z$; a subsheaf of $K'$ of positive degree would be a
+subsheaf of $E$ of class $kH$, $k\ge1$, against (i); so $K'$ is semistable, Bogomolov gives
+$c_2(K')\ge0$, hence $\chi(K')=-c_2\le0$ and $Z=0$.
 
 \begin{prop}[proved here, from \cite{Mu}]\label{prop:hrk}
 \begin{enumerate}[leftmargin=2em]
@@ -715,7 +732,12 @@ Let $\Gamma'=\{P\ne\cO:\Hom(P,E)\ne0\}=D_B\smallsetminus\{0\}$ up to $\iota$. At
 $\hom(P,E)=h^0(B\otimes P^{-1})=1$ (the fibre of $\hQ$ at a general point of its support), so
 the eigenvalue is a function $l$ on $\Gamma'$, regular on an open subset: it is read off the
 closed incidence $\{(P,[s:t]):\Hom(P,\ker(s\varphi+tq))\ne0\}\subset\hX\times\mathbb{P}^1$.
-Over $[s:t]=[0:1]$ the kernel is $V\otimes\cO_X$, which holds only $\cO$.
+Over $[s:t]=[0:1]$ the kernel is $V\otimes\cO_X$, which holds only $\cO$. That $l$ is a
+rational function: the incidence is closed (the kernels form a flat family), and over the open
+set where $\hom(P,E)=1$ it is the graph of $l$, with no point over $[0:1]$; a closed curve
+finite and bijective over that open set is birational to it. Alternatively, away from $0$ the
+transform of $q$ is an isomorphism, the transform of $\varphi$ composed with its inverse is an
+endomorphism $f$ of $\hQ$ over $D_B\smallsetminus\{0\}$, that is a function, and $l=f\circ\iota$.
 
 Of Prop.~\ref{prop:hrk}, what follows uses only (2) and (4); the filtration in (1), which needs
 \cite{Mu}, is not used.
@@ -796,7 +818,12 @@ not dominate the family of curves.
 \begin{proof}
 By Lemma~\ref{lem:gonal}, $D_B$ belongs to the family $\mathcal{D}_k$ of integral curves of
 class $\widehat H$ whose normalization carries a $g^1_k$ with fibres summing to $0$, for some
-$2\le k\le r+1$. Each such pair (curve, $g^1_k$) gives a rational curve in the generalized
+$2\le k\le r+1$. Let $\mathcal{P}_k$ be the set of pairs (curve, zero-sum $g^1_k$ on its
+normalization). The map $\mathcal{P}_k\times\hX\to\{$pairs (curve of class $\widehat H$,
+$g^1_k)\}$ by translation has finite fibres (the translation is determined up to $k$-torsion
+by the sum of a fibre), so its image has dimension $\dim\mathcal{P}_k+2$; \cite[Thm.~5.3]{KLM}
+bounds that image by $2k-2$, whence $\dim\mathcal{D}_k\le\dim\mathcal{P}_k\le2k-4$. In their
+terms: each such pair (curve, $g^1_k$) gives a rational curve in the generalized
 Kummer variety $K^{[k-1]}(\hX)$, distinct pairs distinct curves, and the family of all
 translates of these curves has dimension $\dim\mathcal{D}_k+2$. By \cite[Thm.~5.3]{KLM},
 which needs only that $\widehat H$ is not a sum of non-trivial effective classes (true as
@@ -819,8 +846,13 @@ On the generic curve of class $H$, the Petri map is injective at every $A$ of de
 in every rank. Together with the thesis, which treats $d\ne g-1$, this covers every degree.
 \end{cor}
 \begin{proof}
-By Theorem~\ref{thm:hrk} the generic curve carries no such $A$ with $\hom(E,Q)\ge2$, and
-$\hom(E,Q)=1$ gives injectivity (thesis, \S3, which does not use $d\ne g-1$).
+By Theorem~\ref{thm:hrk} the generic curve carries no base-point-free $A$ of degree $g-1$
+with $\hom(E,Q)\ge2$. Now $\hom(E,Q)=1$ says that the family of pairs is smooth of the expected
+dimension at $(C,A)$, and the Petri map is the obstruction to smoothness of the fibre; so
+injectivity on the generic curve follows by generic smoothness over the family of curves
+(thesis, \S3, which does not use $d\ne g-1$; as in the proof of Theorem~\ref{thm:tame}). If
+$A=A'(F)$ with $F$ the base locus, $\mu_0(A)$ is an injection followed by $\mu_0(A')$, and
+$\deg A'<g-1$ is covered by the thesis.
 \end{proof}
 
 \begin{rem}[what the higher-rank argument rests on]\label{rem:hrkopen}
