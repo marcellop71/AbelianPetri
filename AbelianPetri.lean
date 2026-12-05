@@ -256,3 +256,5 @@ import AbelianPetri.Spectral.MatrixRoots
 import AbelianPetri.Spectral.FiniteSupportCount
 import AbelianPetri.Spectral.RelH1Finite
 import AbelianPetri.Spectral.GaloisModelLocus
+import AbelianPetri.Spectral.FibreMatrix
+import AbelianPetri.Spectral.FibreLineOn
