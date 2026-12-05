@@ -179,3 +179,8 @@ import AbelianPetri.HomLocus
 import AbelianPetri.DualCurveInfinite
 import AbelianPetri.PencilDegreeGMinusOne
 import AbelianPetri.CountSplit
+import AbelianPetri.Rigidity.Forms
+import AbelianPetri.Rigidity.Local
+import AbelianPetri.Rigidity.LemmaB
+import AbelianPetri.Rigidity.Places
+import AbelianPetri.Rigidity.NoForm
