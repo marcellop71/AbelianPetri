@@ -422,7 +422,8 @@ structure PieceWithFamily (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧
+      (divDeg D = d ∧ h0 (curveOf X L (comb X L b c)) D = r + 1) ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       ∀ (u : Fin n → ℂ), (∃ ξ' : Spec (.of (DualNumber ℂ)) ⟶ W,
           dualClosedPoint ≫ ξ' = w ∧ ξ' ≫ p = dualPt c u) →
@@ -431,7 +432,7 @@ structure PieceWithFamily (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
 variable (X L n) in
 /-- Every stratum has a piece with its family (named, true). -/
 def ExistsPiecesWithFamily : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (PieceWithFamily X L n b r d)
 
 /-- A piece with its family is a piece with tangent bounds. -/
@@ -452,8 +453,8 @@ noncomputable def pieceWithTangentBounds_of {b : Fin n → Γ(L, ⊤)} {r d : �
 /-- **`ExistsPiecesWithTangentBounds` from `ExistsPiecesWithFamily`.** -/
 theorem existsPiecesWithTangentBounds_of (hF : ExistsPiecesWithFamily X L n) :
     ExistsPiecesWithTangentBounds X L n :=
-  fun b hb r d hr hd =>
-    let ⟨F⟩ := hF b hb r d hr hd
+  fun b hb r d hr =>
+    let ⟨F⟩ := hF b hb r d hr
     ⟨pieceWithTangentBounds_of F⟩
 
 /-! ### The universal curve over `𝔸ⁿ` -/
@@ -536,7 +537,8 @@ structure PieceUniversal (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧
+      (divDeg D = d ∧ h0 (curveOf X L (comb X L b c)) D = r + 1) ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       ∀ (u : Fin n → ℂ), (∃ ξ' : Spec (.of (DualNumber ℂ)) ⟶ W,
           dualClosedPoint ≫ ξ' = w ∧ ξ' ≫ p = dualPt c u) →
@@ -546,7 +548,7 @@ structure PieceUniversal (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
 variable (X L n) in
 /-- Every stratum has a piece over the universal curve (named, true). -/
 def ExistsPiecesUniversal : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (PieceUniversal X L n b r d)
 
 /-- A piece over the universal curve is a piece with its family. -/
@@ -572,8 +574,8 @@ it.** -/
 theorem existsPiecesWithTangentBounds_of_universal [Stacks.Ample.IsInvertibleModule X.left L]
     (hU : UniversalCurveBaseChange X L n) (hP : ExistsPiecesUniversal X L n) :
     ExistsPiecesWithTangentBounds X L n :=
-  existsPiecesWithTangentBounds_of fun b hb r d hr hd =>
-    let ⟨F⟩ := hP b hb r d hr hd
+  existsPiecesWithTangentBounds_of fun b hb r d hr =>
+    let ⟨F⟩ := hP b hb r d hr
     ⟨pieceWithFamily_of hU F⟩
 
 end Sard

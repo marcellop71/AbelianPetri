@@ -353,7 +353,8 @@ structure PieceWithTangentBounds (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧
+      (divDeg D = d ∧ h0 (curveOf X L (comb X L b c)) D = r + 1) ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       ∀ (u : Fin n → ℂ), (∃ ξ' : Spec (.of (DualNumber ℂ)) ⟶ W,
           dualClosedPoint ≫ ξ' = w ∧ ξ' ≫ p = dualPt c u) →
@@ -363,7 +364,7 @@ structure PieceWithTangentBounds (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
 variable (X L n) in
 /-- Every stratum has a piece with tangent lower bounds. -/
 def ExistsPiecesWithTangentBounds : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (PieceWithTangentBounds X L n b r d)
 
 /-- A piece with tangent lower bounds is a piece with tangents. -/
@@ -384,8 +385,8 @@ noncomputable def pieceWithTangents_of (hU : H0EpsUpperBound) {b : Fin n → Γ(
 /-- **`ExistsPiecesWithTangents` = lower bounds from the strata + the upper bound.** -/
 theorem existsPiecesWithTangents_of (hU : H0EpsUpperBound)
     (hB : ExistsPiecesWithTangentBounds X L n) : ExistsPiecesWithTangents X L n :=
-  fun b hb r d hr hd =>
-    let ⟨F⟩ := hB b hb r d hr hd
+  fun b hb r d hr =>
+    let ⟨F⟩ := hB b hb r d hr
     ⟨pieceWithTangents_of hU F⟩
 
 end Sard

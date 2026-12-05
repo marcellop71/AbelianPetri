@@ -608,7 +608,7 @@ structure BNStratumFamily (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D = d ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       h0 (curveOf X L (comb X L b c)) D = r + 1 ∧
       ∀ jW : (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme ⟶
@@ -622,7 +622,7 @@ structure BNStratumFamily (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
 variable (X L n) in
 /-- Every stratum has a family (named, true). -/
 def ExistsBNStratumFamily : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (BNStratumFamily X L n b r d)
 
 -- the unused hypothesis is part of the statement, which is not changed
@@ -713,14 +713,14 @@ noncomputable def pieceUniversal_of (hG : GrauertDualNumbers) {b : Fin n → Γ(
   cover := F.cover
   realize c w hws hwp := by
     obtain ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, hdeg, hni, hr, hfib⟩ := F.realize c w hws hwp
-    refine ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, hdeg, hni, fun u ⟨ξ', hξw, hξp⟩ => ?_⟩
+    refine ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, ⟨hdeg, hr⟩, hni, fun u ⟨ξ', hξw, hξp⟩ => ?_⟩
     exact extendsAtLeastAt_of_family hG F c u w hws D hr hfib ξ' hξw hξp
 
 /-- **`ExistsPiecesUniversal` from the strata with families and Grauert.** -/
 theorem existsPiecesUniversal_of (hG : GrauertDualNumbers) (hS : ExistsBNStratumFamily X L n) :
     ExistsPiecesUniversal X L n :=
-  fun b hb r d hr hd =>
-    let ⟨F⟩ := hS b hb r d hr hd
+  fun b hb r d hr =>
+    let ⟨F⟩ := hS b hb r d hr
     ⟨pieceUniversal_of hG F⟩
 
 end Sard

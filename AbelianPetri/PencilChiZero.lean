@@ -21,24 +21,22 @@ applied to `HomIsOne` (`genericPetri_of`).
 * `petri_of_base_case` uses `d ≠ n` (passage to `K - D`, base-point removal).
 * `HomIsOne` uses `deg A < n`: `P315.tower` needs `χ(E_{C,A}) > 0`.
 * `InfinitesimalCriterion` (chapter 1: Lemma 1.10, Proposizione 1.8, Sard) does not use the
-  bound in any proof step that is mathematics, but **its statement and the definitions it is
-  proved through carry `deg A < n`**: `HomIsOneOnEverySmoothCurve`, `GenericPetriBasePointFree`,
-  `DeltaInjectiveOnEverySmoothCurve`, `BaseCaseAt`, `Sard.SardConclusionAt`, `Sard.Pareschi18For`
-  and the `realize` fields of the structures `Sard.BNStratumPoincare`, `Sard.BNStratumFamily`,
-  `Sard.PieceUniversal`, `Sard.PieceWithFamily`, `Sard.PieceWithTangentBounds`,
-  `Sard.PieceWithTangents`, with the statements `Sard.ExistsPicardAtlas`, `Sard.ExistsBNCut`,
-  `Sard.ExistsBNStratumPoincare`, …, `Sard.ExistsBNPieces` quantified over `d < n`. The bound is
-  consumed in two places: `Sard.bnStratumPoincare_of` (to fill `divDeg D < n` from
-  `divDeg D = d`) and `Sard.failsWith_of_failsAt` with `Sard.sardLinear_of_pieces` (the pigeonhole
-  over the strata `Fin n × Fin n`).
+  bound in any proof step that is mathematics, but **its statement and the definitions of its last
+  steps carry `deg A < n`**: `HomIsOneOnEverySmoothCurve`, `GenericPetriBasePointFree`,
+  `DeltaInjectiveOnEverySmoothCurve`, `BaseCaseAt`, `Sard.SardConclusionAt`, `Sard.Pareschi18For`,
+  `Sard.BNPiece` and `Sard.ExistsBNPieces`, with the pigeonhole over the strata `Fin n × Fin n` in
+  `Sard.failsWith_of_failsAt` and `Sard.sardLinear_of_pieces`.
 
-So the two halves of chapter 1 behave differently:
+Both halves of chapter 1 are available in every degree:
 
-* **The infinitesimal half is available in every degree.** `Linear.pareschi18Vanishing_of` is
-  proved for an arbitrary bound, so `Sard.Pareschi18For X L N` holds for every `N`
-  (`pareschi18For`), and Lemma 1.10 (`Costruzione.delta_injective`) has no degree hypothesis.
-* **The Sard half is not.** No instance of it in degree `n` can be obtained from the existing
-  declarations without changing them.
+* **The infinitesimal half.** `Linear.pareschi18Vanishing_of` is proved for an arbitrary bound, so
+  `Sard.Pareschi18For X L N` holds for every `N` (`pareschi18For`), and Lemma 1.10
+  (`Costruzione.delta_injective`) has no degree hypothesis.
+* **The Sard half.** The Brill–Noether strata `(r, d)` and their pieces, from `Sard.PicardAtlas`
+  to `Sard.PieceWithTangents`, are built for every `d` (their `realize` fields record
+  `deg D = d`, and `h⁰(D) = r + 1` from `Sard.PieceUniversal` on); the bound `d < n` enters only
+  where a piece is read as a `Sard.BNPiece` (`Sard.bnPiece_of`). The stratum `(1, n)` is used
+  here.
 
 ## Proved here
 
@@ -50,18 +48,19 @@ So the two halves of chapter 1 behave differently:
   `dim Hom(E_{C,A}, i_*(A^∨ ⊗ K_C))` (for the `ℂ`-structure `Scheme.Modules.linearOverBase`).
 * `petriCondition_pencil_of_basePointFree`: on a curve, Petri for pencils in degree `g - 1` from
   lower degrees and the base-point-free pencils of degree `g - 1`.
+* `sardStepPencil`: **the Sard step in the stratum `(r, d) = (1, n)` (`SardStepPencil`), proved**
+  on the setting of `mainTheorem`. It is the statement `Sard.SardLinear` for the stratum
+  `(1, n)`, on a Zariski open set `Q₀ ≠ 0` of `|L|` (so that `hom = 1` is needed on the generic
+  curve only, not on every smooth curve). The proof is that of `Sard.sardLinear_of_pieces` on
+  the piece with tangents of the stratum `(1, n)` (`openExistsPiecesWithTangents`,
+  `sardStepPencil_of`), with abstract Sard applied to the base change of the piece to
+  `Spec ℂ[x]_{Q₀}` (`sardLift_localized`).
 * `petri_of_homIsOne_generic`: **if** on the generic curve of `|L|` every base-point-free pencil
-  of degree `n` has `hom = 1` (`HomIsOneAt`), **and** the Sard step holds in the stratum
-  `(r, d) = (1, n)` (`SardStepPencil`), then on the generic curve the Petri map of every pencil,
-  in every degree, is injective.
+  of degree `n` has `hom = 1` (`HomIsOneAt`), then on the generic curve the Petri map of every
+  pencil, in every degree, is injective.
 
 ## Not proved here
 
-* **`SardStepPencil` is a hypothesis. It is not proved in Lean.** It is the statement
-  `Sard.SardLinear` for the stratum `(1, n)`, on a Zariski open set of `|L|` (so that `hom = 1`
-  is needed on the generic curve only, not on every smooth curve). Its proof is the proof of
-  `Sard.sardLinear_of_pieces` and of `Sard.ExistsBNPieces`, which the project has for `d < n`
-  only, for the reason above.
 * **`hom = 1` in degree `n` is a hypothesis** (`HomIsOneAt`); `KernelsChiZero.lean` and
   `KernelsEigen.lean` are the steps towards it.
 -/
@@ -253,14 +252,14 @@ def SardConclusionPencilAt (t : Γ(L, ⊤)) : Prop :=
       ¬ Function.Injective (petriMap (curveOf X L t) D K) ∧
       ∀ v : EmbeddedFirstOrder X L t, Sard.IsLinearDeformation v → ExtendsWithSections v D
 
-/-- **The Sard step over `|L|` in the stratum `(r, d) = (1, n)`, on a Zariski open set** (a
-hypothesis: not proved in Lean). If the curves that fail with a base-point-free pencil of degree
-`n` are Zariski dense in the open set `Q₀ ≠ 0` of the coordinates `b`, one of them, in that open
-set, has a failing pencil that extends with its sections along every deformation inside `|L|`.
+/-- **The Sard step over `|L|` in the stratum `(r, d) = (1, n)`, on a Zariski open set** (the
+statement; proved on the setting of `mainTheorem` as `sardStepPencil`). If the curves that fail
+with a base-point-free pencil of degree `n` are Zariski dense in the open set `Q₀ ≠ 0` of the
+coordinates `b`, one of them, in that open set, has a failing pencil that extends with its
+sections along every deformation inside `|L|`.
 
-For `Q₀ = 1` this is `Sard.SardLinear` with `(1, n)` in place of the strata `d < n`. The project
-proves `Sard.SardLinear` (`Sard.sardLinear_of_pieces`) through definitions that carry the bound
-`d < n`; see the module docstring. -/
+For `Q₀ = 1` this is `Sard.SardLinear` with `(1, n)` in place of the strata `d < n`
+(`Sard.sardLinear_of_pieces`); see the module docstring. -/
 def SardStepPencil : Prop :=
   ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ Q₀ : MvPolynomial (Fin n) ℂ,
     (∀ Q : MvPolynomial (Fin n) ℂ,
@@ -269,14 +268,113 @@ def SardStepPencil : Prop :=
     ∃ c, MvPolynomial.eval c Q₀ ≠ 0 ∧ SardConclusionPencilAt X L n (comb X L b c)
 
 variable {X L n}
+
+open Limits
+
+/-- A first-order lifting property of `ι ≫ q` at `w` is one of `q` at `w ≫ ι`. -/
+theorem liftsAt_comp {W' W Y : Scheme.{0}} (ι : W' ⟶ W) (q : W ⟶ Y) (w : Spec (.of ℂ) ⟶ W')
+    (h : Sard.LiftsAt (ι ≫ q) w) : Sard.LiftsAt q (w ≫ ι) := by
+  intro ξ hξ
+  obtain ⟨ξ', h1, h2⟩ := h ξ (by rw [hξ, Category.assoc])
+  exact ⟨ξ' ≫ ι, by rw [← Category.assoc, h1], by rw [Category.assoc, h2]⟩
+
+/-- **Abstract Sard on a basic open set of the base**: if the `ℂ`-points of `W` over the open set
+`Q₀ ≠ 0` of `𝔸^m` have dense image, one of them, over that open set, lifts every first-order
+deformation of the base (`Sard.SardLift` on the base change of `W` to `Spec ℂ[x]_{Q₀}`). -/
+theorem sardLift_localized (hS : Sard.SardLift) {m : ℕ} (W : Scheme.{0}) (s : W ⟶ Spec (.of ℂ))
+    [LocallyOfFiniteType s] [QuasiCompact s] (p : W ⟶ Sard.affSp m) (hp : p ≫ Sard.affStr m = s)
+    (Q₀ : MvPolynomial (Fin m) ℂ)
+    (hd : ∀ Q : MvPolynomial (Fin m) ℂ,
+      (∀ c, MvPolynomial.eval c Q₀ ≠ 0 →
+        (∃ w : Spec (.of ℂ) ⟶ W, w ≫ s = 𝟙 _ ∧ w ≫ p = Sard.evalPt c) →
+        MvPolynomial.eval c Q = 0) → Q = 0) :
+    ∃ (c : Fin m → ℂ) (w : Spec (.of ℂ) ⟶ W), MvPolynomial.eval c Q₀ ≠ 0 ∧ w ≫ s = 𝟙 _ ∧
+      w ≫ p = Sard.evalPt c ∧ Sard.LiftsAt p w := by
+  let j : Spec (.of (Localization.Away Q₀)) ⟶ Sard.affSp m :=
+    Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial (Fin m) ℂ) (Localization.Away Q₀)))
+  have hj : IsOpenImmersion j := inferInstance
+  have hι : IsOpenImmersion (pullback.fst p j) := inferInstance
+  have : QuasiCompact (pullback.fst p j) := inferInstance
+  have hdense : Sard.PointsDense (pullback.fst p j ≫ s) (pullback.fst p j ≫ p) := by
+    intro Q hQ
+    refine hd Q fun c hc ⟨w, hws, hwp⟩ => hQ c ?_
+    let ψ : Localization.Away Q₀ →+* ℂ :=
+      IsLocalization.Away.lift Q₀ (g := MvPolynomial.eval c) (isUnit_iff_ne_zero.2 hc)
+    have hv : Spec.map (CommRingCat.ofHom ψ) ≫ j = Sard.evalPt c := by
+      rw [← Spec.map_comp]
+      congr 1
+      ext1
+      exact IsLocalization.Away.lift_comp Q₀ (isUnit_iff_ne_zero.2 hc)
+    refine ⟨pullback.lift w (Spec.map (CommRingCat.ofHom ψ)) (by rw [hwp, hv]), ?_, ?_⟩
+    · rw [pullback.lift_fst_assoc, hws]
+    · rw [pullback.lift_fst_assoc, hwp]
+  obtain ⟨c, w, hws, hwp, hl⟩ := hS m (pullback p j) (pullback.fst p j ≫ s)
+    (pullback.fst p j ≫ p) (by rw [Category.assoc, hp]) hdense
+  refine ⟨c, w ≫ pullback.fst p j, ?_, by rw [Category.assoc, hws], by rw [Category.assoc, hwp],
+    liftsAt_comp _ p w hl⟩
+  let φ := Spec.preimage (w ≫ pullback.snd p j)
+  have hφ : Spec.map φ = w ≫ pullback.snd p j := Spec.map_preimage _
+  have h : CommRingCat.ofHom (algebraMap (MvPolynomial (Fin m) ℂ) (Localization.Away Q₀)) ≫ φ =
+      CommRingCat.ofHom (MvPolynomial.eval c) := by
+    apply Spec.map_injective
+    rw [Spec.map_comp, hφ, Category.assoc, ← pullback.condition]
+    exact hwp
+  have hu := (IsLocalization.Away.algebraMap_isUnit (S := Localization.Away Q₀) Q₀).map φ.hom
+  have h2 : φ.hom (algebraMap (MvPolynomial (Fin m) ℂ) (Localization.Away Q₀) Q₀) =
+      MvPolynomial.eval c Q₀ := congrArg (fun f => f.hom Q₀) h
+  rw [h2] at hu
+  exact hu.ne_zero
+
+/-- **The Sard step in the stratum `(1, n)` from the Brill–Noether pieces with tangents**, given
+that linear deformations are directions and abstract Sard: `Sard.sardLinear_of_pieces` for the one
+stratum `(1, n)`, over the open set `Q₀ ≠ 0`. -/
+theorem sardStepPencil_of [hi : IsIntegral X.left] [hp : IsProper X.hom]
+    (hA : Sard.LinearIsDirection X L n) (hP : Sard.ExistsPiecesWithTangents X L n)
+    (hS : Sard.SardLift) : SardStepPencil X L n := by
+  intro b hb Q₀ hd
+  obtain ⟨F⟩ := hP b hb 1 n le_rfl
+  have := F.ft
+  have := F.qc
+  obtain ⟨c, w, hc, hws, hwp, hl⟩ := sardLift_localized hS F.W F.s F.p F.hover Q₀ fun Q hQ =>
+    hd Q fun c hc hf => hQ c hc (F.cover c hf)
+  obtain ⟨hs, i1, i2, i3, i4, D, K, hK, hD, -, ⟨hdeg, hh⟩, hni, hext⟩ := F.realize c w hws hwp
+  refine ⟨c, hc, hs, i1, i2, i3, i4, D, K, hK, hD, hh, hdeg, hni, fun v hv => ?_⟩
+  obtain ⟨u, hu⟩ := hA hi hp b hb c hs v hv
+  obtain ⟨ξ', h1, h2⟩ := hl (Sard.dualPt c u) (by rw [Sard.dualClosedPoint_dualPt, hwp])
+  exact hext u ⟨ξ', h1, h2⟩ v hu
+
 variable [GrpObj X] [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L]
 
+/-- **The Brill–Noether pieces with their tangent data, in every stratum `(r, d)`, on every
+setting** (the chain from `openBNStratumPoincare`, which has no bound on `d`). -/
+theorem openExistsPiecesWithTangents : OpenExistsPiecesWithTangents :=
+  openExistsPiecesWithTangents_of (Sard.h0EpsUpperBound_of Sard.epsSequence)
+    (openPiecesWithTangentBounds_of openUniversalCurveBaseChange
+      (openPiecesUniversal_of (Sard.grauertDualNumbers_of_twoTerm h0TwoTermComplex)
+        (openBNStratumFamily_of openBNStratumPoincare)))
+
+/-- **The Sard step over `|L|` in the stratum `(r, d) = (1, n)`, on a Zariski open set, proved**
+on the setting of `mainTheorem`. -/
+theorem sardStepPencil (hdim : topologicalKrullDim X.left = 2)
+    (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
+    (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
+    (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+        c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+          (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+          Faltings.picZero ℂ X) :
+    SardStepPencil X L n := by
+  have : IsProper X.hom := inferInstance
+  have : IsIntegral X.left := inferInstance
+  exact sardStepPencil_of
+    (Sard.linearIsDirection_of Sard.zeroSchemeClosedFibre Sard.sameZeroSchemeUnit)
+    (openExistsPiecesWithTangents X hdim L hamp n hn hh0 hNS)
+    (Sard.sardLift_of Sard.existsSmoothPiece Sard.liftAtSmoothPoint)
+
 /-- **Petri for pencils in every degree on the generic curve of `|L|`, from `hom(E, Q) = 1` on
-the generic curve and the Sard step in degree `g - 1`.** If on the generic curve of `|L|` every
-base-point-free pencil `A` of degree `n = g - 1` has `hom(E_{C,A}, i_*(A^∨ ⊗ K_C)) = 1`
-(`HomIsOneAt`), and the Sard step holds in the stratum `(1, n)` (`SardStepPencil`), then on the
-generic curve, which is smooth, the Petri map of every pencil is injective. For `d ≠ g - 1` this
-is `mainTheorem`. -/
+the generic curve.** If on the generic curve of `|L|` every base-point-free pencil `A` of degree
+`n = g - 1` has `hom(E_{C,A}, i_*(A^∨ ⊗ K_C)) = 1` (`HomIsOneAt`), then on the generic curve,
+which is smooth, the Petri map of every pencil is injective. The Sard step in the stratum
+`(1, n)` is `sardStepPencil`. For `d ≠ g - 1` this is `mainTheorem`. -/
 theorem petri_of_homIsOne_generic (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
@@ -284,7 +382,6 @@ theorem petri_of_homIsOne_generic (hdim : topologicalKrullDim X.left = 2)
         c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
           (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
           Faltings.picZero ℂ X)
-    (hS : SardStepPencil X L n)
     (H : Generically X L n (fun t => IsSmoothCurveOfGenus X L t (n + 1) → HomIsOneAt X L n t)) :
     Generically X L n (fun t =>
       IsSmoothCurveOfGenus X L t (n + 1) ∧ ∀ d : ℕ, PetriCondition' (curveOf X L t) 1 d) := by
@@ -300,7 +397,8 @@ theorem petri_of_homIsOne_generic (hdim : topologicalKrullDim X.left = 2)
       (∀ c, MvPolynomial.eval c Q₀ ≠ 0 → Sard.FailsWith X L n 1 n (comb X L b c) →
         MvPolynomial.eval c Q = 0) → Q = 0
   · exfalso
-    obtain ⟨c, hc, hsm, i1, i2, i3, i4, D, K, hK, hD, h2D, hdeg, hni, hall⟩ := hS b hb Q₀ hd
+    obtain ⟨c, hc, hsm, i1, i2, i3, i4, D, K, hK, hD, h2D, hdeg, hni, hall⟩ :=
+      sardStepPencil hdim hamp hn hh0 hNS b hb Q₀ hd
     obtain ⟨-, hH⟩ := hG' c hc
     obtain ⟨_, s, hs⟩ := lmGeneration X L (comb X L b c) D hD
     have hom : homTwist L (comb X L b c) D K s = 1 := hH hsm D K hK hD h2D hdeg s hs

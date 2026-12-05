@@ -113,7 +113,8 @@ structure PieceWithTangents (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧
+      (divDeg D = d ∧ h0 (curveOf X L (comb X L b c)) D = r + 1) ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       ∀ (u : Fin n → ℂ), (∃ ξ' : Spec (.of (DualNumber ℂ)) ⟶ W,
           dualClosedPoint ≫ ξ' = w ∧ ξ' ≫ p = dualPt c u) →
@@ -122,15 +123,16 @@ structure PieceWithTangents (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
 
 /-- Every stratum has a piece with tangents. -/
 def ExistsPiecesWithTangents : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (PieceWithTangents X L n b r d)
 
 variable {X L n}
 
-/-- **A piece with tangents is a `BNPiece`**, given that linear deformations are directions. -/
+/-- **A piece with tangents in degree `d < n` is a `BNPiece`**, given that linear deformations are
+directions. -/
 noncomputable def bnPiece_of [hi : IsIntegral X.left] [hp : IsProper X.hom]
     (hA : LinearIsDirection X L n) {b : Fin n → Γ(L, ⊤)} (hb : IsCoordBasis X L b) {r d : ℕ}
-    (F : PieceWithTangents X L n b r d) : BNPiece X L n b r d where
+    (hd : d < n) (F : PieceWithTangents X L n b r d) : BNPiece X L n b r d where
   W := F.W
   s := F.s
   ft := F.ft
@@ -140,7 +142,7 @@ noncomputable def bnPiece_of [hi : IsIntegral X.left] [hp : IsProper X.hom]
   cover := F.cover
   realize c w hws hwp hl := by
     obtain ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, hdeg, hni, hext⟩ := F.realize c w hws hwp
-    refine ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, hdeg, hni, fun v hv => ?_⟩
+    refine ⟨hs, i1, i2, i3, i4, D, K, hK, hD, h2, by omega, hni, fun v hv => ?_⟩
     obtain ⟨u, hu⟩ := hA hi hp b hb c hs v hv
     obtain ⟨ξ', h1, h2'⟩ := hl (dualPt c u) (by rw [dualClosedPoint_dualPt, hwp])
     exact hext u ⟨ξ', h1, h2'⟩ v hu
@@ -149,8 +151,8 @@ noncomputable def bnPiece_of [hi : IsIntegral X.left] [hp : IsProper X.hom]
 theorem existsBNPieces_of [IsIntegral X.left] [IsProper X.hom]
     (hA : LinearIsDirection X L n) (hP : ExistsPiecesWithTangents X L n) :
     ExistsBNPieces X L n := fun b hb r d hr hd =>
-  let ⟨F⟩ := hP b hb r d hr hd
-  ⟨bnPiece_of hA hb F⟩
+  let ⟨F⟩ := hP b hb r d hr
+  ⟨bnPiece_of hA hb hd F⟩
 
 end Directions
 

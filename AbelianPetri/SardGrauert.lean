@@ -613,7 +613,7 @@ structure BNStratumPoincare (b : Fin n → Γ(L, ⊤)) (r d : ℕ) where
         (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme →₀ ℤ),
       IsCanonicalDivisor (curveOf X L (comb X L b c)) K ∧
       IsBasePointFree (curveOf X L (comb X L b c)) D ∧
-      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D < n ∧
+      2 ≤ h0 (curveOf X L (comb X L b c)) D ∧ divDeg D = d ∧
       ¬ Function.Injective (petriMap (curveOf X L (comb X L b c)) D K) ∧
       h0 (curveOf X L (comb X L b c)) D = r + 1 ∧
       ∀ jW : (Stacks.RegularSectionSequence.zeroScheme X.left L (comb X L b c)).subscheme ⟶
@@ -674,13 +674,13 @@ def BNStratumPoincare.toFamily {b : Fin n → Γ(L, ⊤)} {r d : ℕ}
 variable (X L n) in
 /-- Every stratum has its Brill–Noether stratum with a Poincaré family (named, true). -/
 def ExistsBNStratumPoincare : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     Nonempty (BNStratumPoincare X L n b r d)
 
 theorem existsBNStratumFamily_of (h : ExistsBNStratumPoincare X L n) :
     ExistsBNStratumFamily X L n :=
-  fun b hb r d hr hd =>
-    let ⟨F⟩ := h b hb r d hr hd
+  fun b hb r d hr =>
+    let ⟨F⟩ := h b hb r d hr
     ⟨F.toFamily⟩
 
 end Sard

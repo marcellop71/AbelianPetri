@@ -184,7 +184,7 @@ structure BNCut {b : Fin n → Γ(L, ⊤)} {d : ℕ} (A : PicardAtlas X L n b d)
 
 /-- **The stratum with its Poincaré family, from an atlas and its cut** (proved). -/
 noncomputable def bnStratumPoincare_of {b : Fin n → Γ(L, ⊤)} {r d : ℕ}
-    (A : PicardAtlas X L n b d) (C : BNCut A r) (hr : 1 ≤ r) (hd : d < n) :
+    (A : PicardAtlas X L n b d) (C : BNCut A r) (hr : 1 ≤ r) :
     BNStratumPoincare X L n b r d where
   W := C.W
   s := C.Z ≫ A.s
@@ -201,7 +201,7 @@ noncomputable def bnStratumPoincare_of {b : Fin n → Γ(L, ⊤)} {r d : ℕ}
   realize := by
     intro c w hw hwp
     obtain ⟨hs, i1, i2, i3, i4, D, K, hK, hD, hh, hdeg, hni, hF⟩ := C.points c w hw hwp
-    exact ⟨hs, i1, i2, i3, i4, D, K, hK, hD, by omega, by omega, hni, hh,
+    exact ⟨hs, i1, i2, i3, i4, D, K, hK, hD, by omega, hdeg, hni, hh,
       FibreIs.restrict C.Z c w D hF⟩
   onto := by
     intro c hs _ _ _ _ D K hK hD hh hdeg hni
@@ -557,20 +557,20 @@ noncomputable def bnCut_of {b : Fin n → Γ(L, ⊤)} {r d : ℕ} (A : PicardAtl
 variable (X L n) in
 /-- Every stratum has a Picard atlas (named, true). -/
 def ExistsPicardAtlas : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ d : ℕ, d < n → Nonempty (PicardAtlas X L n b d)
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ d : ℕ, Nonempty (PicardAtlas X L n b d)
 
 variable (X L n) in
 /-- Every Picard atlas has its Brill–Noether cut (named, true). -/
 def ExistsBNCut : Prop :=
-  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r → d < n →
+  ∀ b : Fin n → Γ(L, ⊤), IsCoordBasis X L b → ∀ r d : ℕ, 1 ≤ r →
     ∀ A : PicardAtlas X L n b d, Nonempty (BNCut A r)
 
 theorem existsBNStratumPoincare_of (hA : ExistsPicardAtlas X L n) (hC : ExistsBNCut X L n) :
     ExistsBNStratumPoincare X L n :=
-  fun b hb r d hr hd =>
-    let ⟨A⟩ := hA b hb d hd
-    let ⟨C⟩ := hC b hb r d hr hd A
-    ⟨bnStratumPoincare_of A C hr hd⟩
+  fun b hb r d hr =>
+    let ⟨A⟩ := hA b hb d
+    let ⟨C⟩ := hC b hb r d hr A
+    ⟨bnStratumPoincare_of A C hr⟩
 
 namespace Realize
 
@@ -832,7 +832,7 @@ theorem nonempty_bnLocus {b : Fin n → Γ(L, ⊤)} {r d : ℕ} (A : PicardAtlas
 /-- **`ExistsBNCut` from the fibre identification and (b) + (c)** (proved). -/
 theorem existsBNCut_of (hF : FibreH0EqH0 X L n) (hS : FailingConstructibleOnStratum X L n) :
     ExistsBNCut X L n :=
-  fun _ _ _ _ _ _ A =>
+  fun _ _ _ _ _ A =>
     let ⟨Λ⟩ := nonempty_bnLocus A hF hS
     ⟨bnCut_of A Λ hF⟩
 
@@ -1818,7 +1818,7 @@ universal curve over it, twisted by `L^{-1}`). -/
 theorem existsPicardAtlas_of [IsProper X.hom] [Stacks.Ample.IsInvertibleModule X.left L]
     (hn : 1 ≤ n) (hS : ExistsSmoothLocus X L n)
     (hdeg : RestrictionDegree X L n ((2 * n : ℕ) : ℤ)) : ExistsPicardAtlas X L n := by
-  intro b hb d _
+  intro b hb d
   obtain ⟨SL⟩ := hS b hb
   obtain ⟨E⟩ := nonempty_divisorAtlas relativeDivisorClass SL (universalCurveFibre b) (d + 2 * n)
   exact ⟨picardAtlas_of_divisorAtlas (by omega) hdeg E⟩
