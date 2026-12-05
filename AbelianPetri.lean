@@ -260,3 +260,5 @@ import AbelianPetri.Spectral.FibreMatrix
 import AbelianPetri.Spectral.FibreLineOn
 import AbelianPetri.Spectral.EigenQuotient
 import AbelianPetri.Spectral.EigenQuotientChart
+import AbelianPetri.Spectral.Theta.Transform
+import AbelianPetri.Spectral.Theta.Numerics
