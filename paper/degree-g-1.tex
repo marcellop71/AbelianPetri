@@ -65,6 +65,9 @@ literature.
   facts on compactified Jacobians). Together these give \textbf{the case $r=1$, $d=g-1$}, and
   more: the generic $C$ has no theta-characteristic with two or more sections
   (Theorem~\ref{thm:T}). The argument is complete on paper; it has had no outside check (\S\ref{sec:open}(1)).
+\item A second, independent proof for pencils (\S\ref{sec:kernels}): a second homomorphism
+  $E\to Q$ forces the dual curve to be symmetric with rational quotient, and such curves are
+  countable because a Kummer surface is not uniruled.
 \item For $r\ge2$ a partial result (\S\ref{sec:tame}): if $2n\ge(r+2)^2+1$, on the generic
   $C$ the Petri map is injective at every $A$ of degree $g-1$ at which the tangent cone of
   the theta divisor, restricted to $H^1(\cO_X)$, has distinct roots. The remaining $A$ (a repeated root, or the
@@ -441,6 +444,104 @@ As a check, Lemma~\ref{lem:tangent}(1) gives part of Lemma~\ref{lem:L} directly:
 $F\in|N|^\varepsilon$ has a node at a half-period, then $\kappa^+\ne0$ there, so some invariant
 section of $\cO_F(F)$ does not vanish at it; hence not every member of $|N|^\varepsilon$ passes
 through that point.
+\end{rem}
+
+\section{A second proof for pencils, by kernels}\label{sec:kernels}
+
+This proof does not use theta-characteristics, the involution or \S\ref{sec:count}. It stays
+close to the thesis: it studies the kernels of the maps $E\to Q$, which the thesis shows are
+homogeneous, and it bounds directly the locus where $\hom(E,Q)\ge2$.
+
+Let $C$ be smooth of class $H$, $A$ a base-point-free line bundle of degree $g-1$ with
+$h^0(A)=2$, $B=K_C\otimes A^{-1}$, $E=E_{C,A}$, $Q=i_*B$, $q\colon E\to Q$ the canonical map
+with kernel $V\otimes\cO_X$, $V=H^0(A)^\vee$. Recall that $E$ is $\mu$-stable, and that a
+section $v\in V$ vanishes on a divisor $W_v\in|A|$, with $E/\cO v\cong I_{W_v}\otimes H$; this
+identifies $\mathbb{P}(V)$ with $|A|$.
+
+\begin{prop}[proved here]\label{prop:kernels}
+Let $\varphi\in\Hom(E,Q)$ not be a multiple of $q$, and for $[s:t]\in\mathbb{P}^1$ put
+$K_{s,t}=\ker(s\varphi+tq)$.
+\begin{enumerate}[leftmargin=2em]
+\item $K_{s,t}$ is locally free of rank $2$, $\mu$-semistable, with $c_1=0$, $c_2=0$ and
+  trivial determinant; hence it is an extension of $P^{-1}$ by $P$ for some $P\in\Pic^0X$.
+\item If $s\ne0$ then $\Hom(\cO_X,K_{s,t})=0$; in particular $P\ne\cO_X$.
+\item If $P\hookrightarrow K_{s,t}$ with $P\ne\cO_X$, then $h^0(C,B\otimes P^{-1}|_C)>0$:
+  $\ P^{-1}\in D_B$.
+\item $D_B$ is symmetric, $\iota(D_B)=D_B$, and $D_B/\iota$ is a rational curve.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) Every non-zero map $E\to Q$ is onto (thesis, Prop.~3.1), so $K=K_{s,t}$ is an elementary
+modification of $E$ along $C$: locally free, $c_1=c_1(E)-[C]=0$,
+$\chi(K)=\chi(E)-\chi(B)=0$, so $\mathrm{ch}_2=0$ and $c_2=0$. A subsheaf of $K$ of positive
+degree would be a subsheaf of $E$ of rank one and class $kH$, $k\ge1$, against stability; so
+$K$ is $\mu$-semistable. Its stable factors have $c_1=0$ (as $\NS=\mathbb{Z}$) and $c_2\ge0$
+(Bogomolov) with sum $0$; a stable one of rank $2$ with $c_1=c_2=0$ would be simple
+semi-homogeneous of slope $0$, hence of rank $1$ (Mukai). So the factors are
+$P,P'\in\Pic^0X$, and $P\otimes P'=\det K=\cO$.
+
+(2) Let $s\ne0$, $\psi=s\varphi+tq$, and suppose $v\colon\cO\hookrightarrow K\subset E$. By
+(1) $K/\cO v\cong\cO$. $\cO v$ is saturated in $E$ (its saturation is a line bundle of degree
+$\ge0$ in $E$, of class $kH$; $k\ge1$ contradicts stability), so $E/\cO v=I_W\otimes H$ with
+$W$ of length $n$, and
+\[
+0\to K/\cO v=\cO\xrightarrow{\ \sigma\ }I_W\otimes H\to Q=i_*B\to0 .
+\]
+The cokernel of $\sigma$ is supported on its zero curve, so $\sigma$ is the equation of $C$,
+$W\subset C$, and $B\cong\cO_C(K_C-W)$: $\ W\in|A|$. Let $v'\in V$ with $W_{v'}=W$. If $v$ and
+$v'$ were independent, $v\wedge v'\in H^0(H)$ would be non-zero (both $\cO v$, $\cO v'$ are
+saturated) and would lie in $I_W^2$; as $W$ is curvilinear of length $n$, the curve
+$v\wedge v'=0$, integral of arithmetic genus $n+1$, would have $\delta\ge n$ and geometric
+genus $\le1$, impossible on a simple abelian surface. So $v\in\mathbb{C}v'\subset V$, hence
+$q(v)=0$, and $\psi(v)=0$ gives $\varphi(v)=0$. Both $\varphi$ and $q$ then factor through
+$E/\cO v=I_W\otimes H$, and $\Hom(I_W\otimes H,i_*B)=H^0(C,\cO_C(B-K_C+W))=H^0(\cO_C)$ has
+dimension one: $\varphi$ is a multiple of $q$, a contradiction.
+
+(3) $H^0(E\otimes P^{-1})\ne0$; from $0\to V\otimes P^{-1}\to E\otimes P^{-1}\to
+i_*(B\otimes P^{-1})\to0$ and $H^0(P^{-1})=H^1(P^{-1})=0$, this is $H^0(C,B\otimes P^{-1})$.
+
+(4) Let $\Gamma\subset\hX$ be the set of $P$ occurring as a factor of some $K_{s,t}$. It is
+closed and symmetric, and it is the image of a curve $\Gamma^\circ\subset\mathbb{P}^1\times\hX$
+of degree $2$ over $\mathbb{P}^1$. It is not finite: a $P_0\ne\cO$ occurring for infinitely
+many, hence all, $[s:t]$ would occur in $K_{0,1}=V\otimes\cO$. So $\Gamma$ is a symmetric curve
+and $\Gamma/\iota$ is an image of $\mathbb{P}^1$. By (2), (3), for each $[s:t]$ with $s\ne0$
+one of $P^{\pm1}$ lies in $D_B$, so a component of $\Gamma$ lies in $D_B\cup\iota(D_B)$. $D_B$
+is an integral curve (Prop.~\ref{prop:fm}), so $\Gamma=D_B\cup\iota(D_B)$. If
+$\iota(D_B)\ne D_B$ then $D_B$ would be birational to $\Gamma/\iota$, a rational curve on an
+abelian surface. So $D_B$ is symmetric and $D_B/\iota$ is rational.
+\end{proof}
+
+\begin{thm}[proved here, from the facts quoted]\label{thm:T2}
+The locus $\{(C,A): h^0(A)=2,\ \deg A=g-1,\ A \text{ base-point free},\ \hom(E_{C,A},Q)\ge2\}$
+does not dominate the family of curves. Hence (thesis, \S3, which does not use $d\ne g-1$) the
+Petri map is injective on the generic $C$ for all pencils of degree $g-1$.
+\end{thm}
+\begin{proof}
+The symmetric curves $D\subset\hX$ with $D/\iota$ rational correspond to rational curves on the
+Kummer surface of $\hX$, a K3 surface, which is not uniruled: they form a countable set
+$\mathcal{R}$. By Prop.~\ref{prop:kernels}(4) the locus is contained in the union over
+$D\in\mathcal{R}$ of the sets of $(C,A)$ with $D_B=D$. By Prop.~\ref{prop:fm} such a pair is
+determined by the sheaf $\hQ$ on $D$, which is not locally free at $0$ because $h^0(B)=2$; these
+sheaves form a proper closed subset of the compactified Jacobian of $D$, irreducible of
+dimension $g$. So the locus is a countable union of sets of dimension $\le g-1$, and the family
+of curves has dimension $g$.
+\end{proof}
+
+\begin{rem}
+(a) The two proofs share Lemma~\ref{lem:G}, Prop.~\ref{prop:fm} and the irreducibility of
+compactified Jacobians, and nothing else. This one shows more: the pairs with
+$\hom(E,Q)\ge2$ lie over countably many curves of $\hX$, those that are hyperelliptic in the
+sense of \cite{KLM} with the involution induced by $\iota$. On the dual side it says that the
+rational function $f$ of \S\ref{sec:fm} has degree $2$ with fibres $\{\alpha,-\alpha\}$.
+(b) For $r\ge2$ the same argument gives, for each second homomorphism, a rational curve in the
+symmetric product $\mathrm{Sym}^{r+1}\hX$ through the point $(r+1)[0]$, with zero sum, whose
+support is $D_B$: a rational curve through a fixed point of the generalized Kummer variety of
+dimension $2r$. All these curves pass through one point, so they sweep a subvariety of
+$0$-cycles rationally equivalent to each other, which is isotropic for the symplectic form
+(Mumford, Roitman) and so of dimension $\le r$. Rational curves on these varieties are not
+countable, so the count of Theorem~\ref{thm:T2} needs two further bounds that I do not have:
+on the number of parameters of the supports $D$, and on the codimension, in a compactified
+Jacobian, of the sheaves with $r+1$ generators at a point.
 \end{rem}
 
 \section{Higher rank: the case of distinct tangents}\label{sec:tame}
