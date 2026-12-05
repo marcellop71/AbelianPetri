@@ -229,3 +229,4 @@ import AbelianPetri.Spectral.FibreLine
 import AbelianPetri.Spectral.KInv.Assembly
 import AbelianPetri.Spectral.DoubleCoverScheme
 import AbelianPetri.Spectral.DoubleCoverSchemeCohomology
+import AbelianPetri.Spectral.GenericPoint
