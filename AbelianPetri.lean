@@ -284,3 +284,4 @@ import AbelianPetri.Spectral.SpecLocus
 import AbelianPetri.Spectral.SpecLocusLine
 import AbelianPetri.Spectral.Theta.A2Finite
 import AbelianPetri.Spectral.FibreLineOnCurve
+import AbelianPetri.Spectral.SpecLocusGlobal
