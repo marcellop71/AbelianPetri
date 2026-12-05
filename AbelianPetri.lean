@@ -258,3 +258,5 @@ import AbelianPetri.Spectral.RelH1Finite
 import AbelianPetri.Spectral.GaloisModelLocus
 import AbelianPetri.Spectral.FibreMatrix
 import AbelianPetri.Spectral.FibreLineOn
+import AbelianPetri.Spectral.EigenQuotient
+import AbelianPetri.Spectral.EigenQuotientChart
