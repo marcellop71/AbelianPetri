@@ -160,3 +160,4 @@ import AbelianPetri.KernelsEigen
 import AbelianPetri.PencilChiZero
 import AbelianPetri.KernelsPicZero
 import AbelianPetri.KernelsDet
+import AbelianPetri.KernelsSymmetry
