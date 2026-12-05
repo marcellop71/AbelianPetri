@@ -164,3 +164,4 @@ import AbelianPetri.KernelsSymmetry
 import AbelianPetri.PicZeroFamily
 import AbelianPetri.KernelsHigherRank
 import AbelianPetri.PencilFamily
+import AbelianPetri.PencilIncidence
