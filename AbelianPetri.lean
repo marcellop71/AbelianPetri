@@ -202,3 +202,6 @@ import AbelianPetri.Rigidity.AssemblyForms
 import AbelianPetri.Rigidity.AssemblyCount
 import AbelianPetri.Spectral.GenericOver
 import AbelianPetri.Spectral.PencilPointwise
+import AbelianPetri.Rigidity.SpreadAlgebra
+import AbelianPetri.Rigidity.SpreadCharts
+import AbelianPetri.Rigidity.FixedCurveCount
