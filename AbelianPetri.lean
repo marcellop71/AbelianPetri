@@ -274,3 +274,5 @@ import AbelianPetri.Spectral.Theta.Degree
 import AbelianPetri.Spectral.Theta.SectionsPoint
 import AbelianPetri.Spectral.Theta.Sections
 import AbelianPetri.Spectral.Theta.FiniteLength
+import AbelianPetri.Spectral.Theta.EigenPointsSupport
+import AbelianPetri.Spectral.Theta.EigenPoints
