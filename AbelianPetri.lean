@@ -196,3 +196,5 @@ import AbelianPetri.Rigidity.AssemblyCentre
 import AbelianPetri.Rigidity.AssemblyAction
 import AbelianPetri.Rigidity.AssemblyContract
 import AbelianPetri.Rigidity.AssemblyMain
+import AbelianPetri.Rigidity.ZeroCurves
+import AbelianPetri.Spectral.CyclicVector
