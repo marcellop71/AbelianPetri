@@ -270,3 +270,4 @@ import AbelianPetri.Spectral.EigenFibreClass
 import AbelianPetri.Spectral.Theta.RelativeCurve
 import AbelianPetri.Spectral.Theta.Translate
 import AbelianPetri.Spectral.Theta.GenericPoint
+import AbelianPetri.Spectral.Theta.Degree
