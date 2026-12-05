@@ -239,3 +239,6 @@ import AbelianPetri.Spectral.PencilEndFibre
 import AbelianPetri.Spectral.PencilEndRestrict
 import AbelianPetri.Spectral.PencilEndChart
 import AbelianPetri.Spectral.PencilEnd
+import AbelianPetri.Spectral.TwoChartSheaf
+import AbelianPetri.Spectral.TwoChartSheafSigma
+import AbelianPetri.Spectral.ProductSigma
