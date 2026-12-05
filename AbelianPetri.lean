@@ -249,3 +249,4 @@ import AbelianPetri.Spectral.SpectralLineLocal
 import AbelianPetri.Spectral.SpectralLine
 import AbelianPetri.Spectral.NotSquare
 import AbelianPetri.Spectral.NotSquareLM
+import AbelianPetri.Spectral.FibreLineOff
