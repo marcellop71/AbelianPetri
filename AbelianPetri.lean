@@ -252,3 +252,4 @@ import AbelianPetri.Spectral.NotSquareLM
 import AbelianPetri.Spectral.FibreLineOff
 import AbelianPetri.Spectral.TranslateSmooth
 import AbelianPetri.Spectral.ReducedCurveSection
+import AbelianPetri.Spectral.MatrixRoots
