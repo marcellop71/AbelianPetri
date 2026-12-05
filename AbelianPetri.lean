@@ -230,3 +230,6 @@ import AbelianPetri.Spectral.KInv.Assembly
 import AbelianPetri.Spectral.DoubleCoverScheme
 import AbelianPetri.Spectral.DoubleCoverSchemeCohomology
 import AbelianPetri.Spectral.GenericPoint
+import AbelianPetri.Spectral.KInv.Multiplication
+import AbelianPetri.Spectral.KInv.Integral
+import AbelianPetri.Spectral.KInv.Divisible
