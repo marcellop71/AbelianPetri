@@ -189,3 +189,10 @@ import AbelianPetri.Rigidity.TranscendenceChoice
 import AbelianPetri.Rigidity.FormsAction
 import AbelianPetri.Rigidity.FormsInversion
 import AbelianPetri.SplitThin
+import AbelianPetri.Rigidity.AssemblyField
+import AbelianPetri.Rigidity.DescentForms
+import AbelianPetri.Rigidity.AssemblyRigidity
+import AbelianPetri.Rigidity.AssemblyCentre
+import AbelianPetri.Rigidity.AssemblyAction
+import AbelianPetri.Rigidity.AssemblyContract
+import AbelianPetri.Rigidity.AssemblyMain
