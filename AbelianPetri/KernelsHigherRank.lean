@@ -39,6 +39,7 @@ dsum k (P ∘ castSucc) ⊞ P (last)`), with `dsumDesc k P u = (u₀, …, u_k) 
 
 ## Not proved here
 
+* (Since proved, in `KernelsLocallyFree.lean`: `sum_cls_eq_zero_kernel'`.)
 * That `ker ψ` is finite locally free for `h⁰(A) > 2` (an elementary modification of a locally
   free sheaf along the curve): `sum_cls_eq_zero_kernel` keeps it as a hypothesis, as
   `KernelsDet.nonempty_det_kernel_iso_unit` does.

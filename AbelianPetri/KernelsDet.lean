@@ -28,6 +28,7 @@ Proved (no hypothesis beyond the setting of `KernelsChiZero`):
 * (D3) `cls_eq_neg_of_kernel`, `cls_eq_neg_of_pencil`: for `h⁰(A) = 2`, a second class
   `P' ≠ P` of `Pic⁰` mapping nontrivially to the kernel has `[P'] = -[P]`.
 
+Since proved, in `KernelsLocallyFree.lean` (`nonempty_det_kernel_iso_unit'`); in this file:
 Not proved: (D1) for `h⁰(A) > 2` without the hypothesis that `K` is finite locally free (an
 elementary modification of a locally free sheaf along a Cartier divisor is locally free; the
 depth argument is not formalized here).
