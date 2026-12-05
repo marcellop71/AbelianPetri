@@ -10,6 +10,11 @@ import AbelianPetri.OpenPoints
 /-!
 # The rationality step: a second homomorphism gives a rational quotient
 
+**Later files.** Hypothesis (C) is removed in `HomLocus.lean` and hypothesis (G0) is proved in
+`DualCurveInfinite.lean`; `PencilDegreeGMinusOne.lean` states the result with (G′) alone. As
+written, (G′) also implies a small part of (G0) (a dual curve with a single class up to sign
+admits a degenerate datum), so it is the count of the note together with that.
+
 Part of the second proof for pencils in degree `g - 1` (`paper/degree-g-1.pdf`, Remark
 `rem:eigen` (3), Lemma `lem:gonal`). This file joins `IncidenceScheme` (the curve `Z₀`),
 `IncidenceDegree` (the degree of `ℂ(Z₀)` over `ℂ(l)` is at most the number of points of a general

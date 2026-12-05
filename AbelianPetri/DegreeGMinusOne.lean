@@ -10,6 +10,11 @@ import Mathlib.Analysis.Complex.Cardinality
 /-!
 # Pencils in degree `g - 1`: the capstone, conditional on the global steps
 
+**Later files.** Hypothesis (C) is removed in `HomLocus.lean` and hypothesis (G0) is proved in
+`DualCurveInfinite.lean`; `PencilDegreeGMinusOne.lean` states the result with (G′) alone. As
+written, (G′) also implies a small part of (G0) (a dual curve with a single class up to sign
+admits a degenerate datum), so it is the count of the note together with that.
+
 `PencilChiZero.petri_of_homIsOne_generic` gives the Petri property for pencils in **every**
 degree on the generic curve of `|L|` from `HomIsOneAt` (`hom(E_{C,A}, Q) = 1` for the
 base-point-free pencils `A` of degree `n = g - 1`) on the generic curve. This file proves
