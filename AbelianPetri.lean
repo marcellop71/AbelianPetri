@@ -278,3 +278,4 @@ import AbelianPetri.Spectral.Theta.EigenPointsSupport
 import AbelianPetri.Spectral.Theta.EigenPoints
 import AbelianPetri.Spectral.Theta.SectionsCurve
 import AbelianPetri.Spectral.Theta.Bound
+import AbelianPetri.Spectral.Theta.SecondCurve
