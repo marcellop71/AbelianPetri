@@ -188,3 +188,4 @@ import AbelianPetri.Rigidity.InvariantForms
 import AbelianPetri.Rigidity.TranscendenceChoice
 import AbelianPetri.Rigidity.FormsAction
 import AbelianPetri.Rigidity.FormsInversion
+import AbelianPetri.SplitThin
