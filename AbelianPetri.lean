@@ -198,3 +198,5 @@ import AbelianPetri.Rigidity.AssemblyContract
 import AbelianPetri.Rigidity.AssemblyMain
 import AbelianPetri.Rigidity.ZeroCurves
 import AbelianPetri.Spectral.CyclicVector
+import AbelianPetri.Rigidity.AssemblyForms
+import AbelianPetri.Rigidity.AssemblyCount
