@@ -154,7 +154,7 @@ Points to agree with:
     statement it proves at every point is false at d = g − 1. A working note,
     [paper/degree-g-1.pdf](../paper/degree-g-1.pdf), explains this, gives an argument for pencils
     (r = 1) in degree g − 1 and, since its §9, an argument for every r (it rests on a bound of Knutsen–Lelli-Chiesa–Mongardi and on the dimension of affine Springer fibres); none of it is formalized or checked
-    by a second reader, and r ≥ 2 is open in general.
+    by a second reader, so the case stays open until it is.
     What *is* in Lean about this degree is the reduction for pencils,
     `petri_pencils_all_degrees` (`PencilAllDegrees.lean`): the Petri property for pencils in
     every degree follows from the hypothesis `ClaimT` (the generic curve has no
