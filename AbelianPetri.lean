@@ -268,3 +268,4 @@ import AbelianPetri.Spectral.Theta.Numerics2
 import AbelianPetri.Spectral.OriginRigidity
 import AbelianPetri.Spectral.EigenFibreClass
 import AbelianPetri.Spectral.Theta.RelativeCurve
+import AbelianPetri.Spectral.Theta.Translate
