@@ -280,3 +280,5 @@ import AbelianPetri.Spectral.Theta.SectionsCurve
 import AbelianPetri.Spectral.Theta.Bound
 import AbelianPetri.Spectral.Theta.SecondCurve
 import AbelianPetri.Spectral.Theta.EigenPointsDual
+import AbelianPetri.Spectral.SpecLocus
+import AbelianPetri.Spectral.SpecLocusLine
