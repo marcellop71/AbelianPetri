@@ -222,3 +222,5 @@ import AbelianPetri.Spectral.GaloisData
 import AbelianPetri.Spectral.GaloisModel
 import AbelianPetri.Spectral.MumfordMatrixFull
 import AbelianPetri.Spectral.KInv.Stabiliser
+import AbelianPetri.Spectral.KInv.Pairing
+import AbelianPetri.Spectral.KInv.EigenDivisor
