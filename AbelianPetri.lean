@@ -242,3 +242,10 @@ import AbelianPetri.Spectral.PencilEnd
 import AbelianPetri.Spectral.TwoChartSheaf
 import AbelianPetri.Spectral.TwoChartSheafSigma
 import AbelianPetri.Spectral.ProductSigma
+import AbelianPetri.Spectral.SpectralLineBasic
+import AbelianPetri.Spectral.SpectralLineExt
+import AbelianPetri.Spectral.SpectralLineSub
+import AbelianPetri.Spectral.SpectralLineLocal
+import AbelianPetri.Spectral.SpectralLine
+import AbelianPetri.Spectral.NotSquare
+import AbelianPetri.Spectral.NotSquareLM
