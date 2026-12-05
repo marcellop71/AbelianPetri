@@ -539,8 +539,11 @@ This is (4) without Mukai's classification of semi-homogeneous bundles and witho
 which needed curves of class $H$ with $n$ double points. What it uses on $X$ besides the thesis
 is the vanishing of $H^i(P)$ for $P\in\Pic^0X$ nontrivial. The invariants of the kernels and
 the eigenvalue, the identification $\Hom(P,E)\cong H^0(C,B\otimes P^{-1})$ and step~1 are
-formalized (\texttt{KernelsChiZero}, \texttt{KernelsEigen}, \texttt{KernelsPicZero}); steps~2
-and~3 are not, for want of families over $\Pic^0X$ and of determinants of sheaves.
+formalized (\texttt{KernelsChiZero}, \texttt{KernelsEigen}, \texttt{KernelsPicZero}), and so
+is the pointwise content of step~3: every kernel of the pencil has trivial determinant, and a
+class $P$ inside it makes it an extension of $P^{-1}$ by $P$ (\texttt{KernelsDet}). Step~2,
+that $l$ is a regular function of degree $2$, is not formalized: it needs a family of line
+bundles over $\Pic^0X$.
 \end{rem}
 
 \begin{thm}[proved here, from the facts quoted]\label{thm:T2}
