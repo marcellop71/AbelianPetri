@@ -208,3 +208,5 @@ import AbelianPetri.Rigidity.FixedCurveCount
 import AbelianPetri.Spectral.AlternatingPairing
 import AbelianPetri.Spectral.Mobius
 import AbelianPetri.Spectral.ChiPowers
+import AbelianPetri.Spectral.SeesawReduced
+import AbelianPetri.Spectral.NoSections
