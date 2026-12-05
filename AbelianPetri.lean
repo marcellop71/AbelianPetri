@@ -170,3 +170,4 @@ import AbelianPetri.DegreeGMinusOne
 import AbelianPetri.PencilIncidenceDim
 import AbelianPetri.IncidenceCurve
 import AbelianPetri.KernelsLocallyFree
+import AbelianPetri.DegreeFibre
