@@ -262,3 +262,4 @@ import AbelianPetri.Spectral.EigenQuotient
 import AbelianPetri.Spectral.EigenQuotientChart
 import AbelianPetri.Spectral.Theta.Transform
 import AbelianPetri.Spectral.Theta.Numerics
+import AbelianPetri.Spectral.FibreMatrixLM
