@@ -152,8 +152,9 @@ Points to agree with:
 14. **Part 2 excludes d = g − 1,** written `d ≠ n` since g = n + 1, as in the thesis.
     The method stops there for a structural reason (χ(E) = 0: Bogomolov gives no descent), and the
     statement it proves at every point is false at d = g − 1. A working note,
-    [paper/degree-g-1.pdf](../paper/degree-g-1.pdf), explains this and reduces the case of pencils
-    to one open hypothesis; it is unverified.
+    [paper/degree-g-1.pdf](../paper/degree-g-1.pdf), explains this, gives an argument for pencils
+    (r = 1) in degree g − 1 and a partial result for r ≥ 2; none of it is formalized or checked
+    by a second reader, and r ≥ 2 is open in general.
 
 ## Curves known to be smooth by a proof
 
