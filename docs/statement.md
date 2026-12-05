@@ -158,7 +158,7 @@ Points to agree with:
     What *is* in Lean about this degree is the reduction for pencils,
     `petri_pencils_all_degrees` (`PencilAllDegrees.lean`): the Petri property for pencils in
     every degree follows from the hypothesis `ClaimT` (the generic curve has no
-    theta-characteristic with two sections), which is assumed there, not proved.
+    theta-characteristic with two sections), which is assumed there, not proved. A second conditional reduction, closer to the thesis, is `petri_of_homIsOne_generic` (`PencilChiZero.lean`): from hom(E, Q) = 1 on the generic curve and the Sard step in degree g − 1, both hypotheses; `KernelsChiZero.lean` and `KernelsEigen.lean` prove the first steps towards the former.
 
 ## Curves known to be smooth by a proof
 

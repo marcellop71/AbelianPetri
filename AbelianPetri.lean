@@ -156,3 +156,5 @@ import AbelianPetri.Petri.MainProof
 import AbelianPetri.Sanity
 import AbelianPetri.PencilAllDegrees
 import AbelianPetri.KernelsChiZero
+import AbelianPetri.KernelsEigen
+import AbelianPetri.PencilChiZero
