@@ -158,3 +158,4 @@ import AbelianPetri.PencilAllDegrees
 import AbelianPetri.KernelsChiZero
 import AbelianPetri.KernelsEigen
 import AbelianPetri.PencilChiZero
+import AbelianPetri.KernelsPicZero

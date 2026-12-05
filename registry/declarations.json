@@ -572,9 +572,9 @@
    "Complex",
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
-  "stmt": "5wLzaAmHmpRmbXCJBKDLKmj9BYiT8qFcc7zbwTQoiVtu",
+  "stmt": "AtwyHM5wiSFciPMS8a3zG6jeCmiEYtAJAHZ48xZr3AZv",
   "status": "open",
-  "ref": "3bJo2WzfoeRGRysHfVvAR5TYufaPMkc7q93HGikSRj4L",
+  "ref": "AtVWNt3AGRgXxDWcqoQWqRH6hkWGoedLNwdqqZaPFgNj",
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.ExistsBNStratumFamily X L n",
   "name": "AbelianPetri.OpenBNStratumFamily",
@@ -603,9 +603,9 @@
    "Complex",
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
-  "stmt": "EXJq8MjBFUZF3afhbkMdzT7xahkyocWTWkfwwVKuRGE2",
+  "stmt": "CyjiBFsqRQ8Nz2m3wEFwa995JDvoyvnaBLgjN8Gub282",
   "status": "proved",
-  "ref": "Fjvj3G7vUJ8CBcShE75E61TT5cTSPCusYA5Ny14sKQkq",
+  "ref": "GtUF6ruihZ9gPyUVNJHHHPuUR3ohzVdWYd65UHNPM1Zj",
   "proved_by": ["AbelianPetri.openBNStratumPoincare"],
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.ExistsBNStratumPoincare X L n",
@@ -1284,9 +1284,9 @@
    "Complex",
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
-  "stmt": "7fuDYV2oQJyZA885Aru7XBRx5qUnrVSzx4kbvDeMq2Zg",
+  "stmt": "RLFw7x1JSF4jxDhSgmh9M4DGKnLo6ZcBdToRLF1buBg",
   "status": "open",
-  "ref": "2xF5aHvca3LjHh7MijY1RPyABuhcCJ9YqGbcJnndDTjT",
+  "ref": "CjrNvtLZnGe6YUm9C2FXA3XjF1Q52tMJaFknpa87aNCp",
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.ExistsPiecesWithTangents X L n",
   "name": "AbelianPetri.OpenExistsPiecesWithTangents",
@@ -2255,9 +2255,9 @@
    "AlgebraicGeometry.Scheme.Modules",
    "AbelianPetri.Sard.ExistsPiecesUniversal",
    "Complex.instField"],
-  "stmt": "2uPyymwmFUsz5z1z8BGkVYExjBn4VJWpQcPS48uRBAC4",
+  "stmt": "87tSCezcXVxy9iKSQ2YpLePKjufxfwMKzN8MypgCcm57",
   "status": "open",
-  "ref": "Bc39aFLd8g7zvvTN2QjXGtTCDUevDzawkAsTCJqC89S8",
+  "ref": "CEx6szRArk6LJYLtmaC7ozyo95d2Y8JPrM11WCT6R1QG",
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.ExistsPiecesUniversal X L n",
   "name": "AbelianPetri.OpenPiecesUniversal",
@@ -2286,9 +2286,9 @@
    "Complex",
    "AlgebraicGeometry.Scheme.Modules",
    "Complex.instField"],
-  "stmt": "3c972KGpTE1VySg1g28ndac5TEEgih1hFStNPtKzGcQa",
+  "stmt": "HVR8P4Ehtm3YK6P6RSaMsKrEXsnT57GcVFC99dgTv8aE",
   "status": "open",
-  "ref": "9qnX8BojcXkJcJvycmeQwaufAzDa5C2Wg74RQef6DcoH",
+  "ref": "7v2NepEYxUWKVPXNdVkGfnT9kMqei6JHG8yszCGHKCXK",
   "pp_type":
   "AbelianPetri.OnEverySetting fun X x x_1 L x_2 n => AbelianPetri.Sard.ExistsPiecesWithTangentBounds X L n",
   "name": "AbelianPetri.OpenPiecesWithTangentBounds",
@@ -10155,10 +10155,10 @@
    "SubNegMonoid.toZSMul",
    "Set",
    "AddCommGrpCat.forget_reflects_isos"],
-  "stmt": "Ekm7zXQsro8Rd43yCSacWsbk9yfAU4gqNZgB7cdgSQWP",
+  "stmt": "9UCtPZwtHjeas5CsX9VfGmAL7MmjF48UFmWJcj4cthQL",
   "status_deps": ["AbelianPetri.Sard.TrivialH0"],
   "status": "proved",
-  "ref": "Ekm7zXQsro8Rd43yCSacWsbk9yfAU4gqNZgB7cdgSQWP",
+  "ref": "9UCtPZwtHjeas5CsX9VfGmAL7MmjF48UFmWJcj4cthQL",
   "pp_type":
   "AbelianPetri.Sard.TrivialH0 →\n  (∀ (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) [inst : CategoryTheory.GrpObj X]\n      [inst_1 : AlgebraicGeometry.IsAbelianVariety ℂ X],\n      topologicalKrullDim ↥X.left = 2 →\n        ∀ (L : X.left.Modules) [inst_2 : Stacks.Ample.IsInvertibleModule X.left L],\n          AlgebraicGeometry.Scheme.Modules.IsAmple X.left L →\n            ∀ (n : ℕ),\n              2 ≤ n →\n                Module.finrank ℂ ↑(AlgebraicGeometry.cohomologyOverField ℂ X.hom L 0) = n →\n                  (∀ (c : Stacks.Picard.ofScheme X.left),\n                      ∃ m, c - m • Stacks.SheafOfModules.picardClass X.left.presheaf ⋯ L ⋯ ∈ Faltings.picZero ℂ X) →\n                    AbelianPetri.SurfaceBackground62 X L n) →\n    AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_62",
@@ -10314,10 +10314,10 @@
    "SubNegMonoid.toZSMul",
    "Set",
    "AddCommGrpCat.forget_reflects_isos"],
-  "stmt": "41mJUzZcxDgRCLgHiomZHbBrpWFEFUHxdTdGArRhotEj",
+  "stmt": "3UssrGvwXSYXDC61BuXpJBxNhLjip8j6hYaQJhmLNmVS",
   "status_deps": ["AbelianPetri.Sard.TrivialH0"],
   "status": "proved",
-  "ref": "41mJUzZcxDgRCLgHiomZHbBrpWFEFUHxdTdGArRhotEj",
+  "ref": "3UssrGvwXSYXDC61BuXpJBxNhLjip8j6hYaQJhmLNmVS",
   "pp_type":
   "AbelianPetri.Sard.TrivialH0 →\n  (∀ (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) [inst : CategoryTheory.GrpObj X]\n      [inst_1 : AlgebraicGeometry.IsAbelianVariety ℂ X],\n      topologicalKrullDim ↥X.left = 2 →\n        ∀ (L : X.left.Modules) [inst_2 : Stacks.Ample.IsInvertibleModule X.left L],\n          AlgebraicGeometry.Scheme.Modules.IsAmple X.left L →\n            ∀ (n : ℕ),\n              2 ≤ n →\n                Module.finrank ℂ ↑(AlgebraicGeometry.cohomologyOverField ℂ X.hom L 0) = n →\n                  (∀ (c : Stacks.Picard.ofScheme X.left),\n                      ∃ m, c - m • Stacks.SheafOfModules.picardClass X.left.presheaf ⋯ L ⋯ ∈ Faltings.picZero ℂ X) →\n                    AbelianPetri.SurfaceBackground63 X L n) →\n    AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_63",
@@ -10496,10 +10496,10 @@
    "SubNegMonoid.toZSMul",
    "Set",
    "AddCommGrpCat.forget_reflects_isos"],
-  "stmt": "5KY4FbYFdk8orSLcMEa4BtAdsVCsMzgfkGbyQsCAShm8",
+  "stmt": "2J45j7Q1nydgo2GKN3s7JDZsuQp8ihYw4LsAcDnieVhh",
   "status_deps": ["AbelianPetri.Sard.TrivialH0"],
   "status": "proved",
-  "ref": "5KY4FbYFdk8orSLcMEa4BtAdsVCsMzgfkGbyQsCAShm8",
+  "ref": "2J45j7Q1nydgo2GKN3s7JDZsuQp8ihYw4LsAcDnieVhh",
   "pp_type":
   "AbelianPetri.Sard.TrivialH0 →\n  (∀ (X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)) [inst : CategoryTheory.GrpObj X]\n      [inst_1 : AlgebraicGeometry.IsAbelianVariety ℂ X],\n      topologicalKrullDim ↥X.left = 2 →\n        ∀ (L : X.left.Modules) [inst_2 : Stacks.Ample.IsInvertibleModule X.left L],\n          AlgebraicGeometry.Scheme.Modules.IsAmple X.left L →\n            ∀ (n : ℕ),\n              2 ≤ n →\n                Module.finrank ℂ ↑(AlgebraicGeometry.cohomologyOverField ℂ X.hom L 0) = n →\n                  (∀ (c : Stacks.Picard.ofScheme X.left),\n                      ∃ m, c - m • Stacks.SheafOfModules.picardClass X.left.presheaf ⋯ L ⋯ ∈ Faltings.picZero ℂ X) →\n                    AbelianPetri.CanSeq.TwistFamily X L ∧\n                      AbelianPetri.BasePointsClosed X L ∧\n                        AbelianPetri.BaseLengthBound X L n ∧\n                          AbelianPetri.KLTranslations X L n ∧\n                            AbelianPetri.Sard.LinearIsDirection X L n ∧\n                              AbelianPetri.Sard.ExistsPiecesWithTangents X L n ∧\n                                AbelianPetri.InfBN.Pareschi18Explicit X L n) →\n    AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_64",
@@ -10606,13 +10606,13 @@
    "AbelianPetri.MainTheorem",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "stmt": "D5FAhzFMgmMRJyezbxSDebHARDWQPe81feZLvvuZtKp3",
   "status_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "3wuyDvUweA8dwahDiHMpK4VaKahjkAhL13jQx7j2qsMy",
+  "ref": "D5FAhzFMgmMRJyezbxSDebHARDWQPe81feZLvvuZtKp3",
   "pp_type":
   "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_chiKernel",
@@ -10629,7 +10629,7 @@
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "stmt": "FvUc73ArKCmLaYWrqVtWTkMnFKQrATx7dPY7riJFqBhJ",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenKLChiKernelLe",
@@ -10638,7 +10638,7 @@
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "DuiL15WBzo1NiBRb9cBm1RPozkfA98hTy4QpiZ7rFfMv",
+  "ref": "FvUc73ArKCmLaYWrqVtWTkMnFKQrATx7dPY7riJFqBhJ",
   "pp_type":
   "AbelianPetri.OpenKLChiProduct →\n  AbelianPetri.OpenKLChiKernelLe →\n    AbelianPetri.Sard.EpsSequence →\n      AbelianPetri.OpenUniversalCurveBaseChange →\n        AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_chiProduct",
@@ -10713,7 +10713,7 @@
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
-  "stmt": "2tPN7ejcrgs68pTFgY7DmMTLWV49xMnhWh5riDMu3pFu",
+  "stmt": "G3MDvSuTyXTjPmjvhBhEyYU4Swk8osHQD8nUSbzrnr6k",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenPareschi18Explicit",
@@ -10724,7 +10724,7 @@
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
   "status": "conditional",
-  "ref": "2tPN7ejcrgs68pTFgY7DmMTLWV49xMnhWh5riDMu3pFu",
+  "ref": "G3MDvSuTyXTjPmjvhBhEyYU4Swk8osHQD8nUSbzrnr6k",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLOrderChiLower →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_closed",
@@ -10767,7 +10767,7 @@
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "stmt": "7VYMdf5UDNBD6XDuCvoRsmRPtaWHuwGB4o2taCdR318Y",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenCurveCut",
@@ -10778,7 +10778,7 @@
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "hX7MpWN8aXvSKiFiZjiLM4i7xgixtTUeP8xuqqGWfot",
+  "ref": "7VYMdf5UDNBD6XDuCvoRsmRPtaWHuwGB4o2taCdR318Y",
   "pp_type":
   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenCurveCut →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.Sard.EpsSequence →\n          AbelianPetri.OpenUniversalCurveBaseChange →\n            AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_curveCut",
@@ -10888,14 +10888,14 @@
    "AbelianPetri.Sard.GrauertDualNumbers",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "5Q9iFfGWNZbWZW53VoJ4HsErZm317aVF6S3jAbbDfMxN",
+  "stmt": "5t3Aw7UwQgBJqYEJam9mFHKjgx7dXoabXzKLYZYTuKhg",
   "status_deps":
   ["AbelianPetri.OpenBNStratumFamily",
    "AbelianPetri.Sard.GrauertDualNumbers",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "5Q9iFfGWNZbWZW53VoJ4HsErZm317aVF6S3jAbbDfMxN",
+  "ref": "5t3Aw7UwQgBJqYEJam9mFHKjgx7dXoabXzKLYZYTuKhg",
   "pp_type":
   "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.Sard.GrauertDualNumbers →\n    AbelianPetri.OpenBNStratumFamily → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_grauert",
@@ -10915,7 +10915,7 @@
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenPareschi18NormalSpan",
    "AbelianPetri.OpenTwistFamily"],
-  "stmt": "5HkrDyXdCe4Spfppwbsgiyri7J2pKpwJeMLA6YZiffke",
+  "stmt": "Gb7WeJTqxpNitippeQWY7fk3qAmnQEvRy2nTiJiiCMVn",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenLinearIsDirection",
@@ -10926,7 +10926,7 @@
    "AbelianPetri.OpenPareschi18NormalSpan",
    "AbelianPetri.OpenTwistFamily"],
   "status": "conditional",
-  "ref": "5HkrDyXdCe4Spfppwbsgiyri7J2pKpwJeMLA6YZiffke",
+  "ref": "Gb7WeJTqxpNitippeQWY7fk3qAmnQEvRy2nTiJiiCMVn",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLTranslations →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18NormalSpan → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_kl",
@@ -10970,7 +10970,7 @@
    "AbelianPetri.Sard.H0EpsUpperBound",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "2mxyuPSDHuAuAbD7BPi82wBz6HDi7vWmeV9J462NBmxw",
+  "stmt": "AvrcvAsPabBFFLAevbCqy2FJg9bdnEqNcgFtESEeZTnu",
   "status_deps":
   ["AbelianPetri.OpenZeroDimLength",
    "AbelianPetri.Sard.ZeroSchemeClosedFibre",
@@ -10984,7 +10984,7 @@
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "2mxyuPSDHuAuAbD7BPi82wBz6HDi7vWmeV9J462NBmxw",
+  "ref": "AvrcvAsPabBFFLAevbCqy2FJg9bdnEqNcgFtESEeZTnu",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenKoszulIdentity →\n    AbelianPetri.OpenZeroDimLength →\n      AbelianPetri.OpenLocalLengthOne →\n        AbelianPetri.OpenKLChiProduct →\n          AbelianPetri.OpenKLChiKernelLe →\n            AbelianPetri.Sard.ZeroSchemeClosedFibre →\n              AbelianPetri.Sard.SameZeroSchemeUnit →\n                AbelianPetri.Sard.H0EpsUpperBound →\n                  AbelianPetri.OpenPiecesWithTangentBounds → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_koszul",
@@ -11004,7 +11004,7 @@
    "AbelianPetri.OpenKLChiProduct",
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily"],
-  "stmt": "DJHHTUERQed8Wt4pF3HQrXdQqczHcfUGjj11zkXTz8Sn",
+  "stmt": "CdGRZEGqfiMtA1Z6WRrrFeQEwaaRiHikcqAwH8XawppG",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenPareschi18Explicit",
@@ -11015,7 +11015,7 @@
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily"],
   "status": "conditional",
-  "ref": "DJHHTUERQed8Wt4pF3HQrXdQqczHcfUGjj11zkXTz8Sn",
+  "ref": "CdGRZEGqfiMtA1Z6WRrrFeQEwaaRiHikcqAwH8XawppG",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBaseLengthBound →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_length",
@@ -11035,7 +11035,7 @@
    "AbelianPetri.OpenPareschi18NormalSpan",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
-  "stmt": "GaZnifGJ9bgkRo8EqGzHUSWc23YThhXBi1j6MMYwWrbM",
+  "stmt": "7pAozt1GbLmDVoSJxAJLqmH7sBtneGURhYWzbJqrNz5C",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenLinearIsDirection",
@@ -11046,7 +11046,7 @@
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
   "status": "conditional",
-  "ref": "GaZnifGJ9bgkRo8EqGzHUSWc23YThhXBi1j6MMYwWrbM",
+  "ref": "7pAozt1GbLmDVoSJxAJLqmH7sBtneGURhYWzbJqrNz5C",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLOrderChiLower →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18NormalSpan → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_normalSpan",
@@ -11065,7 +11065,7 @@
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
-  "stmt": "8kJ3yyoVKrWkzRyEynUe8MVuMuqn4Xrf9f4STxWznnYc",
+  "stmt": "Jp3KfCKGfPgDek3LXGPzqmQtcbGYFAYsuAYyd17Z2er",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenPareschi18Explicit",
@@ -11075,7 +11075,7 @@
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenKLOrderChiLower"],
   "status": "conditional",
-  "ref": "8kJ3yyoVKrWkzRyEynUe8MVuMuqn4Xrf9f4STxWznnYc",
+  "ref": "Jp3KfCKGfPgDek3LXGPzqmQtcbGYFAYsuAYyd17Z2er",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenBaseLengthBound →\n    AbelianPetri.OpenKLOrderChiLower →\n      AbelianPetri.OpenLinearIsDirection →\n        AbelianPetri.OpenExistsPiecesWithTangents →\n          AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18Explicit → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_orderChi",
@@ -11095,7 +11095,7 @@
    "AbelianPetri.OpenKLTranslations",
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenPareschi18NormalSpan"],
-  "stmt": "4V5yeh7kLty7WyhK2UVMWVkE3upEJNqzauwPbmErsH3P",
+  "stmt": "6LH1HpABrCJt2M48PbN6tzK3vWfXNyEk9bB6SPvYcBck",
   "status_deps":
   ["AbelianPetri.OpenBaseLengthBound",
    "AbelianPetri.OpenLinearIsDirection",
@@ -11106,7 +11106,7 @@
    "AbelianPetri.OpenExistsPiecesWithTangents",
    "AbelianPetri.OpenPareschi18NormalSpan"],
   "status": "conditional",
-  "ref": "4V5yeh7kLty7WyhK2UVMWVkE3upEJNqzauwPbmErsH3P",
+  "ref": "6LH1HpABrCJt2M48PbN6tzK3vWfXNyEk9bB6SPvYcBck",
   "pp_type":
   "AbelianPetri.OpenCokernelPairing →\n  AbelianPetri.OpenBasePointsClosed →\n    AbelianPetri.OpenBaseLengthBound →\n      AbelianPetri.OpenKLTranslations →\n        AbelianPetri.OpenLinearIsDirection →\n          AbelianPetri.OpenExistsPiecesWithTangents →\n            AbelianPetri.Sard.TrivialH0 → AbelianPetri.OpenPareschi18NormalSpan → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_pairing",
@@ -11248,13 +11248,13 @@
    "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.MainTheorem",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+  "stmt": "Gdct95bhDPaqZGj8LrERFhDwWZGQV1yfBuWU36BrKamL",
   "status_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "proved",
-  "ref": "36PAQTcafirzDtaufoNyyKy1GwBeSTvP68FDzkWGYJom",
+  "ref": "Gdct95bhDPaqZGj8LrERFhDwWZGQV1yfBuWU36BrKamL",
   "pp_type":
   "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_split",
@@ -11273,7 +11273,7 @@
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "stmt": "2ucZsgVgF8tDoHynvYbxfRxcmFs5FfbG7ieByigPirWf",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenKLChiKernelLe",
@@ -11283,7 +11283,7 @@
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "GdbWb6frPJguwSZZz78AptdousiVisQ7hLuTY7Uiy8j",
+  "ref": "2ucZsgVgF8tDoHynvYbxfRxcmFs5FfbG7ieByigPirWf",
   "pp_type":
   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenKLChiProduct →\n    AbelianPetri.OpenKLChiKernelLe →\n      AbelianPetri.Sard.EpsSequence →\n        AbelianPetri.OpenUniversalCurveBaseChange →\n          AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_stalk",
@@ -11298,13 +11298,13 @@
    "AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenKLStalkReduced",
    "AbelianPetri.MainTheorem"],
-  "stmt": "E5NmzfrEWZWWFaAEkYT9xzphhZfWh4rN4rXrx1Zb3qfo",
+  "stmt": "HhWLr76DChDDP2sarj7CJN8kpAbd8mjY7fUYR6YX2Dek",
   "status_deps":
   ["AbelianPetri.OpenPareschi18Vanishing",
    "AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenKLStalkReduced"],
   "status": "proved",
-  "ref": "E5NmzfrEWZWWFaAEkYT9xzphhZfWh4rN4rXrx1Zb3qfo",
+  "ref": "HhWLr76DChDDP2sarj7CJN8kpAbd8mjY7fUYR6YX2Dek",
   "pp_type":
   "AbelianPetri.OpenKLStalkReduced →\n  AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Vanishing → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_strata",
@@ -11346,7 +11346,7 @@
    "AbelianPetri.Sard.H0EpsUpperBound",
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "5FL9ume7nDrhPHfDzJUBe3RssZeFsvVZUQHRXij4n2Sr",
+  "stmt": "3Bv2czyfBtYydRtrMTAjTwD1qmRnXa6Rvmv1GfCYGbJo",
   "status_deps":
   ["AbelianPetri.Sard.ZeroSchemeClosedFibre",
    "AbelianPetri.OpenCurveCut",
@@ -11358,7 +11358,7 @@
    "AbelianPetri.OpenTwistFamily",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "5FL9ume7nDrhPHfDzJUBe3RssZeFsvVZUQHRXij4n2Sr",
+  "ref": "3Bv2czyfBtYydRtrMTAjTwD1qmRnXa6Rvmv1GfCYGbJo",
   "pp_type":
   "AbelianPetri.OpenTwistFamily →\n  AbelianPetri.OpenCurveCut →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.Sard.ZeroSchemeClosedFibre →\n          AbelianPetri.Sard.SameZeroSchemeUnit →\n            AbelianPetri.Sard.H0EpsUpperBound →\n              AbelianPetri.OpenPiecesWithTangentBounds → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_twist",
@@ -11373,14 +11373,14 @@
    "AbelianPetri.Sard.H0TwoTermComplex",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "ELQwzhMQV2wwW6gu9M2wgKGYiBwxtfvK7A6jbSUiUy4V",
+  "stmt": "9FjZngZ8aES3WjDmbgWp7wP7gykM4c662PqpSgYNFjhc",
   "status_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.Sard.H0TwoTermComplex",
    "AbelianPetri.OpenKLChiKernelLe",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "ELQwzhMQV2wwW6gu9M2wgKGYiBwxtfvK7A6jbSUiUy4V",
+  "ref": "9FjZngZ8aES3WjDmbgWp7wP7gykM4c662PqpSgYNFjhc",
   "pp_type":
   "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.Sard.H0TwoTermComplex →\n    AbelianPetri.OpenBNStratumPoincare → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_twoTerm",
@@ -11397,7 +11397,7 @@
    "AbelianPetri.OpenPiecesUniversal",
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "8AEYvMw33DbFeHfXN7TEQKcZWKMQJQ3jAtFThjZhPBKN",
+  "stmt": "EoPM3acWpBpynSc78UTtXQJv4NBZGSLKczEhiFwvwCTV",
   "status_deps":
   ["AbelianPetri.OpenUniversalCurveBaseChange",
    "AbelianPetri.OpenKLChiKernelLe",
@@ -11405,7 +11405,7 @@
    "AbelianPetri.Sard.EpsSequence",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "8AEYvMw33DbFeHfXN7TEQKcZWKMQJQ3jAtFThjZhPBKN",
+  "ref": "EoPM3acWpBpynSc78UTtXQJv4NBZGSLKczEhiFwvwCTV",
   "pp_type":
   "AbelianPetri.OpenKLChiKernelLe →\n  AbelianPetri.Sard.EpsSequence →\n    AbelianPetri.OpenUniversalCurveBaseChange →\n      AbelianPetri.OpenPiecesUniversal → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_univ",
@@ -11426,7 +11426,7 @@
    "AbelianPetri.Sard.H0EpsUpperBound",
    "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
    "AbelianPetri.OpenPareschi18Split"],
-  "stmt": "GyhmZA9RX3Ef3XFu9zbAz9GsM3oM8Lfu1PBgw5xfrd5z",
+  "stmt": "94xNoRSNHCd59EKatikYwd4Te1ezZUxzuwL4nAxTEzhN",
   "status_deps":
   ["AbelianPetri.Sard.ZeroSchemeClosedFibre",
    "AbelianPetri.OpenCurveCut",
@@ -11438,7 +11438,7 @@
    "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation",
    "AbelianPetri.OpenPareschi18Split"],
   "status": "conditional",
-  "ref": "GyhmZA9RX3Ef3XFu9zbAz9GsM3oM8Lfu1PBgw5xfrd5z",
+  "ref": "94xNoRSNHCd59EKatikYwd4Te1ezZUxzuwL4nAxTEzhN",
   "pp_type":
   "AbelianPetri.CanSeq.TwistFam.StalkTwistRelation →\n  AbelianPetri.OpenCurveCut →\n    AbelianPetri.OpenKLChiProduct →\n      AbelianPetri.OpenKLChiKernelLe →\n        AbelianPetri.Sard.ZeroSchemeClosedFibre →\n          AbelianPetri.Sard.SameZeroSchemeUnit →\n            AbelianPetri.Sard.H0EpsUpperBound →\n              AbelianPetri.OpenPiecesWithTangentBounds → AbelianPetri.OpenPareschi18Split → AbelianPetri.MainTheorem",
   "name": "AbelianPetri.mainTheorem_of_openPoints_zeroScheme",
@@ -11594,9 +11594,9 @@
  {"type_hash":
   "abc610b4fc9ddf3d264b79c3450ba73e86b2a8cded7d516349bbd5cd9861e55a",
   "type_deps": ["AbelianPetri.OpenBNStratumPoincare"],
-  "stmt": "AEj5HUtYDgnGcx1kC3c9kqM79w3RziZnYDwTE6sqSoPj",
+  "stmt": "9MHuBCfhPwwNf8eWbkqTeSnJjcGdsZJLgqpQQkqwJbP",
   "status": "proved",
-  "ref": "AEj5HUtYDgnGcx1kC3c9kqM79w3RziZnYDwTE6sqSoPj",
+  "ref": "9MHuBCfhPwwNf8eWbkqTeSnJjcGdsZJLgqpQQkqwJbP",
   "proves": ["AbelianPetri.OpenBNStratumPoincare"],
   "pp_type": "AbelianPetri.OpenBNStratumPoincare",
   "name": "AbelianPetri.openBNStratumPoincare",
@@ -11608,10 +11608,10 @@
   "type_deps":
   ["AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenPetriClosedOnStratum"],
-  "stmt": "7qdpgh6QNuPmWgnpXnXs8QcU9LsNh9ydkUdjaszKH8Wf",
+  "stmt": "5aMGpAixFdwEjfoCiU4NutAmAGr6XnqBfY9zvXKVydys",
   "status_deps": ["AbelianPetri.OpenPetriClosedOnStratum"],
   "status": "proved",
-  "ref": "7qdpgh6QNuPmWgnpXnXs8QcU9LsNh9ydkUdjaszKH8Wf",
+  "ref": "5aMGpAixFdwEjfoCiU4NutAmAGr6XnqBfY9zvXKVydys",
   "pp_type":
   "AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenBNStratumPoincare",
   "name": "AbelianPetri.openBNStratumPoincare_of_petri",
@@ -11625,12 +11625,12 @@
   ["AbelianPetri.OpenBPFOpenOnStratum",
    "AbelianPetri.OpenBNStratumPoincare",
    "AbelianPetri.OpenPetriClosedOnStratum"],
-  "stmt": "3MkigfUU6HJfh6ARNqm4HrEajPyV2gpQw9R1NJdR38iZ",
+  "stmt": "APcknS6ttFpXRTQMuPD9U62era5w41NQdwsQnCiWv4uu",
   "status_deps":
   ["AbelianPetri.OpenBPFOpenOnStratum",
    "AbelianPetri.OpenPetriClosedOnStratum"],
   "status": "proved",
-  "ref": "3MkigfUU6HJfh6ARNqm4HrEajPyV2gpQw9R1NJdR38iZ",
+  "ref": "APcknS6ttFpXRTQMuPD9U62era5w41NQdwsQnCiWv4uu",
   "pp_type":
   "AbelianPetri.OpenBPFOpenOnStratum → AbelianPetri.OpenPetriClosedOnStratum → AbelianPetri.OpenBNStratumPoincare",
   "name": "AbelianPetri.openBNStratumPoincare_of_split",
@@ -12308,9 +12308,9 @@
  {"type_hash":
   "721a48643573e96dc4457f7ea246b9caa298713bebf98e9a08eec1bcdd9c323d",
   "type_deps": ["AbelianPetri.OpenPicardAtlas"],
-  "stmt": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
+  "stmt": "B75gaiMyfw8t6W1V2DdrCqsKSU8DBU4H5azvUSLg3BuT",
   "status": "proved",
-  "ref": "6osKdUf3yZWQ16zyawFX5iUQfKE2ihZ6WwUC5ZMxwtJE",
+  "ref": "B75gaiMyfw8t6W1V2DdrCqsKSU8DBU4H5azvUSLg3BuT",
   "pp_type": "AbelianPetri.OpenPicardAtlas",
   "name": "AbelianPetri.openPicardAtlas",
   "module": "AbelianPetri.BNStrata",
@@ -16897,9 +16897,9 @@
    "Complex",
    "CategoryTheory.Over.hom",
    "AlgebraicGeometry.Scheme.Modules"],
-  "stmt": "HiESWVqjYzeMi7s1T6pskpzcHQRSEaTRwe4CfdvnkedX",
+  "stmt": "4ieaDiayKsRnHVgCtgobKD2fnswm4zUADFJXZNJ3Luze",
   "status": "proved",
-  "ref": "HiESWVqjYzeMi7s1T6pskpzcHQRSEaTRwe4CfdvnkedX",
+  "ref": "4ieaDiayKsRnHVgCtgobKD2fnswm4zUADFJXZNJ3Luze",
   "pp_type":
   "∀ {X : CategoryTheory.Over (AlgebraicGeometry.Spec ↧ℂ)} {L : X.left.Modules} {n : ℕ}\n  [AlgebraicGeometry.IsIntegral X.left] [AlgebraicGeometry.IsProper X.hom],\n  AbelianPetri.Sard.LinearIsDirection X L n →\n    AbelianPetri.Sard.ExistsPiecesWithTangents X L n → AbelianPetri.Sard.ExistsBNPieces X L n",
   "name": "AbelianPetri.Sard.existsBNPieces_of",
