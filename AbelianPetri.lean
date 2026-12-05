@@ -253,3 +253,5 @@ import AbelianPetri.Spectral.FibreLineOff
 import AbelianPetri.Spectral.TranslateSmooth
 import AbelianPetri.Spectral.ReducedCurveSection
 import AbelianPetri.Spectral.MatrixRoots
+import AbelianPetri.Spectral.FiniteSupportCount
+import AbelianPetri.Spectral.RelH1Finite
