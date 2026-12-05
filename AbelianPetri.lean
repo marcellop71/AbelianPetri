@@ -233,3 +233,9 @@ import AbelianPetri.Spectral.GenericPoint
 import AbelianPetri.Spectral.KInv.Multiplication
 import AbelianPetri.Spectral.KInv.Integral
 import AbelianPetri.Spectral.KInv.Divisible
+import AbelianPetri.Spectral.PencilEndAlgebra
+import AbelianPetri.Spectral.PencilEndSections
+import AbelianPetri.Spectral.PencilEndFibre
+import AbelianPetri.Spectral.PencilEndRestrict
+import AbelianPetri.Spectral.PencilEndChart
+import AbelianPetri.Spectral.PencilEnd
