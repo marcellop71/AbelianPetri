@@ -224,3 +224,5 @@ import AbelianPetri.Spectral.MumfordMatrixFull
 import AbelianPetri.Spectral.KInv.Stabiliser
 import AbelianPetri.Spectral.KInv.Pairing
 import AbelianPetri.Spectral.KInv.EigenDivisor
+import AbelianPetri.Spectral.LineKernel
+import AbelianPetri.Spectral.FibreLine
