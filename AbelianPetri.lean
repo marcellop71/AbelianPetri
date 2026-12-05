@@ -205,3 +205,4 @@ import AbelianPetri.Spectral.PencilPointwise
 import AbelianPetri.Rigidity.SpreadAlgebra
 import AbelianPetri.Rigidity.SpreadCharts
 import AbelianPetri.Rigidity.FixedCurveCount
+import AbelianPetri.Spectral.AlternatingPairing
