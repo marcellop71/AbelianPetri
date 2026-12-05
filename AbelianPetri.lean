@@ -212,3 +212,6 @@ import AbelianPetri.Spectral.SeesawReduced
 import AbelianPetri.Spectral.NoSections
 import AbelianPetri.Spectral.TranslateUnique
 import AbelianPetri.Spectral.MumfordMatrix
+import AbelianPetri.Spectral.PicAffineLine
+import AbelianPetri.Spectral.LineCharts
+import AbelianPetri.Spectral.DoubleCover
