@@ -22,6 +22,9 @@ The core (`core`) is stated for an abstract subfield `E ⊇ k₁` closed under s
 
 ## What is NOT proved
 
+The general statement, with none of the restrictions below, is
+`exists_conj_coeff_isAlgebraic` in `MumfordMatrixFull.lean`; what follows describes this file only.
+
 The theorem of the brief (`∃ g y, ...` from `¬ IsSquare f`, `deg f ≤ 2m`, `deg ≤ m` only):
 the strata `U` with repeated roots, `U` and `f` with a common root, and `deg U < m`
 (a root of `U` at `∞`) are open here.  Also the existence of `g` with `U(l₀) = W(l₀) = 0`

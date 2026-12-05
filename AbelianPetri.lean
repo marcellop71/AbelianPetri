@@ -221,3 +221,4 @@ import AbelianPetri.Spectral.PencilChart
 import AbelianPetri.Spectral.GaloisData
 import AbelianPetri.Spectral.GaloisModel
 import AbelianPetri.Spectral.MumfordMatrixFull
+import AbelianPetri.Spectral.KInv.Stabiliser
