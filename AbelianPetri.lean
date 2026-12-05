@@ -162,3 +162,4 @@ import AbelianPetri.KernelsPicZero
 import AbelianPetri.KernelsDet
 import AbelianPetri.KernelsSymmetry
 import AbelianPetri.PicZeroFamily
+import AbelianPetri.KernelsHigherRank
