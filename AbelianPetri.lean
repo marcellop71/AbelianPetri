@@ -282,3 +282,4 @@ import AbelianPetri.Spectral.Theta.SecondCurve
 import AbelianPetri.Spectral.Theta.EigenPointsDual
 import AbelianPetri.Spectral.SpecLocus
 import AbelianPetri.Spectral.SpecLocusLine
+import AbelianPetri.Spectral.Theta.A2Finite
