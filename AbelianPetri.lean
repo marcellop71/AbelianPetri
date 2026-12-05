@@ -255,3 +255,4 @@ import AbelianPetri.Spectral.ReducedCurveSection
 import AbelianPetri.Spectral.MatrixRoots
 import AbelianPetri.Spectral.FiniteSupportCount
 import AbelianPetri.Spectral.RelH1Finite
+import AbelianPetri.Spectral.GaloisModelLocus
