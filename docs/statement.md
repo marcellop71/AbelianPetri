@@ -155,6 +155,10 @@ Points to agree with:
     [paper/degree-g-1.pdf](../paper/degree-g-1.pdf), explains this, gives an argument for pencils
     (r = 1) in degree g − 1 and a partial result for r ≥ 2; none of it is formalized or checked
     by a second reader, and r ≥ 2 is open in general.
+    What *is* in Lean about this degree is the reduction for pencils,
+    `petri_pencils_all_degrees` (`PencilAllDegrees.lean`): the Petri property for pencils in
+    every degree follows from the hypothesis `ClaimT` (the generic curve has no
+    theta-characteristic with two sections), which is assumed there, not proved.
 
 ## Curves known to be smooth by a proof
 
