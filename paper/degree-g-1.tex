@@ -69,13 +69,13 @@ literature.
   $E\to Q$ forces the dual curve to be symmetric with rational quotient, and such curves are
   countable because a Kummer surface is not uniruled.
 \item For $r\ge2$ (\S\ref{sec:hrk}): the same kernels give the dual curve a $g^1_k$, $k\le r+1$,
-  with fibres summing to zero; a bound of Knutsen--Lelli-Chiesa--Mongardi on such curves and the
-  blow-up description of sheaves with many generators at a point show that, on the generic
-  $C$, the Petri map is injective at every $A$ of degree $g-1$ where the dual curve has
-  multiplicity exactly $h^0(A)$ at the origin (Corollary~\ref{cor:hrk}); this also gives a
-  third proof for pencils. The remaining $A$ would follow from a codimension bound on planar
-  curve singularities (Conjecture~U, Remark~\ref{rem:hrkopen}). An earlier, pointwise result
-  under a numerical condition is in \S\ref{sec:tame}.
+  with fibres summing to zero; a bound of Knutsen--Lelli-Chiesa--Mongardi on such curves, and a
+  codimension bound for sheaves with many generators at a point of a planar curve
+  (Lemma~\ref{lem:U}, from the dimension of affine Springer fibres), show that on the generic
+  $C$ the Petri map is injective at every $A$ of degree $g-1$, in every rank
+  (Corollary~\ref{cor:hrk}); this also gives a third proof for pencils. Like the rest of the
+  note it has had no outside check. An earlier, pointwise result under a numerical condition
+  is in \S\ref{sec:tame}.
 \item A complement, not used in the proof: the general symmetric curve on the dual surface is
   smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
@@ -748,10 +748,50 @@ compactified Jacobian of $D'$, which is locally planar, hence irreducible of dim
 $p_a(D')$ \cite{AIK}.
 \end{proof}
 
+\begin{lem}[proved here, from the dimension of affine Springer fibres]\label{lem:U}
+Let $D$ be an integral projective curve on a smooth surface, $p\in D$ a point of multiplicity
+$m$, and $2\le s\le m$. The rank-one torsion-free sheaves on $D$ whose fibre at $p$ has
+dimension $\ge s$ form a closed subset of codimension $\ge s(s-1)/2$ in the compactified
+Jacobian.
+\end{lem}
+\begin{proof}
+Let $R=\widehat{\cO}_{D,p}=\mathbb{C}[[x,y]]/(f)$ with $x$ transversal, so that
+$R/xR=\mathbb{C}[y]/(y^m)$, and let $\delta=\delta(R)$. A rank-one torsion-free $R$-module $M$
+is free of rank $m$ over $\mathbb{C}[[x]]$, and $y$ acts on it with characteristic polynomial
+$f$: such modules, inside the total ring of fractions, are the points of the affine Springer
+fibre $X_\gamma$ of the companion matrix $\gamma$ of $f$ in the affine Grassmannian of $GL_m$
+($\gamma$ is regular semisimple because $f$ is reduced). On $V=M/xM$ the element $y$ acts as a
+nilpotent $N_M$, and $\mathfrak{m}M=xM+yM$, so the number of generators of $M$ is
+$\dim\ker N_M$, the number of Jordan blocks of $N_M$. Let $Y_\gamma$ be the affine Springer
+fibre in the affine flag variety: chains $M=M_0\supset M_1\supset\dots\supset M_m=xM$ of
+$R$-modules with one-dimensional steps. The fibre of $Y_\gamma\to X_\gamma$ over $M$ is the
+variety of full flags of $V$ stable under $N_M$, the Springer fibre of $N_M$, of dimension
+$n(\lambda)=\sum_i\binom{\lambda'_i}{2}$ for $N_M$ of Jordan type $\lambda$ ($\lambda'$ the
+conjugate partition). So the set $S_\lambda\subset X_\gamma$ of modules of type $\lambda$ has
+$\dim S_\lambda+n(\lambda)\le\dim Y_\gamma$. Now $\dim Y_\gamma=\delta$: this is the dimension
+formula of Kazhdan--Lusztig and Bezrukavnikov \cite{KL,Be}, $\dim Y_\gamma=\frac12(\mathrm{ord}_x
+\mathrm{disc}_y f-m+b)$ with $b$ the number of branches, together with
+$\mathrm{ord}_x\mathrm{disc}_yf=\mu+m-1$ (Teissier) and $\mu=2\delta-b+1$ (Milnor). A type with
+at least $s$ blocks has $\lambda'_1\ge s$, so $n(\lambda)\ge s(s-1)/2$, and the modules with
+$\ge s$ generators form a set of dimension $\le\delta-s(s-1)/2$ in $X_\gamma$.
+
+To globalize, let $\nu\colon\widetilde D\to D$ be the normalization at $p$ only, of arithmetic
+genus $p_a(D)-\delta$. A sheaf $F$ on $D$ determines $F'=\cO_{\widetilde D}F$ modulo torsion,
+a rank-one torsion-free sheaf on $\widetilde D$ locally free over $p$, and the submodule
+$F_p\subset F'_p$, which contains the conductor times $F'_p$ and generates $F'_p$; conversely
+$(F',F_p)$ determines $F$. For each colength the submodules form a family isomorphic to a piece
+of $X_\gamma$, so the sheaves with $\ge s$ generators at $p$ form a set of dimension at most
+$p_a(D)-\delta+\delta-s(s-1)/2$.
+\end{proof}
+
+For $s=m$ the bound is the equality of Lemma~\ref{lem:ulrich} ($N_M=0$ means $yM\subset xM$).
+It is also attained for $s=2$ at an ordinary triple point and for $s=m-1$ on $y^m=x^{m+1}$.
+I did not find the statement in the literature; the proof was not checked by anyone else, and
+I quote \cite{KL,Be} through the account in \cite{Yun}.
+
 \begin{thm}[proved here, from the facts quoted]\label{thm:hrk}
-Let $r\ge1$. The pairs $(C,A)$ with $\deg A=g-1$, $h^0(A)=r+1$, $\hom(E_{C,A},Q)\ge2$ and
-$\mult_0D_A=r+1$ (that is, $\delta_A\not\equiv0$) do not dominate the family of curves. For
-$r=1$ the multiplicity condition is not needed.
+Let $r\ge1$. The pairs $(C,A)$ with $\deg A=g-1$, $h^0(A)=r+1$ and $\hom(E_{C,A},Q)\ge2$ do
+not dominate the family of curves.
 \end{thm}
 \begin{proof}
 By Lemma~\ref{lem:gonal}, $D_B$ belongs to the family $\mathcal{D}_k$ of integral curves of
@@ -762,37 +802,37 @@ translates of these curves has dimension $\dim\mathcal{D}_k+2$. By \cite[Thm.~5.
 which needs only that $\widehat H$ is not a sum of non-trivial effective classes (true as
 $\NS(\hX)=\mathbb{Z}\widehat H$), $\dim\mathcal{D}_k+\dim G^1_k\le 2k-4\le 2r-2$. For a fixed
 $D$, the pairs with $D_B=D$ are sheaves $\hQ$ on $D$ (Prop.~\ref{prop:fm}) whose fibre at $0$
-has dimension $h^0(B)=r+1=\mult_0D$; by Lemma~\ref{lem:ulrich} they form a set of dimension
-$g-r(r+1)/2$. So the pairs in question form a set of dimension at most
+has dimension $h^0(B)=r+1\le\mult_0D$; by Lemma~\ref{lem:U} they form a set of dimension at
+most $g-r(r+1)/2$ (Lemma~\ref{lem:ulrich} suffices when $\mult_0D=r+1$, that is when
+$\delta_A\not\equiv0$). So the pairs in question form a set of dimension at most
 \[
 2r-2+g-\tfrac{r(r+1)}{2}=g-\tfrac{(r-1)(r-2)+2}{2}<g ,
 \]
 while the family of curves has dimension $g$. As in Theorem~\ref{thm:T2}, the locus is constructible, so a countable union of such
-bounds puts it in a proper closed subset. For $r=1$, $2k-4=0$, and the sheaves on $D$
-not locally free at $0$ have codimension $\ge1$ whatever the multiplicity, because the
-compactified Jacobian is irreducible \cite{AIK}.
+bounds puts it in a proper closed subset. For $r=1$ neither lemma is needed: $2k-4=0$, and the
+sheaves on $D$ not locally free at $0$ have codimension $\ge1$ because the compactified
+Jacobian is irreducible \cite{AIK}.
 \end{proof}
 
 \begin{cor}\label{cor:hrk}
-On the generic curve of class $H$, the Petri map is injective at every $A$ of degree $g-1$
-with $\delta_A\not\equiv0$, in every rank; for pencils at every $A$.
+On the generic curve of class $H$, the Petri map is injective at every $A$ of degree $g-1$,
+in every rank. Together with the thesis, which treats $d\ne g-1$, this covers every degree.
 \end{cor}
 \begin{proof}
 By Theorem~\ref{thm:hrk} the generic curve carries no such $A$ with $\hom(E,Q)\ge2$, and
 $\hom(E,Q)=1$ gives injectivity (thesis, \S3, which does not use $d\ne g-1$).
 \end{proof}
 
-\begin{rem}[what is left in higher rank]\label{rem:hrkopen}
-The same count works when $\mult_0D_A=m>r+1$ provided the sheaves with $r+1$ generators at a
-point of multiplicity $m$ have codimension $>2r-2$ in the compactified Jacobian. Lemma~
-\ref{lem:ulrich} gives $r(r+1)/2$ for $m=r+1$; for $m>r+1$ I have no bound. (The analogy with
-ideals of the plane is no guide: there the ideals needing $s+1$ generators have codimension
-only about $s$ in the punctual Hilbert scheme, so the bound, if true, must use that the
-modules live on a curve.) This, \emph{Conjecture~U}, is the only gap left for
-$r\ge2$ by this route; it is a statement about planar curve singularities alone. The pencil
-case gets a third proof here, in which \cite[Thm.~5.3]{KLM} replaces the countability of
-rational curves on a Kummer surface. Compared with Theorem~\ref{thm:tame}, this needs no bound
-on $n$ and no condition on the roots of $\delta_A$, but it says nothing about a given curve.
+\begin{rem}[what the higher-rank argument rests on]\label{rem:hrkopen}
+Three inputs from outside: \cite[Thm.~5.3]{KLM}; the irreducibility of compactified Jacobians
+\cite{AIK}; the dimension of affine Springer fibres \cite{KL,Be}, used in Lemma~\ref{lem:U}.
+When $\delta_A\not\equiv0$ the third is replaced by Lemma~\ref{lem:ulrich}. The ideals of the
+plane are no guide for Lemma~\ref{lem:U}: there the ideals needing $s$ generators have
+codimension only about $s$ in the punctual Hilbert scheme; on a curve the bound is quadratic
+because a module with $s$ generators carries a whole Springer fibre of flags. The pencil case
+gets a third proof here, in which \cite[Thm.~5.3]{KLM} replaces the countability of rational
+curves on a Kummer surface. Compared with Theorem~\ref{thm:tame}, this needs no bound on $n$
+and no condition on the roots of $\delta_A$, but it says nothing about a given curve.
 \end{rem}
 
 \section{What is open}\label{sec:open}
@@ -808,13 +848,13 @@ on $n$ and no condition on the roots of $\delta_A$, but it says nothing about a 
   treatment of $\chi=0$ in the literature (\cite{BL}, \cite{KLM}, \cite{Yo} all assume
   $\chi\neq0$ or do not reach it). The identification $Y(\tau)=\partial W$ of
   Remark~\ref{rem:wronskian} is not used.
-\item \textbf{$r\ge2$, $d=g-1$: the points with $\delta_A\equiv0$.} By Corollary~\ref{cor:hrk}
-  the Petri map can fail on the generic curve only at $A$ with $\mult_0D_A>h^0(A)$, and
-  Conjecture~U of Remark~\ref{rem:hrkopen} (a codimension bound for sheaves with many
-  generators at a point of a planar curve) would exclude these too. Before \S\ref{sec:hrk}
-  the open set was larger (repeated roots of $\delta_A$, and $r=2$, $n=8$).
-  The arguments of \S\S\ref{sec:kernels}--\ref{sec:hrk} use the eigenvalue as a regular
-  function and \cite[Thm.~5.3]{KLM}; both want a reader.
+\item \textbf{$r\ge2$, $d=g-1$ has no gap left on paper, and no reader.}
+  Corollary~\ref{cor:hrk} rests on the eigenvalue as a regular function
+  (Lemma~\ref{lem:gonal}), on \cite[Thm.~5.3]{KLM}, and on Lemma~\ref{lem:U}, which is new
+  here and quotes the dimension formula for affine Springer fibres at second hand. Each of
+  the three wants a reader; I would start with Lemma~\ref{lem:U} and with the claim in
+  Theorem~\ref{thm:hrk} that the pairs with a given dual curve are sheaves on it with $r+1$
+  generators at the origin.
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
@@ -838,6 +878,12 @@ on $n$ and no condition on the roots of $\delta_A$, but it says nothing about a 
 \bibitem[AIK]{AIK} A.~Altman, A.~Iarrobino, S.~Kleiman, \emph{Irreducibility of the
   compactified Jacobian}, in: Real and complex singularities (Oslo 1976), Sijthoff \&
   Noordhoff, 1977, 1--12.
+\bibitem[KL]{KL} D.~Kazhdan, G.~Lusztig, \emph{Fixed point varieties on affine flag
+  manifolds}, Israel J.\ Math.\ 62 (1988), 129--168.
+\bibitem[Be]{Be} R.~Bezrukavnikov, \emph{The dimension of the fixed point set on affine flag
+  manifolds}, Math.\ Res.\ Lett.\ 3 (1996), 185--189.
+\bibitem[Yun]{Yun} Z.~Yun, \emph{Lectures on Springer theories and orbital integrals},
+  \href{https://arxiv.org/abs/1602.01451}{arXiv:1602.01451}.
 \bibitem[KLM]{KLM} A.~L.~Knutsen, M.~Lelli-Chiesa, G.~Mongardi, \emph{Severi varieties and
   Brill--Noether theory of curves on abelian surfaces}, J.\ reine angew.\ Math.\ 749 (2019),
   161--200, \href{https://arxiv.org/abs/1503.04465}{arXiv:1503.04465}.
