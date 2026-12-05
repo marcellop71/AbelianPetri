@@ -527,23 +527,27 @@ $\hom(P,E)=h^0(B\otimes P^{-1})=1$, this defines a regular function $l\colon\Gam
   So $P_1\oplus P_2\hookrightarrow K$, with cokernel of rank $0$ and $c_1\cdot H=0$, hence
   supported in dimension $0$ and of length $\chi(K)-\chi(P_1\oplus P_2)=0$: $K\cong P_1\oplus
   P_2$, and a third class cannot occur.
-\item So the fibres of $l$ have at most two points, and $l$ is not constant ($K_{l_0}$ would hold
-  infinitely many classes; $\varphi-l_0q\ne0$). It extends to $\widetilde{D_B}\to\mathbb{P}^1$
-  of degree $1$ or $2$, and degree $1$ would make $D_B$ rational. So the general fibre is
-  $\{P,P'\}$ and $K_l\cong P\oplus P'$.
-\item $\det K_l$ is the same for all $l\in\mathbb{P}^1$ (a map $\mathbb{P}^1\to\Pic^0X$ is
-  constant), and at $l=\infty$ the kernel is $V\otimes\cO_X$. So $P'=P^{-1}$: $D_B$ is symmetric,
-  and $\iota$ is the covering involution of $l$, so $D_B/\iota$ is rational.
+\item \emph{Each kernel holding $P$ is $P\oplus P^{-1}$.} $\det K_l$ is trivial (both $K_l$ and
+  $V\otimes\cO_X$ are elementary modifications of $E$ along $C$ with the same quotient
+  degree), so a class $P\subset K_l$ makes $K_l$ an extension of $P^{-1}$ by $P$ (the quotient is
+  torsion-free of rank one, degree $0$ and $\chi=0$). If $P^2\ne\cO$ the extension splits,
+  because $\Ext^1(P^{-1},P)=H^1(P^2)=0$. So $P^{-1}\subset K_l\subset E$ and $l(P^{-1})=l(P)$:
+  away from the $16$ points of order two, $\Gamma'$ is symmetric, hence so is $D_B$.
+\item \emph{The quotient is rational.} By step~1 and the previous step, $l(P)=l(P')$ only if
+  $P'=P^{\pm1}$, and $l$ is not constant ($K_{l_0}$ would hold infinitely many classes). So $l$
+  induces an injective non-constant rational function on $D_B/\iota$; in characteristic $0$
+  it is birational onto $\mathbb{P}^1$.
 \end{enumerate}
-This is (4) without Mukai's classification of semi-homogeneous bundles and without part (2),
-which needed curves of class $H$ with $n$ double points. What it uses on $X$ besides the thesis
-is the vanishing of $H^i(P)$ for $P\in\Pic^0X$ nontrivial. The invariants of the kernels and
-the eigenvalue, the identification $\Hom(P,E)\cong H^0(C,B\otimes P^{-1})$ and step~1 are
-formalized (\texttt{KernelsChiZero}, \texttt{KernelsEigen}, \texttt{KernelsPicZero}), and so
-is the pointwise content of step~3: every kernel of the pencil has trivial determinant, and a
-class $P$ inside it makes it an extension of $P^{-1}$ by $P$ (\texttt{KernelsDet}). Step~2,
-that $l$ is a regular function of degree $2$, is not formalized: it needs a family of line
-bundles over $\Pic^0X$.
+No degree count is needed for the symmetry, which is pointwise. This is (4) without Mukai's
+classification of semi-homogeneous bundles and without part (2), which needed curves of class
+$H$ with $n$ double points. What it uses on $X$ besides the thesis is the vanishing of $H^i(P)$
+for $P\in\Pic^0X$ nontrivial and determinants of elementary modifications.
+
+Formalized: the invariants of the kernels, the eigenvalue, $\Hom(P,E)\cong
+H^0(C,B\otimes P^{-1})$, step~1 (\texttt{KernelsChiZero}, \texttt{KernelsEigen},
+\texttt{KernelsPicZero}), and in step~2 the determinant and the extension
+(\texttt{KernelsDet}); the splitting is in progress. Not formalized: that $l$ is a regular
+function on $D_B$, used in step~3, which needs a family of line bundles over $\Pic^0X$.
 \end{rem}
 
 \begin{thm}[proved here, from the facts quoted]\label{thm:T2}
