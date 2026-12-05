@@ -206,3 +206,5 @@ import AbelianPetri.Rigidity.SpreadAlgebra
 import AbelianPetri.Rigidity.SpreadCharts
 import AbelianPetri.Rigidity.FixedCurveCount
 import AbelianPetri.Spectral.AlternatingPairing
+import AbelianPetri.Spectral.Mobius
+import AbelianPetri.Spectral.ChiPowers
