@@ -200,3 +200,5 @@ import AbelianPetri.Rigidity.ZeroCurves
 import AbelianPetri.Spectral.CyclicVector
 import AbelianPetri.Rigidity.AssemblyForms
 import AbelianPetri.Rigidity.AssemblyCount
+import AbelianPetri.Spectral.GenericOver
+import AbelianPetri.Spectral.PencilPointwise
