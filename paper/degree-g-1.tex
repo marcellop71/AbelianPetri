@@ -68,10 +68,14 @@ literature.
 \item A second, independent proof for pencils (\S\ref{sec:kernels}): a second homomorphism
   $E\to Q$ forces the dual curve to be symmetric with rational quotient, and such curves are
   countable because a Kummer surface is not uniruled.
-\item For $r\ge2$ a partial result (\S\ref{sec:tame}): if $2n\ge(r+2)^2+1$, on the generic
-  $C$ the Petri map is injective at every $A$ of degree $g-1$ at which the tangent cone of
-  the theta divisor, restricted to $H^1(\cO_X)$, has distinct roots. The remaining $A$ (a repeated root, or the
-  restriction vanishing) are not settled.
+\item For $r\ge2$ (\S\ref{sec:hrk}): the same kernels give the dual curve a $g^1_k$, $k\le r+1$,
+  with fibres summing to zero; a bound of Knutsen--Lelli-Chiesa--Mongardi on such curves and the
+  blow-up description of sheaves with many generators at a point show that, on the generic
+  $C$, the Petri map is injective at every $A$ of degree $g-1$ where the dual curve has
+  multiplicity exactly $h^0(A)$ at the origin (Corollary~\ref{cor:hrk}); this also gives a
+  third proof for pencils. The remaining $A$ would follow from a codimension bound on planar
+  curve singularities (Conjecture~U, Remark~\ref{rem:hrkopen}). An earlier, pointwise result
+  under a numerical condition is in \S\ref{sec:tame}.
 \item A complement, not used in the proof: the general symmetric curve on the dual surface is
   smooth at every half-period (\S\ref{sec:kummer}, proved here).
 \end{enumerate}
@@ -667,6 +671,120 @@ $r\ge3$, and for $r=2$ except $n=8$ ($g=9$, $\rho=0$), where $\pi^*D-4\mathcal{E
 self-intersection $0$. It fails, as it must, in the example of Prop.~\ref{prop:false}
 ($n=4$, $m=3$).
 
+\section{Higher rank by kernels}\label{sec:hrk}
+
+The argument of \S\ref{sec:kernels}, in the form of Remark~\ref{rem:eigen}, extends to every
+$r$, and replaces the vanishing theorem of \S\ref{sec:tame} by a parameter count of Knutsen,
+Lelli-Chiesa and Mongardi. Let $A$ have degree $g-1$ and $h^0(A)=r+1$, $B=K_C\otimes A^{-1}$,
+$E=E_{C,A}$ of rank $r+1$, $Q=i_*B$, and suppose $\varphi\in\Hom(E,Q)\smallsetminus\mathbb{C}q$.
+Write $K_l=\ker(\varphi-lq)$ for $l\in\mathbb{C}$ and $K_\infty=\ker q=V\otimes\cO_X$. As before,
+$D_B=\iota(D_A)$ is an integral curve of class $\widehat H$, through $0$, with $p_a=g$
+(Prop.~\ref{prop:fm}).
+
+\begin{prop}[proved here, from \cite{Mu}]\label{prop:hrk}
+\begin{enumerate}[leftmargin=2em]
+\item Each $K_l$ is locally free of rank $r+1$, $\mu$-semistable, with $c_1=0$, $\chi=0$ and
+  trivial determinant; its Jordan--H\"older factors are $r+1$ classes $P_{l,i}\in\Pic^0X$ with
+  $\sum_iP_{l,i}=0$.
+\item Distinct classes $P_1,\dots,P_k\in\Pic^0X$ with non-zero maps to $K_l$ give an injection
+  $\bigoplus_iP_i\hookrightarrow K_l$; so $k\le r+1$, and if $k=r+1$ then $K_l\cong\bigoplus P_i$.
+\item If the $P_{l,i}$ are distinct, $K_l\cong\bigoplus_iP_{l,i}$, and each $P_{l,i}\ne\cO$ maps
+  into $E$.
+\item For $P\in\Pic^0X$ nontrivial, $\Hom(P,E)\cong H^0(C,B\otimes P^{-1})$, and $\varphi$ acts
+  on it through $q$; an eigenvector with eigenvalue $l$ is a map $P\to K_l$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) As in Prop.~\ref{prop:kernels}(1), with the determinant as in Remark~\ref{rem:eigen}; the
+stable factors have $c_1\cdot H=0$, so $c_1=0$ in $\NS$, and $\Delta\ge0$ (Bogomolov) with
+$\sum\mathrm{ch}_2=0$, so each has $c_2=0$; a stable sheaf with Mukai vector $(s,0,0)$ is
+simple semi-homogeneous, hence $s=1$ \cite{Mu}. (2) By induction on $k$, exactly as step~1 of
+Remark~\ref{rem:eigen}: a kernel of $\bigoplus P_i\to K_l$ would be, up to codimension two, a
+degree-$0$ line bundle with non-zero maps to two distinct $P_i$, or contained in one $P_i$ whose
+map to $K_l$ is injective. Equality of ranks with $\chi=0$ and $c_1=0$ kills the cokernel.
+(3) $\Ext^1(P,P')=H^1(P'\otimes P^{-1})=0$ for $P\ne P'$, so the filtration splits. (4) As in
+Remark~\ref{rem:eigen}.
+\end{proof}
+
+Let $\Gamma'=\{P\ne\cO:\Hom(P,E)\ne0\}=D_B\smallsetminus\{0\}$ up to $\iota$. At its general point
+$\hom(P,E)=h^0(B\otimes P^{-1})=1$ (the fibre of $\hQ$ at a general point of its support), so
+the eigenvalue is a function $l$ on $\Gamma'$, regular on an open subset: it is read off the
+closed incidence $\{(P,[s:t]):\Hom(P,\ker(s\varphi+tq))\ne0\}\subset\hX\times\mathbb{P}^1$.
+Over $[s:t]=[0:1]$ the kernel is $V\otimes\cO_X$, which holds only $\cO$.
+
+\begin{lem}[proved here]\label{lem:gonal}
+Let $\widetilde D\to D_B$ be the normalization. Then $l$ extends to a morphism
+$\widetilde D\to\mathbb{P}^1$ of degree $k$ with $2\le k\le r+1$, whose fibre over $\infty$ lies
+over $0\in\hX$. Hence the fibres of this $g^1_k$ sum to $0$ in $\hX$.
+\end{lem}
+\begin{proof}
+By Prop.~\ref{prop:hrk}(2) a fibre of $l$ has at most $r+1$ points, and $l$ is not constant
+($K_{l_0}$ would hold infinitely many classes). Degree $1$ would make $D_B$ rational. The fibre
+over $\infty$ is in the incidence over $[0:1]$, that is over $0$. The sum of the fibres of a
+$g^1_k$ is a morphism $\mathbb{P}^1\to\hX$, hence constant, and its value at $\infty$ is $0$.
+\end{proof}
+
+\begin{lem}[standard]\label{lem:ulrich}
+Let $D$ be an integral curve on a smooth surface with a point $p$ of multiplicity $m$, and $D'$
+its blow-up at $p$, so that $p_a(D')=p_a(D)-m(m-1)/2$. The rank-one torsion-free sheaves on $D$
+whose fibre at $p$ has dimension $m$ are the direct images of the rank-one torsion-free sheaves
+on $D'$. In the compactified Jacobian of $D$ they form a closed subset of codimension
+$m(m-1)/2$.
+\end{lem}
+\begin{proof}
+For a rank-one torsion-free module $M$ over $R=\cO_{D,p}$ and a general linear form $x$,
+$\ell(M/xM)=m$; so $\dim M/\mathfrak{m}M=m$ iff $\mathfrak{m}M=xM$ iff $M$ is a module over
+$R[\mathfrak{m}/x]=\cO_{D',p}$, as in the proof of Prop.~\ref{prop:tame}. A torsion-free
+$\cO_{D'}$-module is determined by its direct image, so the subset is the image of the
+compactified Jacobian of $D'$, which is locally planar, hence irreducible of dimension
+$p_a(D')$ \cite{AIK}.
+\end{proof}
+
+\begin{thm}[proved here, from the facts quoted]\label{thm:hrk}
+Let $r\ge1$. The pairs $(C,A)$ with $\deg A=g-1$, $h^0(A)=r+1$, $\hom(E_{C,A},Q)\ge2$ and
+$\mult_0D_A=r+1$ (that is, $\delta_A\not\equiv0$) do not dominate the family of curves. For
+$r=1$ the multiplicity condition is not needed.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{lem:gonal}, $D_B$ belongs to the family $\mathcal{D}_k$ of integral curves of
+class $\widehat H$ whose normalization carries a $g^1_k$ with fibres summing to $0$, for some
+$2\le k\le r+1$. Each such pair (curve, $g^1_k$) gives a rational curve in the generalized
+Kummer variety $K^{[k-1]}(\hX)$, distinct pairs distinct curves, and the family of all
+translates of these curves has dimension $\dim\mathcal{D}_k+2$. By \cite[Thm.~5.3]{KLM},
+which needs only that $\widehat H$ is not a sum of non-trivial effective classes (true as
+$\NS(\hX)=\mathbb{Z}\widehat H$), $\dim\mathcal{D}_k+\dim G^1_k\le 2k-4\le 2r-2$. For a fixed
+$D$, the pairs with $D_B=D$ are sheaves $\hQ$ on $D$ (Prop.~\ref{prop:fm}) whose fibre at $0$
+has dimension $h^0(B)=r+1=\mult_0D$; by Lemma~\ref{lem:ulrich} they form a set of dimension
+$g-r(r+1)/2$. So the pairs in question form a set of dimension at most
+\[
+2r-2+g-\tfrac{r(r+1)}{2}=g-\tfrac{(r-1)(r-2)+2}{2}<g ,
+\]
+while the family of curves has dimension $g$. For $r=1$, $2k-4=0$, and the sheaves on $D$
+not locally free at $0$ have codimension $\ge1$ whatever the multiplicity, because the
+compactified Jacobian is irreducible \cite{AIK}.
+\end{proof}
+
+\begin{cor}\label{cor:hrk}
+On the generic curve of class $H$, the Petri map is injective at every $A$ of degree $g-1$
+with $\delta_A\not\equiv0$, in every rank; for pencils at every $A$.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{thm:hrk} the generic curve carries no such $A$ with $\hom(E,Q)\ge2$, and
+$\hom(E,Q)=1$ gives injectivity (thesis, \S3, which does not use $d\ne g-1$).
+\end{proof}
+
+\begin{rem}[what is left in higher rank]\label{rem:hrkopen}
+The same count works when $\mult_0D_A=m>r+1$ provided the sheaves with $r+1$ generators at a
+point of multiplicity $m$ have codimension $>2r-2$ in the compactified Jacobian. Lemma~
+\ref{lem:ulrich} gives $r(r+1)/2$ for $m=r+1$, and I expect at least that in general (it is
+what the Hilbert scheme of points of the plane suggests: an ideal needing $s$ generators has
+order $\ge s-1$), but I have not proved it. This, \emph{Conjecture~U}, is the only gap left for
+$r\ge2$ by this route; it is a statement about planar curve singularities alone. The pencil
+case gets a third proof here, in which \cite[Thm.~5.3]{KLM} replaces the countability of
+rational curves on a Kummer surface. Compared with Theorem~\ref{thm:tame}, this needs no bound
+on $n$ and no condition on the roots of $\delta_A$, but it says nothing about a given curve.
+\end{rem}
+
 \section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
@@ -680,16 +798,13 @@ self-intersection $0$. It fails, as it must, in the example of Prop.~\ref{prop:f
   treatment of $\chi=0$ in the literature (\cite{BL}, \cite{KLM}, \cite{Yo} all assume
   $\chi\neq0$ or do not reach it). The identification $Y(\tau)=\partial W$ of
   Remark~\ref{rem:wronskian} is not used.
-\item \textbf{$r\ge2$, $d=g-1$: the points with a repeated tangent.} After
-  Theorem~\ref{thm:tame}, on the generic $C$ the Petri map can fail only at $A$ where the
-  binary form $\delta_A$ has a repeated root or vanishes. A repeated root is one condition, so
-  such $A$ exist on every $C$ as soon as $\rho\ge1$, and for $\rho=0$ nothing shown here
-  excludes them. Prop.~\ref{prop:tame} still applies at a repeated root when the sheaf $\hQ$
-  comes from a line bundle on the blow-up of $D_A$ (for instance if the blow-up is smooth
-  over $0$); what is left is: $\delta_A\equiv0$; or the blow-up of $D_A$ singular over $0$
-  and $\hQ$ not invertible on it. These need either a vanishing theorem on further blow-ups
-  (a Seshadri-type bound at infinitely near points) or a dimension count showing that they do
-  not dominate the family of curves. I have neither. Also open: $r=2$, $n=8$.
+\item \textbf{$r\ge2$, $d=g-1$: the points with $\delta_A\equiv0$.} By Corollary~\ref{cor:hrk}
+  the Petri map can fail on the generic curve only at $A$ with $\mult_0D_A>h^0(A)$, and
+  Conjecture~U of Remark~\ref{rem:hrkopen} (a codimension bound for sheaves with many
+  generators at a point of a planar curve) would exclude these too. Before \S\ref{sec:hrk}
+  the open set was larger (repeated roots of $\delta_A$, and $r=2$, $n=8$).
+  The arguments of \S\S\ref{sec:kernels}--\ref{sec:hrk} use the eigenvalue as a regular
+  function and \cite[Thm.~5.3]{KLM}; both want a reader.
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
@@ -710,6 +825,9 @@ self-intersection $0$. It fails, as it must, in the example of Prop.~\ref{prop:f
   Picard sheaves}, Nagoya Math.\ J.\ 81 (1981), 153--175.
 \bibitem[Yo]{Yo} K.~Yoshioka, \emph{Moduli spaces of stable sheaves on abelian surfaces}, Math.\
   Ann.\ 321 (2001), 817--884, \href{https://arxiv.org/abs/math/0009001}{arXiv:math/0009001}.
+\bibitem[AIK]{AIK} A.~Altman, A.~Iarrobino, S.~Kleiman, \emph{Irreducibility of the
+  compactified Jacobian}, in: Real and complex singularities (Oslo 1976), Sijthoff \&
+  Noordhoff, 1977, 1--12.
 \bibitem[KLM]{KLM} A.~L.~Knutsen, M.~Lelli-Chiesa, G.~Mongardi, \emph{Severi varieties and
   Brill--Noether theory of curves on abelian surfaces}, J.\ reine angew.\ Math.\ 749 (2019),
   161--200, \href{https://arxiv.org/abs/1503.04465}{arXiv:1503.04465}.
