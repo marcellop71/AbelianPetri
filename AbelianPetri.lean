@@ -211,3 +211,4 @@ import AbelianPetri.Spectral.ChiPowers
 import AbelianPetri.Spectral.SeesawReduced
 import AbelianPetri.Spectral.NoSections
 import AbelianPetri.Spectral.TranslateUnique
+import AbelianPetri.Spectral.MumfordMatrix
