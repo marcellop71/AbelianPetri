@@ -210,3 +210,4 @@ import AbelianPetri.Spectral.Mobius
 import AbelianPetri.Spectral.ChiPowers
 import AbelianPetri.Spectral.SeesawReduced
 import AbelianPetri.Spectral.NoSections
+import AbelianPetri.Spectral.TranslateUnique
