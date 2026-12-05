@@ -511,6 +511,37 @@ $\iota(D_B)\ne D_B$ then $D_B$ would be birational to $\Gamma/\iota$, a rational
 abelian surface. So $D_B$ is symmetric and $D_B/\iota$ is rational.
 \end{proof}
 
+\begin{rem}[a shorter route to (4)]\label{rem:eigen}
+Parts (2) and the second half of (1) can be avoided. For $P\in\Pic^0X$ nontrivial,
+composition with $q$ is an isomorphism $\Hom(P,E)\to\Hom(P,Q)$, because
+$H^i(P^{-1})=0$; so $\varphi_P=q_*^{-1}\varphi_*$ is an endomorphism of $\Hom(P,E)$, and
+an eigenvector $u$ with eigenvalue $l$ maps $P$ into $K_l=\ker(\varphi-lq)$. Let
+$\Gamma'=\{P\ne\cO:\Hom(P,E)\ne0\}=\iota(D_B)\smallsetminus\{0\}$; on the open set where
+$\hom(P,E)=h^0(B\otimes P^{-1})=1$, this defines a regular function $l\colon\Gamma'\to\mathbb{A}^1$.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{A kernel holds at most two classes.} Let $K$ be rank $2$, $\mu$-semistable, with
+  $c_1\cdot H=0$, $\chi(K)=0$, and $P_1\ne P_2$ in $\Pic^0X$ with non-zero maps $P_i\to K$.
+  The two maps are injective. If $P_1\oplus P_2\to K$ were not injective, both $P_i$ would lie
+  in one rank-one subsheaf $M$, of degree $\le0$ by semistability, so the line bundle
+  $M^{\vee\vee}\in\Pic^0X$ would receive non-zero maps from $P_1$ and $P_2$, hence equal both.
+  So $P_1\oplus P_2\hookrightarrow K$, with cokernel of rank $0$ and $c_1\cdot H=0$, hence
+  supported in dimension $0$ and of length $\chi(K)-\chi(P_1\oplus P_2)=0$: $K\cong P_1\oplus
+  P_2$, and a third class cannot occur.
+\item So the fibres of $l$ have at most two points, and $l$ is not constant ($K_{l_0}$ would hold
+  infinitely many classes; $\varphi-l_0q\ne0$). It extends to $\widetilde{D_B}\to\mathbb{P}^1$
+  of degree $1$ or $2$, and degree $1$ would make $D_B$ rational. So the general fibre is
+  $\{P,P'\}$ and $K_l\cong P\oplus P'$.
+\item $\det K_l$ is the same for all $l\in\mathbb{P}^1$ (a map $\mathbb{P}^1\to\Pic^0X$ is
+  constant), and at $l=\infty$ the kernel is $V\otimes\cO_X$. So $P'=P^{-1}$: $D_B$ is symmetric,
+  and $\iota$ is the covering involution of $l$, so $D_B/\iota$ is rational.
+\end{enumerate}
+This is (4) without Mukai's classification of semi-homogeneous bundles and without part (2),
+which needed curves of class $H$ with $n$ double points. What it uses on $X$ besides the thesis
+is the vanishing of $H^i(P)$ for $P\in\Pic^0X$ nontrivial. The invariants of the kernels and
+the eigenvalue are formalized (\texttt{KernelsChiZero}, \texttt{KernelsEigen}); step~1 is in
+progress.
+\end{rem}
+
 \begin{thm}[proved here, from the facts quoted]\label{thm:T2}
 The locus $\{(C,A): h^0(A)=2,\ \deg A=g-1,\ A \text{ base-point free},\ \hom(E_{C,A},Q)\ge2\}$
 does not dominate the family of curves. Hence (thesis, \S3, which does not use $d\ne g-1$) the
