@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
 import AbelianPetri.DegreeGMinusOne
+import AbelianPetri.Rank.PetriFromHom
 
 /-!
 # The eigenvalue incidence in every rank, at degree `g - 1`
@@ -33,13 +34,11 @@ canonical map, `φ : E → Q` with `φ ∉ ℂ q`, and the incidence
   (`isClosed_inZ`, `classes_inZ_fibre`, `finite_inZ_fibre_higherRank`,
   `inZ_mul_of_mem_kernelSet`, `fst_image_inZ_eq_curve`, `infinite_snd_image_inZ`), which rest
   on `KernelsHigherRank.mono_dsumDesc_kernel`.
-* `HomIsOneAtRank`: `homTwist = 1` for every base-point-free `g^r_n` on `C_t` (the body of
-  `PencilChiZero.HomIsOneAt` with `h⁰(D) = r + 1`); `homIsOneAtRank_one_iff`: for `r = 1` it is
-  `HomIsOneAt`.
 * `NoEigenCorrespondenceAtR`: no base-point-free `g^r_n` on `C_t` has an
   `EigenCorrespondenceR`.
 * `homIsOneAtR_of`: (G0) in rank `r` at `t` (as a hypothesis) and `NoEigenCorrespondenceAtR`
-  give `HomIsOneAtRank`.
+  give `HomIsOneAtR` (the rank-`r` hom condition of `Rank.PetriFromHom`, consumed there by
+  `petri_allRanks_of_homIsOne`).
 
 ## Not proved here
 
@@ -84,16 +83,6 @@ structure EigenCorrespondenceR (t : Γ(L, ⊤)) [Smooth (curveOf X L t)]
   snd_image_infinite : (Prod.snd '' {p : (𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ |
     KL.phi X L p.1 ≠ 0 ∧ PtIn X Z p.1 p.2}).Infinite
 
-/-- **`hom(E_{C,A}, Q) = 1` for the base-point-free `g^r_n` on `C_t`**: the body of
-`PencilChiZero.HomIsOneAt` with `h⁰(D) = r + 1` (the plan's `HomIsOneAtR`, statement S0). -/
-def HomIsOneAtRank (t : Γ(L, ⊤)) : Prop :=
-  ∀ [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
-    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
-    (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ),
-    IsCanonicalDivisor (curveOf X L t) K → IsBasePointFree (curveOf X L t) D →
-    h0 (curveOf X L t) D = r + 1 → divDeg D = n →
-    ∀ s, IsLMData L t D s → homTwist L t D K s = 1
-
 /-- **No eigenvalue correspondence of rank `r` at `t`**: no base-point-free `g^r_n` on `C_t` has
 an `EigenCorrespondenceR`. -/
 def NoEigenCorrespondenceAtR (t : Γ(L, ⊤)) : Prop :=
@@ -103,12 +92,6 @@ def NoEigenCorrespondenceAtR (t : Γ(L, ⊤)) : Prop :=
     IsCanonicalDivisor (curveOf X L t) K → IsBasePointFree (curveOf X L t) D →
     h0 (curveOf X L t) D = r + 1 → divDeg D = n →
     ∀ Z : Set (PencilFamily.fam X), ¬ EigenCorrespondenceR X L r t D K Z
-
-omit [GrpObj X] [IsAbelianVariety ℂ X] [Stacks.Ample.IsInvertibleModule X.left L] in
-/-- For `r = 1`, `HomIsOneAtRank` is `PencilChiZero.HomIsOneAt`. -/
-theorem homIsOneAtRank_one_iff (t : Γ(L, ⊤)) :
-    HomIsOneAtRank X L n 1 t ↔ HomIsOneAt X L n t :=
-  Iff.rfl
 
 end Defs
 
@@ -184,7 +167,7 @@ theorem eigenCorrespondenceR_of_not_mem_span (hdim : topologicalKrullDim X.left 
     exact infinite_snd_image_inZ hdim hamp n hn hh0 hNS t D K hKc s hD hs j q w hS φ hφ
       (by rwa [hcurve])
 
-/-- **`HomIsOneAtRank` from (G0) in rank `r` and `NoEigenCorrespondenceAtR` at `t`.** If some
+/-- **`HomIsOneAtR` from (G0) in rank `r` and `NoEigenCorrespondenceAtR` at `t`.** If some
 `φ : E → Q` were not a multiple of the canonical `q`, `eigenCorrespondenceR_of_not_mem_span`
 would produce an eigenvalue correspondence of rank `r`; so `Hom(E, Q) = ℂ q`, and
 `homTwist = dim Hom(E, Q) = 1` (`homTwist_eq_finrank_hom`). (G0) is the hypothesis `hG0`, in
@@ -204,7 +187,7 @@ theorem homIsOneAtR_of (hdim : topologicalKrullDim X.left = 2)
       h0 (curveOf X L t) D = r + 1 → divDeg D = n →
       (KL.phi X L '' dualCurve X L t D K).Infinite)
     (hG : NoEigenCorrespondenceAtR X L n r t) :
-    HomIsOneAtRank X L n r t := by
+    HomIsOneAtR X L n r t := by
   intro _ _ _ _ D K hKc hD hr hdeg s hs
   obtain ⟨m, j, q, w, hS, hq, -⟩ :=
     KernelsChiZero.exists_canonical_pencil hdim hamp n hn hh0 hNS t D K hKc s hD hs

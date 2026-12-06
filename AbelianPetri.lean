@@ -325,3 +325,4 @@ import AbelianPetri.ThetaCharacteristics
 import AbelianPetri.Rank.IncidenceRank
 import AbelianPetri.Rank.DualCurveInfiniteRank
 import AbelianPetri.Rank.PetriFromHom
+import AbelianPetri.Rank.Reduction
