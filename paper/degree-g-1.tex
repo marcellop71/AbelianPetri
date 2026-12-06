@@ -49,16 +49,22 @@
 For a curve $C$ of genus $g$ on a complex abelian surface with Picard number one, the author's
 thesis proves that on the generic $C$ the Petri map is injective for every line bundle of degree
 $d\ne g-1$. This note treats the excluded degree. For pencils ($r=1$) the case $d=g-1$ is
-proved, and the proof is checked in Lean. For higher rank the note gives a proof on paper that
-rests on three results from the literature and has not been read by anyone else. The note also
-explains why the method of the thesis cannot reach $d=g-1$.
+proved, with no hypothesis, and the proof is checked in Lean; so is the absence of
+theta-characteristics with two or more sections on the generic curve. For every rank the case
+$d=g-1$ is proved in Lean from two hypotheses, which follow from published results
+(Knutsen--Lelli-Chiesa--Mongardi, Thm.~5.3; the dimension of affine Springer fibres of
+Kazhdan--Lusztig and Bezrukavnikov) by arguments of this note. Conditionally on these, the
+restriction $d\ne g-1$ can be dropped from the theorem of the thesis. The arguments on paper
+have not been read by anyone else. The note also explains why the method of the thesis cannot
+reach $d=g-1$.
 \end{abstract}
 
 \begin{notice}
-\textbf{Status.} Two statements are checked in Lean and are printed in shaded boxes with a
-check mark: the theorem of the thesis (Theorem~\ref{thm:thesis}) and the new pencil case
-(Theorem~\ref{thm:A}). Every other statement is proved on paper only, and no mathematician has
-checked it. Its box has a thin grey bar, and its heading says \emph{proved here}, \emph{sketch} or
+\textbf{Status.} The statements checked in Lean are printed in shaded boxes with a check mark:
+the theorem of the thesis (Theorem~\ref{thm:thesis}), the new pencil case
+(Theorem~\ref{thm:A}), the theta-characteristics (Theorem~\ref{thm:B}), and every rank from two
+named hypotheses that stand for published results (Theorem~\ref{thm:C}). Every other statement
+is proved on paper only, and no mathematician has checked it. Its box has a thin grey bar, and its heading says \emph{proved here}, \emph{sketch} or
 \emph{open}. \S\ref{sec:results} explains what the two kinds of proof guarantee. The arguments
 were worked out with Claude (Anthropic).
 \end{notice}
@@ -1173,13 +1179,17 @@ and no condition on the roots of $\delta_A$, but it says nothing about a given c
   treatment of $\chi=0$ in the literature (\cite{BL}, \cite{KLM}, \cite{Yo} all assume
   $\chi\neq0$ or do not reach it). The identification $Y(\tau)=\partial W$ of
   Remark~\ref{rem:wronskian} is not used.
-\item \textbf{$r\ge2$, $d=g-1$ has no gap left on paper, and no reader.}
-  Corollary~\ref{cor:hrk} rests on the eigenvalue as a regular function
-  (Lemma~\ref{lem:gonal}), on \cite[Thm.~5.3]{KLM}, and on Lemma~\ref{lem:U}, which is new
-  here and quotes the dimension formula for affine Springer fibres at second hand. Each of
-  the three wants a reader; I would start with Lemma~\ref{lem:U} and with the claim in
+\item \textbf{$r\ge2$, $d=g-1$ is checked in Lean from two hypotheses}
+  (Theorem~\ref{thm:C}). What remains unchecked is the derivation of those hypotheses from the
+  literature: (H\textsubscript{KLM}) from \cite[Thm.~5.3]{KLM}, with Prop.~\ref{prop:fm} and the
+  proof of Lemma~\ref{lem:gonal}; (H\textsubscript{U}) from Lemma~\ref{lem:U}, which is new
+  here and quotes the dimension formula for affine Springer fibres at second hand, with the
+  dimension of compactified Jacobians. A referee agent found both derivations sound; no
+  mathematician has read them. I would start with Lemma~\ref{lem:U} and with the claim in
   Theorem~\ref{thm:hrk} that the pairs with a given dual curve are sheaves on it with $r+1$
-  generators at the origin.
+  generators at the origin. The case $k=2$ needs only (H\textsubscript{U}) in codimension
+  one, which follows from \cite{AIK}; it cannot be made unconditional by local algebra alone
+  (there are local counterexamples at multiplicity~$4$).
 \item \textbf{Relation with} \cite{HMM}, which studies the same Fourier--Mukai correspondence,
   symmetric curves in $|\widehat L|$ and their multiplicities at half-periods through
   quadratic forms; it was read only in part.
