@@ -303,3 +303,5 @@ import AbelianPetri.Spectral.NormaliseG1Final
 import AbelianPetri.Spectral.NormaliseOverlap
 import AbelianPetri.Spectral.ReconstructTwist
 import AbelianPetri.Spectral.NormaliseOverlapLM
+import AbelianPetri.Spectral.ReconstructAlg
+import AbelianPetri.Spectral.ReconstructM5
