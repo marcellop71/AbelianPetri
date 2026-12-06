@@ -288,3 +288,4 @@ import AbelianPetri.Spectral.SpecLocusGlobal
 import AbelianPetri.Spectral.FibreLineOnCurvePencil
 import AbelianPetri.Spectral.Theta.Genus
 import AbelianPetri.Spectral.Reconstruct
+import AbelianPetri.Spectral.Count
