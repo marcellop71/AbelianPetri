@@ -323,3 +323,4 @@ import AbelianPetri.Spectral.ReconstructM5ZeroPencil
 import AbelianPetri.Spectral.PetriGMinusOne
 import AbelianPetri.ThetaCharacteristics
 import AbelianPetri.Rank.IncidenceRank
+import AbelianPetri.Rank.DualCurveInfiniteRank
