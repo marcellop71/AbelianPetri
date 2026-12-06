@@ -6,6 +6,7 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
 \newtheorem{leanthm}[thm]{Theorem}
+\newtheorem{leanprop}[thm]{Proposition}
 \theoremstyle{definition}
 \newtheorem{rem}[thm]{Remark}
 \newtheorem{hyp}{Hypothesis}
@@ -14,12 +15,13 @@
 \newcommand{\leanurl}{https://github.com/marcellop71/AbelianPetri/blob/main}
 \newcommand{\lean}[2]{\href{\leanurl/#1}{{\color{leanink}\sffamily\footnotesize
   $\checkmark$\kern0.15em#2}}}
-\tcolorboxenvironment{leanthm}{
+\newcommand{\leanbox}[1]{\tcolorboxenvironment{#1}{
   enhanced, breakable, colback=leanink!5, colframe=leanink,
   boxrule=0pt, leftrule=3pt, arc=0pt,
   left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
   before skip=0.8\baselineskip, after skip=0.8\baselineskip,
-}
+}}
+\leanbox{leanthm}\leanbox{leanprop}
 \newcommand{\paperbar}[1]{\tcolorboxenvironment{#1}{
   blanker, breakable, left=3mm, right=0mm, top=0.5mm, bottom=0.5mm,
   borderline west={0.8pt}{0pt}{gray!55},
@@ -149,12 +151,20 @@ Petri map is injective for every pencil, in every degree.
 On paper this is Theorem~\ref{thm:T2} (\S\ref{sec:kernels}); Remark~\ref{rem:formal} explains
 how the formal proof differs.
 
-\begin{thm}[theta-characteristics; proved on paper]\label{thm:B}
-The generic $C$ has no theta-characteristic $A$ ($A^2\cong K_C$) with $h^0(A)\ge2$.
-\end{thm}
-This is Theorem~\ref{thm:T} (\S\ref{sec:fm} and \S\ref{sec:count}). It gives a second proof of
-Theorem~\ref{thm:A}, through Prop.~\ref{prop:theta}, and also covers theta-characteristics with
-more than two sections.
+\begin{leanthm}[theta-characteristics; \lean{AbelianPetri/ThetaCharacteristics.lean}{claimT}]\label{thm:B}
+The generic $C\in|H|$ has no theta-characteristic $A$ ($A^2\cong K_C$) with $h^0(A)\ge2$.
+\end{leanthm}
+\begin{proof}
+If $h^0(A)=2$, the Petri map of $A$ is not injective (Prop.~\ref{prop:theta}), against
+Theorem~\ref{thm:A}. If $h^0(A)\ge3$, let $p\in C$ and $A'=A(-p)$: $\deg A'=g-2$ and
+$h^0(A')\ge2$. Take independent $s_1,s_2\in H^0(A')$. Since $K_C\otimes A'^{-2}=\cO_C(2p)$ has
+the section $1$, $s_1s_2\in H^0(K_C\otimes A'^{-1})$ and $s_1\otimes s_2-s_2\otimes s_1$ is a
+non-zero element of the kernel of the Petri map of $A'$. This contradicts
+Theorem~\ref{thm:thesis} in degree $g-2$.
+\end{proof}
+The argument for $h^0(A)\ge3$ is new here and short; it is the one checked in Lean. On paper the
+theorem has a second proof, for all curves of class $H$ and not only those in $|H|$, through the
+Fourier--Mukai transform (Theorem~\ref{thm:T}, \S\ref{sec:fm} and \S\ref{sec:count}).
 
 \begin{thm}[every rank; proved on paper, from three cited results]\label{thm:C}
 For the generic $C$ and every $r\ge1$, the Petri map is injective at every $A$ of degree $g-1$
@@ -181,8 +191,10 @@ fibres \cite{KL,Be} through Lemma~\ref{lem:U}, which is new here
   general symmetric curve is smooth at every half-period.
 \end{itemize}
 
-\paragraph{What is not done.} Theorems~\ref{thm:B} and~\ref{thm:C} have had no reader, and
-\S\ref{sec:open} lists the steps to check first. Theorem~\ref{thm:C} is not formalized.
+\paragraph{What is not done.} Theorem~\ref{thm:C} is not formalized and has had no reader;
+\S\ref{sec:open} lists the steps to check first. The proofs on paper of
+Theorem~\ref{thm:B} through Fourier--Mukai, and the results along the way, have had no reader
+either.
 
 \paragraph{Plan of the note.} \S\ref{sec:everywhere}: why the method of the thesis stops.
 \S\ref{sec:pencil}: pencils and theta-characteristics. \S\ref{sec:fm} and \S\ref{sec:count}:
@@ -234,12 +246,12 @@ decrease, and stable bundles with $c_1=H$, $\mathrm{ch}_2=0$ exist in every rank
 
 \section{Pencils of degree $g-1$}\label{sec:pencil}
 
-\begin{prop}[proved here]\label{prop:theta}
+\begin{leanprop}[\lean{AbelianPetri/ThetaCharacteristics.lean}{petriCondition\_pencil\_iff\_noThetaPencilTwo}]\label{prop:theta}
 Let $C$ be a smooth curve of genus $g$ on which the Petri map is injective for all line bundles
 with two sections of degree $<g-1$. Then it is injective for all line bundles of degree $g-1$
 with two sections if and only if $C$ has no theta-characteristic $A$ ($A^2\cong K_C$) with
 $h^0(A)=2$.
-\end{prop}
+\end{leanprop}
 \begin{proof}
 Let $\deg A=g-1$, $h^0(A)=2$. If $A$ is base-point-free, the base-point-free pencil trick gives
 $\ker\mu_0\cong H^0(K_C\otimes A^{-2})$, a line bundle of degree $0$: nonzero iff $A^2\cong K_C$.
@@ -252,7 +264,9 @@ H^0(K-2A')=H^0(2F)\neq0$.
 So for $r=1$ the missing case of the theorem is exactly:
 \begin{statement}
 \textbf{Claim T.} The generic smooth $C$ of class $H$ has no theta-characteristic with exactly
-two sections.
+two sections. \emph{Inside $|H|$ this is checked in Lean}
+(\lean{AbelianPetri/ThetaCharacteristics.lean}{claimT\_exactlyTwo}), as part of
+Theorem~\ref{thm:B}.
 \end{statement}
 \begin{rem}[the first-order criterion]\label{rem:wronskian}
 For a theta-characteristic $A$ with basis $s_1,s_2$, $\ker\mu_0$ is spanned by
@@ -661,8 +675,10 @@ Formalized: the invariants of the kernels, the eigenvalue, $\Hom(P,E)\cong
 H^0(C,B\otimes P^{-1})$, step~1 (\texttt{KernelsChiZero}, \texttt{KernelsEigen},
 \texttt{KernelsPicZero}), and in step~2 the determinant and the extension
 (\texttt{KernelsDet}), the splitting and the symmetry
-(\texttt{KernelsSymmetry}). Not formalized: that $l$ is a regular
-function on $D_B$, used in step~3, which needs a family of line bundles over $\Pic^0X$.
+(\texttt{KernelsSymmetry}). Step~3 is formalized in another form: instead of a regular
+function on $D_B$, the eigenvalue is a coordinate on the incidence curve in
+$X\times\mathbb{A}^1$, which has a rational quotient (the lemma
+\texttt{exists\_rationalQuotientDatum\_of\_not\_mem\_span} in \texttt{IncidenceRational.lean}).
 \end{rem}
 
 \begin{thm}[proved here, from the facts quoted]\label{thm:T2}
@@ -670,6 +686,10 @@ The locus $\{(C,A): h^0(A)=2,\ \deg A=g-1,\ A \text{ base-point free},\ \hom(E_{
 does not dominate the family of curves. Hence (thesis, \S3, which does not use $d\ne g-1$) the
 Petri map is injective on the generic $C$ for all pencils of degree $g-1$.
 \end{thm}
+Inside $|H|$, the first sentence is checked in Lean in a weaker form: outside countably many
+hypersurfaces of $|H|$, every base-point-free pencil of degree $g-1$ has $\hom(E_{C,A},Q)=1$
+(\lean{AbelianPetri/ThetaCharacteristics.lean}{homIsOne\_veryGeneric}). The second sentence
+is Theorem~\ref{thm:A}.
 \begin{proof}
 The symmetric curves $D\subset\hX$ with $D/\iota$ rational correspond to rational curves on the
 Kummer surface of $\hX$, a K3 surface, which is not uniruled: they form a countable set
