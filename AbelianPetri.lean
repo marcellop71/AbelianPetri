@@ -329,3 +329,4 @@ import AbelianPetri.Rank.Reduction
 import AbelianPetri.Rank.LMLocal
 import AbelianPetri.Rank.RankTwoKernel
 import AbelianPetri.Rank.PointDefinable
+import AbelianPetri.Rank.Hypotheses
