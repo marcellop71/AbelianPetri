@@ -5,9 +5,27 @@
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
+\newtheorem{leanthm}[thm]{Theorem}
 \theoremstyle{definition}
 \newtheorem{rem}[thm]{Remark}
 \newtheorem{hyp}{Hypothesis}
+%% Two styles of statement. A statement checked in Lean: shaded box with a thick bar, and a
+%% check mark linking to its Lean declaration. A statement proved on paper only: thin grey bar.
+\newcommand{\leanurl}{https://github.com/marcellop71/AbelianPetri/blob/main}
+\newcommand{\lean}[2]{\href{\leanurl/#1}{{\color{leanink}\sffamily\footnotesize
+  $\checkmark$\kern0.15em#2}}}
+\tcolorboxenvironment{leanthm}{
+  enhanced, breakable, colback=leanink!5, colframe=leanink,
+  boxrule=0pt, leftrule=3pt, arc=0pt,
+  left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
+  before skip=0.8\baselineskip, after skip=0.8\baselineskip,
+}
+\newcommand{\paperbar}[1]{\tcolorboxenvironment{#1}{
+  blanker, breakable, left=3mm, right=0mm, top=0.5mm, bottom=0.5mm,
+  borderline west={0.8pt}{0pt}{gray!55},
+  before skip=0.7\baselineskip, after skip=0.7\baselineskip,
+}}
+\paperbar{thm}\paperbar{prop}\paperbar{lem}\paperbar{cor}
 \renewcommand{\thehyp}{(\Alph{hyp})}
 \newcommand{\Pic}{\mathrm{Pic}}
 \newcommand{\NS}{\mathrm{NS}}
@@ -33,10 +51,12 @@ explains why the method of the thesis cannot reach $d=g-1$.
 \end{abstract}
 
 \begin{notice}
-\textbf{Status.} One result here is checked by a computer: Theorem~\ref{thm:A}, the pencil
-case, is proved in Lean. Everything else is a proof on paper that no mathematician has checked.
-The arguments were worked out with Claude (Anthropic). Each statement in the body is marked
-\emph{proved here} (a complete argument from cited facts), \emph{sketch}, or \emph{open}.
+\textbf{Status.} Two statements are checked in Lean and are printed in shaded boxes with a
+check mark: the theorem of the thesis (Theorem~\ref{thm:thesis}) and the new pencil case
+(Theorem~\ref{thm:A}). Every other statement is proved on paper only, and no mathematician has
+checked it. Its box has a thin grey bar, and its heading says \emph{proved here}, \emph{sketch} or
+\emph{open}. \S\ref{sec:results} explains what the two kinds of proof guarantee. The arguments
+were worked out with Claude (Anthropic).
 \end{notice}
 
 \section{Introduction}
@@ -80,9 +100,9 @@ The kernels extend to higher rank. There they give the dual curve a map to $\mat
 degree, and with a bound from \cite{KLM} and a codimension estimate in compactified Jacobians
 they give the Petri property in degree $g-1$ in every rank.
 
-\paragraph{The formal proof.} The pencil case is proved in the Lean formalization of the
-thesis that accompanies this note. Its statement is
-\texttt{AbelianPetri.Spectral.Reconstruct.petri\_pencils\_degree\_gMinusOne}. It uses no axioms
+\paragraph{The formal proof.} The theorem of the thesis and the pencil case are proved in the
+Lean formalization of the thesis that accompanies this note (Theorems~\ref{thm:thesis}
+and~\ref{thm:A}). The proof of the pencil case uses no axioms
 beyond those of Lean's logic and no unproved hypothesis. It follows \S\ref{sec:kernels} but
 counts differently over a fixed dual curve (Remark~\ref{rem:formal}).
 
@@ -92,11 +112,40 @@ Throughout, $X$, $H$, $n$ and $g=n+1$ are as above, ``generic $C$'' means $C$ ou
 closed subset of the family of curves of class $H$, and $A$ ranges over the line bundles of
 degree $g-1$ on $C$ with $h^0(A)=r+1$.
 
-\begin{thm}[pencils; proved, and checked in Lean]\label{thm:A}
+\paragraph{Two kinds of proof.} The statements of this note come with one of two guarantees.
+\begin{description}[leftmargin=1.5em, style=nextline]
+\item[Checked in Lean] (shaded box, $\checkmark$). The statement has been written as a Lean
+  definition, and Lean's kernel has checked a complete proof of it from Lean's foundations and
+  the Mathlib library. No step is assumed. The only axioms are those of Lean's logic
+  (propositional extensionality, choice, quotients), and there is no \texttt{sorry}. Two things
+  remain to be trusted. The first is that the Lean definitions mean what the words say:
+  ``smooth curve of genus $g$'', ``generic'', ``the Petri map is injective'' (they are listed in
+  \texttt{AbelianPetri/Statement.lean}). The second is the Lean kernel itself. The Lean proof
+  need not follow the argument printed here. For Theorem~\ref{thm:A} it differs in its count
+  (Remark~\ref{rem:formal}). The check mark links to the Lean declaration.
+\item[Proved on paper] (thin grey bar). A complete argument is written in this note, at the level
+  of detail of a preprint. Results quoted from the literature (Mukai's theorems,
+  \cite{KLM}, \cite{AIK}, \ldots) are used as stated there; ``from the facts quoted'' in a
+  heading names them. Neither a referee nor Lean has checked these arguments. They may contain
+  errors, and \S\ref{sec:open} says where to look first. A \emph{sketch} omits steps; an
+  \emph{open} statement is not proved.
+\end{description}
+
+\begin{leanthm}[the thesis; \lean{AbelianPetri/Petri/MainProof.lean}{mainTheorem}]\label{thm:thesis}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+\item On every smooth $C\in|H|$ there is no line bundle $A$ with $h^0(A)=r+1$, $r\ge1$, of
+  degree $d$ with $\rho(g,r,d)<-r(r+2)$.
+\item For the generic $C\in|H|$ the Petri map is injective for every $A$ with $h^0(A)=r+1$,
+  $r\ge1$, of degree $d\ne g-1$.
+\end{enumerate}
+\end{leanthm}
+
+\begin{leanthm}[pencils; \lean{AbelianPetri/Spectral/PetriGMinusOne.lean}{petri\_pencils\_degree\_gMinusOne}]\label{thm:A}
 For the generic $C$ in the linear system $|H|$ and every $A$ of degree $g-1$ with $h^0(A)=2$,
-the Petri map $\mu_0$ is injective. With the thesis: on the generic $C\in|H|$ the Petri map is
-injective for every pencil, in every degree.
-\end{thm}
+the Petri map $\mu_0$ is injective. With Theorem~\ref{thm:thesis}: on the generic $C\in|H|$ the
+Petri map is injective for every pencil, in every degree.
+\end{leanthm}
 On paper this is Theorem~\ref{thm:T2} (\S\ref{sec:kernels}); Remark~\ref{rem:formal} explains
 how the formal proof differs.
 
