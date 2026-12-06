@@ -336,3 +336,4 @@ import AbelianPetri.Rank.RationalVertical
 import AbelianPetri.Rank.CountField
 import AbelianPetri.Rank.A2Rank
 import AbelianPetri.Rank.ZeroSumTwo
+import AbelianPetri.Rank.GonalComponent
