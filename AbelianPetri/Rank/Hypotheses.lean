@@ -66,9 +66,8 @@ Derivation, for `X`, `L`, `n` as in the final theorem (`dim X = 2`, `L` ample, `
    is needed), after stratifying by geometric genus, and to the translates of `𝒫_k` (finite
    fibres: a translation is fixed up to `k`-torsion by the sum of a fibre): `dim 𝒫_k + 2 ≤ 2k - 2`,
    so `dim 𝒫_k ≤ 2k - 4` (as the referee corrects Thm `thm:hrk`, §1 of the report).
-4. **Descent to `k₁`.** `𝒫_k` is defined intrinsically by `(X, L)`, so over a finite extension
-   `k₂` of `k₁` over which `(X, L)` has a model (field of moduli; any two semilinear actions with
-   `(Θ σ)^* L ≅ L` that respect the group law differ by the finite group `Aut(X, L)`). The point
+4. **Descent to `k₁`.** `𝒫_k` is defined intrinsically by `(X, L)`, hence over `k₁`, since `G`
+   comes from a model of `X` over `k₁` (`PointDefinable.HasModel G`). The point
    `[D_B]` of a `k₂`-variety of dimension `≤ 2k - 4` is algebraic over `k₂(y)` for `2k - 4`
    numbers `y`, so `Γ` has finitely many conjugates, and the `G`-orbit of `genPt Z₀` under
    `Aut(ℂ/k₁(y))` is finite.
@@ -138,15 +137,13 @@ conclusion does not involve `c`).
   (`GenericOver.exists_nonvanishing_ratios_independent`), more than `n - 2r`; and a curve of `X`
   through a point of transcendence degree `2` has no `OrbitFinite` over `0` numbers.
 * **Not stronger than the cited results**, provided the derivations above, for `X`, `L`, `n` with
-  the hypotheses of the final theorem. Both are stated for an arbitrary `GaloisData G`; step 4 of
-  (H_KLM) and step 5 of (H_U) say why an arbitrary `G` is enough (an arbitrary `G` differs from
-  the twist of a model by the finite group `Aut(X, L)`). This reduction to a model is a paper
-  argument (field of moduli of a polarized abelian surface), not formalized.
-* **Doubt to record.** (H_KLM) is asked for every `Z₀` with `IsGonal k` meeting the dual curve,
-  not only for components of a `φ`-incidence. The derivation uses of `Z₀` only the clauses of
-  `IsGonal`, which is why `birational` and `infty` are fields. If a later file needs (H_KLM) for
-  sets whose `l` is not birational on `D_B`, the derivation no longer applies (a correspondence
-  of bidegree `(e, k)` gives the class `eĤ`, not primitive).
+  the hypotheses of the final theorem. Both are stated only for Galois data coming from a model
+  of `X` over `k₁` (`PointDefinable.HasModel G`), which is what the count uses.
+* **The clauses `birational` and `infty`.** (H_KLM) is asked for every `Z₀` with `IsGonal k`
+  meeting the dual curve. A referee (on paper) found it true without these two clauses as well:
+  `D_B` is singular at `0` because `h⁰(B) ≥ 2`, so KLM's inequality (16) with translations bounds
+  curves singular at `0`, and a correspondence still gives a function of degree `≤ k` on the
+  normalization (norm argument). The clauses are kept because the count uses them.
 
 ## Proved here (sanity lemmas)
 
