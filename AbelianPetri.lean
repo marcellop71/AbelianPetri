@@ -297,3 +297,4 @@ import AbelianPetri.Spectral.NormaliseG1CoreAlg
 import AbelianPetri.Spectral.NormaliseG1Core
 import AbelianPetri.Spectral.NormaliseG1InputsA2
 import AbelianPetri.Spectral.NormaliseG1Inputs
+import AbelianPetri.Spectral.NormaliseG1B1
