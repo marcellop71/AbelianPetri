@@ -775,7 +775,8 @@ divisor with $\Pic^0X$, $\ \mult_0D_A=m$ iff $\delta_A\not\equiv0$, and then $\d
 tangent cone of $D_A$ at $0$.
 
 \begin{prop}[proved here, from the facts quoted]\label{prop:tame}
-Suppose $2n\ge(m+1)^2+1$. If $\delta_A$ has $m$ distinct roots, then $\hom(E_{C,A},Q)=1$, for
+Suppose $2n\ge(m+1)^2+1$. Let $A$ be base-point free with $h^0(A\otimes\alpha)\le1$ for every
+$\alpha\ne0$ in $\Pic^0X$. If $\delta_A$ has $m$ distinct roots, then $\hom(E_{C,A},Q)=1$, for
 every smooth $C$ of class $H$. More generally this holds whenever $\mult_0D_A=m$ and
 $\mathcal{E}nd(\hQ)$ is the structure sheaf of the blow-up of $D_A$ at $0$.
 \end{prop}
@@ -801,8 +802,18 @@ $2n\ge(m+1)^2+1$.
 
 \begin{thm}[proved here, from the facts quoted]\label{thm:tame}
 Let $r\ge1$ and $2n\ge(r+2)^2+1$. On the generic $C$, the Petri map is injective at every $A$
-of degree $g-1$ with $h^0(A)=r+1$ for which $\delta_A$ has distinct roots.
+of degree $g-1$ with $h^0(A)=r+1$ for which $\delta_A$ has distinct roots and
+$h^0(A\otimes\alpha)\le1$ for every $\alpha\ne0$.
 \end{thm}
+\begin{rem}[a correction]
+The condition $h^0(A\otimes\alpha)\le1$ for $\alpha\ne0$ was missing in an earlier version, and
+the proof of Prop.~\ref{prop:tame} needs it. Without it, $\hQ$ need not be invertible away from
+$0$: at a point $q\ne0$ with $h^0(B\otimes\alpha_q)\ge2$ the local endomorphisms of $\hQ$ are
+larger than $\cO_{D,q}$, and $\Hom(E,Q)$ is computed on a further partial normalization, which
+the vanishing on the blow-up at $0$ does not control. The condition is open, so the set of pairs
+in Theorem~\ref{thm:tame} is still open. Theorem~\ref{thm:tame} is in any case contained in
+Corollary~\ref{cor:hrk}. Found by a referee agent.
+\end{rem}
 \begin{proof}
 The set $\mathcal{T}$ of $(C,A)$ with $h^0(A)=r+1$ and $\delta_A$ with distinct roots is open
 in the relative Brill--Noether locus $\mathcal{W}^r\setminus\mathcal{W}^{r+1}$. On it
@@ -952,7 +963,7 @@ variety of full flags of $V$ stable under $N_M$, the Springer fibre of $N_M$, of
 $n(\lambda)=\sum_i\binom{\lambda'_i}{2}$ for $N_M$ of Jordan type $\lambda$ ($\lambda'$ the
 conjugate partition). So the set $S_\lambda\subset X_\gamma$ of modules of type $\lambda$ has
 $\dim S_\lambda+n(\lambda)\le\dim Y_\gamma$. Now $\dim Y_\gamma=\delta$: this is the dimension
-formula of Kazhdan--Lusztig and Bezrukavnikov \cite{KL,Be}, $\dim Y_\gamma=\frac12(\mathrm{ord}_x
+formula conjectured by Kazhdan--Lusztig \cite{KL} and proved by Bezrukavnikov \cite{Be}, $\dim Y_\gamma=\frac12(\mathrm{ord}_x
 \mathrm{disc}_y f-m+b)$ with $b$ the number of branches, together with
 $\mathrm{ord}_x\mathrm{disc}_yf=\mu+m-1$ (Teissier) and $\mu=2\delta-b+1$ (Milnor). A type with
 at least $s$ blocks has $\lambda'_1\ge s$, so $n(\lambda)\ge s(s-1)/2$, and the modules with
@@ -988,7 +999,8 @@ terms: each such pair (curve, $g^1_k$) gives a rational curve in the generalized
 Kummer variety $K^{[k-1]}(\hX)$, distinct pairs distinct curves, and the family of all
 translates of these curves has dimension $\dim\mathcal{D}_k+2$. By \cite[Thm.~5.3]{KLM},
 which needs only that $\widehat H$ is not a sum of non-trivial effective classes (true as
-$\NS(\hX)=\mathbb{Z}\widehat H$), $\dim\mathcal{D}_k+\dim G^1_k\le 2k-4\le 2r-2$. For a fixed
+$\NS(\hX)=\mathbb{Z}\widehat H$, and is applied after stratifying by geometric genus), this
+gives again $\dim\mathcal{D}_k\le2k-4\le 2r-2$. For a fixed
 $D$, the pairs with $D_B=D$ are sheaves $\hQ$ on $D$ (Prop.~\ref{prop:fm}) whose fibre at $0$
 has dimension $h^0(B)=r+1\le\mult_0D$; by Lemma~\ref{lem:U} they form a set of dimension at
 most $g-r(r+1)/2$ (Lemma~\ref{lem:ulrich} suffices when $\mult_0D=r+1$, that is when
