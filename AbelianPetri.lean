@@ -341,3 +341,4 @@ import AbelianPetri.Rank.CountHigh
 import AbelianPetri.Rank.GonalTwo
 import AbelianPetri.Rank.CountTwo
 import AbelianPetri.Rank.PetriKLMU
+import AbelianPetri.Rank.HomToPetri
