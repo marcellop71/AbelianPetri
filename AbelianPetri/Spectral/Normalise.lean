@@ -6,6 +6,7 @@ Authors: Marcello Paris
 import AbelianPetri.Spectral.EigenFibreClass
 import AbelianPetri.Spectral.PencilEndFibre
 import AbelianPetri.Spectral.NotSquareLM
+import AbelianPetri.Spectral.Count
 
 /-!
 # Normalising the configurations over a point: D4, G2, G3 and G1 (plan J v3)
@@ -936,5 +937,214 @@ theorem sign_eq_of_overlap {C : Type*} [Category C] {A Ap Am : C} (hpm : IsEmpty
   · rfl
 
 end G3Global
+
+/-! ### The contract of `Count.SpectralTypes`: the normalisation half -/
+
+section Contract
+
+open TopologicalSpace PencilFamily DegreeGMinusOne IncidenceRational IncidenceScheme
+open IncidenceAction PencilChiZero CountSplit InfBN Rigidity
+open PencilChart PencilEnd CartesianMonoidalCategory EigenQuotient
+open Stacks.SheafOfModules (pullbackPicardHom)
+
+attribute [local instance] PencilEnd.famLinear
+
+variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X]
+  {L : X.left.Modules} [Stacks.Ample.IsInvertibleModule X.left L]
+
+omit [GrpObj X] [IsAbelianVariety ℂ X] in
+/-- `c • g` is epi for `g` epi and `c ≠ 0`. -/
+theorem epi_smul {A B : X.left.Modules} (g : A ⟶ B) [Epi g] {c : ℂ} (hc : c ≠ 0) :
+    Epi (c • g) := by
+  have : IsIso (c • 𝟙 B) := ⟨⟨c⁻¹ • 𝟙 B, by
+    rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, mul_inv_cancel₀ hc,
+      one_smul], by
+    rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul, inv_mul_cancel₀ hc,
+      one_smul]⟩⟩
+  rw [show c • g = g ≫ (c • 𝟙 B) by rw [Linear.comp_smul, Category.comp_id]]
+  infer_instance
+
+variable (L) in
+/-- **A pencil normalised of type `i`** (contract (i)). `i = (m, g) ∈ J_x = jSet L Z n`, the
+incidence of `(φ', q)` is `Z` (`Z = Z_x`, the reference incidence of the point), and `(φ', q)`
+has normal forms (`Count.NormalForms`) of order `m` at infinity with `monicOf f' = g`. -/
+def IsNormalisedOfType (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ)) (n : ℕ)
+    (i : ℕ × Polynomial ℂ) {E Q : X.left.Modules} [E.IsQuasicoherent] [Q.IsQuasicoherent]
+    (hQ : Q.IsFiniteType) (φ' q : E ⟶ Q) : Prop :=
+  i ∈ jSet L Z n ∧ zSet L φ' q = Z ∧ ∃ (h₁ : ∀ l : ℂ, Epi (φ' - l • q))
+    (h₁' : ∀ l : ℂ, Epi (q - l • φ'))
+    (b₀ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamily φ' q))))
+    (f' : Polynomial ℂ)
+    (b₁ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamilyInfty φ' q))))
+    (f₁' : Polynomial ℂ), Count.NormalForms hQ φ' q h₁ h₁' b₀ f' b₁ f₁' i.1 ∧ monicOf f' = i.2
+
+/-- **Contract (ii) for one pencil, given G1.** If `Z` is an affine image of `Z_φ`
+(`AffineRelated`, G1), then `φ' = α φ + β q` is not in `ℂ q`, both `φ' - l q` and `q - l φ'`
+are epi, and `(φ', q)` is normalised of some type `i ∈ jSet L Z n`: the normal forms are
+`PencilEnd.exists_normalForms_lmE` for `(φ', q)`, the order bound `m ≤ n + 1` is
+`Theta.le_succ_of_normalForms_lmE`, and `i = (m, monicOf f')` (`mem_jSet`). -/
+theorem exists_isNormalisedOfType (hdim : topologicalKrullDim X.left = 2)
+    (hamp : Scheme.Modules.IsAmple X.left L) (n : ℕ) (hn : 2 ≤ n)
+    (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
+    (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+        c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+          (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+          Faltings.picZero ℂ X)
+    (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
+    (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ)
+    (hKc : IsCanonicalDivisor (curveOf X L t) K)
+    (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections)
+    (hD : IsBasePointFree (curveOf X L t) D) (hs : IsLMData L t D s)
+    (h2 : h0 (curveOf X L t) D = 2)
+    {r : ℕ} (j : trivialSheaf X.left r ⟶ lmE _ s)
+    (q : lmE _ s ⟶ pushedLineBundle L t (K - D)) (w : j ≫ q = 0)
+    (hS : (ShortComplex.mk j q w).ShortExact) (hq : q ≠ 0)
+    (φ : lmE _ s ⟶ pushedLineBundle L t (K - D)) (hφ : ∀ c : ℂ, φ ≠ c • q)
+    (hdeg : divDeg D = n) (hg : IsSmoothCurveOfGenus X L t (n + 1))
+    [(lmE _ s).IsQuasicoherent] [(pushedLineBundle L t (K - D)).IsQuasicoherent]
+    (hQ : (pushedLineBundle L t (K - D)).IsFiniteType) (h : ∀ l : ℂ, Epi (φ - l • q))
+    (h' : ∀ l : ℂ, Epi (q - l • φ)) (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ))
+    (hrel : AffineRelated Z (zSet L φ q)) :
+    ∃ (i : ℕ × Polynomial ℂ) (φ' : lmE _ s ⟶ pushedLineBundle L t (K - D)),
+      (∀ c : ℂ, φ' ≠ c • q) ∧ IsNormalisedOfType L Z n i hQ φ' q := by
+  obtain ⟨α, β, hα, hZ⟩ := hrel
+  have hφ' : ∀ c : ℂ, α • φ + β • q ≠ c • q := fun c hc => hφ ((c - β) / α) (by
+    have e : α • φ = (c - β) • q := by rw [sub_smul, ← hc]; abel
+    calc φ = α⁻¹ • (α • φ) := by rw [smul_smul, inv_mul_cancel₀ hα, one_smul]
+      _ = ((c - β) / α) • q := by rw [e, smul_smul, div_eq_inv_mul])
+  have h₁ : ∀ l : ℂ, Epi (α • φ + β • q - l • q) := fun l => by
+    have e : α • φ + β • q - l • q = α • (φ - ((l - β) / α) • q) := by
+      rw [smul_sub, smul_smul, mul_div_cancel₀ _ hα, sub_smul]
+      abel
+    have := h ((l - β) / α)
+    rw [e]
+    exact epi_smul _ hα
+  have h₁' : ∀ l : ℂ, Epi (q - l • (α • φ + β • q)) := fun l => by
+    by_cases hb : 1 - l * β = 0
+    · have hl : l ≠ 0 := by rintro rfl; simp at hb
+      have e : q - l • (α • φ + β • q) = (-(l * α)) • φ := by
+        have e' : q - l • (α • φ + β • q) = (1 - l * β) • q + (-(l * α)) • φ := by module
+        rw [e', hb, zero_smul, zero_add]
+      have := h 0
+      rw [zero_smul, sub_zero] at this
+      rw [e]
+      exact epi_smul _ (neg_ne_zero.2 (mul_ne_zero hl hα))
+    · have e : q - l • (α • φ + β • q) = (1 - l * β) • (q - (l * α / (1 - l * β)) • φ) := by
+        rw [smul_sub, smul_smul, mul_div_cancel₀ _ hb]
+        module
+      have := h' (l * α / (1 - l * β))
+      rw [e]
+      exact epi_smul _ hb
+  obtain ⟨b₀, f, b₁, f₁, d, h₀, hf, h₁0, hf₁, hf0, hfd, hrefl, hglue⟩ :=
+    PencilEnd.exists_normalForms_lmE hdim hamp n hn hh0 hNS t D K hKc s hD hs h2 j q w hS
+      (α • φ + β • q) hq hφ' hdeg hg hQ h₁ h₁'
+  have hdn := Theta.le_succ_of_normalForms_lmE hdim hamp n hn hh0 hNS t D K hKc s hD hs h2 j q w
+    hS (α • φ + β • q) hq hφ' hdeg hg hQ h₁ h₁' b₀ f b₁ f₁ d h₀ hf h₁0 hf₁ hglue
+  have hzs : zSet L (α • φ + β • q) q = Z := (zSet_affine φ q hα β).trans hZ.symm
+  have hmem := mem_jSet hdim hamp n hn hh0 hNS t D K hKc s hD hs h2 j q w hS hq (α • φ + β • q)
+    hφ' hdeg hg hQ h₁ b₀ f h₀ hf d hfd hdn
+  rw [hzs] at hmem
+  exact ⟨(d, monicOf f), α • φ + β • q, hφ', hmem, hzs, h₁, h₁', b₀, f, b₁, f₁,
+    ⟨h₀, hf, h₁0, hf₁, hf0, hfd, hrefl, hglue⟩, rfl⟩
+
+variable (X L) in
+/-- **G1 and B1 at the point `x`, as one hypothesis (not proved here).** Every pencil on a
+smooth `C_t` of genus `n + 1` with a rational quotient datum over `x` (the hypotheses of
+`Count.SpectralTypes`) and `φ ∉ ℂ q` has incidence `Z_φ` an affine image of the reference `Z`
+chosen from `x` alone. -/
+def NormalisationAt (n : ℕ) (x : X.left) (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ)) :
+    Prop :=
+  ∀ (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
+    (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ),
+    IsCanonicalDivisor (curveOf X L t) K →
+    ∀ (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections),
+    IsBasePointFree (curveOf X L t) D → IsLMData L t D s → h0 (curveOf X L t) D = 2 →
+    divDeg D = n → IsSmoothCurveOfGenus X L t (n + 1) →
+    (∃ (Z₀ : Closeds (fam X)) (_ : IsIntegral (redSub Z₀)),
+      RationalQuotientDatum X L t D K Z₀ ∧ genPt X Z₀ = x) →
+    ∀ {m : ℕ} (j : trivialSheaf X.left m ⟶ lmE _ s) (q : lmE _ s ⟶ pushedLineBundle L t (K - D))
+      (w : j ≫ q = 0), (ShortComplex.mk j q w).ShortExact →
+    ∀ (φ : lmE _ s ⟶ pushedLineBundle L t (K - D)), q ≠ 0 → (∀ c : ℂ, φ ≠ c • q) →
+    AffineRelated Z (zSet L φ q)
+
+variable (X L) in
+/-- **The normalisation half of `Count.SpectralTypes` at `x`** (contract (i) + (ii)): a
+countable index type `I`, chosen with `Z` before the curve, with orders `m i` and monic
+polynomials `g i`, such that every pencil over `x` with `φ ∉ ℂ q` has some `φ' ∉ ℂ q` normalised
+of type `(m i, g i)` (`IsNormalisedOfType`). The other half, `LocusRelation (C i) e (f i) t`
+for reference configurations `C i` with `(C i).m = m i`, is `Reconstruct`'s. -/
+def NormalisationTypes (n : ℕ) (x : X.left) (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ)) :
+    Prop :=
+  ∃ (I : Type) (_ : Countable I) (m : I → ℕ) (g : I → Polynomial ℂ),
+  ∀ (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
+    [IsLocallyNoetherian (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme]
+    (D K : ClosedPoint (Stacks.RegularSectionSequence.zeroScheme X.left L t).subscheme →₀ ℤ),
+    IsCanonicalDivisor (curveOf X L t) K →
+    ∀ (s : Fin (h0 (curveOf X L t) D) → (pushedLineBundle L t D).sections),
+    IsBasePointFree (curveOf X L t) D → IsLMData L t D s → h0 (curveOf X L t) D = 2 →
+    divDeg D = n → IsSmoothCurveOfGenus X L t (n + 1) →
+    (∃ (Z₀ : Closeds (fam X)) (_ : IsIntegral (redSub Z₀)),
+      RationalQuotientDatum X L t D K Z₀ ∧ genPt X Z₀ = x) →
+    ∀ {r : ℕ} (j : trivialSheaf X.left r ⟶ lmE _ s) (q : lmE _ s ⟶ pushedLineBundle L t (K - D))
+      (w : j ≫ q = 0), (ShortComplex.mk j q w).ShortExact →
+    ∀ (φ : lmE _ s ⟶ pushedLineBundle L t (K - D)), q ≠ 0 → (∀ c : ℂ, φ ≠ c • q) →
+    ∀ [(lmE _ s).IsQuasicoherent] [(pushedLineBundle L t (K - D)).IsQuasicoherent]
+      (hQ : (pushedLineBundle L t (K - D)).IsFiniteType), (∀ l : ℂ, Epi (φ - l • q)) →
+      (∀ l : ℂ, Epi (q - l • φ)) →
+    ∃ (i : I) (φ' : lmE _ s ⟶ pushedLineBundle L t (K - D)),
+      (∀ c : ℂ, φ' ≠ c • q) ∧ IsNormalisedOfType L Z n (m i, g i) hQ φ' q
+
+/-- **Contract (i) + (ii), conditional on `NormalisationAt` (G1 + B1).** With `I = J_x =
+jSet L Z n` (countable: finite, `jSet_finite`, whenever `branchSet L Z` is finite, which holds
+for `Z` the incidence of any configuration, `branchSet_zSet_finite`), every pencil over `x` is
+normalised of a type in `I` (`exists_isNormalisedOfType`). -/
+theorem normalisationTypes (hdim : topologicalKrullDim X.left = 2)
+    (hamp : Scheme.Modules.IsAmple X.left L) (n : ℕ) (hn : 2 ≤ n)
+    (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
+    (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+        c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+          (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+          Faltings.picZero ℂ X)
+    (x : X.left) (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ)) (hZ : (branchSet L Z).Finite)
+    (hx : NormalisationAt X L n x Z) : NormalisationTypes X L n x Z := by
+  refine ⟨jSet L Z n, (jSet_finite L Z n hZ).countable.to_subtype, fun i => i.1.1,
+    fun i => i.1.2, ?_⟩
+  intro t _ _ _ _ D K hKc s hD hs h2 hdeg hg hZ₀ r j q w hS φ hq hφ _ _ hQ h h'
+  obtain ⟨i, φ', hφ', hi⟩ := exists_isNormalisedOfType hdim hamp n hn hh0 hNS t D K hKc s hD hs
+    h2 j q w hS hq φ hφ hdeg hg hQ h h' Z (hx t D K hKc s hD hs h2 hdeg hg hZ₀ j q w hS φ hq hφ)
+  exact ⟨⟨i, hi.1⟩, φ', hφ', hi⟩
+
+end Contract
+
+/-! ### Contract (iii): the hypothesis `hfib` of `Reconstruct.existsUnique_pairIso_chart` -/
+
+section Hfib
+
+open CartesianMonoidalCategory EigenQuotient
+
+variable {X : Over (Spec (.of ℂ))}
+
+/-- **Contract (iii).** On the chart `Spec B₀` (`f` not a square), `SignLociClosed` gives one
+sign for every `ℂ`-point: with `N₊ = chartQuot X f G Y` and `N₋ = chartQuot X f G (-Y)` (the
+reference) and `N' = chartQuot X f G' Y'` (the pencil), each disjunct is (up to `Iso.symm`)
+the hypothesis `hfib` of `Reconstruct.existsUnique_pairIso_chart` for `(G', Y')` and `(G, ±Y)`;
+`(-Y) ≫ (-Y) = Y ≫ Y`, so `-Y` is again a square root of `f`. The pointwise input is
+`fibre_chartQuot_sign_dichotomy`; the instance `IsReduced` is `isReduced_chartBase`. -/
+theorem hfib_of_signLociClosed {f : Polynomial ℂ} (hsq : ¬ IsSquare f)
+    (N' Np Nm : (X ⊗ chartBase f).left.Modules)
+    [IsReduced (chartBase f).left] (hS : SignLociClosed X (chartBase f) N' Np Nm) :
+    (∀ τ : 𝟙_ (Over (Spec (.of ℂ))) ⟶ chartBase f,
+      Nonempty ((Scheme.Modules.pullback (lift (𝟙 X) (toUnit X ≫ τ)).left).obj N' ≅
+        (Scheme.Modules.pullback (lift (𝟙 X) (toUnit X ≫ τ)).left).obj Np)) ∨
+    (∀ τ : 𝟙_ (Over (Spec (.of ℂ))) ⟶ chartBase f,
+      Nonempty ((Scheme.Modules.pullback (lift (𝟙 X) (toUnit X ≫ τ)).left).obj N' ≅
+        (Scheme.Modules.pullback (lift (𝟙 X) (toUnit X ≫ τ)).left).obj Nm)) := by
+  obtain ⟨hJ, hI⟩ := jacobsonSpace_irreducibleSpace_chartBase hsq
+  obtain ⟨A, B, hA, hB, hAB, hA', hB'⟩ := hS
+  exact (eq_univ_or_eq_univ hA hB hAB).imp hA' hB'
+
+end Hfib
 
 end AbelianPetri.Spectral.Normalise
