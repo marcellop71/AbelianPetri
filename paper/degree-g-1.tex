@@ -24,8 +24,11 @@
 \maketitle
 
 \begin{notice}
-\textbf{Status: working note, not verified.} Nothing here is formalized in Lean and no
-mathematician has checked it. The arguments were worked out with Claude (Anthropic) in one
+\textbf{Status: working note, not verified.} No mathematician has checked it. The pencil
+case, $r=1$, is now formalized in Lean
+(\texttt{AbelianPetri.Spectral.Reconstruct.petri\_pencils\_degree\_gMinusOne}), along the route of
+\S\ref{sec:kernels} but with a different count (Remark~\ref{rem:formal}); the rest of the note is
+not formalized. The arguments were worked out with Claude (Anthropic) in one
 session. Each statement is marked \emph{proved here} (a complete argument is given, from cited
 classical facts), \emph{sketch}, or \emph{open}. It is kept in the repository so that it can be
 read and corrected, not as a claim.
@@ -67,7 +70,9 @@ literature.
   (Theorem~\ref{thm:T}). The argument is complete on paper; it has had no outside check (\S\ref{sec:open}(1)).
 \item A second, independent proof for pencils (\S\ref{sec:kernels}): a second homomorphism
   $E\to Q$ forces the dual curve to be symmetric with rational quotient, and such curves are
-  countable because a Kummer surface is not uniruled.
+  countable because a Kummer surface is not uniruled. This is the route of the Lean proof of the
+  case $r=1$, $d=g-1$, with the count over a fixed dual curve done differently
+  (Remark~\ref{rem:formal}).
 \item For $r\ge2$ (\S\ref{sec:hrk}): the same kernels give the dual curve a $g^1_k$, $k\le r+1$,
   with fibres summing to zero; a bound of Knutsen--Lelli-Chiesa--Mongardi on such curves, and a
   codimension bound for sheaves with many generators at a point of a planar curve
@@ -582,6 +587,37 @@ $X\times|H|\to\{$curves$\}$ is finite and surjective, so the curves of $|H|$ car
 pair form a set of dimension $\le g-3$.
 \end{proof}
 
+\begin{rem}[the formal proof]\label{rem:formal}
+The statement of Theorem~\ref{thm:T2} inside $|H|$ is proved in Lean, with no hypothesis
+beyond those of the theorem of the thesis: for the generic $C\in|H|$ the Petri map is injective
+for every pencil, in every degree
+(\texttt{petri\_pencils\_degree\_gMinusOne}, file \texttt{Spectral/PetriGMinusOne.lean}; the
+axioms are those of Lean's logic). It follows Prop.~\ref{prop:kernels} and
+Remark~\ref{rem:eigen}, and differs from the proof above in two places.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Countability.} Instead of the rational curves of the Kummer surface, it uses that a
+  quotient of an abelian surface by translations and $\pm1$ is not covered by rational curves,
+  proved from the two invariant $1$-forms (translations fix them, $-1$ negates them, and they
+  descend to a countable field). The count is indexed by the generic point $x$ of the image of
+  the incidence curve, not by the dual curve as a set.
+\item \emph{The count over a fixed point.} Instead of the compactified Jacobian of $D$, the
+  pencils over $x$ are put in normal form: a $2\times2$ matrix of polynomials in the pencil
+  parameter $l$, of trace $0$ and square $f(l)$, which defines the double cover $y^2=f$. Its
+  order $m$ is at most $n+1$. The normal forms over $x$ fall into finitely many types, fixed by
+  $x$ alone. For each type there is one reference configuration, built from one pencil over $x$,
+  a point $a_0$ off its curve and the matrix $N_0$ there: translated, twisted by $-N_0$ and
+  folded by $\cO(m)$. On the double cover this twist is $\mathcal{L}\otimes P_{N_0}^{\vee}$, by
+  the pairing $\beta(v,w)=\det(N_0v,w)-y\det(v,w)$. Every curve carrying a pencil of that type
+  is then the locus where an $H^1$ of a twist of the reference by its own matrix $N_a$ jumps.
+  Here $a$ ranges over the points off the curve, up to a sign fixed by the pencil (the
+  eigen-quotients agree with $Y$ or with $-Y$ on both charts of $\mathbb{P}^1$). A stabiliser
+  count then puts these curves in countably many hypersurfaces of $|H|$.
+\end{enumerate}
+The formal proof does not use Prop.~\ref{prop:fm}'s count through compactified Jacobians or
+\cite{AIK}. It has been checked by Lean, not read by a mathematician; the files are listed in
+\texttt{docs/files.md} of the repository.
+\end{rem}
+
 \begin{rem}
 (a) The two proofs share Lemma~\ref{lem:G}, Prop.~\ref{prop:fm} and the irreducibility of
 compactified Jacobians, and nothing else. This one shows more: the pairs with
@@ -870,7 +906,9 @@ and no condition on the roots of $\delta_A$, but it says nothing about a given c
 \section{What is open}\label{sec:open}
 
 \begin{enumerate}[leftmargin=2em]
-\item \textbf{The case $r=1$ has no quoted step left}: every statement in
+\item \textbf{The case $r=1$ is formalized} (Remark~\ref{rem:formal}), by a count that differs
+  from Theorem~\ref{thm:T2}'s; the statement is therefore checked, but the arguments of this
+  note for it are not. On paper it has no quoted step left: every statement in
   \S\S\ref{sec:fm}--\ref{sec:count} is given an argument from cited theorems (Mukai's
   equivalence and duality formula, semi-homogeneous bundles, irreducibility of compactified
   Jacobians of integral planar curves, smoothness and the symplectic form of the moduli
