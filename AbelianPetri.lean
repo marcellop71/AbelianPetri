@@ -306,3 +306,9 @@ import AbelianPetri.Spectral.NormaliseOverlapLM
 import AbelianPetri.Spectral.ReconstructAlg
 import AbelianPetri.Spectral.ReconstructM5
 import AbelianPetri.Spectral.SpectralTypesAssembly
+import AbelianPetri.Spectral.ReconstructM5Square
+import AbelianPetri.Spectral.ReconstructM5Plan
+import AbelianPetri.Spectral.ReconstructM5Translate
+import AbelianPetri.Spectral.ReconstructM5LineMatrix
+import AbelianPetri.Spectral.ReconstructM5TwistFibre
+import AbelianPetri.Spectral.ReconstructM5Inputs
