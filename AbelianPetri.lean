@@ -313,3 +313,4 @@ import AbelianPetri.Spectral.ReconstructM5LineMatrix
 import AbelianPetri.Spectral.ReconstructM5TwistFibre
 import AbelianPetri.Spectral.ReconstructM5Inputs
 import AbelianPetri.Spectral.ReconstructM5TwistInv
+import AbelianPetri.Spectral.ReconstructM5Norm
