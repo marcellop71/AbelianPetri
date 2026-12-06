@@ -23,8 +23,12 @@ How the Lean statement reads:
 - Beyond the thesis, the case d = g − 1 is proved for pencils (r = 1):
   `AbelianPetri.Spectral.Reconstruct.petri_pencils_degree_gMinusOne`
   ([`AbelianPetri/Spectral/PetriGMinusOne.lean`](AbelianPetri/Spectral/PetriGMinusOne.lean)): on the
-  generic C ∈ |H| the Petri map is injective for every pencil, in every degree. Higher rank
-  in degree g − 1 is open.
+  generic C ∈ |H| the Petri map is injective for every pencil, in every degree. The generic
+  C ∈ |H| has no theta-characteristic with two or more sections (`AbelianPetri.claimT`,
+  [`AbelianPetri/ThetaCharacteristics.lean`](AbelianPetri/ThetaCharacteristics.lean)).
+- Higher rank in degree g − 1 is open. It is reduced to one statement, that no eigenvalue
+  correspondence exists in any rank (`AbelianPetri.Rank.petri_allRanks_of_noEigenCorrespondence`,
+  [`AbelianPetri/Rank/Reduction.lean`](AbelianPetri/Rank/Reduction.lean)).
 - A line bundle on the curve is given by a divisor D; `NoLineBundle' C r d` says no D has
   h⁰(D) = r + 1 and deg D = d, and `PetriCondition' C r d` that the Petri map is injective for
   every such D (and every canonical divisor K). `rho g r d` is ρ(g, r, d) = g − (r + 1)(g − d + r).
