@@ -330,3 +330,5 @@ import AbelianPetri.Rank.LMLocal
 import AbelianPetri.Rank.RankTwoKernel
 import AbelianPetri.Rank.PointDefinable
 import AbelianPetri.Rank.Hypotheses
+import AbelianPetri.Rank.InftyChart
+import AbelianPetri.Rank.ThetaRank
