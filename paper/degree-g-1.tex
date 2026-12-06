@@ -186,15 +186,47 @@ fibres \cite{KL,Be} through Lemma~\ref{lem:U}, which is new here
 \item \emph{The general fixed sheaf is locally free} (Theorem~\ref{thm:free}).
 \item \emph{A pointwise result in higher rank} (Theorem~\ref{thm:tame}): if $2n\ge(r+2)^2+1$,
   the Petri map is injective on the generic $C$ at every $A$ whose tangent cone form
-  $\delta_A$ has distinct roots.
+  $\delta_A$ has distinct roots and with $h^0(A\otimes\alpha)\le1$ for $\alpha\ne0$.
 \item \emph{Symmetric curves on the dual surface} (Lemma~\ref{lem:L}, not used elsewhere): the
   general symmetric curve is smooth at every half-period.
 \end{itemize}
 
-\paragraph{What is not done.} Theorem~\ref{thm:C} is not formalized and has had no reader;
-\S\ref{sec:open} lists the steps to check first. The proofs on paper of
-Theorem~\ref{thm:B} through Fourier--Mukai, and the results along the way, have had no reader
-either.
+\paragraph{What is in Lean and what stays on paper.} The table lists every statement proved on
+paper and says what of it is checked in Lean. ``Stays on paper'' means that formalizing it would
+need theories that neither Mathlib nor the Lean project has (the Fourier--Mukai equivalence,
+moduli of sheaves, the results of \cite{KLM}), and that no checked statement uses it.
+
+\smallskip
+{\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.75\textwidth}@{}}
+\toprule
+Statement & In Lean \\
+\midrule
+Thm.~\ref{thm:C}, Cor.~\ref{cor:hrk} & In progress. Every rank is reduced in Lean to one
+  statement, that no eigenvalue correspondence exists
+  (\texttt{petri\_allRanks\_of\_noEigenCorrespondence}). The case where the eigenvalue has
+  degree $k=2$ is being formalized; for $3\le k\le r+1$ the plan is a Lean proof from two named
+  hypotheses, the inequality of \cite[Thm.~5.3]{KLM} and the codimension bound of
+  Lemma~\ref{lem:U}. \\
+Prop.~\ref{prop:hrk} & Part (2) is checked (\texttt{classes\_inZ\_fibre}). \\
+Prop.~\ref{prop:kernels} & (1), first half, (3) and (4) are checked; the rest is not needed. \\
+Thm.~\ref{thm:T2} & Checked in the weaker very-generic form (\texttt{homIsOne\_veryGeneric});
+  its conclusion is Theorem~\ref{thm:A}. \\
+Thm.~\ref{thm:T}, Prop.~\ref{prop:fm}, Lemmas~\ref{lem:L}, \ref{lem:pairing},
+  \ref{lem:tangent}, Thm.~\ref{thm:free} & Stay on paper: the Fourier--Mukai proof of
+  Theorem~\ref{thm:B}, which is checked by another proof. \\
+Lemma~\ref{lem:G} & Stays on paper (the transform of a sheaf with $\chi=0$). \\
+Prop.~\ref{prop:false} & Stays on paper (needs the existence part of \cite{KLM}). \\
+Prop.~\ref{prop:tame}, Thm.~\ref{thm:tame} & Stay on paper; contained in
+  Corollary~\ref{cor:hrk}. \\
+\bottomrule
+\end{tabular}}
+\smallskip
+
+No mathematician has read the proofs on paper. A referee agent has read the higher-rank chain
+(\S\ref{sec:hrk}) against \cite{KLM}: it found the chain sound given the cited results, and one
+missing hypothesis in Prop.~\ref{prop:tame}, now added. \S\ref{sec:open} lists the steps to
+check first.
 
 \paragraph{Plan of the note.} \S\ref{sec:everywhere}: why the method of the thesis stops.
 \S\ref{sec:pencil}: pencils and theta-characteristics. \S\ref{sec:fm} and \S\ref{sec:count}:
