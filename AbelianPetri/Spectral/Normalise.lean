@@ -1052,7 +1052,9 @@ variable (X L) in
 /-- **G1 and B1 at the point `x`, as one hypothesis (not proved here).** Every pencil on a
 smooth `C_t` of genus `n + 1` with a rational quotient datum over `x` (the hypotheses of
 `Count.SpectralTypes`) and `φ ∉ ℂ q` has incidence `Z_φ` an affine image of the reference `Z`
-chosen from `x` alone. -/
+chosen from `x` alone. The pencil is in general position (`φ - l q` and `q - l φ` epi, the
+hypotheses of `Count.SpectralTypes`): the proof of G1 uses the finiteness of `A₂`, which route T
+(`Theta`) proves from the normal forms of such a pencil. -/
 def NormalisationAt (n : ℕ) (x : X.left) (Z : Set ((𝟙_ (Over (Spec (.of ℂ))) ⟶ X) × ℂ)) :
     Prop :=
   ∀ (t : Γ(L, ⊤)) [IsProper (curveOf X L t)] [Smooth (curveOf X L t)] [IsCurve ℂ (curveOf X L t)]
@@ -1067,6 +1069,9 @@ def NormalisationAt (n : ℕ) (x : X.left) (Z : Set ((𝟙_ (Over (Spec (.of ℂ
     ∀ {m : ℕ} (j : trivialSheaf X.left m ⟶ lmE _ s) (q : lmE _ s ⟶ pushedLineBundle L t (K - D))
       (w : j ≫ q = 0), (ShortComplex.mk j q w).ShortExact →
     ∀ (φ : lmE _ s ⟶ pushedLineBundle L t (K - D)), q ≠ 0 → (∀ c : ℂ, φ ≠ c • q) →
+    ∀ [(lmE _ s).IsQuasicoherent] [(pushedLineBundle L t (K - D)).IsQuasicoherent]
+      (_ : (pushedLineBundle L t (K - D)).IsFiniteType), (∀ l : ℂ, Epi (φ - l • q)) →
+      (∀ l : ℂ, Epi (q - l • φ)) →
     AffineRelated Z (zSet L φ q)
 
 variable (X L) in
@@ -1113,7 +1118,8 @@ theorem normalisationTypes (hdim : topologicalKrullDim X.left = 2)
     fun i => i.1.2, ?_⟩
   intro t _ _ _ _ D K hKc s hD hs h2 hdeg hg hZ₀ r j q w hS φ hq hφ _ _ hQ h h'
   obtain ⟨i, φ', hφ', hi⟩ := exists_isNormalisedOfType hdim hamp n hn hh0 hNS t D K hKc s hD hs
-    h2 j q w hS hq φ hφ hdeg hg hQ h h' Z (hx t D K hKc s hD hs h2 hdeg hg hZ₀ j q w hS φ hq hφ)
+    h2 j q w hS hq φ hφ hdeg hg hQ h h' Z
+    (hx t D K hKc s hD hs h2 hdeg hg hZ₀ j q w hS φ hq hφ hQ h h')
   exact ⟨⟨i, hi.1⟩, φ', hφ', hi⟩
 
 end Contract

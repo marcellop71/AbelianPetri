@@ -293,3 +293,5 @@ import AbelianPetri.Spectral.Normalise
 import AbelianPetri.Spectral.NormaliseG1
 import AbelianPetri.Spectral.NormaliseSign
 import AbelianPetri.Spectral.ReconstructConfig
+import AbelianPetri.Spectral.NormaliseG1CoreAlg
+import AbelianPetri.Spectral.NormaliseG1Core

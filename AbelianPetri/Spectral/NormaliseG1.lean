@@ -71,17 +71,14 @@ Two pencils `P`, `P'` over `x`, incidences `Z = Z_φ`, `Z' = Z_{φ'}` (sets of `
 
 ## Is `NormalisationAt` the right statement?
 
-Yes, for steps 5–7: they use only the binders of `NormalisationAt` and the standing hypotheses
-(`hdim`, `hamp`, `2 ≤ n`, `h⁰(L) = n`, `hNS`). In particular no general position of `φ` is used
-(`∀ l, Epi (φ - l • q)` and `∀ l, Epi (q - l • φ)` are NOT needed: `isClosed_inZ`, D4, the
-fibre lemmas and `infinite_snd_image_inZ` do not assume them), and `x` need not be assumed
-non-closed or non-rational. One caveat for steps 1–4: the finiteness of `A₂` is proved in
-`Theta` only inside the route-T argument, whose section `u_𝒲(w)` is built from normal forms of
-a pencil satisfying both epimorphism hypotheses. `A₂` depends on `E` alone, so this is harmless
-when the curve carries such a pencil; if the proof of `G1Core` uses `Theta` as it stands, the
-two hypotheses (with the quasi-coherence instances and `hQ`) should be added to
-`NormalisationAt` and to `PencilAt`. `Normalise.normalisationTypes` has all of them in scope, so
-that change costs nothing downstream.
+Steps 5–7 use only the standing hypotheses (`hdim`, `hamp`, `2 ≤ n`, `h⁰(L) = n`, `hNS`) and
+the pencil data; no general position of `φ` and no non-closedness of `x` is used by them. Steps
+1–4 use the finiteness of `A₂`, which `Theta` proves only from normal forms of a pencil with
+`φ - l q` and `q - l φ` epi. These two hypotheses, with the quasi-coherence instances and `hQ`,
+are therefore binders of `NormalisationAt` and fields of `PencilAt` (added after the first
+version of this file; `Normalise.normalisationTypes` and `Count.SpectralTypes` have them in
+scope, so nothing downstream changes). The proof of step 4 from finitely many inputs is in
+`NormaliseG1Core*.lean`.
 
 ## NOT proved
 
@@ -163,7 +160,8 @@ variable (X : Over (Spec (.of ℂ))) [GrpObj X] [IsAbelianVariety ℂ X] (L : X.
 /-- **A pencil over `x`**: the data `NormalisationAt` (and `Count.SpectralTypes`) quantify over,
 bundled: a smooth `C_t` of genus `n + 1`, `D` with `h⁰(D) = 2`, `deg D = n`, base-point free, a
 rational quotient datum over `x`, the canonical sequence `0 → 𝒪^m → E → Q → 0` with quotient
-`q ≠ 0`, and `φ : E → Q` not in `ℂ q`. -/
+`q ≠ 0`, `φ : E → Q` not in `ℂ q`, and the pencil in general position (`φ - l q`, `q - l φ`
+epi, with the quasi-coherence instances and `hQ`, as in `Count.SpectralTypes`). -/
 structure PencilAt (n : ℕ) (x : X.left) where
   /-- The section cutting out the curve. -/
   t : Γ(L, ⊤)
@@ -197,8 +195,14 @@ structure PencilAt (n : ℕ) (x : X.left) where
   φ : lmE _ s ⟶ pushedLineBundle L t (K - D)
   hq : q ≠ 0
   hφ : ∀ c : ℂ, φ ≠ c • q
+  [qcE : (lmE _ s).IsQuasicoherent]
+  [qcQ : (pushedLineBundle L t (K - D)).IsQuasicoherent]
+  hQ : (pushedLineBundle L t (K - D)).IsFiniteType
+  hepi : ∀ l : ℂ, Epi (φ - l • q)
+  hepi' : ∀ l : ℂ, Epi (q - l • φ)
 
 attribute [instance] PencilAt.isProper PencilAt.smooth PencilAt.isCurve PencilAt.noeth
+  PencilAt.qcE PencilAt.qcQ
 
 variable {X L}
 
@@ -517,11 +521,11 @@ soon as any two pencils over `x` are related by a Möbius map off finitely many 
 `affineRelated_of_genericMobius`. No hypothesis is added to `NormalisationAt`. -/
 theorem normalisationAt_of_g1Core (x : X.left) (hG : G1Core X L n x) :
     NormalisationAt X L n x (refZ X L n x) := by
-  intro t _ _ _ _ D K hKc s hD hs h2 hdeg hg hZ₀ m j q w hS φ hq hφ
+  intro t _ _ _ _ D K hKc s hD hs h2 hdeg hg hZ₀ m j q w hS φ hq hφ _ _ hQ h h'
   let P' : PencilAt X L n x :=
     { t := t, D := D, K := K, hKc := hKc, s := s, hD := hD, hs := hs, h2 := h2, hdeg := hdeg,
       hg := hg, datum := hZ₀, m := m, j := j, q := q, w := w, hS := hS, φ := φ, hq := hq,
-      hφ := hφ }
+      hφ := hφ, hQ := hQ, hepi := h, hepi' := h' }
   have hne : Nonempty (PencilAt X L n x) := ⟨P'⟩
   rw [refZ_eq hne]
   exact affineRelated_of_genericMobius hdim hamp hn hh0 hNS hne.some P' (hG _ _)
