@@ -9,8 +9,8 @@ import AbelianPetri.KernelCurve
 # `c₁(𝒪_X^k) · H = 0`
 
 `TrivialDegreeZero` derived (`trivialDegreeZero_of`) from `ChiStructureZero`: `χ(𝒪_X) = 0`, as
-on every abelian variety of positive dimension (`h^i(𝒪_X) = binom(g, i)`; neither library on
-PF1 has it).
+on every abelian variety of positive dimension (`h^i(𝒪_X) = binom(g, i)`; neither
+dependency has it).
 
 * `degH_eq_of_iso`, `chi_eq_of_iso`: `c₁ · H` and `χ` are invariant under isomorphism (a short
   exact sequence `0 → ker e → F → G → 0` with `ker e = 0`, and both additive);
