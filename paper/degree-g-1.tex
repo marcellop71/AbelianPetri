@@ -1,5 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \input{preamble.tex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
 \theoremstyle{plain}
 \newtheorem{thm}{Theorem}
 \newtheorem{prop}[thm]{Proposition}
@@ -102,11 +104,78 @@ The kernels extend to higher rank. There they give the dual curve a map to $\mat
 degree, and with a bound from \cite{KLM} and a codimension estimate in compactified Jacobians
 they give the Petri property in degree $g-1$ in every rank.
 
-\paragraph{The formal proof.} The theorem of the thesis and the pencil case are proved in the
-Lean formalization of the thesis that accompanies this note (Theorems~\ref{thm:thesis}
-and~\ref{thm:A}). The proof of the pencil case uses no axioms
-beyond those of Lean's logic and no unproved hypothesis. It follows \S\ref{sec:kernels} but
-counts differently over a fixed dual curve (Remark~\ref{rem:formal}).
+\paragraph{The formal proof.} The theorem of the thesis, the pencil case and the
+theta-characteristics are proved in the Lean formalization of the thesis that accompanies this
+note (Theorems~\ref{thm:thesis}, \ref{thm:A} and~\ref{thm:B}), with no axioms beyond those of
+Lean's logic and no unproved hypothesis. The pencil proof follows \S\ref{sec:kernels} but
+counts differently over a fixed dual curve (Remark~\ref{rem:formal}). Every rank
+(Theorem~\ref{thm:C}) is proved in Lean from two named hypotheses, which stand for
+\cite[Thm.~5.3]{KLM} and the dimension of affine Springer fibres; everything else in that
+proof is checked. \S\ref{sec:strategy} shows the route.
+
+\clearpage
+\section{The strategy}\label{sec:strategy}
+
+Figure~\ref{fig:strategy} shows how the proof is put together. A shaded box is checked in Lean;
+a dashed box is a result from the literature, used in the Lean proof as a named hypothesis. An
+arrow goes from what is used to what it proves.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={rounded corners=1.5pt, align=flush center, inner sep=3.5pt, text width=#1},
+  lean/.style={box=#1, draw=leanink, fill=leanink!7},
+  lean/.default=4.1cm,
+  hyp/.style={box=#1, draw=remframe, dashed, fill=remframe!8},
+  hyp/.default=4.1cm,
+  use/.style={-{Stealth[length=2mm]}, thick, leanink!70!black},
+  usehyp/.style={-{Stealth[length=2mm]}, thick, dashed, remframe}]
+\node[lean=8.6cm, very thick, fill=leanink!13] (goal) at (0,0)
+  {\textbf{Petri on the generic $C\in|H|$: every rank $r\ge1$, every degree $d$}};
+\node[lean=4.1cm] (thesis) at (-4.6,-1.55)
+  {\textbf{degree $d\neq g-1$}\\ the thesis: descent on Bogomolov's inequality};
+\node[lean=8.6cm] (hom) at (2.3,-1.55)
+  {\textbf{degree $d=g-1$}: Petri follows from $\hom(E,Q)=1$ in each rank\\
+   (base points removed, the deformation argument of the thesis)};
+\node[lean=8.6cm] (phi) at (2.3,-3.15)
+  {if $\hom(E,Q)\ge2$: a second map $\varphi\colon E\to Q$; its eigenvalues give a curve in
+   $X\times\mathbb{A}^1$ meeting $k$ classes of $\Pic^0$ over each point of $\mathbb{A}^1$,
+   $1\le k\le r+1$};
+\node[lean] (k1) at (-4.6,-4.9)
+  {\textbf{$k=1$}\\ the curve is vertical over a point of $K(L)$: impossible};
+\node[lean] (k2) at (0,-4.9)
+  {\textbf{$k=2$}\\ the classes are $\{c,-c\}$; the curve is a rational quotient, and its
+   point one of countably many};
+\node[lean] (k3) at (4.6,-4.9)
+  {\textbf{$3\le k\le r+1$}\\ the curve gives a point of the dual curve depending on
+   $2k-4$ numbers};
+\node[lean=8.7cm] (count) at (2.3,-6.65)
+  {\textbf{the count}: a generic $C$ has $n-1$ independent coordinates, more than those
+   the two cases leave free: $n-2$, resp.\ $(2k-4)+(n-2r)$, with $2r\le n$ from the thesis};
+\node[hyp] (aik) at (-4.6,-6.65)
+  {irreducibility of compactified Jacobians \cite{AIK}\\(\texttt{HypU}$_1$)};
+\node[hyp] (be) at (0,-8.35)
+  {dimension of affine Springer fibres \cite{KL,Be}, Lemma~\ref{lem:U} (\texttt{HypU})};
+\node[hyp] (klm) at (4.6,-8.35)
+  {\cite[Thm.~5.3]{KLM}\\(\texttt{HypKLM})};
+\draw[use] (thesis.north) -- (thesis.north |- goal.south);
+\draw[use] (hom.north) -- (hom.north |- goal.south);
+\draw[use] (phi) -- (hom);
+\draw[use] (k1.north) -- (k1.north |- phi.west) -- (phi.west);
+\draw[use] (k2.north) -- (k2.north |- phi.south);
+\draw[use] (k3.north) -- (k3.north |- phi.south);
+\draw[use] (count.north -| k2) -- (k2.south);
+\draw[use] (count.north -| k3) -- (k3.south);
+\draw[usehyp] (aik) -- (count);
+\draw[usehyp] (be.north) -- (be.north |- count.south);
+\draw[usehyp] (klm.north) -- (klm.north |- count.south);
+\end{tikzpicture}
+\caption{The strategy. For pencils ($r=1$) the case $d=g-1$ is also proved without
+hypotheses by a different route (Theorem~\ref{thm:A}, \S\ref{sec:kernels}), and with it the
+theta-characteristics (Theorem~\ref{thm:B}).}
+\label{fig:strategy}
+\end{figure}
 
 \section{What is proved}\label{sec:results}
 
@@ -166,15 +235,34 @@ The argument for $h^0(A)\ge3$ is new here and short; it is the one checked in Le
 theorem has a second proof, for all curves of class $H$ and not only those in $|H|$, through the
 Fourier--Mukai transform (Theorem~\ref{thm:T}, \S\ref{sec:fm} and \S\ref{sec:count}).
 
-\begin{thm}[every rank; proved on paper, from three cited results]\label{thm:C}
-For the generic $C$ and every $r\ge1$, the Petri map is injective at every $A$ of degree $g-1$
-with $h^0(A)=r+1$. With the thesis, the Petri property holds on the generic $C$ in every degree
-and every rank.
-\end{thm}
-This is Corollary~\ref{cor:hrk} (\S\ref{sec:hrk}). It rests on \cite[Thm.~5.3]{KLM}, on the
-irreducibility of compactified Jacobians \cite{AIK}, and on the dimension of affine Springer
-fibres \cite{KL,Be} through Lemma~\ref{lem:U}, which is new here
-(Remark~\ref{rem:hrkopen}).
+\begin{leanthm}[every rank, from two published results;
+\lean{AbelianPetri/Rank/PetriKLMU.lean}{petri\_degree\_gMinusOne\_allRanks\_of\_KLM\_U}]\label{thm:C}
+Assume \textup{(H\textsubscript{KLM})} and \textup{(H\textsubscript{U})} below. For the generic
+$C\in|H|$ and every $r\ge1$, the Petri map is injective at every $A$ of degree $g-1$ with
+$h^0(A)=r+1$. With the thesis, the Petri property holds on the generic $C\in|H|$ in every
+degree and every rank.
+\end{leanthm}
+The two hypotheses are consequences of published results, together with arguments of this
+note; in Lean they are the definitions \texttt{HypKLM} and \texttt{HypU}
+(\texttt{Rank/Hypotheses.lean}), whose documentation lists every argument used to derive them.
+\begin{description}[leftmargin=1.5em, style=nextline]
+\item[(H\textsubscript{KLM})] A curve in $X\times\mathbb{A}^1$ that meets exactly $k\ge3$
+  classes of $\Pic^0X$ over a general point of $\mathbb{A}^1$, birational onto its image, with
+  poles over $K(L)$, and whose generic point lies on the closure of a dual curve, has its generic
+  point defined over $2k-4$ numbers. It follows from \cite[Thm.~5.3]{KLM}
+  ($\dim\mathcal{P}_k\le2k-4$, Theorem~\ref{thm:hrk}) with Prop.~\ref{prop:fm} and the proof of
+  Lemma~\ref{lem:gonal}.
+\item[(H\textsubscript{U})] A non-rational point on the closure of the dual curve of a
+  base-point-free $g^r_{g-1}$ on $C_c$, defined over numbers $y$, makes the ratios of the
+  coordinates $c$ algebraic over $y$ and $n-2r$ further numbers. It follows from the dimension
+  of affine Springer fibres \cite{KL,Be} through Lemma~\ref{lem:U} (weakened to codimension
+  $2s-3$), with Prop.~\ref{prop:fm} and the dimension of compactified Jacobians \cite{AIK}.
+\end{description}
+The case where the eigenvalue has degree $k=2$ uses only the weaker form
+(H\textsubscript{U})$_1$, with $n-2$ in place of $n-2r$, which needs only the irreducibility of
+compactified Jacobians \cite{AIK} (\texttt{HypU}$_1$, \texttt{noGonalTwo\_veryGeneric}). On paper
+the theorem is Corollary~\ref{cor:hrk} (\S\ref{sec:hrk}); \S\ref{sec:strategy} shows the route
+of the Lean proof, which follows \S\ref{sec:hrk} but counts by transcendence degree.
 
 \paragraph{Results along the way.}
 \begin{itemize}[leftmargin=2em]
@@ -202,12 +290,10 @@ moduli of sheaves, the results of \cite{KLM}), and that no checked statement use
 \toprule
 Statement & In Lean \\
 \midrule
-Thm.~\ref{thm:C}, Cor.~\ref{cor:hrk} & In progress. Every rank is reduced in Lean to one
-  statement, that no eigenvalue correspondence exists
-  (\texttt{petri\_allRanks\_of\_noEigenCorrespondence}). The case where the eigenvalue has
-  degree $k=2$ is being formalized; for $3\le k\le r+1$ the plan is a Lean proof from two named
-  hypotheses, the inequality of \cite[Thm.~5.3]{KLM} and the codimension bound of
-  Lemma~\ref{lem:U}. \\
+Thm.~\ref{thm:C}, Cor.~\ref{cor:hrk} & Checked from two named hypotheses, which stand for
+  \cite[Thm.~5.3]{KLM} and Lemma~\ref{lem:U}; the case $k=2$ from the irreducibility of
+  compactified Jacobians alone. Lemma~\ref{lem:gonal} is checked in the form needed
+  (\texttt{exists\_gonalComponent}, \texttt{zeroSum\_two}). \\
 Prop.~\ref{prop:hrk} & Part (2) is checked (\texttt{classes\_inZ\_fibre}). \\
 Prop.~\ref{prop:kernels} & (1), first half, (3) and (4) are checked; the rest is not needed. \\
 Thm.~\ref{thm:T2} & Checked in the weaker very-generic form (\texttt{homIsOne\_veryGeneric});
