@@ -334,3 +334,4 @@ import AbelianPetri.Rank.InftyChart
 import AbelianPetri.Rank.ThetaRank
 import AbelianPetri.Rank.RationalVertical
 import AbelianPetri.Rank.CountField
+import AbelianPetri.Rank.A2Rank
