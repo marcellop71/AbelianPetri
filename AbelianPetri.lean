@@ -321,3 +321,4 @@ import AbelianPetri.Spectral.ReconstructM5ZeroSigma
 import AbelianPetri.Spectral.ReconstructM5ZeroBeta
 import AbelianPetri.Spectral.ReconstructM5ZeroPencil
 import AbelianPetri.Spectral.PetriGMinusOne
+import AbelianPetri.ThetaCharacteristics
