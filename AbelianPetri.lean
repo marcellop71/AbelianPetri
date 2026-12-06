@@ -291,3 +291,4 @@ import AbelianPetri.Spectral.Reconstruct
 import AbelianPetri.Spectral.Count
 import AbelianPetri.Spectral.Normalise
 import AbelianPetri.Spectral.NormaliseG1
+import AbelianPetri.Spectral.NormaliseSign
