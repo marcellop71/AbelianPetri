@@ -320,3 +320,5 @@ import AbelianPetri.Spectral.ReconstructM5ZeroTwist
 import AbelianPetri.Spectral.ReconstructM5ZeroPt
 import AbelianPetri.Spectral.ReconstructM5ZeroSigma
 import AbelianPetri.Spectral.ReconstructM5ZeroBeta
+import AbelianPetri.Spectral.ReconstructM5ZeroPencil
+import AbelianPetri.Spectral.PetriGMinusOne
