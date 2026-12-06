@@ -3,16 +3,13 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
-import AbelianPetri.Spectral.ReconstructM5Inputs
+import AbelianPetri.Spectral.ReconstructM5TwistFibre
 
 /-!
 # M5, input (2b): the twist of an invertible pair is invertible
 
 ## Proved here
 
-* `rMatHom`, …, `rTwCokerIso`: the cokernel calculus of `ReconstructM5TwistFibre` with scalars
-  in a commutative ring (there in a field): for `A - y` with rank-one data `u`, `w`, `C`,
-  `coker (twEnd A Y - y) ≅ coker (Y - y)`.
 * `rankOne_data_of_unit`: a `2 × 2` matrix over a ring with `det = 0` and an invertible entry has
   rank-one data.
 * `exists_point_of_isMaximal` (Nullstellensatz): every maximal ideal of `B = ℂ[l][y]/(y² - f)` is
@@ -22,17 +19,15 @@ import AbelianPetri.Spectral.ReconstructM5Inputs
 * `coverι`, `iSup_coverι`: the opens `X × D(h)` of `X × Spec B`, `h` an entry of `N - y`, cover
   the chart.
 * `localTwistIso`: over `X × D(h)` the restriction of the eigen-quotient of the twist is that of
-  the untwisted pair (`baseChangeIso`, `twPullIso`, `rTwCokerIso` over `B_h`).
+  the untwisted pair (`baseChangeIso`, `twPullIso`, and the cokernel calculus `rTwCokerIso` of
+  `ReconstructM5TwistFibre` over `B_h`).
 * `isInvertible_chartQuot_twist`, `twistInvertible : TwistInvertible X` (2b): invertibility is
   local along open immersions (`isInvertibleModule_of_restrict_openImmersions`). The squares
   `Y² = f` are not used.
-* `m5At_of_m5Normalisation`, `splitThinPoint_of_m5Normalisation`,
-  `petri_pencils_degree_gMinusOne_of_m5Normalisation`: M5, `SplitThinPoint` and Petri in degree
-  `g - 1` from `M5NormalisationAt` alone.
 
 ## Not proved here
 
-`M5NormalisationAt X L n x` ((4) + (5)).
+Nothing is left open in this file; it is used, with the other inputs, in `ReconstructM5Norm`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -40,163 +35,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 noncomputable section
 
 namespace AbelianPetri.Spectral.Reconstruct
-
-/-! ### The cokernel calculus over a commutative ring of scalars -/
-
-section CokerRing
-
-variable {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞] [HasBinaryBiproducts 𝒞]
-  {K : Type*} [CommRing K] [Linear K 𝒞]
-
-/-- A constant matrix acting on `G ⊞ G`: `inl i ≫ rMatHom M ≫ fst j = M j i`. -/
-def rMatHom (M : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) : G ⊞ G ⟶ G ⊞ G :=
-  Biprod.ofComponents (M 0 0 • 𝟙 G) (M 1 0 • 𝟙 G) (M 0 1 • 𝟙 G) (M 1 1 • 𝟙 G)
-
-theorem rMatHom_comp (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
-    rMatHom M G ≫ rMatHom M' G = rMatHom (M' * M) G := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [rMatHom, Biprod.ofComponents, Matrix.mul_apply, Fin.sum_univ_two, add_smul,
-      smul_smul, Preadditive.add_comp, Preadditive.comp_add]
-
-theorem rTwMat_eq (M : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) :
-    twMat M Y = rMatHom M G - biprod.map Y Y := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [twMat, rMatHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub]
-
-theorem rMatHom_sub_smul (M : Matrix (Fin 2) (Fin 2) K) (y : K) (G : 𝒞) :
-    rMatHom (M - y • 1) G = rMatHom M G - y • 𝟙 (G ⊞ G) := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [rMatHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub, sub_smul]
-
-/-- The functional `(g₀, g₁) ↦ u₀ g₀ + u₁ g₁`. -/
-def rRowHom (u : Fin 2 → K) (G : 𝒞) : G ⊞ G ⟶ G := biprod.desc (u 0 • 𝟙 G) (u 1 • 𝟙 G)
-
-/-- The vector `g ↦ (w₀ g, w₁ g)`. -/
-def rColHom (w : Fin 2 → K) (G : 𝒞) : G ⟶ G ⊞ G := biprod.lift (w 0 • 𝟙 G) (w 1 • 𝟙 G)
-
-theorem rColHom_rowHom (u w : Fin 2 → K) (G : 𝒞) :
-    rColHom w G ≫ rRowHom u G = (u ⬝ᵥ w) • 𝟙 G := by
-  simp [rColHom, rRowHom, dotProduct, Fin.sum_univ_two, add_smul, smul_smul]
-
-theorem rRowHom_colHom (u w : Fin 2 → K) (G : 𝒞) :
-    rRowHom u G ≫ rColHom w G = rMatHom (Matrix.vecMulVec w u) G := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [rRowHom, rColHom, rMatHom, Biprod.ofComponents, Matrix.vecMulVec_apply, smul_smul,
-      mul_comm]
-
-theorem rMatHom_rowHom (M : Matrix (Fin 2) (Fin 2) K) (u : Fin 2 → K) (G : 𝒞) :
-    rMatHom M G ≫ rRowHom u G = rRowHom (Matrix.vecMul u M) G := by
-  apply biprod.hom_ext' <;>
-    simp [rRowHom, rMatHom, Biprod.ofComponents, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
-      add_smul, smul_smul, mul_comm, Preadditive.add_comp]
-
-theorem rMap_rowHom {G : 𝒞} (Y : G ⟶ G) (u : Fin 2 → K) :
-    biprod.map Y Y ≫ rRowHom u G = rRowHom u G ≫ Y := by
-  apply biprod.hom_ext' <;> simp [rRowHom]
-
-theorem rColHom_map {G : 𝒞} (Y : G ⟶ G) (w : Fin 2 → K) :
-    Y ≫ rColHom w G = rColHom w G ≫ biprod.map Y Y := by
-  apply biprod.hom_ext <;> simp [rColHom]
-
-theorem rMatHom_one (G : 𝒞) : rMatHom (1 : Matrix (Fin 2) (Fin 2) K) G = 𝟙 _ := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;> simp [rMatHom, Biprod.ofComponents]
-
-theorem rRowHom_zero (G : 𝒞) : rRowHom (0 : Fin 2 → K) G = 0 := by
-  apply biprod.hom_ext' <;> simp [rRowHom]
-
-theorem rTwMat_rowHom (A : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) (y : K)
-    (u : Fin 2 → K) (hu : Matrix.vecMul u (A - y • 1) = 0) :
-    twMat A Y ≫ rRowHom u G = rRowHom u G ≫ (y • 𝟙 G - Y) := by
-  have hA : rMatHom A G = rMatHom (A - y • 1) G + y • 𝟙 _ := by rw [rMatHom_sub_smul]; abel
-  rw [rTwMat_eq, hA, Preadditive.sub_comp, Preadditive.add_comp, rMatHom_rowHom, hu, rRowHom_zero,
-    rMap_rowHom, Linear.smul_comp, Category.id_comp, Preadditive.comp_sub, Linear.comp_smul,
-    Category.comp_id, zero_add]
-
-variable [HasCokernels 𝒞]
-variable (A : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) (y : K)
-  (u w : Fin 2 → K) (C : Matrix (Fin 2) (Fin 2) K)
-  (hu : Matrix.vecMul u (A - y • 1) = 0) (huw : u ⬝ᵥ w = 1)
-  (hC : (A - y • 1) * C = Matrix.vecMulVec w u - 1)
-
-/-- `coker (twMat A Y) → coker (Y - y)`, induced by `u`. -/
-def rTwCokerHom₀ : cokernel (twMat A Y) ⟶ cokernel (Y - y • 𝟙 G) :=
-  cokernel.desc _ (rRowHom u G ≫ cokernel.π _) (by
-    rw [← Category.assoc, rTwMat_rowHom A Y y u hu, Category.assoc,
-      show y • 𝟙 G - Y = -(Y - y • 𝟙 G) by abel, Preadditive.neg_comp, cokernel.condition,
-      neg_zero, Limits.comp_zero])
-
-@[reassoc]
-theorem r_π_twCokerHom₀ : cokernel.π (twMat A Y) ≫ rTwCokerHom₀ A Y y u hu =
-    rRowHom u G ≫ cokernel.π _ := cokernel.π_desc _ _ _
-
-/-- `coker (twEnd A Y - y) → coker (Y - y)`, induced by `u`. -/
-def rTwCokerHom : cokernel (twEnd A Y - y • 𝟙 _) ⟶ cokernel (Y - y • 𝟙 G) :=
-  cokernel.desc _ (rTwCokerHom₀ A Y y u hu) (by
-    refine coequalizer.hom_ext ?_
-    change cokernel.π _ ≫ _ = cokernel.π _ ≫ _
-    rw [Preadditive.sub_comp, Preadditive.comp_sub, π_twEnd_assoc, r_π_twCokerHom₀,
-      Linear.smul_comp, Category.id_comp, Linear.comp_smul, r_π_twCokerHom₀,
-      ← Category.assoc, rMap_rowHom, Category.assoc, ← Linear.comp_smul, ← Preadditive.comp_sub]
-    rw [show Y ≫ cokernel.π (Y - y • 𝟙 G) - y • cokernel.π (Y - y • 𝟙 G) =
-        (Y - y • 𝟙 G) ≫ cokernel.π _ by
-      rw [Preadditive.sub_comp, Linear.smul_comp, Category.id_comp],
-      cokernel.condition, Limits.comp_zero, Limits.comp_zero])
-
-omit [HasCokernels 𝒞] in
-@[reassoc]
-theorem rMap_sub_π [HasCokernel (twMat A Y)] :
-    (biprod.map Y Y - y • 𝟙 _) ≫ cokernel.π (twMat A Y) =
-      cokernel.π (twMat A Y) ≫ (twEnd A Y - y • 𝟙 _) := by
-  rw [Preadditive.sub_comp, Preadditive.comp_sub, π_twEnd, Linear.smul_comp, Linear.comp_smul,
-    Category.id_comp, Category.comp_id]
-
-omit [HasCokernels 𝒞] in
-theorem rColHom_sub {G : 𝒞} (Y : G ⟶ G) (y : K) (w : Fin 2 → K) :
-    (Y - y • 𝟙 G) ≫ rColHom w G = rColHom w G ≫ (biprod.map Y Y - y • 𝟙 _) := by
-  rw [Preadditive.sub_comp, Preadditive.comp_sub, rColHom_map, Linear.smul_comp,
-    Linear.comp_smul, Category.id_comp, Category.comp_id]
-
-/-- `coker (Y - y) → coker (twEnd A Y - y)`, induced by `w`. -/
-def rTwCokerInv : cokernel (Y - y • 𝟙 G) ⟶ cokernel (twEnd A Y - y • 𝟙 _) :=
-  cokernel.desc _ (rColHom w G ≫ cokernel.π (twMat A Y) ≫ cokernel.π _) (by
-    rw [reassoc_of% (rColHom_sub Y y w), rMap_sub_π_assoc, cokernel.condition, Limits.comp_zero,
-      Limits.comp_zero])
-
-omit [HasCokernels 𝒞] in
-theorem rMatHom_add (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
-    rMatHom (M + M') G = rMatHom M G + rMatHom M' G := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [rMatHom, Biprod.ofComponents, add_smul, Preadditive.add_comp]
-
-theorem rMatHom_sub_π_π :
-    rMatHom (A - y • 1) G ≫ cokernel.π (twMat A Y) ≫ cokernel.π (twEnd A Y - y • 𝟙 _) = 0 := by
-  rw [show rMatHom (A - y • 1) G = twMat A Y + (biprod.map Y Y - y • 𝟙 _) by
-      rw [rTwMat_eq, rMatHom_sub_smul]; abel, Preadditive.add_comp, cokernel.condition_assoc,
-    rMap_sub_π_assoc, cokernel.condition, Limits.comp_zero, Limits.zero_comp, zero_add]
-
-include hu huw hC in
-/-- **The fibrewise twist calculus.** For a constant matrix `A` with `A - y` of rank one,
-`coker (twEnd A Y - y) ≅ coker (Y - y)`. -/
-def rTwCokerIso : cokernel (twEnd A Y - y • 𝟙 _) ≅ cokernel (Y - y • 𝟙 G) where
-  hom := rTwCokerHom A Y y u hu
-  inv := rTwCokerInv A Y y w
-  hom_inv_id := by
-    refine coequalizer.hom_ext (coequalizer.hom_ext ?_)
-    change cokernel.π _ ≫ cokernel.π _ ≫ _ = cokernel.π _ ≫ cokernel.π _ ≫ 𝟙 _
-    have hv : Matrix.vecMulVec w u = (A - y • 1) * C + 1 := by rw [hC]; abel
-    simp only [rTwCokerHom, rTwCokerInv, cokernel.π_desc_assoc, r_π_twCokerHom₀_assoc,
-      cokernel.π_desc, Category.comp_id]
-    rw [reassoc_of% (rRowHom_colHom u w G), hv, rMatHom_add, ← rMatHom_comp, rMatHom_one,
-      Preadditive.add_comp, Category.assoc, rMatHom_sub_π_π, Limits.comp_zero, zero_add,
-      Category.id_comp]
-  inv_hom_id := by
-    refine coequalizer.hom_ext ?_
-    change cokernel.π _ ≫ _ = cokernel.π _ ≫ 𝟙 _
-    simp only [rTwCokerHom, rTwCokerInv, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc,
-      r_π_twCokerHom₀, Category.comp_id]
-    rw [reassoc_of% (rColHom_rowHom u w G), huw, one_smul, Category.id_comp]
-
-end CokerRing
 
 /-! ### Rank one over a ring -/
 
@@ -548,45 +386,5 @@ theorem twistInvertible : TwistInvertible X := by
     isInvertible_chartQuot_twist hf₁ _ h₁ C.G₁ C.Y₁ i₁⟩
 
 end Invertible
-
-/-! ### M5 from the normalisation alone -/
-
-section Target
-
-open Stacks.AlgebraicGeometry.ReflexiveModules KLVanish DegDiv ExceptionalCurveContraction
-open SpectralTypesAssembly DegreeGMinusOne IncidenceRational Rigidity
-
-variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X] {L : X.left.Modules}
-  [Stacks.Ample.IsInvertibleModule X.left L] {n : ℕ}
-  (hdim : topologicalKrullDim X.left = 2) (hamp : Scheme.Modules.IsAmple X.left L)
-  (hn : 2 ≤ n) (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
-  (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
-    c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
-      (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
-      Faltings.picZero ℂ X)
-
-include hdim hamp hn hh0 hNS
-
-/-- **M5 at `x` from the normalisation data alone.** -/
-theorem m5At_of_m5Normalisation (x : X.left) (hNorm : M5NormalisationAt X L n x) :
-    M5At X L n x :=
-  m5At_of_twistInvertible hdim hamp hn hh0 hNS (twistInvertible X) x hNorm
-
-/-- **`SplitThinPoint` from the normalisation data** at every non-rational point. -/
-theorem splitThinPoint_of_m5Normalisation
-    (hNorm : ∀ x : X.left, IsNonRationalPoint X x → M5NormalisationAt X L n x) :
-    SplitThinPoint X L n :=
-  splitThinPoint_of_twistInvertible hdim hamp hn hh0 hNS (twistInvertible X) hNorm
-
-/-- **Petri for pencils in degree `g - 1` from the normalisation data** at every non-rational
-point. -/
-theorem petri_pencils_degree_gMinusOne_of_m5Normalisation
-    (hNorm : ∀ x : X.left, IsNonRationalPoint X x → M5NormalisationAt X L n x) :
-    Generically X L n (fun t =>
-      IsSmoothCurveOfGenus X L t (n + 1) ∧ ∀ d : ℕ, PetriCondition' (curveOf X L t) 1 d) :=
-  petri_pencils_degree_gMinusOne_of_m5At hdim hamp hn hh0 hNS fun x hx =>
-    m5At_of_m5Normalisation hdim hamp hn hh0 hNS x (hNorm x hx)
-
-end Target
 
 end AbelianPetri.Spectral.Reconstruct

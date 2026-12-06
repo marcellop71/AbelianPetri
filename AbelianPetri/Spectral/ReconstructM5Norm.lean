@@ -3,20 +3,22 @@ Copyright (c) 2026 Marcello Paris. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Marcello Paris
 -/
+import AbelianPetri.Spectral.ReconstructM5Translate
+import AbelianPetri.Spectral.ReconstructM5LineMatrix
 import AbelianPetri.Spectral.ReconstructM5TwistInv
 
 /-!
 # M5, (4) + (5): the normalisation reduced to `{0} × Σ`
 
-`ReconstructM5Plan.M5NormalisationAt X L n x` asks, for every M5 pair, for the data
-`Config.Normalisation` of `nonempty_configIso_of_charts`. As stated it is **not** satisfiable in
-general: it carries no fibre hypothesis, and its field `k` is an isomorphism of the eigen-quotients
-over a quadratic cover `X × S` of `X × 𝔾_m`; `(1, y)` a basis with `y² = f` makes `X × S` the
-overlap of `X × Σ`, so `k` restricts to isomorphisms of the fibres `ℒ_σ ≅ ℛ_σ` at every point of
-the overlap. For the pair of the wrong sign (`c₀ ↦ negBasis c₀`, which `M5NormalisationAt`
-quantifies over, `normalForms_negBasis`) these fibres are `ℒ_σ` and `ℒ_{ισ}`, not isomorphic at a
-general `σ` (referee 2026-12-06, §2): no `k` exists. With the fibre hypotheses of `HM5Pair` the
-data exist (referee §4.2). Moreover `k`, `inv`, `S`, `p`, `y`, `o` and `hcompat` need not be
+A first form of (4) + (5), which asked for every M5 pair for the data `Config.Normalisation` of
+`nonempty_configIso_of_charts` with no fibre hypothesis, was **not** satisfiable and has been
+removed: the field `k` of `Config.Normalisation` is an isomorphism of the eigen-quotients over a
+quadratic cover `X × S` of `X × 𝔾_m`; `(1, y)` a basis with `y² = f` makes `X × S` the overlap of
+`X × Σ`, so `k` restricts to isomorphisms of the fibres `ℒ_σ ≅ ℛ_σ` at every point of the
+overlap. For the pair of the wrong sign (`c₀ ↦ negBasis c₀`, which that form quantified over,
+`normalForms_negBasis`) these fibres are `ℒ_σ` and `ℒ_{ισ}`, not isomorphic at a general `σ`
+(referee 2026-12-06, §2): no `k` exists. With the fibre hypotheses of `HM5Pair` the data exist
+(referee §4.2). Moreover `k`, `inv`, `S`, `p`, `y`, `o` and `hcompat` need not be
 supplied: they are constructed here from the fibre hypotheses and from chart isomorphisms
 `ν₀`, `ν₁` along the zero sections that are the two charts of ONE isomorphism on `{0} × Σ`.
 
@@ -53,7 +55,8 @@ supplied: they are constructed here from the fibre hypotheses and from chart iso
   `β(v, w) = det(N₀ v, w) + y det(v, w)`, `P_{N₀} ⊗ P_{-N₀} ⊗ π^* 𝒪(-m) ≅ 𝒪_Σ`. Missing: the
   identification of `chartQuot` along the zero section with the module `(ℂ[l]², N)` over `B_i`
   (N9′.3), compatibly with `configZeroGlue`, and the twist calculus on `Σ`.
-* The falsity of `M5NormalisationAt` is argued above, not formalised (it needs a pencil).
+* The unsatisfiability of the removed first form is argued above, not formalised (it needs a
+  pencil).
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -572,9 +575,11 @@ open FibreMatrix
 
 variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X]
 
-/-- **M5 at the level of configurations, from `Config.ZeroNormalisation`**:
-`nonempty_configIso_translate_twist` with the normalisation data (4) + (5) replaced by the
-normalisation on `{0} × Σ` (`nonempty_normalisation_of_zero`). -/
+/-- **M5 at the level of configurations, from `Config.ZeroNormalisation`**. `P'` (the pencil)
+and `P` (the reference) have the same order, `Y₀² = f`, `Y₁² = f₁ = f.reflect (2 m)`, invertible
+eigen-quotients with fibres in `Pic⁰`, isomorphic on every `X × {τ}`; `N_a`, `N₀` are line
+matrices. Then `t_a^* P' ≅ (refConfig P a₀ N₀)^{N_a}` as soon as the normalisation on `{0} × Σ`
+exists: the full data (4) + (5) are built by `nonempty_normalisation_of_zero`. -/
 theorem nonempty_configIso_translate_twist_zero (hTI : TranslateInvertible X)
     (hTwI : TwistInvertible X) (hTF : TranslateFibre X) (hPZ : PicZeroTranslate X)
     (hTwF : TwistFibre X) (hLM : LineMatrixRankOne)
@@ -705,7 +710,9 @@ def M5ZeroAt (x : X.left) : Prop :=
           (endLin (R := Polynomial ℂ) _ (b₀' 1))))) f)
 
 /-- **M5 at `x` from the inputs (2)–(3) and the normalisation on `{0} × Σ`**:
-`ReconstructM5Plan.m5At_of_inputs` with `M5NormalisationAt` replaced by `M5ZeroAt`. -/
+`SpectralTypesAssembly.M5At X L n x`, the one hypothesis of `splitThinPoint_of_m5At` /
+`petri_pencils_degree_gMinusOne_of_m5At`, from the statements (2a), (2b), (3a)–(3d) of
+`ReconstructM5Plan` and `M5ZeroAt X L n x`. -/
 theorem m5At_of_inputs_zero (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)

@@ -12,16 +12,18 @@ import AbelianPetri.Spectral.ReconstructM5Plan
 
 * `rankOne_data`: a nonzero `2 × 2` complex matrix `B` with `det B = 0` has a row `u` with
   `u B = 0`, a column `w` with `u · w = 1` and a matrix `C` with `B C = w u - 1`.
-* `twFibreIso` (abstract, any `ℂ`-linear preadditive category with biproducts and cokernels): for
-  an endomorphism `Y` of `M`, a scalar `y` and a constant matrix `A` with `A - y` of rank one,
+* `rMatHom`, …, `rTwCokerIso` (abstract, any `K`-linear preadditive category with biproducts and
+  cokernels, `K` a commutative ring): for an endomorphism `Y` of `M`, a scalar `y` and a constant
+  matrix `A` such that `A - y` has rank-one data `u`, `w`, `C`,
   `coker (twEnd A Y - y) ≅ coker (Y - y)`. This is
-  `(M ⊗ ℂ²) / (A ⊗ 1 - 1 ⊗ Y, Y - y) = (M / (Y - y)) ⊗ coker (A - y) ≅ M / (Y - y)`
-  (`twCokerIso`: `u` gives the map, `w` its inverse, `C` the relation `w u - 1 = (A - y) C`).
+  `(M ⊗ K²) / (A ⊗ 1 - 1 ⊗ Y, Y - y) = (M / (Y - y)) ⊗ coker (A - y) ≅ M / (Y - y)`
+  (`rTwCokerIso`: `u` gives the map, `w` its inverse, `C` the relation `w u - 1 = (A - y) C`).
+  Used here over `ℂ`, in `ReconstructM5TwistInv` over localisations of the chart ring.
 * `twPullIso`, `twPullIso_comm`: an additive functor preserving the cokernel carries the twist
   by `N` to the twist by `χ N`.
 * `twistFibreIso`: on a chart, the fibre over `τ = (l, y)` of the eigen-quotient of the twist is
   that of the untwisted pair, when `N(l) - y` has rank one (`chartFibreIso`, restriction to the
-  fibre evaluates the polynomial scalars, `twCokerIso`).
+  fibre evaluates the polynomial scalars, `rTwCokerIso`).
 * `twistFibre : TwistFibre X` (3c).
 
 ## Not proved here
@@ -82,75 +84,75 @@ theorem rankOne_data (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B ≠ 0) (hd : B.det
 
 end LinAlg
 
-/-! ### The cokernel calculus -/
+/-! ### The cokernel calculus (scalars in a commutative ring) -/
 
 section Coker
 
 variable {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞] [HasBinaryBiproducts 𝒞]
-  {K : Type*} [Field K] [Linear K 𝒞]
+  {K : Type*} [CommRing K] [Linear K 𝒞]
 
-/-- A constant matrix acting on `G ⊞ G`: `inl i ≫ matHom M ≫ fst j = M j i`. -/
-def matHom (M : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) : G ⊞ G ⟶ G ⊞ G :=
+/-- A constant matrix acting on `G ⊞ G`: `inl i ≫ rMatHom M ≫ fst j = M j i`. -/
+def rMatHom (M : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) : G ⊞ G ⟶ G ⊞ G :=
   Biprod.ofComponents (M 0 0 • 𝟙 G) (M 1 0 • 𝟙 G) (M 0 1 • 𝟙 G) (M 1 1 • 𝟙 G)
 
-theorem matHom_comp (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
-    matHom M G ≫ matHom M' G = matHom (M' * M) G := by
+theorem rMatHom_comp (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
+    rMatHom M G ≫ rMatHom M' G = rMatHom (M' * M) G := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [matHom, Biprod.ofComponents, Matrix.mul_apply, Fin.sum_univ_two, add_smul,
+    simp [rMatHom, Biprod.ofComponents, Matrix.mul_apply, Fin.sum_univ_two, add_smul,
       smul_smul, Preadditive.add_comp, Preadditive.comp_add]
 
-theorem twMat_eq (M : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) :
-    twMat M Y = matHom M G - biprod.map Y Y := by
+theorem rTwMat_eq (M : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) :
+    twMat M Y = rMatHom M G - biprod.map Y Y := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [twMat, matHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub]
+    simp [twMat, rMatHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub]
 
-theorem matHom_sub_smul (M : Matrix (Fin 2) (Fin 2) K) (y : K) (G : 𝒞) :
-    matHom (M - y • 1) G = matHom M G - y • 𝟙 (G ⊞ G) := by
+theorem rMatHom_sub_smul (M : Matrix (Fin 2) (Fin 2) K) (y : K) (G : 𝒞) :
+    rMatHom (M - y • 1) G = rMatHom M G - y • 𝟙 (G ⊞ G) := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [matHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub, sub_smul]
+    simp [rMatHom, Biprod.ofComponents, Preadditive.sub_comp, Preadditive.comp_sub, sub_smul]
 
 /-- The functional `(g₀, g₁) ↦ u₀ g₀ + u₁ g₁`. -/
-def rowHom (u : Fin 2 → K) (G : 𝒞) : G ⊞ G ⟶ G := biprod.desc (u 0 • 𝟙 G) (u 1 • 𝟙 G)
+def rRowHom (u : Fin 2 → K) (G : 𝒞) : G ⊞ G ⟶ G := biprod.desc (u 0 • 𝟙 G) (u 1 • 𝟙 G)
 
 /-- The vector `g ↦ (w₀ g, w₁ g)`. -/
-def colHom (w : Fin 2 → K) (G : 𝒞) : G ⟶ G ⊞ G := biprod.lift (w 0 • 𝟙 G) (w 1 • 𝟙 G)
+def rColHom (w : Fin 2 → K) (G : 𝒞) : G ⟶ G ⊞ G := biprod.lift (w 0 • 𝟙 G) (w 1 • 𝟙 G)
 
-theorem colHom_rowHom (u w : Fin 2 → K) (G : 𝒞) :
-    colHom w G ≫ rowHom u G = (u ⬝ᵥ w) • 𝟙 G := by
-  simp [colHom, rowHom, dotProduct, Fin.sum_univ_two, add_smul, smul_smul]
+theorem rColHom_rowHom (u w : Fin 2 → K) (G : 𝒞) :
+    rColHom w G ≫ rRowHom u G = (u ⬝ᵥ w) • 𝟙 G := by
+  simp [rColHom, rRowHom, dotProduct, Fin.sum_univ_two, add_smul, smul_smul]
 
-theorem rowHom_colHom (u w : Fin 2 → K) (G : 𝒞) :
-    rowHom u G ≫ colHom w G = matHom (Matrix.vecMulVec w u) G := by
+theorem rRowHom_colHom (u w : Fin 2 → K) (G : 𝒞) :
+    rRowHom u G ≫ rColHom w G = rMatHom (Matrix.vecMulVec w u) G := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [rowHom, colHom, matHom, Biprod.ofComponents, Matrix.vecMulVec_apply, smul_smul,
+    simp [rRowHom, rColHom, rMatHom, Biprod.ofComponents, Matrix.vecMulVec_apply, smul_smul,
       mul_comm]
 
-theorem matHom_rowHom (M : Matrix (Fin 2) (Fin 2) K) (u : Fin 2 → K) (G : 𝒞) :
-    matHom M G ≫ rowHom u G = rowHom (Matrix.vecMul u M) G := by
+theorem rMatHom_rowHom (M : Matrix (Fin 2) (Fin 2) K) (u : Fin 2 → K) (G : 𝒞) :
+    rMatHom M G ≫ rRowHom u G = rRowHom (Matrix.vecMul u M) G := by
   apply biprod.hom_ext' <;>
-    simp [rowHom, matHom, Biprod.ofComponents, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
+    simp [rRowHom, rMatHom, Biprod.ofComponents, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
       add_smul, smul_smul, mul_comm, Preadditive.add_comp]
 
-theorem map_rowHom {G : 𝒞} (Y : G ⟶ G) (u : Fin 2 → K) :
-    biprod.map Y Y ≫ rowHom u G = rowHom u G ≫ Y := by
-  apply biprod.hom_ext' <;> simp [rowHom]
+theorem rMap_rowHom {G : 𝒞} (Y : G ⟶ G) (u : Fin 2 → K) :
+    biprod.map Y Y ≫ rRowHom u G = rRowHom u G ≫ Y := by
+  apply biprod.hom_ext' <;> simp [rRowHom]
 
-theorem colHom_map {G : 𝒞} (Y : G ⟶ G) (w : Fin 2 → K) :
-    Y ≫ colHom w G = colHom w G ≫ biprod.map Y Y := by
-  apply biprod.hom_ext <;> simp [colHom]
+theorem rColHom_map {G : 𝒞} (Y : G ⟶ G) (w : Fin 2 → K) :
+    Y ≫ rColHom w G = rColHom w G ≫ biprod.map Y Y := by
+  apply biprod.hom_ext <;> simp [rColHom]
 
-theorem matHom_one (G : 𝒞) : matHom (1 : Matrix (Fin 2) (Fin 2) K) G = 𝟙 _ := by
-  apply biprod.hom_ext' <;> apply biprod.hom_ext <;> simp [matHom, Biprod.ofComponents]
+theorem rMatHom_one (G : 𝒞) : rMatHom (1 : Matrix (Fin 2) (Fin 2) K) G = 𝟙 _ := by
+  apply biprod.hom_ext' <;> apply biprod.hom_ext <;> simp [rMatHom, Biprod.ofComponents]
 
-theorem rowHom_zero (G : 𝒞) : rowHom (0 : Fin 2 → K) G = 0 := by
-  apply biprod.hom_ext' <;> simp [rowHom]
+theorem rRowHom_zero (G : 𝒞) : rRowHom (0 : Fin 2 → K) G = 0 := by
+  apply biprod.hom_ext' <;> simp [rRowHom]
 
-theorem twMat_rowHom (A : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) (y : K)
+theorem rTwMat_rowHom (A : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) (y : K)
     (u : Fin 2 → K) (hu : Matrix.vecMul u (A - y • 1) = 0) :
-    twMat A Y ≫ rowHom u G = rowHom u G ≫ (y • 𝟙 G - Y) := by
-  have hA : matHom A G = matHom (A - y • 1) G + y • 𝟙 _ := by rw [matHom_sub_smul]; abel
-  rw [twMat_eq, hA, Preadditive.sub_comp, Preadditive.add_comp, matHom_rowHom, hu, rowHom_zero,
-    map_rowHom, Linear.smul_comp, Category.id_comp, Preadditive.comp_sub, Linear.comp_smul,
+    twMat A Y ≫ rRowHom u G = rRowHom u G ≫ (y • 𝟙 G - Y) := by
+  have hA : rMatHom A G = rMatHom (A - y • 1) G + y • 𝟙 _ := by rw [rMatHom_sub_smul]; abel
+  rw [rTwMat_eq, hA, Preadditive.sub_comp, Preadditive.add_comp, rMatHom_rowHom, hu, rRowHom_zero,
+    rMap_rowHom, Linear.smul_comp, Category.id_comp, Preadditive.comp_sub, Linear.comp_smul,
     Category.comp_id, zero_add]
 
 variable [HasCokernels 𝒞]
@@ -160,24 +162,24 @@ variable (A : Matrix (Fin 2) (Fin 2) K) {G : 𝒞} (Y : G ⟶ G) (y : K)
   (hC : (A - y • 1) * C = Matrix.vecMulVec w u - 1)
 
 /-- `coker (twMat A Y) → coker (Y - y)`, induced by `u`. -/
-def twCokerHom₀ : cokernel (twMat A Y) ⟶ cokernel (Y - y • 𝟙 G) :=
-  cokernel.desc _ (rowHom u G ≫ cokernel.π _) (by
-    rw [← Category.assoc, twMat_rowHom A Y y u hu, Category.assoc,
+def rTwCokerHom₀ : cokernel (twMat A Y) ⟶ cokernel (Y - y • 𝟙 G) :=
+  cokernel.desc _ (rRowHom u G ≫ cokernel.π _) (by
+    rw [← Category.assoc, rTwMat_rowHom A Y y u hu, Category.assoc,
       show y • 𝟙 G - Y = -(Y - y • 𝟙 G) by abel, Preadditive.neg_comp, cokernel.condition,
       neg_zero, Limits.comp_zero])
 
 @[reassoc]
-theorem π_twCokerHom₀ : cokernel.π (twMat A Y) ≫ twCokerHom₀ A Y y u hu =
-    rowHom u G ≫ cokernel.π _ := cokernel.π_desc _ _ _
+theorem r_π_twCokerHom₀ : cokernel.π (twMat A Y) ≫ rTwCokerHom₀ A Y y u hu =
+    rRowHom u G ≫ cokernel.π _ := cokernel.π_desc _ _ _
 
 /-- `coker (twEnd A Y - y) → coker (Y - y)`, induced by `u`. -/
-def twCokerHom : cokernel (twEnd A Y - y • 𝟙 _) ⟶ cokernel (Y - y • 𝟙 G) :=
-  cokernel.desc _ (twCokerHom₀ A Y y u hu) (by
+def rTwCokerHom : cokernel (twEnd A Y - y • 𝟙 _) ⟶ cokernel (Y - y • 𝟙 G) :=
+  cokernel.desc _ (rTwCokerHom₀ A Y y u hu) (by
     refine coequalizer.hom_ext ?_
     change cokernel.π _ ≫ _ = cokernel.π _ ≫ _
-    rw [Preadditive.sub_comp, Preadditive.comp_sub, π_twEnd_assoc, π_twCokerHom₀,
-      Linear.smul_comp, Category.id_comp, Linear.comp_smul, π_twCokerHom₀,
-      ← Category.assoc, map_rowHom, Category.assoc, ← Linear.comp_smul, ← Preadditive.comp_sub]
+    rw [Preadditive.sub_comp, Preadditive.comp_sub, π_twEnd_assoc, r_π_twCokerHom₀,
+      Linear.smul_comp, Category.id_comp, Linear.comp_smul, r_π_twCokerHom₀,
+      ← Category.assoc, rMap_rowHom, Category.assoc, ← Linear.comp_smul, ← Preadditive.comp_sub]
     rw [show Y ≫ cokernel.π (Y - y • 𝟙 G) - y • cokernel.π (Y - y • 𝟙 G) =
         (Y - y • 𝟙 G) ≫ cokernel.π _ by
       rw [Preadditive.sub_comp, Linear.smul_comp, Category.id_comp],
@@ -185,57 +187,57 @@ def twCokerHom : cokernel (twEnd A Y - y • 𝟙 _) ⟶ cokernel (Y - y • �
 
 omit [HasCokernels 𝒞] in
 @[reassoc]
-theorem map_sub_π [HasCokernel (twMat A Y)] :
+theorem rMap_sub_π [HasCokernel (twMat A Y)] :
     (biprod.map Y Y - y • 𝟙 _) ≫ cokernel.π (twMat A Y) =
       cokernel.π (twMat A Y) ≫ (twEnd A Y - y • 𝟙 _) := by
   rw [Preadditive.sub_comp, Preadditive.comp_sub, π_twEnd, Linear.smul_comp, Linear.comp_smul,
     Category.id_comp, Category.comp_id]
 
 omit [HasCokernels 𝒞] in
-theorem colHom_sub {G : 𝒞} (Y : G ⟶ G) (y : K) (w : Fin 2 → K) :
-    (Y - y • 𝟙 G) ≫ colHom w G = colHom w G ≫ (biprod.map Y Y - y • 𝟙 _) := by
-  rw [Preadditive.sub_comp, Preadditive.comp_sub, colHom_map, Linear.smul_comp,
+theorem rColHom_sub {G : 𝒞} (Y : G ⟶ G) (y : K) (w : Fin 2 → K) :
+    (Y - y • 𝟙 G) ≫ rColHom w G = rColHom w G ≫ (biprod.map Y Y - y • 𝟙 _) := by
+  rw [Preadditive.sub_comp, Preadditive.comp_sub, rColHom_map, Linear.smul_comp,
     Linear.comp_smul, Category.id_comp, Category.comp_id]
 
 /-- `coker (Y - y) → coker (twEnd A Y - y)`, induced by `w`. -/
-def twCokerInv : cokernel (Y - y • 𝟙 G) ⟶ cokernel (twEnd A Y - y • 𝟙 _) :=
-  cokernel.desc _ (colHom w G ≫ cokernel.π (twMat A Y) ≫ cokernel.π _) (by
-    rw [reassoc_of% (colHom_sub Y y w), map_sub_π_assoc, cokernel.condition, Limits.comp_zero,
+def rTwCokerInv : cokernel (Y - y • 𝟙 G) ⟶ cokernel (twEnd A Y - y • 𝟙 _) :=
+  cokernel.desc _ (rColHom w G ≫ cokernel.π (twMat A Y) ≫ cokernel.π _) (by
+    rw [reassoc_of% (rColHom_sub Y y w), rMap_sub_π_assoc, cokernel.condition, Limits.comp_zero,
       Limits.comp_zero])
 
 omit [HasCokernels 𝒞] in
-theorem matHom_add (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
-    matHom (M + M') G = matHom M G + matHom M' G := by
+theorem rMatHom_add (M M' : Matrix (Fin 2) (Fin 2) K) (G : 𝒞) :
+    rMatHom (M + M') G = rMatHom M G + rMatHom M' G := by
   apply biprod.hom_ext' <;> apply biprod.hom_ext <;>
-    simp [matHom, Biprod.ofComponents, add_smul, Preadditive.add_comp]
+    simp [rMatHom, Biprod.ofComponents, add_smul, Preadditive.add_comp]
 
-theorem matHom_sub_π_π :
-    matHom (A - y • 1) G ≫ cokernel.π (twMat A Y) ≫ cokernel.π (twEnd A Y - y • 𝟙 _) = 0 := by
-  rw [show matHom (A - y • 1) G = twMat A Y + (biprod.map Y Y - y • 𝟙 _) by
-      rw [twMat_eq, matHom_sub_smul]; abel, Preadditive.add_comp, cokernel.condition_assoc,
-    map_sub_π_assoc, cokernel.condition, Limits.comp_zero, Limits.zero_comp, zero_add]
+theorem rMatHom_sub_π_π :
+    rMatHom (A - y • 1) G ≫ cokernel.π (twMat A Y) ≫ cokernel.π (twEnd A Y - y • 𝟙 _) = 0 := by
+  rw [show rMatHom (A - y • 1) G = twMat A Y + (biprod.map Y Y - y • 𝟙 _) by
+      rw [rTwMat_eq, rMatHom_sub_smul]; abel, Preadditive.add_comp, cokernel.condition_assoc,
+    rMap_sub_π_assoc, cokernel.condition, Limits.comp_zero, Limits.zero_comp, zero_add]
 
 include hu huw hC in
 /-- **The fibrewise twist calculus.** For a constant matrix `A` with `A - y` of rank one,
 `coker (twEnd A Y - y) ≅ coker (Y - y)`. -/
-def twCokerIso : cokernel (twEnd A Y - y • 𝟙 _) ≅ cokernel (Y - y • 𝟙 G) where
-  hom := twCokerHom A Y y u hu
-  inv := twCokerInv A Y y w
+def rTwCokerIso : cokernel (twEnd A Y - y • 𝟙 _) ≅ cokernel (Y - y • 𝟙 G) where
+  hom := rTwCokerHom A Y y u hu
+  inv := rTwCokerInv A Y y w
   hom_inv_id := by
     refine coequalizer.hom_ext (coequalizer.hom_ext ?_)
     change cokernel.π _ ≫ cokernel.π _ ≫ _ = cokernel.π _ ≫ cokernel.π _ ≫ 𝟙 _
     have hv : Matrix.vecMulVec w u = (A - y • 1) * C + 1 := by rw [hC]; abel
-    simp only [twCokerHom, twCokerInv, cokernel.π_desc_assoc, π_twCokerHom₀_assoc,
+    simp only [rTwCokerHom, rTwCokerInv, cokernel.π_desc_assoc, r_π_twCokerHom₀_assoc,
       cokernel.π_desc, Category.comp_id]
-    rw [reassoc_of% (rowHom_colHom u w G), hv, matHom_add, ← matHom_comp, matHom_one,
-      Preadditive.add_comp, Category.assoc, matHom_sub_π_π, Limits.comp_zero, zero_add,
+    rw [reassoc_of% (rRowHom_colHom u w G), hv, rMatHom_add, ← rMatHom_comp, rMatHom_one,
+      Preadditive.add_comp, Category.assoc, rMatHom_sub_π_π, Limits.comp_zero, zero_add,
       Category.id_comp]
   inv_hom_id := by
     refine coequalizer.hom_ext ?_
     change cokernel.π _ ≫ _ = cokernel.π _ ≫ 𝟙 _
-    simp only [twCokerHom, twCokerInv, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc,
-      π_twCokerHom₀, Category.comp_id]
-    rw [reassoc_of% (colHom_rowHom u w G), huw, one_smul, Category.id_comp]
+    simp only [rTwCokerHom, rTwCokerInv, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc,
+      r_π_twCokerHom₀, Category.comp_id]
+    rw [reassoc_of% (rColHom_rowHom u w G), huw, one_smul, Category.id_comp]
 
 end Coker
 
@@ -324,7 +326,7 @@ def twistFibreIso :
         (Polynomial.evalRingHom (ptL τ)) (fibreSection_map_smul (ptL τ)) N Y)
       (by rw [Preadditive.sub_comp, Preadditive.comp_sub, twPullIso_comm, Linear.smul_comp,
         Linear.comp_smul, Category.id_comp, Category.comp_id]) ≪≫
-    twCokerIso _ _ (ptY τ) u w C hu huw hC ≪≫
+    rTwCokerIso _ _ (ptY τ) u w C hu huw hC ≪≫
     cokernelIsoOfEq (by rw [eigenMap, globalSmulCenter_const]) ≪≫
     (chartFibreIso X τ G Y).symm
 

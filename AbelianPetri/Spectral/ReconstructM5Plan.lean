@@ -7,11 +7,11 @@ import AbelianPetri.Spectral.ReconstructM5Square
 import AbelianPetri.Spectral.SpectralTypesAssembly
 
 /-!
-# M5: the plan, checked — `M5At` from named sub-lemmas
+# M5: the plan — the named inputs of `M5At`
 
 `SpectralTypesAssembly.M5At X L n x` (the hypothesis of `splitThinPoint_of_m5At`, of the same
-shape as `HM5` of `ReconstructM5.locusRelation_of_type`) is derived here, by Lean, from the
-following inputs, each a precise statement:
+shape as `HM5` of `ReconstructM5.locusRelation_of_type`) is derived, by Lean, from the following
+inputs, each a precise statement (the derivation is `ReconstructM5Norm.m5At_of_inputs_zero`):
 
 * **(1)** `Y₀² = f`, `Y₁² = f₁` for the translate, the twist and the fold: PROVED
   (`ReconstructM5Square`).
@@ -29,10 +29,10 @@ following inputs, each a precise statement:
 * **(3d)** `LineMatrixRankOne`: a line matrix (`FibreMatrix.IsLineMatrix f d N`) has rank one at
   every `ℂ`-point of the chart `l` (as `mat d (coeffs d N)`) and of the chart `l'` (as
   `matInf d (coeffs d N)`, with `f.reflect (2 d)`).
-* **(4)+(5)** `Config.Normalisation C C' f f₁` (at `x`: `M5NormalisationAt X L n x`): the
-  normalisations `ν₀`, `ν₁` along
+* **(4)+(5)** `Config.Normalisation C C' f f₁`: the normalisations `ν₀`, `ν₁` along
   `{0} × Spec B_i`, a quadratic cover `p` of `X × 𝔾_m`, the overlap isomorphism `k` and `hcompat`
-  — exactly the remaining hypotheses of `nonempty_configIso_of_charts`.
+  — exactly the remaining hypotheses of `nonempty_configIso_of_charts`. It is built in
+  `ReconstructM5Norm` from the weaker `Config.ZeroNormalisation` and the fibre hypotheses.
 
 The fibres of both pencils are in `Pic⁰` (`EigenFibreClass.exists_picZero_fibre_chartQuot`,
 `_infty`), their charts are invertible (`EigenQuotient.chartQuot_lmE`), the untranslated fibres
@@ -49,15 +49,13 @@ fibrewise isomorphisms (`Config.FibresIso`, an equivalence relation) gives `hfib
 * `Config.Normalisation.nonempty_iso`: `nonempty_configIso_of_charts` repackaged.
 * `isLineMatrix_neg`: `-N` is a line matrix with `N`.
 * `fibresIso_translate`: (3a) + (3b) + fibres in `Pic⁰` give `t_a^* C ~ C`.
-* `nonempty_configIso_translate_twist`: **M5 at the level of configurations**, from (2)–(5).
-* `M5NormalisationAt X L n x`: (4) + (5) for every M5 pair at `x`.
-* `m5At_of_inputs`: `M5At X L n x` from (2a), (2b), (3a)–(3d) and `M5NormalisationAt X L n x`.
 
 ## Not proved here
 
-The statements (2a), (2b), (3a)–(3d) and `Config.Normalisation` are hypotheses here. Proved
-elsewhere: (2a), (3a), (3b) in `ReconstructM5Translate`, (3c) in `ReconstructM5TwistFibre`, (3d)
-in `ReconstructM5LineMatrix`; `ReconstructM5Inputs` combines them. Open: (2b) and (4)+(5).
+The statements (2a), (2b), (3a)–(3d) and `Config.Normalisation` are only defined here. Proved
+elsewhere: (2a), (3a), (3b) in `ReconstructM5Translate`, (2b) in `ReconstructM5TwistInv`, (3c) in
+`ReconstructM5TwistFibre`, (3d) in `ReconstructM5LineMatrix`; (4)+(5) from
+`Config.ZeroNormalisation` in `ReconstructM5Norm`.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -290,171 +288,6 @@ theorem fibresIso_translate (hTF : TranslateFibre X) (hPZ : PicZeroTranslate X) 
     obtain ⟨e₂⟩ := hPZ a P hP hc
     exact ⟨e₁ ≪≫ (Scheme.Modules.pullback (translate X a).left).mapIso e ≪≫ e₂ ≪≫ e.symm⟩
 
-/-- **M5 at the level of configurations**, from the inputs (2)–(5). `P'` (the pencil) and `P`
-(the reference) have the same order, `Y₀² = f`, `Y₁² = f₁ = f.reflect (2 m)`, invertible
-eigen-quotients with fibres in `Pic⁰`, isomorphic on every `X × {τ}`; `N_a`, `N₀` are line
-matrices. Then `t_a^* P' ≅ (refConfig P a₀ N₀)^{N_a}` as soon as the normalisation data (4)+(5)
-exist. -/
-theorem nonempty_configIso_translate_twist (hTI : TranslateInvertible X)
-    (hTwI : TwistInvertible X) (hTF : TranslateFibre X) (hPZ : PicZeroTranslate X)
-    (hTwF : TwistFibre X) (hLM : LineMatrixRankOne)
-    (P' P : Config X) (f f₁ : Polynomial ℂ) (hf : f ≠ 0)
-    (hf₁ : f₁ = f.reflect (2 * P.m))
-    (hP'₀ : P'.Y₀ ≫ P'.Y₀ = f • 𝟙 _) (hP'₁ : P'.Y₁ ≫ P'.Y₁ = f₁ • 𝟙 _)
-    (hP₀ : P.Y₀ ≫ P.Y₀ = f • 𝟙 _) (hP₁ : P.Y₁ ≫ P.Y₁ = f₁ • 𝟙 _)
-    (hP'inv : Config.ChartsInvertible P' f f₁) (hPinv : Config.ChartsInvertible P f f₁)
-    (hP'pic : Config.FibresPicZero P' f f₁) (hPpic : Config.FibresPicZero P f f₁)
-    (hfib : Config.FibresIso P' P f f₁) (a a₀ : unitOver ⟶ X)
-    (Na N₀ : Matrix (Fin 2) (Fin 2) (Polynomial ℂ)) (hNa : IsLineMatrix f P.m Na)
-    (hN₀ : IsLineMatrix f P.m N₀)
-    (ν : Config.Normalisation (translateConfig a P')
-      (twistConfig (refConfig P a₀ N₀) (coeffs P.m Na)) f f₁) :
-    Nonempty (Config.Iso (translateConfig a P')
-      (twistConfig (refConfig P a₀ N₀) (coeffs P.m Na))) := by
-  have hf₁0 : f₁ ≠ 0 := by
-    rw [hf₁, Ne, Polynomial.reflect_eq_zero_iff]
-    exact hf
-  obtain ⟨hra₀, hra₁⟩ := hLM f P.m Na hNa
-  obtain ⟨hr0₀, hr0₁⟩ := hLM f P.m (-N₀) (isLineMatrix_neg hN₀)
-  rw [← hf₁] at hra₁ hr0₁
-  have hT₀ := translateConfig_Y₀_sq a₀ P f hP₀
-  have hT₁ := translateConfig_Y₁_sq a₀ P f₁ hP₁
-  have hR₀ := refConfig_Y₀_sq P a₀ N₀ f hP₀
-  have hR₁ := refConfig_Y₁_sq P a₀ N₀ f₁ hP₁
-  have hTP := hTI P a₀ f f₁ hPinv
-  have hRinv : Config.ChartsInvertible (refConfig P a₀ N₀) f f₁ :=
-    hTwI (translateConfig a₀ P) (coeffs P.m (-N₀)) f f₁ hf hf₁0
-      (by rw [hT₀, smul_id_eq_globalSmulCenter]) (by rw [hT₁, smul_id_eq_globalSmulCenter])
-      hr0₀ hr0₁ hTP
-  have hfibR : Config.FibresIso (refConfig P a₀ N₀) (translateConfig a₀ P) f f₁ :=
-    hTwF (translateConfig a₀ P) (coeffs P.m (-N₀)) f f₁ hr0₀ hr0₁
-  have hfibC' : Config.FibresIso (twistConfig (refConfig P a₀ N₀) (coeffs P.m Na))
-      (refConfig P a₀ N₀) f f₁ :=
-    hTwF (refConfig P a₀ N₀) (coeffs P.m Na) f f₁ hra₀ hra₁
-  refine ν.nonempty_iso hf hf₁0 ?_ ?_ ?_ ?_ (hTI P' a f f₁ hP'inv)
-    (hTwI (refConfig P a₀ N₀) (coeffs P.m Na) f f₁ hf hf₁0
-      (by rw [hR₀, smul_id_eq_globalSmulCenter]) (by rw [hR₁, smul_id_eq_globalSmulCenter])
-      hra₀ hra₁ hRinv) ?_
-  · rw [translateConfig_Y₀_sq a P' f hP'₀, smul_id_eq_globalSmulCenter]
-  · rw [twistConfig_Y₀_sq (refConfig P a₀ N₀) (coeffs P.m Na) f hR₀, smul_id_eq_globalSmulCenter]
-  · rw [translateConfig_Y₁_sq a P' f₁ hP'₁, smul_id_eq_globalSmulCenter]
-  · rw [twistConfig_Y₁_sq (refConfig P a₀ N₀) (coeffs P.m Na) f₁ hR₁, smul_id_eq_globalSmulCenter]
-  · exact ((fibresIso_translate hTF hPZ P' f f₁ hP'pic a).trans hfib).trans
-      (((fibresIso_translate hTF hPZ P f f₁ hPpic a₀).symm.trans hfibR.symm).trans hfibC'.symm)
-
-
 end Reduction
-
-/-! ### The target: `SpectralTypesAssembly.M5At` from the inputs -/
-
-section Target
-
-open Stacks.AlgebraicGeometry.ReflexiveModules KLVanish DegDiv ExceptionalCurveContraction
-open SpectralTypesAssembly
-
-variable {X : Over (Spec (.of ℂ))} [GrpObj X] [IsAbelianVariety ℂ X] {L : X.left.Modules}
-  [Stacks.Ample.IsInvertibleModule X.left L] {n : ℕ}
-
-variable (X L n) in
-/-- **(4) + (5) at `x`**: the normalisation data `Config.Normalisation` for every M5 pair of
-`SpectralTypesAssembly.M5At X L n x` (same quantifiers as `M5At`, then those of `HM5Pair`
-without its fibre hypotheses). -/
-def M5NormalisationAt (x : X.left) : Prop :=
-  ∀ (i : ℕ × Polynomial ℂ) (P₀ : PencilAt X L n x),
-    IsNormalisedOfType L (refZ X L n x) n i P₀.hQ P₀.φ P₀.q →
-  ∀ (P : PencilAt X L n x), IsNormalisedOfType L (refZ X L n x) n i P.hQ P.φ P.q →
-  ∀ (f f₁ : Polynomial ℂ)
-    (b₀ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamily P₀.φ P₀.q))))
-    (b₁ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamilyInfty P₀.φ P₀.q)))),
-    Count.NormalForms P₀.hQ P₀.φ P₀.q P₀.hepi P₀.hepi' b₀ f b₁ f₁ i.1 → monicOf f = i.2 →
-  ∀ [(kernel (pencilFamily P₀.φ P₀.q)).IsQuasicoherent]
-    [(kernel (pencilFamilyInfty P₀.φ P₀.q)).IsQuasicoherent]
-    (hft : (kernel (pencilFamily P₀.φ P₀.q)).IsFiniteType)
-    [(kernel (pencilFamily P.φ P.q)).IsQuasicoherent]
-    [(kernel (pencilFamilyInfty P.φ P.q)).IsQuasicoherent]
-    (hft' : (kernel (pencilFamily P.φ P.q)).IsFiniteType)
-    (x₀ : Spec (.of ℂ) ⟶ X.left) (hx₀ : x₀ ≫ X.hom = 𝟙 _) (U₀ : X.left.Opens)
-    (hxU₀ : Set.range x₀.base ⊆ U₀)
-    (hU₀ : ∀ D' : ClosedPoint
-        (Stacks.RegularSectionSequence.zeroScheme X.left L P₀.t).subscheme →₀ ℤ,
-      IsZero ((Scheme.Modules.pullback U₀.ι).obj (pushedLineBundle L P₀.t D')))
-    (β : Module.Basis (Fin 2) ℂ (fibreAt x₀ (lmE _ P₀.s)))
-    (c₀ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamily P₀.φ P₀.q))))
-    (c₁ : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamilyInfty P₀.φ P₀.q))))
-    (hc : Count.NormalForms P₀.hQ P₀.φ P₀.q P₀.hepi P₀.hepi' c₀ f c₁ f₁ i.1)
-    (b₀' : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamily P.φ P.q))))
-    (b₁' : Module.Basis (Fin 2) (Polynomial ℂ) (End (kernel (pencilFamilyInfty P.φ P.q))))
-    (hb : Count.NormalForms P.hQ P.φ P.q P.hepi P.hepi' b₀' f b₁' f₁ i.1)
-    (a : unitOver ⟶ X) (U : X.left.Opens) (hxU : Set.range a.left.base ⊆ U)
-    (hU : IsZero ((Scheme.Modules.pullback U.ι).obj (pushedLineBundle L P.t (P.K - P.D))))
-    (b : Module.Basis (Fin 2) ℂ (fibreAt a.left (lmE _ P.s))),
-    Nonempty (Config.Normalisation
-      (translateConfig a (Config.ofPencil P.φ P.q P.hQ P.hepi P.hepi'
-        (endLin (R := Polynomial ℂ) _ (b₀' 1)) (endLin (R := Polynomial ℂ) _ (b₁' 1)) i.1
-        hb.2.2.2.2.2.2.2 hft'))
-      (twistConfig (refConfig (Config.ofPencil P₀.φ P₀.q P₀.hQ P₀.hepi P₀.hepi'
-          (endLin (R := Polynomial ℂ) _ (c₀ 1)) (endLin (R := Polynomial ℂ) _ (c₁ 1)) i.1
-          hc.2.2.2.2.2.2.2 hft) (Over.homMk x₀ hx₀)
-          (lineMatrix P₀.φ P₀.q x₀ hx₀ U₀ hxU₀ (hU₀ _) P₀.hQ P₀.hepi P₀.hepi' β
-            (endLin (R := Polynomial ℂ) _ (c₀ 1))))
-        (coeffs i.1 (lineMatrix P.φ P.q a.left (Over.w a) U hxU hU P.hQ P.hepi P.hepi' b
-          (endLin (R := Polynomial ℂ) _ (b₀' 1))))) f f₁)
-
-/-- **M5 at `x` from the inputs (2)–(5)**: `SpectralTypesAssembly.M5At X L n x`, the one
-hypothesis of `splitThinPoint_of_m5At` / `petri_pencils_degree_gMinusOne_of_m5At`, from the
-statements (2a), (2b), (3a)–(3d) and the normalisation data `M5NormalisationAt X L n x`. -/
-theorem m5At_of_inputs (hdim : topologicalKrullDim X.left = 2)
-    (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
-    (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
-    (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
-      c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
-        (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
-        Faltings.picZero ℂ X)
-    (hTI : TranslateInvertible X) (hTwI : TwistInvertible X) (hTF : TranslateFibre X)
-    (hPZ : PicZeroTranslate X) (hTwF : TwistFibre X) (hLM : LineMatrixRankOne) (x : X.left)
-    (hNorm : M5NormalisationAt X L n x) : M5At X L n x := by
-  intro i P₀ hT₀ P hT f f₁ b₀ b₁ hNF hmon _ _ hft _ _ hft' x₀ hx₀ U₀ hxU₀ hU₀ β
-    c₀ c₁ hc b₀' b₁' hb hfib₀ hfib₁ a U hxU hU b
-  obtain ⟨hc₀, hcf, hc₁, hcf₁, hf0, hfd, hrefl, hcrel⟩ := hc
-  obtain ⟨hb₀, hbf, hb₁, hbf₁, -, -, -, hbrel⟩ := hb
-  have I := chartQuot_lmE hdim hamp n hn hh0 hNS P₀.t P₀.D P₀.K P₀.hKc P₀.s P₀.hD P₀.hs P₀.h2
-    P₀.q P₀.φ P₀.hq P₀.hφ P₀.hQ P₀.hepi P₀.hepi' c₀ f c₁ f₁ i.1 hc₀ hcf hc₁ hcf₁ hfd hcrel
-  have I' := chartQuot_lmE hdim hamp n hn hh0 hNS P.t P.D P.K P.hKc P.s P.hD P.hs P.h2
-    P.q P.φ P.hq P.hφ P.hQ P.hepi P.hepi' b₀' f b₁' f₁ i.1 hb₀ hbf hb₁ hbf₁ hfd hbrel
-  have hNa := lineMatrix_lmE hdim hamp n hn hh0 hNS P.t P.D P.K P.hKc P.s P.hD P.hs P.h2 P.j
-    P.q P.w P.hS P.φ P.hq P.hφ P.hdeg P.hg P.hQ P.hepi P.hepi' b₀' f b₁' f₁ i.1 hb₀ hbf hb₁ hbf₁
-    hbrel a.left (Over.w a) U hxU hU b
-  have hN₀ := lineMatrix_lmE hdim hamp n hn hh0 hNS P₀.t P₀.D P₀.K P₀.hKc P₀.s P₀.hD P₀.hs P₀.h2
-    P₀.j P₀.q P₀.w P₀.hS P₀.φ P₀.hq P₀.hφ P₀.hdeg P₀.hg P₀.hQ P₀.hepi P₀.hepi' c₀ f c₁ f₁ i.1
-    hc₀ hcf hc₁ hcf₁ hcrel x₀ hx₀ U₀ hxU₀ (hU₀ _) β
-  refine nonempty_configIso_translate_twist hTI hTwI hTF hPZ hTwF hLM
-    (Config.ofPencil P.φ P.q P.hQ P.hepi P.hepi' (endLin (R := Polynomial ℂ) _ (b₀' 1))
-      (endLin (R := Polynomial ℂ) _ (b₁' 1)) i.1 hbrel hft')
-    (Config.ofPencil P₀.φ P₀.q P₀.hQ P₀.hepi P₀.hepi' (endLin (R := Polynomial ℂ) _ (c₀ 1))
-      (endLin (R := Polynomial ℂ) _ (c₁ 1)) i.1 hcrel hft) f f₁ hf0 hrefl
-    (ofPencil_Y₀_sq P.φ P.q P.hQ P.hepi P.hepi' hft' (b₀' 1) _ i.1 _ f hbf)
-    (ofPencil_Y₁_sq P.φ P.q P.hQ P.hepi P.hepi' hft' _ (b₁' 1) i.1 _ f₁ hbf₁)
-    (ofPencil_Y₀_sq P₀.φ P₀.q P₀.hQ P₀.hepi P₀.hepi' hft (c₀ 1) _ i.1 _ f hcf)
-    (ofPencil_Y₁_sq P₀.φ P₀.q P₀.hQ P₀.hepi P₀.hepi' hft _ (c₁ 1) i.1 _ f₁ hcf₁)
-    ⟨I'.1, I'.2.1⟩ ⟨I.1, I.2.1⟩ ⟨fun τ => ?_, fun τ => ?_⟩ ⟨fun τ => ?_, fun τ => ?_⟩
-    ⟨hfib₀, hfib₁⟩ a (Over.homMk x₀ hx₀) _ _ hNa hN₀
-    (hNorm i P₀ hT₀ P hT f f₁ b₀ b₁ hNF hmon hft hft' x₀ hx₀ U₀ hxU₀ hU₀ β c₀ c₁
-      ⟨hc₀, hcf, hc₁, hcf₁, hf0, hfd, hrefl, hcrel⟩ b₀' b₁'
-      ⟨hb₀, hbf, hb₁, hbf₁, hf0, hfd, hrefl, hbrel⟩ a U hxU hU b).some
-  · obtain ⟨Q, hQ, -, hp, -, -, e⟩ := exists_picZero_fibre_chartQuot hdim hamp n hn hh0 hNS P.t
-      P.D P.K P.hKc P.s P.hD P.hs P.h2 P.q P.φ P.hq P.hφ P.hQ P.hepi b₀' f hb₀ hbf τ
-    exact ⟨Q, hQ, hp, e⟩
-  · obtain ⟨Q, hQ, -, hp, -, -, e⟩ := exists_picZero_fibre_chartQuot_infty hdim hamp n hn hh0 hNS
-      P.t P.D P.K P.hKc P.s P.hD P.hs P.h2 P.q P.φ P.hq P.hφ P.hQ P.hepi' b₁' f₁ hb₁ hbf₁ τ
-    exact ⟨Q, hQ, hp, e⟩
-  · obtain ⟨Q, hQ, -, hp, -, -, e⟩ := exists_picZero_fibre_chartQuot hdim hamp n hn hh0 hNS P₀.t
-      P₀.D P₀.K P₀.hKc P₀.s P₀.hD P₀.hs P₀.h2 P₀.q P₀.φ P₀.hq P₀.hφ P₀.hQ P₀.hepi c₀ f hc₀ hcf τ
-    exact ⟨Q, hQ, hp, e⟩
-  · obtain ⟨Q, hQ, -, hp, -, -, e⟩ := exists_picZero_fibre_chartQuot_infty hdim hamp n hn hh0 hNS
-      P₀.t P₀.D P₀.K P₀.hKc P₀.s P₀.hD P₀.hs P₀.h2 P₀.q P₀.φ P₀.hq P₀.hφ P₀.hQ P₀.hepi' c₁ f₁
-      hc₁ hcf₁ τ
-    exact ⟨Q, hQ, hp, e⟩
-
-end Target
 
 end AbelianPetri.Spectral.Reconstruct
