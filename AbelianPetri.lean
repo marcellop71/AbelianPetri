@@ -327,3 +327,4 @@ import AbelianPetri.Rank.DualCurveInfiniteRank
 import AbelianPetri.Rank.PetriFromHom
 import AbelianPetri.Rank.Reduction
 import AbelianPetri.Rank.LMLocal
+import AbelianPetri.Rank.RankTwoKernel
