@@ -26,12 +26,14 @@ How the Lean statement reads:
   generic C ∈ |H| the Petri map is injective for every pencil, in every degree. The generic
   C ∈ |H| has no theta-characteristic with two or more sections (`AbelianPetri.claimT`,
   [`AbelianPetri/ThetaCharacteristics.lean`](AbelianPetri/ThetaCharacteristics.lean)).
-- Higher rank in degree g − 1 is open. It is reduced to one statement in each rank r, that
-  hom(E, Q) = 1 for every base-point-free line bundle of degree g − 1 with r + 1 sections
-  (`AbelianPetri.Rank.petri_allRanks_of_homIsOne`,
-  [`AbelianPetri/Rank/PetriFromHom.lean`](AbelianPetri/Rank/PetriFromHom.lean)). Work in progress
-  proves it from two published results, [KLM, Thm 5.3] and Bezrukavnikov's dimension of affine
-  Springer fibres, taken as named hypotheses.
+- Higher rank in degree g − 1 is proved from two published results, taken as named
+  hypotheses: `AbelianPetri.Rank.petri_degree_gMinusOne_allRanks_of_KLM_U`
+  ([`AbelianPetri/Rank/PetriKLMU.lean`](AbelianPetri/Rank/PetriKLMU.lean)). On the generic
+  C ∈ |H| the Petri map is injective in every rank and every degree, given `HypKLM`
+  (Knutsen–Lelli-Chiesa–Mongardi, Thm 5.3) and `HypU` (the dimension of affine Springer
+  fibres, Kazhdan–Lusztig and Bezrukavnikov). Their statements and derivations are in
+  [`AbelianPetri/Rank/Hypotheses.lean`](AbelianPetri/Rank/Hypotheses.lean); every other step
+  is checked.
 - A line bundle on the curve is given by a divisor D; `NoLineBundle' C r d` says no D has
   h⁰(D) = r + 1 and deg D = d, and `PetriCondition' C r d` that the Petri map is injective for
   every such D (and every canonical divisor K). `rho g r d` is ρ(g, r, d) = g − (r + 1)(g − d + r).

@@ -9,6 +9,7 @@ import AbelianPetri.Rank.GonalTwo
 import AbelianPetri.Rank.A2Rank
 import AbelianPetri.Rank.IncidenceRank
 import AbelianPetri.Rank.PetriFromHom
+import AbelianPetri.Rank.GoodEvalPoint
 
 /-!
 # Petri at degree `g - 1` in every rank, from (H_KLM) and (H_U)
@@ -18,18 +19,22 @@ over `ℂ` with `NS(X) = ℤ[L]`, `h⁰(L) = n ≥ 2`, `C_t ∈ |L|` smooth of g
 
 ## Proved here
 
+* `goodEvalPointAll`: every Lazarsfeld–Mukai datum `s` of a base-point-free `D` of degree `n`
+  with `h⁰(D) > 0` on a smooth `C_t` of genus `n + 1` has a good evaluation point
+  (`GoodEvalPointAll X L n`): `goodEvalPoint_of_lmData` (`Rank/GoodEvalPoint.lean`), with the
+  short exact sequence `0 → O^m → E → ω_C(-D) → 0` of `KernelsChiZero.exists_canonical_pencil`.
 * `homIsOneAtR_of_noGonal`: at a smooth `t` of genus `n + 1`, if no second homomorphism has a
-  gonal component of degree `k` for any `1 ≤ k ≤ r + 1` (`NoGonalSecondHomAt X L n r k t`), and
-  every Lazarsfeld–Mukai datum at `t` has a good evaluation point, then `hom(E, Q) = 1`
-  (`HomIsOneAtR X L n r t`). A `φ ∉ ℂ q` would give, through `exists_gonalComponent` (whose
-  hypothesis `hA2` is `exists_A2_finite_lmE_rank_of_goodEvalPoint`), an integral component
+  gonal component of degree `k` for any `1 ≤ k ≤ r + 1` (`NoGonalSecondHomAt X L n r k t`),
+  then `hom(E, Q) = 1` (`HomIsOneAtR X L n r t`). A `φ ∉ ℂ q` would give, through
+  `exists_gonalComponent` (whose hypothesis `hA2` is
+  `exists_A2_finite_lmE_rank_of_goodEvalPoint` with `goodEvalPointAll`), an integral component
   `Z₀` of its incidence that is `IsGonal k` for some `1 ≤ k ≤ r + 1` with two different
   `X`-coordinates.
 * `VeryGenerically.ofBasis`, `VeryGenerically.and`: a very generic condition holds very
   generically in every coordinate basis; two of them hold together very generically.
 * **`petri_degree_gMinusOne_allRanks_of_KLM_U`**, the final theorem of the plan: from
-  `HypKLM`, `HypU` and the good evaluation points (`GoodEvalPointAll`), Petri holds in every
-  rank and every degree on the generic curve of `|L|`. The cases are `k = 1` (`noGonalOne`,
+  `HypKLM` and `HypU` alone, Petri holds in every rank and every degree on the generic curve
+  of `|L|`. The cases are `k = 1` (`noGonalOne`,
   unconditional), `k = 2` (`noGonalTwo_veryGeneric`, from `HypU₁`, i.e. `HypU.toHypU₁`),
   `3 ≤ k` (`noGonalHigh_veryGeneric`, from `HypKLM` and `HypU`); then
   `homIsOneAtR_of_noGonal` and `petri_allRanks_of_homIsOne`.
@@ -37,9 +42,9 @@ over `ℂ` with `NS(X) = ℤ[L]`, `h⁰(L) = n ≥ 2`, `C_t ∈ |L|` smooth of g
 ## Hypotheses, NOT proved here
 
 * `HypKLM`, `HypU` (`Rank/Hypotheses.lean`): the two published results, named hypotheses.
-* `GoodEvalPointAll X L n`: every Lazarsfeld–Mukai datum `s` of a base-point-free `D` of degree
-  `n` with `h⁰(D) > 0` on a smooth `C_t` of genus `n + 1` has `GoodEvalPoint t s`
-  (`Rank/A2Rank.lean`). True on paper; to be discharged by the file proving `GoodEvalPoint`.
+
+No other hypothesis: the good evaluation points (`GoodEvalPointAll`) are proved here
+(`goodEvalPointAll`), and the final theorem no longer takes them.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory TopologicalSpace
@@ -128,12 +133,28 @@ def GoodEvalPointAll : Prop :=
 
 variable {X L n}
 
+/-- **Good evaluation points exist everywhere they are needed**: `GoodEvalPointAll X L n`, from
+`goodEvalPoint_of_lmData` with the short exact sequence of
+`KernelsChiZero.exists_canonical_pencil`. -/
+theorem goodEvalPointAll (hdim : topologicalKrullDim X.left = 2)
+    (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
+    (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
+    (hNS : ∀ c : Stacks.Picard.ofScheme X.left, ∃ m : ℤ,
+        c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
+          (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
+          Faltings.picZero ℂ X) :
+    GoodEvalPointAll X L n := by
+  intro t ht _ _ _ _ D K hKc hD hpos hdeg s hs
+  obtain ⟨m, j, q, w, hS, -⟩ :=
+    KernelsChiZero.exists_canonical_pencil hdim hamp n hn hh0 hNS t D K hKc s hD hs
+  exact goodEvalPoint_of_lmData hdim hamp n hn hh0 hNS t D K hKc s hD hs hpos j q w hS hdeg
+    ht
+
 /-- **`hom(E, Q) = 1` when no second homomorphism has a gonal component.** At a smooth `t` of
-genus `n + 1`: if `NoGonalSecondHomAt X L n r k t` for every `1 ≤ k ≤ r + 1` and the
-Lazarsfeld–Mukai data have good evaluation points, then `HomIsOneAtR X L n r t`. A `φ ∉ ℂ q`
-would have, by `exists_gonalComponent` (with `hA2` from
-`exists_A2_finite_lmE_rank_of_goodEvalPoint`), an integral component of its incidence that is
-`IsGonal k` for some `1 ≤ k ≤ r + 1` and has two different `X`-coordinates. -/
+genus `n + 1`: if `NoGonalSecondHomAt X L n r k t` for every `1 ≤ k ≤ r + 1`, then
+`HomIsOneAtR X L n r t`. A `φ ∉ ℂ q` would have, by `exists_gonalComponent` (with `hA2` from
+`exists_A2_finite_lmE_rank_of_goodEvalPoint` and `goodEvalPointAll`), an integral component of
+its incidence that is `IsGonal k` for some `1 ≤ k ≤ r + 1` and has two different `X`-coordinates. -/
 theorem homIsOneAtR_of_noGonal (hdim : topologicalKrullDim X.left = 2)
     (hamp : Scheme.Modules.IsAmple X.left L) (hn : 2 ≤ n)
     (hh0 : Module.finrank ℂ (cohomologyOverField ℂ X.hom L 0) = n)
@@ -141,7 +162,7 @@ theorem homIsOneAtR_of_noGonal (hdim : topologicalKrullDim X.left = 2)
         c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
           (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
           Faltings.picZero ℂ X)
-    (hgood : GoodEvalPointAll X L n) (r : ℕ) (t : Γ(L, ⊤))
+    (r : ℕ) (t : Γ(L, ⊤))
     (ht : IsSmoothCurveOfGenus X L t (n + 1))
     (hno : ∀ k, 1 ≤ k → k ≤ r + 1 → NoGonalSecondHomAt X L n r k t) :
     HomIsOneAtR X L n r t := by
@@ -154,7 +175,7 @@ theorem homIsOneAtR_of_noGonal (hdim : topologicalKrullDim X.left = 2)
     have hφ : ∀ c : ℂ, φ ≠ c • q := fun c h => hc ⟨c, h.symm⟩
     have hA2 := exists_A2_finite_lmE_rank_of_goodEvalPoint hdim hamp n hn hh0 hNS t D K hKc s
       hD hs (by omega) j q w hS φ hq hφ hdeg ht
-      (hgood t ht D K hKc hD (by omega) hdeg s hs)
+      (goodEvalPointAll hdim hamp hn hh0 hNS t ht D K hKc hD (by omega) hdeg s hs)
     obtain ⟨Z, -, hZ, Z₀, _, k, hZ₀, hk1, hkr, hgon, hne, -⟩ :=
       exists_gonalComponent hdim hamp n hn hh0 hNS t ht D K hKc hD r hr hdeg s hs j q w hS hq
         φ hφ hA2
@@ -177,7 +198,8 @@ origin move in dimension `≤ 2k - 4` for `3 ≤ k` (KLM Thm 5.3 as applied in t
 (H_U) the sheaves on a fixed dual curve with `s` generators at the origin have codimension
 `≥ 2s - 3` (Lemma `lem:U`, weakened), both in transcendence-degree form on the side of `X`.
 The case `k = 2` uses (H_U) only, at codimension `1` (`noGonalTwo_veryGeneric` with
-`HypU.toHypU₁`). `hgood` supplies the finiteness of `A₂` (`GoodEvalPointAll`).
+`HypU.toHypU₁`). The finiteness of `A₂` comes from the good evaluation points, proved
+(`goodEvalPointAll`).
 
 Consistency at `r = 1`: there `k ≤ r + 1 = 2`, so `HypKLM` and the count of
 `noGonalHigh_veryGeneric` are not used in rank `1` (only `k = 1`, unconditional, and `k = 2`,
@@ -190,7 +212,7 @@ theorem petri_degree_gMinusOne_allRanks_of_KLM_U
         c - m • Stacks.SheafOfModules.picardClass X.left.presheaf
           (Stacks.RingedSpace.structureIsSheaf X.left.toRingedSpace) L inferInstance ∈
           Faltings.picZero ℂ X)
-    (hKLM : HypKLM X L n) (hU : HypU X L n) (hgood : GoodEvalPointAll X L n) :
+    (hKLM : HypKLM X L n) (hU : HypU X L n) :
     Generically X L n (fun t => IsSmoothCurveOfGenus X L t (n + 1) ∧
       ∀ r d : ℕ, 1 ≤ r → PetriCondition' (curveOf X L t) r d) := by
   refine Rank.petri_allRanks_of_homIsOne hdim hamp hn hh0 hNS fun r hr _ => ?_
@@ -198,7 +220,7 @@ theorem petri_degree_gMinusOne_allRanks_of_KLM_U
     (noGonalHigh_veryGeneric hdim hamp hn hh0 hNS hKLM hU r hr)
     (noGonalTwo_veryGeneric hdim hamp hn hh0 hNS hU.toHypU₁ r hr))
   rintro t ⟨hhigh, htwo⟩ ht
-  refine homIsOneAtR_of_noGonal hdim hamp hn hh0 hNS hgood r t ht fun k hk1 hkr => ?_
+  refine homIsOneAtR_of_noGonal hdim hamp hn hh0 hNS r t ht fun k hk1 hkr => ?_
   rcases (by omega : k = 1 ∨ k = 2 ∨ 3 ≤ k) with rfl | rfl | hk
   · exact noGonalOne X L hdim hamp n hn hh0 hNS r t
   · exact htwo ht
