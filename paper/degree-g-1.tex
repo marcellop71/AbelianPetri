@@ -23,67 +23,123 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+For a curve $C$ of genus $g$ on a complex abelian surface with Picard number one, the author's
+thesis proves that on the generic $C$ the Petri map is injective for every line bundle of degree
+$d\ne g-1$. This note treats the excluded degree. For pencils ($r=1$) the case $d=g-1$ is
+proved, and the proof is checked in Lean. For higher rank the note gives a proof on paper that
+rests on three results from the literature and has not been read by anyone else. The note also
+explains why the method of the thesis cannot reach $d=g-1$.
+\end{abstract}
+
 \begin{notice}
-\textbf{Status: working note, not verified.} No mathematician has checked it. The pencil
-case, $r=1$, is now formalized in Lean
-(\texttt{AbelianPetri.Spectral.Reconstruct.petri\_pencils\_degree\_gMinusOne}), along the route of
-\S\ref{sec:kernels} but with a different count (Remark~\ref{rem:formal}); the rest of the note is
-not formalized. The arguments were worked out with Claude (Anthropic) in one
-session. Each statement is marked \emph{proved here} (a complete argument is given, from cited
-classical facts), \emph{sketch}, or \emph{open}. It is kept in the repository so that it can be
-read and corrected, not as a claim.
+\textbf{Status.} One result here is checked by a computer: Theorem~\ref{thm:A}, the pencil
+case, is proved in Lean. Everything else is a proof on paper that no mathematician has checked.
+The arguments were worked out with Claude (Anthropic). Each statement in the body is marked
+\emph{proved here} (a complete argument from cited facts), \emph{sketch}, or \emph{open}.
 \end{notice}
 
-\section{The question}
+\section{Introduction}
 
-Let $X$ be a complex abelian surface with $\NS(X)=\mathbb{Z}\,[H]$, $H$ ample, $H^2=2n$, $n\ge 2$,
-and let $C\subset X$ be a smooth curve algebraically equivalent to $H$, of genus $g=n+1$. The
-theorem of the thesis says that for the generic such $C$ the Petri map
+\paragraph{The setting.} Let $X$ be a complex abelian surface with $\NS(X)=\mathbb{Z}\,[H]$, $H$
+ample, $H^2=2n$, $n\ge2$. A smooth curve $C\subset X$ algebraically equivalent to $H$ has genus
+$g=n+1$. For a line bundle $A$ on $C$ with $h^0(A)=r+1$ the \emph{Petri map} is the
+multiplication
 \[
-\mu_0\colon H^0(A)\otimes H^0(K_C\otimes A^{-1})\longrightarrow H^0(K_C)
+\mu_0\colon H^0(A)\otimes H^0(K_C\otimes A^{-1})\longrightarrow H^0(K_C).
 \]
-is injective for every line bundle $A$ with $h^0(A)=r+1$, $r\ge1$, of degree $d\neq g-1$. The
-question is whether $d=g-1$ can be included. The same restriction appears where the thesis is
+When $\mu_0$ is injective for every $A$, the Brill--Noether loci $W^r_d(C)$ are smooth of the
+expected dimension $\rho(g,r,d)=g-(r+1)(g-d+r)$ away from $W^{r+1}_d(C)$.
+
+\paragraph{What was known.} The thesis proves that on the generic such $C$ the Petri map is
+injective for every $A$ with $h^0(A)=r+1$, $r\ge1$, of degree $d\neq g-1$. The restriction
+$d\ne g-1$ comes from the method. The method studies the Lazarsfeld--Mukai bundle $E=E_{C,A}$
+and shows $\hom(E,Q)=1$, $Q=i_*(K_C\otimes A^{-1})$, by a descent on Bogomolov's inequality.
+This descent needs $\chi(E)=g-1-d\ne0$. The same restriction appears where the thesis is
 cited: as $\chi\neq 0$ in Bayer--Li \cite{BL} and as $d\ne p-1$ in
-Knutsen--Lelli-Chiesa--Mongardi \cite{KLM}. In \cite{KLM} the dimension statement
-($G^r_d(C)$ equidimensional of dimension $\rho$ for general $C$ on a general surface) is proved
-without the restriction, by degeneration; I have not found the Petri property at $d=g-1$ in the
+Knutsen--Lelli-Chiesa--Mongardi \cite{KLM}. In \cite{KLM} the dimension statement ($G^r_d(C)$
+equidimensional of dimension $\rho$ for the general $C$ on a general surface) is proved without
+the restriction, by degeneration. I have not found the Petri property at $d=g-1$ in the
 literature.
 
-\paragraph{Summary.}
-\begin{enumerate}[leftmargin=2em]
-\item The method of the thesis proves a statement about \emph{every} pair $(C,A)$, and that
-  statement is false at $d=g-1$ (\S\ref{sec:everywhere}). The descent on Bogomolov's inequality
-  cannot be repaired.
-\item For pencils ($r=1$) the case $d=g-1$ is equivalent to: \emph{the generic $C$ has no
-  theta-characteristic with exactly two sections} (\S\ref{sec:pencil}).
-\item Through the Fourier--Mukai transform, theta-characteristics on $C$ correspond to
-  sheaves on symmetric curves of the dual surface, fixed by an antisymplectic involution, and
-  two sections correspond to the sheaf not being locally free at the origin (\S\ref{sec:fm}).
-\item The transform is always a sheaf: $h^0(C,A\otimes\alpha)=0$ for general
-  $\alpha\in\Pic^0X$, for every line bundle $A$ of degree $g-1$ on every $C$
-  (Lemma~\ref{lem:G}, proved here). At $\chi=0$ this is not covered by Yoshioka's theorem
-  \cite{Yo}, which assumes $\chi\ne0$.
-\item The general fixed sheaf is locally free (\S\ref{sec:count}, proved here from standard
-  facts on compactified Jacobians). Together these give \textbf{the case $r=1$, $d=g-1$}, and
-  more: the generic $C$ has no theta-characteristic with two or more sections
-  (Theorem~\ref{thm:T}). The argument is complete on paper; it has had no outside check (\S\ref{sec:open}(1)).
-\item A second, independent proof for pencils (\S\ref{sec:kernels}): a second homomorphism
-  $E\to Q$ forces the dual curve to be symmetric with rational quotient, and such curves are
-  countable because a Kummer surface is not uniruled. This is the route of the Lean proof of the
-  case $r=1$, $d=g-1$, with the count over a fixed dual curve done differently
-  (Remark~\ref{rem:formal}).
-\item For $r\ge2$ (\S\ref{sec:hrk}): the same kernels give the dual curve a $g^1_k$, $k\le r+1$,
-  with fibres summing to zero; a bound of Knutsen--Lelli-Chiesa--Mongardi on such curves, and a
-  codimension bound for sheaves with many generators at a point of a planar curve
-  (Lemma~\ref{lem:U}, from the dimension of affine Springer fibres), show that on the generic
-  $C$ the Petri map is injective at every $A$ of degree $g-1$, in every rank
-  (Corollary~\ref{cor:hrk}); this also gives a third proof for pencils. Like the rest of the
-  note it has had no outside check. An earlier, pointwise result under a numerical condition
-  is in \S\ref{sec:tame}.
-\item A complement, not used in the proof: the general symmetric curve on the dual surface is
-  smooth at every half-period (\S\ref{sec:kummer}, proved here).
-\end{enumerate}
+\paragraph{What this note does.} It shows first that the method of the thesis cannot be
+repaired at $d=g-1$. That method proves a statement about \emph{every} pair $(C,A)$, and that
+statement is false in degree $g-1$. Any proof must therefore use that $C$ is generic.
+
+For pencils the question becomes one about theta-characteristics: in degree $g-1$, the Petri
+map fails exactly on a theta-characteristic with two sections. The note gives two proofs that
+the generic $C$ has none:
+\begin{itemize}[leftmargin=2em]
+\item through the Fourier--Mukai transform to the dual surface, where such a
+  theta-characteristic becomes a sheaf, fixed by an involution, that is not locally free at the
+  origin;
+\item through the kernels of the maps $E\to Q$, which force the dual curve to be symmetric with
+  rational quotient. This is the proof that is formalized.
+\end{itemize}
+The kernels extend to higher rank. There they give the dual curve a map to $\mathbb{P}^1$ of low
+degree, and with a bound from \cite{KLM} and a codimension estimate in compactified Jacobians
+they give the Petri property in degree $g-1$ in every rank.
+
+\paragraph{The formal proof.} The pencil case is proved in the Lean formalization of the
+thesis that accompanies this note. Its statement is
+\texttt{AbelianPetri.Spectral.Reconstruct.petri\_pencils\_degree\_gMinusOne}. It uses no axioms
+beyond those of Lean's logic and no unproved hypothesis. It follows \S\ref{sec:kernels} but
+counts differently over a fixed dual curve (Remark~\ref{rem:formal}).
+
+\section{What is proved}\label{sec:results}
+
+Throughout, $X$, $H$, $n$ and $g=n+1$ are as above, ``generic $C$'' means $C$ outside a proper
+closed subset of the family of curves of class $H$, and $A$ ranges over the line bundles of
+degree $g-1$ on $C$ with $h^0(A)=r+1$.
+
+\begin{thm}[pencils; proved, and checked in Lean]\label{thm:A}
+For the generic $C$ in the linear system $|H|$ and every $A$ of degree $g-1$ with $h^0(A)=2$,
+the Petri map $\mu_0$ is injective. With the thesis: on the generic $C\in|H|$ the Petri map is
+injective for every pencil, in every degree.
+\end{thm}
+On paper this is Theorem~\ref{thm:T2} (\S\ref{sec:kernels}); Remark~\ref{rem:formal} explains
+how the formal proof differs.
+
+\begin{thm}[theta-characteristics; proved on paper]\label{thm:B}
+The generic $C$ has no theta-characteristic $A$ ($A^2\cong K_C$) with $h^0(A)\ge2$.
+\end{thm}
+This is Theorem~\ref{thm:T} (\S\ref{sec:fm} and \S\ref{sec:count}). It gives a second proof of
+Theorem~\ref{thm:A}, through Prop.~\ref{prop:theta}, and also covers theta-characteristics with
+more than two sections.
+
+\begin{thm}[every rank; proved on paper, from three cited results]\label{thm:C}
+For the generic $C$ and every $r\ge1$, the Petri map is injective at every $A$ of degree $g-1$
+with $h^0(A)=r+1$. With the thesis, the Petri property holds on the generic $C$ in every degree
+and every rank.
+\end{thm}
+This is Corollary~\ref{cor:hrk} (\S\ref{sec:hrk}). It rests on \cite[Thm.~5.3]{KLM}, on the
+irreducibility of compactified Jacobians \cite{AIK}, and on the dimension of affine Springer
+fibres \cite{KL,Be} through Lemma~\ref{lem:U}, which is new here
+(Remark~\ref{rem:hrkopen}).
+
+\paragraph{Results along the way.}
+\begin{itemize}[leftmargin=2em]
+\item \emph{The method of the thesis stops at $d=g-1$} (Prop.~\ref{prop:false}): for $n=4$
+  there are a smooth $C$ and a base-point-free $A$ of degree $g-1$ with $\hom(E_{C,A},Q)\ge2$.
+\item \emph{The transform is a sheaf at $\chi=0$} (Lemma~\ref{lem:G}): for every curve $C$ of
+  class $H$ and every line bundle $A$ of degree $g-1$ on it, $h^0(C,A\otimes\alpha)=0$ for
+  general $\alpha\in\Pic^0X$. Yoshioka's theorem \cite{Yo} assumes $\chi\ne0$.
+\item \emph{The general fixed sheaf is locally free} (Theorem~\ref{thm:free}).
+\item \emph{A pointwise result in higher rank} (Theorem~\ref{thm:tame}): if $2n\ge(r+2)^2+1$,
+  the Petri map is injective on the generic $C$ at every $A$ whose tangent cone form
+  $\delta_A$ has distinct roots.
+\item \emph{Symmetric curves on the dual surface} (Lemma~\ref{lem:L}, not used elsewhere): the
+  general symmetric curve is smooth at every half-period.
+\end{itemize}
+
+\paragraph{What is not done.} Theorems~\ref{thm:B} and~\ref{thm:C} have had no reader, and
+\S\ref{sec:open} lists the steps to check first. Theorem~\ref{thm:C} is not formalized.
+
+\paragraph{Plan of the note.} \S\ref{sec:everywhere}: why the method of the thesis stops.
+\S\ref{sec:pencil}: pencils and theta-characteristics. \S\ref{sec:fm} and \S\ref{sec:count}:
+the proof by Fourier--Mukai. \S\ref{sec:kummer}: symmetric curves, not used in the proofs.
+\S\ref{sec:kernels}: the proof by kernels, and the formal proof. \S\ref{sec:tame} and
+\S\ref{sec:hrk}: higher rank. \S\ref{sec:open}: what is open.
 
 \section{What the method proves, and why it stops}\label{sec:everywhere}
 
