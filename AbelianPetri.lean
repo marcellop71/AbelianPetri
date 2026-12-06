@@ -332,3 +332,4 @@ import AbelianPetri.Rank.PointDefinable
 import AbelianPetri.Rank.Hypotheses
 import AbelianPetri.Rank.InftyChart
 import AbelianPetri.Rank.ThetaRank
+import AbelianPetri.Rank.RationalVertical
